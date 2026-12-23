@@ -937,7 +937,7 @@ window.LAYOUT = {
     {
      "id": "r148",
      "type": "text",
-     "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: [Telefonnummer]",
+     "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: 01577 3554295",
      "x": 100,
      "y": 385,
      "w": 1000,
@@ -1041,7 +1041,7 @@ window.LAYOUT = {
      {
       "id": "r153",
       "type": "text",
-      "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: [Telefonnummer]",
+      "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: 01577 3554295",
       "x": 24,
       "y": 244,
       "w": 432,
@@ -1152,7 +1152,7 @@ window.LAYOUT = {
     {
      "id": "r258",
      "type": "text",
-     "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: [Telefonnummer]",
+     "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: 01577 3554295",
      "x": 100,
      "y": 385,
      "w": 1000,
@@ -1456,7 +1456,7 @@ window.LAYOUT = {
      {
       "id": "r273",
       "type": "text",
-      "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: [Telefonnummer]",
+      "text": "Pascal Ritter\nMerseburger Straße 35\n04177 Leipzig\nDeutschland\n\nE-Mail: mail@ritterp.de\nTelefon: 01577 3554295",
       "x": 24,
       "y": 244,
       "w": 432,
