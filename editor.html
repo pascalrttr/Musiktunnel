@@ -59,7 +59,7 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 #viewport { flex: 1; overflow: auto; position: relative; background-color: #081118;
   background-image: radial-gradient(#1a2c38 1px, transparent 1px); background-size: 16px 16px; }
 #viewport.drop { box-shadow: inset 0 0 0 3px var(--sel); }
-#stage { position: relative; margin: 40px auto 80px; box-shadow: 0 0 0 1px #29414f, 0 20px 60px rgba(0,0,0,.6); }
+#stage { position: relative; isolation: isolate; margin: 40px auto 80px; box-shadow: 0 0 0 1px #29414f, 0 20px 60px rgba(0,0,0,.6); }
 #items { position: absolute; inset: 0; overflow: hidden; }
 #stage.show-overflow #items { overflow: visible; }
 .item { cursor: move; user-select: none; -webkit-user-select: none; }
@@ -82,6 +82,9 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 .h[data-h=rot] { left: 50%; top: -30px; border-radius: 50%; cursor: grab; }
 .h[data-h=rot]::after { content: ''; position: absolute; left: 3px; top: 9px; width: 1px; height: 20px; background: var(--sel); }
 #overlay { position: absolute; inset: 0; pointer-events: none; }
+#griffe { position: absolute; pointer-events: none; outline: 1.5px solid var(--sel); }
+#griffe:empty { display: none; }
+#griffe .h { pointer-events: auto; }
 .guide { position: absolute; background: var(--guide); }
 .marquee { position: absolute; border: 1px solid var(--sel); background: rgba(77,163,255,.12); }
 #heightHandle { position: absolute; left: 0; right: 0; bottom: -18px; height: 18px; cursor: ns-resize; display: flex; justify-content: center; align-items: center; color: var(--dim); font-size: 11px; }
@@ -99,6 +102,7 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 .f { display: flex; flex-direction: column; gap: 2px; color: var(--dim); font-size: 11px; }
 .f input, .f select, .f textarea { width: 100%; color: var(--text); font-size: 13px; }
 .f textarea { resize: vertical; min-height: 60px; }
+.deck { display: grid; grid-template-columns: 1fr 58px auto; gap: 8px; align-items: center; color: var(--dim); } .deck input { color: var(--text); }
 .check { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--text); }
 .btns { display: flex; flex-wrap: wrap; gap: 5px; }
 .btns button { padding: 4px 8px; font-size: 12px; }
@@ -207,6 +211,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
     <div id="stage">
       <div id="items"></div>
       <div id="navGhost"></div>
+      <div id="griffe"></div>
       <div id="overlay"></div>
       <div id="heightHandle" title="Seitenlänge ziehen"></div>
     </div>
@@ -214,7 +219,6 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
   <aside class="inspector" id="inspector"></aside>
 </div>
 <div id="toast" role="status"></div>
-<datalist id="farben"><option value="#0c2233"></option><option value="#bfe3ff"></option><option value="#ffffff"></option><option value="#ff4a1c"></option></datalist>
 
 <div id="drawModal">
   <div class="draw-bar">
@@ -229,7 +233,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
       <button class="sw" style="background:#bfe3ff" data-color="#bfe3ff" title="Himmelblau"></button>
       <button class="sw" style="background:#ff4a1c" data-color="#ff4a1c" title="Orangerot"></button>
       <button class="sw" style="background:#0c2233" data-color="#0c2233" title="Nachtblau"></button>
-      <input type="color" list="farben" id="drawColorCustom" value="#ff4a1c" title="Eigene Farbe">
+      <input type="color" id="drawColorCustom" value="#ff4a1c" title="Eigene Farbe">
     </div>
     <span class="grow"></span>
     <button id="drawUndo" title="Rückgängig (⌘Z)">↶ Rückgängig</button>
@@ -262,6 +266,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
 </div>
 
 <script src="layout.js"></script>
+<script src="editor-farben.js"></script>
 <script>
 'use strict';
 /* ───────────────── Zustand ───────────────── */
@@ -270,7 +275,16 @@ let data = window.LAYOUT ? JSON.parse(JSON.stringify(window.LAYOUT))
   : { version: 1, width: 1600, pages: { index: { title: '{name}', background: '#ffffff', height: 3000, items: [] } } };
 // Stand der layout.js auf der Platte, um fremde Änderungen (z. B. über GitHub) zu erkennen
 let baseline = window.LAYOUT ? JSON.stringify(window.LAYOUT) : null;
-function normalize() { data.mobileWidth ||= 480; data.site ||= { name: '' }; }
+/* Die Download-Seite liegt in einem eigenen Ordner (programm/index.html), damit musiktunnel.de/programm gilt.
+   Beim ersten Öffnen kommt sie als Vorlage dazu, danach steht sie wie jede andere Seite in der layout.js.
+   Neben ihr liegt Musiktunnel-Mac.zip, die Links zählen aber wie überall ab dem Website-Ordner. */
+const PROGRAMM = {"title": "{name} für den Computer", "description": "{name} als Programm für Mac und Linux herunterladen.", "background": "#ffffff", "navColor": "#0c2233", "navLabel": "Download", "showInNav": false, "folder": true, "height": 2060, "items": [{"id": "pg1", "type": "box", "x": 0, "y": 0, "w": 1600, "h": 600, "fill": "#bfe3ff", "radius": 0, "rot": 0, "opacity": 1, "locked": true}, {"id": "pg2", "type": "text", "text": "{name}", "x": 100, "y": 56, "w": 700, "h": 41, "size": 34, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.2, "tag": "p", "rot": 0, "opacity": 1, "link": "index.html", "newTab": false}, {"id": "pg3", "type": "text", "text": "{name} für den Computer", "x": 100, "y": 170, "w": 1100, "h": 200, "size": 100, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1, "tag": "h1", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg4", "type": "text", "text": "Musik hören und eigene Alben veröffentlichen, in einem Programm. Ohne Konto bei uns und ohne Nachverfolgung.", "x": 100, "y": 420, "w": 760, "h": 81, "size": 28, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg5", "type": "text", "text": "Mac", "x": 100, "y": 700, "w": 420, "h": 49, "size": 44, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg6", "type": "text", "text": "Ab macOS 11, für Apple-Chip und Intel. 4 MB.", "x": 100, "y": 764, "w": 410, "h": 72, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg7", "type": "button", "text": "Für Mac herunterladen", "x": 100, "y": 864, "w": 330, "h": 76, "fill": "#ff4a1c", "color": "#1c0700", "size": 26, "font": "Outfit", "weight": 600, "radius": 38, "rot": 0, "opacity": 1, "link": "programm/Musiktunnel-Mac.zip", "newTab": false, "download": "Musiktunnel-Mac.zip"}, {"id": "pg8", "type": "text", "text": "Windows", "x": 590, "y": 700, "w": 420, "h": 49, "size": 44, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg9", "type": "text", "text": "Kommt später", "x": 590, "y": 764, "w": 410, "h": 36, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 600, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg10", "type": "text", "text": "Linux", "x": 1080, "y": 700, "w": 420, "h": 49, "size": 44, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg11", "type": "text", "text": "Für Ubuntu, Mint und Debian. 103 MB.", "x": 1080, "y": 764, "w": 410, "h": 72, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg12", "type": "button", "text": "Für Linux herunterladen", "x": 1080, "y": 864, "w": 340, "h": 76, "fill": "#ff4a1c", "color": "#1c0700", "size": 26, "font": "Outfit", "weight": 600, "radius": 38, "rot": 0, "opacity": 1, "link": "https://github.com/pascalrttr/Musiktunnel/releases/latest/download/Musiktunnel-Linux.deb", "newTab": false}, {"id": "pg13", "type": "text", "text": "Anderes Linux? Nimm die AppImage-Datei.", "x": 1080, "y": 964, "w": 420, "h": 31, "size": 21, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "https://github.com/pascalrttr/Musiktunnel/releases/latest/download/Musiktunnel-Linux.AppImage", "newTab": false}, {"id": "pg14", "type": "text", "text": "Beim ersten Öffnen auf dem Mac", "x": 100, "y": 1120, "w": 1100, "h": 49, "size": 44, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg15", "type": "text", "text": "macOS zeigt eine Warnung, weil das Programm nicht bei Apple angemeldet ist. Diese Schritte sind nur einmal nötig:", "x": 100, "y": 1190, "w": 900, "h": 72, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg16", "type": "text", "text": "1. Öffne die geladene Zip-Datei und zieh {name} in den Ordner „Programme“.\n2. Öffne {name} und schließ die Warnung mit „Fertig“.\n3. Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“.\n4. Scroll nach unten und klick bei {name} auf „Dennoch öffnen“.\n5. Bestätige mit deinem Passwort oder Fingerabdruck.", "x": 100, "y": 1286, "w": 1000, "h": 200, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.6, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg17", "type": "text", "text": "Installieren unter Linux", "x": 100, "y": 1580, "w": 1100, "h": 49, "size": 44, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg18", "type": "text", "text": "1. Öffne die geladene Datei mit einem Doppelklick und klick auf „Installieren“.\n2. Öffnet sich kein Fenster zum Installieren, gib im Terminal ein:\nsudo apt install ./Musiktunnel-Linux.deb", "x": 100, "y": 1650, "w": 1000, "h": 120, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.6, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg19", "type": "text", "text": "Bei der AppImage-Datei erlaube in den Eigenschaften das Ausführen als Programm und öffne sie dann mit einem Doppelklick.", "x": 100, "y": 1794, "w": 900, "h": 72, "size": 25, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg20", "type": "text", "text": "Impressum", "x": 100, "y": 1960, "w": 190, "h": 34, "size": 24, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "impressum.html", "newTab": false}, {"id": "pg21", "type": "text", "text": "Datenschutz", "x": 300, "y": 1960, "w": 190, "h": 34, "size": 24, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "datenschutz.html", "newTab": false}], "mobile": {"height": 1938, "items": [{"id": "pg22", "type": "box", "x": 0, "y": 0, "w": 480, "h": 341, "fill": "#bfe3ff", "radius": 0, "rot": 0, "opacity": 1, "locked": true}, {"id": "pg23", "type": "text", "text": "{name}", "x": 24, "y": 24, "w": 300, "h": 31, "size": 26, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.2, "tag": "p", "rot": 0, "opacity": 1, "link": "index.html", "newTab": false}, {"id": "pg24", "type": "text", "text": "{name} für den Computer", "x": 24, "y": 100, "w": 432, "h": 100, "size": 50, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1, "tag": "h1", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg25", "type": "text", "text": "Musik hören und eigene Alben veröffentlichen, in einem Programm. Ohne Konto bei uns und ohne Nachverfolgung.", "x": 24, "y": 218, "w": 432, "h": 87, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg26", "type": "text", "text": "Mac", "x": 24, "y": 380, "w": 432, "h": 37, "size": 34, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg27", "type": "text", "text": "Ab macOS 11, für Apple-Chip und Intel. 4 MB.", "x": 24, "y": 426, "w": 432, "h": 29, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg28", "type": "button", "text": "Für Mac herunterladen", "x": 24, "y": 470, "w": 270, "h": 58, "fill": "#ff4a1c", "color": "#1c0700", "size": 21, "font": "Outfit", "weight": 600, "radius": 29, "rot": 0, "opacity": 1, "link": "programm/Musiktunnel-Mac.zip", "newTab": false, "download": "Musiktunnel-Mac.zip"}, {"id": "pg29", "type": "text", "text": "Windows", "x": 24, "y": 580, "w": 432, "h": 37, "size": 34, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg30", "type": "text", "text": "Kommt später", "x": 24, "y": 626, "w": 432, "h": 29, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 600, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg31", "type": "text", "text": "Linux", "x": 24, "y": 695, "w": 432, "h": 37, "size": 34, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg32", "type": "text", "text": "Für Ubuntu, Mint und Debian. 103 MB.", "x": 24, "y": 741, "w": 432, "h": 29, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg33", "type": "button", "text": "Für Linux herunterladen", "x": 24, "y": 785, "w": 280, "h": 58, "fill": "#ff4a1c", "color": "#1c0700", "size": 21, "font": "Outfit", "weight": 600, "radius": 29, "rot": 0, "opacity": 1, "link": "https://github.com/pascalrttr/Musiktunnel/releases/latest/download/Musiktunnel-Linux.deb", "newTab": false}, {"id": "pg34", "type": "text", "text": "Anderes Linux? Nimm die AppImage-Datei.", "x": 24, "y": 857, "w": 432, "h": 26, "size": 18, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "https://github.com/pascalrttr/Musiktunnel/releases/latest/download/Musiktunnel-Linux.AppImage", "newTab": false}, {"id": "pg35", "type": "text", "text": "Beim ersten Öffnen auf dem Mac", "x": 24, "y": 947, "w": 432, "h": 75, "size": 34, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg36", "type": "text", "text": "macOS zeigt eine Warnung, weil das Programm nicht bei Apple angemeldet ist. Diese Schritte sind nur einmal nötig:", "x": 24, "y": 1035, "w": 432, "h": 87, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg37", "type": "text", "text": "1. Öffne die geladene Zip-Datei und zieh {name} in den Ordner „Programme“.\n2. Öffne {name} und schließ die Warnung mit „Fertig“.\n3. Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“.\n4. Scroll nach unten und klick bei {name} auf „Dennoch öffnen“.\n5. Bestätige mit deinem Passwort oder Fingerabdruck.", "x": 24, "y": 1134, "w": 432, "h": 300, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.5, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg38", "type": "text", "text": "Installieren unter Linux", "x": 24, "y": 1494, "w": 432, "h": 37, "size": 34, "font": "Outfit", "color": "#0c2233", "weight": 700, "align": "left", "lh": 1.1, "tag": "h2", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg39", "type": "text", "text": "1. Öffne die geladene Datei mit einem Doppelklick und klick auf „Installieren“.\n2. Öffnet sich kein Fenster zum Installieren, gib im Terminal ein:\nsudo apt install ./Musiktunnel-Linux.deb", "x": 24, "y": 1544, "w": 432, "h": 150, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.5, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg40", "type": "text", "text": "Bei der AppImage-Datei erlaube in den Eigenschaften das Ausführen als Programm und öffne sie dann mit einem Doppelklick.", "x": 24, "y": 1706, "w": 432, "h": 87, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "", "newTab": false}, {"id": "pg41", "type": "text", "text": "Impressum", "x": 24, "y": 1849, "w": 140, "h": 29, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "impressum.html", "newTab": false}, {"id": "pg42", "type": "text", "text": "Datenschutz", "x": 180, "y": 1849, "w": 140, "h": 29, "size": 20, "font": "Outfit", "color": "#0c2233", "weight": 400, "align": "left", "lh": 1.45, "tag": "p", "rot": 0, "opacity": 1, "link": "datenschutz.html", "newTab": false}]}};
+function normalize() {
+  data.mobileWidth ||= 480; data.site ||= { name: '' };
+  if (!data.site.programm) { data.site.programm = true; data.pages.programm ||= JSON.parse(JSON.stringify(PROGRAMM)); }
+}
+/* Datei einer Seite: name.html oder, mit eigenem Ordner, name/index.html */
+const fileOf = (n, pages = data.pages) => pages[n]?.folder ? n + '/index.html' : n + '.html';
 normalize();
 const fill = t => String(t ?? '').replaceAll('{name}', data.site.name.trim() || 'Name der App');
 let page = localStorage.getItem('musik-editor.page');
@@ -340,6 +354,10 @@ const FONTS = [
   ['Outfit', 'Outfit (Schrift der App)'], ['Barlow Condensed', 'Schmal (Barlow Condensed)'], ['Courier Prime', 'Schreibmaschine (Courier Prime)'],
   ['Playfair Display', 'Serif (Playfair Display)'], ['Permanent Marker', 'Filzstift (Permanent Marker)']
 ];
+const MISCHEN = [['', 'Normal'], ['multiply', 'Multiplizieren'], ['screen', 'Negativ multiplizieren'], ['overlay', 'Überlagern'], ['soft-light', 'Weiches Licht'], ['hard-light', 'Hartes Licht'],
+  ['darken', 'Abdunkeln'], ['lighten', 'Aufhellen'], ['color-burn', 'Farbig nachbelichten'], ['color-dodge', 'Farbig abwedeln'], ['difference', 'Differenz'], ['exclusion', 'Ausschluss'],
+  ['hue', 'Farbton'], ['saturation', 'Sättigung'], ['color', 'Farbe'], ['luminosity', 'Helligkeit']];
+const mischt = it => !!it.blend && MISCHEN.some(([k]) => k === it.blend);
 /* Stil eines Elements. u macht aus Einheiten eine CSS-Länge: im Editor Pixel, auf der Seite calc(). */
 function styleOf(it, u) {
   const type = it.type || 'image';
@@ -347,6 +365,7 @@ function styleOf(it, u) {
   if (type !== 'text') c += `height:${u(it.h)};`;
   if (it.rot) c += `transform:rotate(${it.rot}deg);`;
   if (it.opacity != null && it.opacity !== 1) c += `opacity:${it.opacity};`;
+  if (mischt(it)) c += `mix-blend-mode:${it.blend};`;
   if (it.radius) c += `border-radius:${u(it.radius)};`;
   if (type === 'text' || type === 'button') c += `font:${it.weight || 400} ${u(it.size)}/${type === 'text' ? it.lh || 1.3 : 1.1} '${it.font || 'Outfit'}',sans-serif;color:${it.color || '#0c2233'};`;
   if (type === 'text') c += `text-align:${it.align || 'left'};` + (/^h[12]$/.test(it.tag) ? 'letter-spacing:-.02em;' : '');
@@ -356,7 +375,8 @@ function styleOf(it, u) {
   return c;
 }
 const px = v => v * zoom + 'px';
-function applyGeom(el, it) { el.style.cssText = styleOf(it, px); }
+function applyGeom(el, it) { el.style.cssText = styleOf(it, px); if (sel.size === 1 && sel.has(it.id)) placeGriffe(el, it); }
+function placeGriffe(el, it) { $('#griffe').style.cssText = `left:${px(it.x)};top:${px(it.y)};width:${px(it.w)};height:${el.offsetHeight}px;transform:rotate(${it.rot || 0}deg)`; }
 /* Navigation: erscheint, sobald mindestens zwei Seiten darin stehen */
 function navHtml(u, mobile, current, live) {
   const names = Object.keys(data.pages).filter(n => data.pages[n].showInNav !== false);
@@ -364,7 +384,7 @@ function navHtml(u, mobile, current, live) {
   const c = `top:${u(mobile ? 26 : 60)};right:${u(mobile ? 24 : 100)};gap:${u(mobile ? 16 : 36)};font-size:${u(mobile ? 18 : 24)};color:${data.pages[current].navColor || '#0c2233'}`;
   return `<nav class="nav" style="${c}">` + names.map(n => {
     const label = esc(fill(data.pages[n].navLabel || (n === 'index' ? 'Start' : n.charAt(0).toUpperCase() + n.slice(1)))), cur = n === current ? ' aria-current="page"' : '';
-    return live ? `<a href="${n}.html"${cur}>${label}</a>` : `<span${cur}>${label}</span>`;
+    return live ? `<a href="${fileOf(n)}"${cur}>${label}</a>` : `<span${cur}>${label}</span>`;
   }).join('') + '</nav>';
 }
 /* ───────────────── Fertige Seite schreiben ───────────────── */
@@ -384,14 +404,14 @@ function itemHtml(it) {
 }
 function pageHtml(n) {
   const p = data.pages[n], u = v => `calc(var(--u)*${v})`;
-  const view = (v, cls, w) => `<div class="ansicht ${cls}" style="--breite:${w};height:${u(v.height)}">\n${navHtml(u, cls === 'mobil', n, true)}\n${v.items.map(itemHtml).join('\n')}\n</div>`;
+  const view = (v, cls, w) => `<div class="ansicht ${cls}" style="--breite:${w};height:${u(v.height)}${v.items.some(mischt) ? `;background:${esc(p.background || '#ffffff')};isolation:isolate` : ''}">\n${navHtml(u, cls === 'mobil', n, true)}\n${v.items.map(itemHtml).join('\n')}\n</div>`;
   const all = [...p.items, ...(p.mobile ? p.mobile.items : [])], title = esc(fill(p.title)), desc = esc(fill(p.description));
   return `<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${MARK}
+${p.folder ? '<base href="../">\n' : ''}${MARK}
 <title>${title}</title>
 ${desc ? `<meta name="description" content="${desc}">\n<meta property="og:description" content="${desc}">\n` : ''}<meta property="og:title" content="${title}">
 <link rel="icon" href="assets/icon.png">
@@ -459,19 +479,20 @@ function refreshItem(it) {
   renderSelection();
 }
 function renderSelection() {
-  itemsEl.querySelectorAll('.h').forEach(h => h.remove());
+  const griffe = $('#griffe'); griffe.textContent = '';
   itemsEl.querySelectorAll('.item').forEach(el => el.classList.toggle('sel', sel.has(el.dataset.id)));
   if (sel.size !== 1 || cleanView) return;
   const it = byId([...sel][0]); const el = elOf(it.id); if (!el) return;
   const hs = it.type === 'text' ? ['nw', 'ne', 'se', 'sw', 'e', 'w', 'rot'] : ['nw', 'ne', 'se', 'sw', 'n', 'e', 's', 'w', 'rot'];
-  hs.forEach(h => { const d = document.createElement('div'); d.className = 'h' + ('nesw'.includes(h) && h.length === 1 ? ' side' : ''); d.dataset.h = h; el.appendChild(d); });
+  hs.forEach(h => { const d = document.createElement('div'); d.className = 'h' + ('nesw'.includes(h) && h.length === 1 ? ' side' : ''); d.dataset.h = h; griffe.appendChild(d); });
+  placeGriffe(el, it);
 }
 function select(ids) { sel = new Set(ids); renderSelection(); renderInspector(); }
 
 /* ───────────────── Seiten ───────────────── */
 function renderPageSel() {
   const s = $('#pageSel'); s.innerHTML = '';
-  Object.keys(data.pages).forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n + '.html'; s.appendChild(o); });
+  Object.keys(data.pages).forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = fileOf(n); s.appendChild(o); });
   s.value = page;
 }
 function switchPage(n) { page = n; localStorage.setItem('musik-editor.page', n); sel.clear(); renderPageSel(); fit(); }
@@ -487,7 +508,7 @@ function newPage() {
 }
 function deletePage() {
   if (Object.keys(data.pages).length < 2) return toast('Die letzte Seite kann nicht gelöscht werden.');
-  if (!confirm(`Seite „${page}“ mit allen Elementen löschen?\nBeim nächsten Speichern verschwindet auch die Datei ${page}.html aus dem Ordner.`)) return;
+  if (!confirm(`Seite „${page}“ mit allen Elementen löschen?\nBeim nächsten Speichern verschwindet auch die Datei ${fileOf(page)} aus dem Ordner.`)) return;
   delete data.pages[page]; commit(); switchPage(Object.keys(data.pages)[0]);
 }
 
@@ -629,13 +650,13 @@ async function save() {
     await writeFile('layout.js', layoutText()); baseline = snapshot;
     const mine = async f => (await (await readFile(f)).text()).includes(MARK);
     for (const n of Object.keys(data.pages)) {
-      const f = n + '.html';
-      if (await exists(f) && !await mine(f) && !confirm(`${f} stammt nicht aus diesem Editor.\nErsetzen?`)) { skipped.push(f); continue; }
+      const f = fileOf(n);
+      if (await exists(f) && !await mine(f) && n !== 'programm' && !confirm(`${f} stammt nicht aus diesem Editor.\nErsetzen?`)) { skipped.push(f); continue; }
       await writeFile(f, pageHtml(n));
     }
     for (const n of Object.keys(old?.pages || {})) {
-      const f = n + '.html';
-      if (!data.pages[n] && await exists(f) && await mine(f)) await dir.removeEntry(f);
+      const f = fileOf(n, old.pages);
+      if (!data.pages[n] && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
     }
     setDirty(JSON.stringify(data) !== snapshot);
     toast('Gespeichert' + (skipped.length ? ', aber nicht ersetzt: ' + skipped.join(', ') : '. Jetzt auf GitHub hochladen, dann ist es online.'));
@@ -644,7 +665,7 @@ async function save() {
 async function preview() {
   if (dirty && dir) await save();
   else if (dirty) toast('Achtung: Vorschau zeigt den zuletzt gespeicherten Stand.');
-  window.open(page + '.html', '_blank');
+  window.open(fileOf(page), '_blank');
 }
 
 /* Bilder aus dem Finder übernehmen */
@@ -1201,13 +1222,19 @@ window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function num(label, k, v, extra = '') { return `<label class="f">${label}<input type="number" data-k="${k}" value="${v}" ${extra}></label>`; }
 function linkFields(it) {
-  const opts = Object.keys(data.pages).map(n => `<option value="${n}.html">${n}.html</option>`).join('');
+  const opts = Object.keys(data.pages).map(n => `<option value="${fileOf(n)}">${fileOf(n)}</option>`).join('');
   return `<div class="sec"><div class="t">Link</div>
     <label class="f"><input type="text" data-k="link" value="${esc(it.link)}" placeholder="https://… oder seite.html"></label>
     <div class="row" style="margin-top:6px"><select data-act="pickpage"><option value="">Eigene Seite …</option>${opts}<option value="app/index.html">Die Musik-App</option><option value="mailto:">E-Mail …</option></select>
     <label class="check"><input type="checkbox" data-k="newTab" ${it.newTab ? 'checked' : ''}> Neuer Tab</label></div>
     ${it.type === 'button' ? `<label class="f" style="margin-top:6px">Statt öffnen herunterladen als<input type="text" data-k="download" value="${esc(it.download)}" placeholder="leer = normal öffnen"></label>` : ''}</div>`;
 }
+const mixFields = its => {
+  const o = Math.round((its[0].opacity ?? 1) * 100), b = its.every(i => (i.blend || '') === (its[0].blend || '')) ? its[0].blend || '' : null;
+  return `<div class="sec"><div class="t">Deckkraft und Überlagern</div>
+    <div class="deck"><input type="range" data-k="opacity" min="0" max="100" value="${o}" aria-label="Deckkraft"><input type="number" data-k="opacity" min="0" max="100" value="${o}" aria-label="Deckkraft in Prozent"><span>%</span></div>
+    <label class="f" style="margin-top:6px">Mischen mit dem, was darunter liegt<select data-k="blend">${b === null ? '<option selected disabled>Verschieden</option>' : ''}${MISCHEN.map(([k, l]) => `<option value="${k}" ${b === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>`;
+};
 const SHORTCUTS_HTML = `<div class="sec"><div class="t">Kurzbefehle</div><div class="keys">
         <span><kbd>⇧</kbd>+Klick</span><span>Mehrere auswählen</span>
         <span><kbd>⌥</kbd>+Ziehen</span><span>Auswahlrahmen, auch über Fotos</span>
@@ -1233,7 +1260,7 @@ function renderInspector() {
     const rp = rawPage();
     if (editMode === 'mobile') {
       const p = P();
-      insp.innerHTML = `<h3>${page}.html — Mobil</h3><div class="sub">Eigene Anordnung für schmale Bildschirme</div>
+      insp.innerHTML = `<h3>${fileOf(page)} — Mobil</h3><div class="sub">Eigene Anordnung für schmale Bildschirme</div>
         <div class="sec"><label class="f">Länge (mobil)<input type="number" data-p="height" value="${p.height}" min="400" step="10"></label>
         <p class="note" style="margin-top:8px">Wird automatisch anstelle der Desktop-Version gezeigt, wenn jemand die Seite auf einem schmalen Bildschirm öffnet. Hier kannst du völlig frei anordnen, unabhängig von der Desktop-Ansicht. Änderungen am Desktop erscheinen hier nicht von selbst.</p></div>
         ${lockedHtml(p.items.filter(i => i.locked))}
@@ -1242,18 +1269,18 @@ function renderInspector() {
     } else {
       const p = rp;
       const locked = P().items.filter(i => i.locked);
-      insp.innerHTML = `<h3>${page}.html</h3><div class="sub">Seiteneinstellungen</div>
+      insp.innerHTML = `<h3>${fileOf(page)}</h3><div class="sub">Seiteneinstellungen</div>
       <div class="sec"><label class="f">Name der App (gilt überall)<input type="text" data-site="name" value="${esc(data.site.name)}"></label>
       <p class="note" style="margin:6px 0 0">Schreib in Texten <b>{name}</b>, dann steht dort immer der aktuelle Name.</p></div>
       ${lockedHtml(locked)}
       <div class="sec"><label class="f">Titel im Browser-Tab<input type="text" data-p="title" value="${esc(p.title)}"></label>
       <label class="f" style="margin-top:6px">Beschreibung für Google und Link-Vorschau<textarea data-p="description">${esc(p.description)}</textarea></label>
-      <div class="row" style="margin-top:6px"><label class="f">Hintergrund<input type="color" list="farben" data-p="background" value="${p.background || '#ffffff'}"></label>
+      <div class="row" style="margin-top:6px"><label class="f">Hintergrund<input type="color" data-p="background" value="${p.background || '#ffffff'}"></label>
       ${`<label class="f">Länge<input type="number" data-p="height" value="${p.height}" min="400" step="10"></label>`}</div></div>
       <div class="sec"><div class="t">Navigation (erscheint ab zwei Seiten oben rechts)</div>
       <label class="f">Linktext<input type="text" data-p="navLabel" placeholder="${page.charAt(0).toUpperCase() + page.slice(1)}" value="${esc(p.navLabel || '')}"></label>
       <label class="check"><input type="checkbox" data-p="showInNav" ${p.showInNav === false ? '' : 'checked'}> In der Navigation zeigen</label>
-      <label class="f" style="margin-top:6px">Farbe der Navigation auf dieser Seite<input type="color" list="farben" data-p="navColor" value="${p.navColor || '#0c2233'}"></label></div>
+      <label class="f" style="margin-top:6px">Farbe der Navigation auf dieser Seite<input type="color" data-p="navColor" value="${p.navColor || '#0c2233'}"></label></div>
       <div class="sec"><div class="t">Mobile Ansicht</div>
       <p class="note">${rp.mobile ? 'Diese Seite hat schon eine eigene mobile Anordnung.' : 'Noch keine eigene mobile Anordnung – auf dem Handy wird die Desktop-Version automatisch verkleinert gezeigt.'}</p>
       <div class="btns"><button data-act="gomobile">Mobile Ansicht bearbeiten</button></div></div>
@@ -1266,6 +1293,7 @@ function renderInspector() {
         <button data-al="l">Links</button><button data-al="c">Mitte</button><button data-al="r">Rechts</button>
         <button data-al="t">Oben</button><button data-al="m">Mittig</button><button data-al="b">Unten</button>
         <button data-al="dv">Gleichmäßig untereinander</button><button data-al="page">Auf Seitenmitte</button></div></div>
+      ${mixFields(its)}
       <div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="del" class="danger">Löschen</button></div></div>`;
   } else {
     const it = its[0], isText = it.type === 'text', isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox;
@@ -1275,25 +1303,25 @@ function renderInspector() {
       <label class="f" style="margin-top:6px">Schrift<select data-k="font">${FONTS.map(([v, l]) => `<option value="${v}" ${(it.font || 'Outfit') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="row three" style="margin-top:6px">${num('Größe', 'size', it.size, 'step="1" min="4"')}
       <label class="f">Stärke<select data-k="weight">${[300, 400, 500, 600, 700, 800].map(w => `<option ${+it.weight === w ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
-      <label class="f">Farbe<input type="color" list="farben" data-k="color" value="${it.color || '#0c2233'}"></label></div>
+      <label class="f">Farbe<input type="color" data-k="color" value="${it.color || '#0c2233'}"></label></div>
       <div class="row">${num('Zeilenabstand', 'lh', it.lh || 1.3, 'step="0.05" min="0.7" max="3"')}
       <label class="f">Bedeutung<select data-k="tag">${[['p', 'Text'], ['h1', 'Titel der Seite'], ['h2', 'Überschrift']].map(([v, l]) => `<option value="${v}" ${(it.tag || 'p') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
       <div class="btns">${['left', 'center', 'right'].map(a => `<button data-k-align="${a}" ${it.align === a ? 'class="ok"' : ''}>${{ left: 'Links', center: 'Zentriert', right: 'Rechts' }[a]}</button>`).join('')}</div></div>`;
     if (isButton) h += `<div class="sec"><label class="f">Beschriftung<input type="text" data-k="text" value="${esc(it.text)}"></label>
       <label class="f" style="margin-top:6px">Schrift<select data-k="font">${FONTS.map(([v, l]) => `<option value="${v}" ${(it.font || 'Outfit') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="row three" style="margin-top:6px">${num('Größe', 'size', it.size, 'step="1" min="4"')}
-      <label class="f">Schriftfarbe<input type="color" list="farben" data-k="color" value="${it.color}"></label>
-      <label class="f">Knopffarbe<input type="color" list="farben" data-k="fill" value="${it.fill}"></label></div></div>`;
-    if (isBox) h += `<div class="sec"><label class="f">Farbe<input type="color" list="farben" data-k="fill" value="${it.fill}"></label></div>`;
+      <label class="f">Schriftfarbe<input type="color" data-k="color" value="${it.color}"></label>
+      <label class="f">Knopffarbe<input type="color" data-k="fill" value="${it.fill}"></label></div></div>`;
+    if (isBox) h += `<div class="sec"><label class="f">Farbe<input type="color" data-k="fill" value="${it.fill}"></label></div>`;
     if (isPlayer) h += `<div class="sec"><label class="f">Titel<input type="text" data-k="title" value="${esc(it.title || '')}"></label>
       <label class="f" style="margin-top:6px">Audiodatei<select data-k="src">${(audios.includes(it.src) ? audios : [it.src, ...audios]).map(a => `<option value="${esc(a)}" ${a === it.src ? 'selected' : ''}>${esc(a.replace(/^assets\//, ''))}</option>`).join('')}</select></label>
-      <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" list="farben" data-k="color" value="${it.color || '#0c2233'}"></label>
-      <label class="f">Akzentfarbe<input type="color" list="farben" data-k="accent" value="${it.accent || '#ff4a1c'}"></label></div>
+      <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" data-k="color" value="${it.color || '#0c2233'}"></label>
+      <label class="f">Akzentfarbe<input type="color" data-k="accent" value="${it.accent || '#ff4a1c'}"></label></div>
       <p class="note" style="margin-top:6px">Neue Audiodatei: oben auf <b>+ Player</b> klicken oder die Datei auf die Fläche ziehen.</p></div>`;
     h += `<div class="sec"><div class="t">Position und Größe</div>
       <div class="row">${num('X', 'x', it.x)}${num('Y', 'y', it.y)}</div>
       <div class="row">${num('Breite', 'w', it.w, 'min="10"')}${isText ? '' : num('Höhe', 'h', it.h, 'min="10"')}</div>
-      <div class="row three">${num('Drehung °', 'rot', it.rot || 0, 'step="0.5"')}${num('Deckkraft %', 'opacity', Math.round((it.opacity ?? 1) * 100), 'min="0" max="100"')}${isText || isPlayer ? '' : num('Ecken', 'radius', it.radius || 0, 'min="0"')}</div>
+      <div class="row">${num('Drehung °', 'rot', it.rot || 0, 'step="0.5"')}${isText || isPlayer ? '' : num('Ecken', 'radius', it.radius || 0, 'min="0"')}</div>
       <div class="btns"><button data-al="page">Auf Seitenmitte</button>${isImage ? '<button data-act="crop">✂ Zuschneiden</button>' : ''}${isImage && isCropped(it) ? '<button data-act="ratio">Originalproportion</button>' : ''}${!isText && it.drawing ? '<button data-act="editdraw">✎ Zeichnung bearbeiten</button>' : ''}</div></div>`;
     if (isImage) {
       const [px, py] = (it.pos || '50% 50%').split(' ').map(parseFloat);
@@ -1304,8 +1332,9 @@ function renderInspector() {
       const sw = [['', 'Original'], ['#ffffff', 'Weiß'], ['#bfe3ff', 'Himmelblau'], ['#ff4a1c', 'Orangerot'], ['#0c2233', 'Nachtblau']];
       h += `<div class="sec"><div class="t">Einfärben${/\.png$/i.test(it.srcOriginal || it.src) ? '' : ' (nur bei PNG mit Transparenz sinnvoll)'}</div><div class="btns" style="align-items:center">
         ${sw.map(([c, n]) => `<button class="sw ${c ? '' : 'none'} ${cur === c ? 'on' : ''}" title="${n}" data-tint="${c}" style="${c ? 'background:' + c : ''}"></button>`).join('')}
-        <input type="color" list="farben" data-tint-custom value="${cur || '#ff4a1c'}" title="Eigene Farbe"></div></div>`;
+        <input type="color" data-tint-custom value="${cur || '#ff4a1c'}" title="Eigene Farbe"></div></div>`;
     }
+    h += mixFields(its);
     if (!isPlayer) h += linkFields(it);
     if (isImage) h += `<div class="sec"><label class="f">Beschreibung für Screenreader &amp; Google<input type="text" data-k="alt" value="${esc(it.alt)}"></label></div>`;
     h += `<div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="lock" title="Lässt sich dann nicht mehr aus Versehen verschieben">Sperren</button><button data-act="del" class="danger">Löschen</button></div></div>`;
@@ -1330,12 +1359,20 @@ insp.addEventListener('input', e => {
     return;
   }
   const it = byId([...sel][0]); if (!it) return;
+  if (t.dataset.k === 'opacity' || t.dataset.k === 'blend') {   // gilt für alle ausgewählten Elemente
+    if (t.dataset.k === 'opacity' && t.value === '') return;
+    [...sel].map(byId).filter(Boolean).forEach(i => {
+      if (t.dataset.k === 'opacity') i.opacity = Math.min(1, Math.max(0, (+t.value || 0) / 100)); else if (t.value) i.blend = t.value; else delete i.blend;
+      applyGeom(elOf(i.id), i);
+    });
+    insp.querySelectorAll('[data-k=opacity]').forEach(o => { if (o !== t && t.dataset.k === 'opacity') o.value = t.value; });
+    return;
+  }
   if (t.dataset.k) {
     const k = t.dataset.k;
     if (k === 'newTab') it.newTab = t.checked;
     else if (['font', 'title', 'accent', 'src', 'tag', 'fill', 'download'].includes(k)) it[k] = t.value;
     else if (['text', 'link', 'alt', 'color'].includes(k)) it[k] = t.value.trim ? (k === 'text' ? t.value : t.value.trim()) : t.value;
-    else if (k === 'opacity') it.opacity = Math.min(1, Math.max(0, (+t.value || 0) / 100));
     else if (k === 'weight') it.weight = +t.value;
     else { if (t.value === '' || isNaN(+t.value)) return; it[k] = +t.value; }
     if (k === 'link' && !it.link) it.newTab = false;
@@ -1409,6 +1446,8 @@ $('#zoom').oninput = e => setZoom(e.target.value / 100);
 $('#assetSearch').oninput = renderAssets;
 
 renderPageSel(); updateUndoBtns(); renderAssets(); fit(); setDirty(false);
+farbfeld({ lies: async f => (await readFile(f)).text(), schreib: writeFile, bereit: () => !!dir, meldung: toast,
+  benutzt: () => { const n = {}; for (const h of JSON.stringify(data).toLowerCase().match(/"#[0-9a-f]{6}"/g) || []) n[h.slice(1, -1)] = (n[h.slice(1, -1)] || 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 18); } });
 idbGet('dir').then(async h => {
   if (!h) return; savedHandle = h; updateConnectUI();
   try { if (await h.queryPermission({ mode: 'readwrite' }) === 'granted') useDir(h); } catch {}
