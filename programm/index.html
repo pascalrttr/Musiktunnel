@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musiktunnel für den Computer</title>
+<meta name="description" content="Musiktunnel als Programm für den Mac herunterladen.">
+<link rel="icon" href="../assets/icon.png">
+<style>
+@font-face { font-family: Outfit; src: url(../fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Outfit; src: url(../fonts/outfit-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1.15rem/1.5 Outfit, system-ui, sans-serif; color: #0c2233; background: #fff; -webkit-text-size-adjust: 100%; }
+.breit { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+header { background: #bfe3ff; padding: 2rem 0 4rem; }
+nav { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4rem; }
+nav a:first-child { font-weight: 700; font-size: 1.35rem; }
+a { color: inherit; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+h1, h2 { line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); max-width: 14ch; }
+h2 { font-size: 1.8rem; }
+header p { max-width: 34rem; margin: 1.5rem 0 0; font-size: 1.3rem; }
+.systeme { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 3rem 2.5rem; padding-top: 4rem; padding-bottom: 4rem; }
+.systeme p { margin: .6rem 0 1.4rem; }
+.knopf { display: inline-block; padding: .85em 1.6em; border-radius: 99px; background: #ff4a1c; color: #1c0700; font-weight: 600; text-decoration: none; }
+.knopf:hover { filter: brightness(1.08); }
+.bald { font-weight: 600; }
+.systeme .klein { font-size: 1rem; margin: 1rem 0 0; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.hilfe { padding-bottom: 5rem; }
+.hilfe p, .hilfe ol { max-width: 40rem; }
+.hilfe li { margin: .5rem 0; padding-left: .3rem; }
+footer { padding-bottom: 3rem; }
+footer a { margin-right: 1.5rem; }
+</style>
+</head>
+<body>
+<header><div class="breit">
+<nav><a href="../index.html">Musiktunnel</a><a href="../index.html">Start</a></nav>
+<h1>Musiktunnel für den Computer</h1>
+<p>Musik hören und eigene Alben veröffentlichen, in einem Programm. Ohne Konto bei uns und ohne Nachverfolgung.</p>
+</div></header>
+<main>
+<div class="breit systeme">
+<section id="mac"><h2>Mac</h2><p>Ab macOS 11, für Apple-Chip und Intel. 4 MB.</p><a class="knopf" href="Musiktunnel-Mac.zip" download>Für Mac herunterladen</a></section>
+<section id="windows"><h2>Windows</h2><p class="bald">Kommt später</p></section>
+<section id="linux"><h2>Linux</h2><p class="bald">Kommt in Kürze</p></section>
+</div>
+<div class="breit hilfe">
+<h2 id="hilfe-mac">Beim ersten Öffnen auf dem Mac</h2>
+<p>macOS zeigt eine Warnung, weil das Programm nicht bei Apple angemeldet ist. Diese Schritte sind nur einmal nötig:</p>
+<ol>
+<li>Öffne die geladene Zip-Datei und zieh Musiktunnel in den Ordner „Programme“.</li>
+<li>Öffne Musiktunnel und schließ die Warnung mit „Fertig“.</li>
+<li>Öffne die Systemeinstellungen und dort „Datenschutz &amp; Sicherheit“.</li>
+<li>Scroll nach unten und klick bei Musiktunnel auf „Dennoch öffnen“.</li>
+<li>Bestätige mit deinem Passwort oder Fingerabdruck.</li>
+</ol>
+</div>
+</main>
+<footer class="breit"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>
