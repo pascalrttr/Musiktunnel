@@ -12620,6 +12620,7 @@ function parseFeed(xml, url, seed = url) {
     about: plain(text(ch, 'description', 'itunes:summary')),
     link: link(text(ch, 'link'), url),
     remotes: kids(ch, 'podcast:remoteitem').map(r => link(r.getAttribute('feedUrl'), url)).filter(Boolean),
+    publisher: link(kids(ch, 'podcast:publisher').flatMap(p => kids(p, 'podcast:remoteitem'))[0]?.getAttribute('feedUrl'), url),
     tracks: [],
   };
 
@@ -13127,7 +13128,7 @@ const P = {
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 
 /* ---------- Daten ---------- */
-let feeds = {};
+let feeds = {}, bands = {};                              // bands: Adresse des Band-Feeds -> Name, Foto, Text
 let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [] };
 let lib = { albums: [], byId: new Map(), artists: new Map(), tracks: new Map() };
 let api = false, busy = false, searchText = '', songLimit = 200;
@@ -13141,6 +13142,7 @@ function index() {
     artist(a.artist).albums.push(a);
     for (const t of a.tracks) { tracks.set(t.id, t); artist(t.artist).tracks.push(t); }
   }
+  for (const f of Object.values(feeds)) { const b = bands[f.publisher]; if (b && key(b.name) === key(f.artist)) Object.assign(artist(f.artist), { image: b.image, about: b.about }); }
   lib = { albums, byId: new Map(albums.map(a => [a.id, a])), artists, tracks };
   // Platzhalter aus einem Abgleich füllen, sobald ihr Feed da ist. So bleibt der Song auch nach einem Abbestellen erhalten.
   const fill = l => l.map(t => t.src || !tracks.has(t.id) ? t : { ...tracks.get(t.id), at: t.at });
@@ -13158,7 +13160,7 @@ const blocked = url => Object.assign(new Error('Der Server ist erreichbar, erlau
 async function getText(url) {
   if (url.startsWith(SAMPLE)) return { url, text: new TextDecoder().decode(Uint8Array.from(atob(pack[url.slice(SAMPLE.length)]), c => c.charCodeAt(0))) };
   let r;
-  try { r = await fetch(url, { signal: AbortSignal.timeout(15000), credentials: 'omit' }); } catch { /* gesperrt oder nicht erreichbar */ }
+  try { r = await fetch(url, { signal: AbortSignal.timeout(15000), credentials: 'omit', cache: 'no-cache' }); } catch { /* gesperrt oder nicht erreichbar */ }
   if (r?.ok) return { url: r.url || url, text: await r.text() };
   if (!api) {
     if (r) throw new Error(`Der Server meldet Fehler ${r.status}.`);
@@ -13200,7 +13202,26 @@ async function subscribe(raw, added = 0) {
     const all = await Promise.allSettled(first.remotes.slice(0, 100).map(readFeed));
     got = all.filter(r => r.status === 'fulfilled').map(r => r.value);
   }
-  return store(got, false, added);
+  store(got, false, added);
+  follow(got).then(neu => { if (neu) { index(); route(); sync(); } });
+  return got;
+}
+/** Ein Album kann den Feed seiner Band nennen (podcast:publisher). Dort stehen alle ihre Alben, Foto und Text.
+    So kommen neue Alben von selbst dazu. Was abbestellt wurde, bleibt weg. Liefert neue Alben oder null, wenn es keine Band gibt. */
+async function follow(list) {
+  const urls = [...new Set(list.filter(f => !f.manual && f.publisher).map(f => f.publisher))], neu = [];
+  await Promise.all(urls.map(async u => {
+    try {
+      const b = await readFeed(u); if (b.medium !== 'publisher') return;
+      bands[u] = { name: b.title, image: b.image, about: b.about === b.title ? '' : b.about };
+      const da = new Set(Object.values(feeds).map(f => f.url));
+      const all = await Promise.allSettled(b.remotes.slice(0, 200).filter(r => !da.has(r) && !me.gone.f[r]).map(readFeed));
+      // Nur Alben, die selbst auf diese Band zeigen. So kann niemand fremde Feeds unterschieben.
+      for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id]) { store([f]); neu.push(f); }
+    } catch { /* beim nächsten Mal wieder */ }
+  }));
+  if (urls.length) save('bands', bands);
+  return urls.length ? neu : null;
 }
 /** Lädt Feeds, die ein Abgleich mitgebracht hat. Was nicht klappt, bleibt vorgemerkt. */
 async function loadWish() {
@@ -13222,7 +13243,10 @@ async function refresh() {
       feeds[old.id] = { ...f, id: old.id, tracks: f.tracks.map(t => ({ ...t, feed: old.id })), added: old.added, checked: Date.now(), error: '' };
     } catch (e) { if (feeds[old.id]) feeds[old.id] = { ...feeds[old.id], checked: Date.now(), error: e.message }; }
   }));
+  const used = new Set(Object.values(feeds).map(f => f.publisher)); for (const u of Object.keys(bands)) if (!used.has(u)) delete bands[u];
+  const neu = await follow(Object.values(feeds)) || [];
   busy = false; index(); keepFeeds(); route(); sync(); loadWish();
+  if (neu.length) toast(neu.length === 1 ? `Neu von ${neu[0].artist}: „${neu[0].title}“` : `${neu.length} neue Alben in deiner Bibliothek.`);
 }
 
 /* ---------- Offline ----------
@@ -13460,7 +13484,7 @@ const T = (k, p, n) => ` data-p="${p}" data-k="${k}" data-n="${n}"`;
 const art = (src, name, cls = '', tag = '') => src ? `<img${tag} class="art ${cls}" src="${esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
 const plural = (n, one, many) => `${n.toLocaleString('de')} ${n === 1 ? one : many}`;
 const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${esc(a.artist)}</span></a>`;
-const face = a => `<a class="card face" href="#artist-${a.id}">${art((a.albums[0] || a.tracks[0]).image, a.name, 'round', T('p', 'bild', 'Bild'))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.tracks.length, 'Song', 'Songs')}</span></a>`;
+const face = a => `<a class="card face" href="#artist-${a.id}">${art(a.image || (a.albums[0] || a.tracks[0]).image, a.name, 'round', T('p', 'bild', 'Bild'))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.tracks.length, 'Song', 'Songs')}</span></a>`;
 let lists = {};                                         // Songlisten der aktuellen Ansicht, für Abspielen und Menüs
 const rows = (name, list, o = {}) => {
   lists[name] = list;
@@ -13563,8 +13587,8 @@ const V = {
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return missing;
-    return hero((a.albums[0] || a.tracks[0]).image, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, 'Song', 'Songs')}</p>${playBtns('artist')}`, 'round')
-      + `<div class="body" data-w>${a.albums.length ? sec('Alben', `<div class="shelf">${a.albums.map(card).join('')}</div>`, '', 'alben') : ''}${sec('Songs', rows('artist', a.tracks, { limit: 100 }), '', 'songs')}</div>`;
+    return hero(a.image || (a.albums[0] || a.tracks[0]).image, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, 'Song', 'Songs')}</p>${playBtns('artist')}`, 'round')
+      + `<div class="body" data-w>${a.about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>Über ${esc(a.name)}</summary><p>${esc(a.about)}</p></details>` : ''}${a.albums.length ? sec('Alben', `<div class="shelf">${a.albums.map(card).join('')}</div>`, '', 'alben') : ''}${sec('Songs', rows('artist', a.tracks, { limit: 100 }), '', 'songs')}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing;
@@ -13683,7 +13707,7 @@ function checkBackup(text) {
   const id = v => /^[\w-]{1,40}$/.test(v) ? v : hash(String(v)), str = v => String(v ?? ''), num = v => Number(v) || 0, web = v => /^https?:\/\//i.test(v) ? String(v) : '';
   const track = t => ({ id: id(t.id), feed: id(t.feed), src: web(t.src), title: str(t.title), artist: str(t.artist), image: web(t.image), seconds: num(t.seconds), no: t.no == null ? null : num(t.no), season: num(t.season), seasonName: str(t.seasonName), date: num(t.date), ...(t.album ? { album: id(t.album), albumTitle: str(t.albumTitle) } : {}) });
   const out = {};
-  for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '' };
+  for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), publisher: web(f.publisher), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '' };
   return { feeds: out, playlists: d.playlists.map(p => ({ id: id(p.id), name: str(p.name).slice(0, 80), tracks: p.tracks.map(track) })), likes: d.likes.map(track) };
 }
 /* ---------- Abo-Link ----------
@@ -13917,6 +13941,7 @@ addEventListener('resize', () => {
 addEventListener('pagehide', keep);
 
 /* ---------- Start ---------- */
+bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
 feeds = f || {}; Object.assign(me, m); me.offline = { songs: [], albums: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
