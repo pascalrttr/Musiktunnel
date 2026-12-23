@@ -7,6 +7,7 @@
 <title>Seiten-Editor</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="seite.css">
+<link rel="stylesheet" href="musik-liste.css">
 <style>
 :root {
   --bg: #0b1822; --panel: #12242f; --panel2: #1a303e; --line: #29414f;
@@ -66,7 +67,7 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 .item img { pointer-events: none; -webkit-user-drag: none; }
 .item.locked { pointer-events: none; }
 #navGhost { pointer-events: none; }
-.item.player * { pointer-events: none; }
+.item.player *, .item.musik * { pointer-events: none; }
 .item:hover { outline: 1px solid rgba(77,163,255,.55); }
 .item.sel { outline: 1.5px solid var(--sel); }
 .item.has-link::after { content: '↗'; position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; border-radius: 50%;
@@ -189,6 +190,8 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
   <input type="file" id="imageFile" accept="image/*" multiple hidden>
   <button id="btnPlayer" title="Audio-Player hinzufügen (mp3, m4a, wav …)">+ Player</button>
   <input type="file" id="audioFile" accept="audio/*" hidden>
+  <button id="btnMusik" title="Playlist oder Musikauswahl aus Musiktunnel hinzufügen">+ Musik</button>
+  <input type="file" id="musikFile" accept=".json,application/json" hidden>
   <button id="btnDraw" title="Pinsel, Spraydose, Radiergummi">✎ Zeichnen</button>
   <button id="btnUndo" title="Rückgängig (⌘Z)">↶</button>
   <button id="btnRedo" title="Wiederholen (⇧⌘Z)">↷</button>
@@ -267,6 +270,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
 
 <script src="layout.js"></script>
 <script src="editor-farben.js"></script>
+<script src="editor-musik.js"></script>
 <script>
 'use strict';
 /* ───────────────── Zustand ───────────────── */
@@ -282,6 +286,11 @@ const PROGRAMM = {"title": "{name} für den Computer", "description": "{name} al
 function normalize() {
   data.mobileWidth ||= 480; data.site ||= { name: '' };
   if (!data.site.programm) { data.site.programm = true; data.pages.programm ||= JSON.parse(JSON.stringify(PROGRAMM)); }
+  data.musik ||= {};
+  if (!data.site.hoeren && window.MUSIK) {              // Seite musiktunnel.de/hoeren, kommt einmal als Vorlage dazu
+    data.site.hoeren = true;
+    if (!data.pages.hoeren) { data.pages.hoeren = JSON.parse(JSON.stringify(MUSIK.SEITE)); Object.assign(data.musik, JSON.parse(JSON.stringify(MUSIK.DATEN))); }
+  }
 }
 /* Datei einer Seite: name.html oder, mit eigenem Ordner, name/index.html */
 const fileOf = (n, pages = data.pages) => pages[n]?.folder ? n + '/index.html' : n + '.html';
@@ -312,7 +321,7 @@ function ensureMobile(pg) {
         const c = JSON.parse(JSON.stringify(it));
         c.x = r1(it.x * s); c.y = r1(it.y * s); c.w = r1(it.w * s);
         if (it.size) c.size = Math.max(4, r1(it.size * s));
-        if (it.type !== 'text') { c.h = r1(it.h * s); c.radius = r1((it.radius || 0) * s); }
+        if (!waechst(it)) { c.h = r1(it.h * s); c.radius = r1((it.radius || 0) * s); }
         return c;
       })
     };
@@ -359,10 +368,11 @@ const MISCHEN = [['', 'Normal'], ['multiply', 'Multiplizieren'], ['screen', 'Neg
   ['hue', 'Farbton'], ['saturation', 'Sättigung'], ['color', 'Farbe'], ['luminosity', 'Helligkeit']];
 const mischt = it => !!it.blend && MISCHEN.some(([k]) => k === it.blend);
 /* Stil eines Elements. u macht aus Einheiten eine CSS-Länge: im Editor Pixel, auf der Seite calc(). */
+const waechst = it => it.type === 'text' || it.type === 'musik';   // Höhe ergibt sich aus dem Inhalt
 function styleOf(it, u) {
   const type = it.type || 'image';
   let c = `left:${u(it.x)};top:${u(it.y)};width:${u(it.w)};`;
-  if (type !== 'text') c += `height:${u(it.h)};`;
+  if (!waechst(it)) c += `height:${u(it.h)};`;
   if (it.rot) c += `transform:rotate(${it.rot}deg);`;
   if (it.opacity != null && it.opacity !== 1) c += `opacity:${it.opacity};`;
   if (mischt(it)) c += `mix-blend-mode:${it.blend};`;
@@ -370,6 +380,7 @@ function styleOf(it, u) {
   if (type === 'text' || type === 'button') c += `font:${it.weight || 400} ${u(it.size)}/${type === 'text' ? it.lh || 1.3 : 1.1} '${it.font || 'Outfit'}',sans-serif;color:${it.color || '#0c2233'};`;
   if (type === 'text') c += `text-align:${it.align || 'left'};` + (/^h[12]$/.test(it.tag) ? 'letter-spacing:-.02em;' : '');
   if (type === 'button' || type === 'box') c += `background:${it.fill || '#bfe3ff'};`;
+  if (type === 'musik') c += MUSIK.stil(it, u);
   if (type === 'player') c += `color:${it.color || '#0c2233'};--k:${u(it.h / 64)};--ac:${it.accent || '#ff4a1c'};`;
   if (type === 'image' && it.pos && it.pos !== '50% 50%') c += `--pos:${it.pos};`;
   return c;
@@ -399,6 +410,7 @@ function itemHtml(it) {
   if (it.type === 'button') return a ? `<a class="item button" ${st} ${a}>${esc(fill(it.text))}</a>` : `<span class="item button" ${st}>${esc(fill(it.text))}</span>`;
   if (it.type === 'box') return a ? `<a class="item" ${st} ${a} aria-label="${esc(it.link)}"></a>` : `<div class="item" ${st}></div>`;
   if (it.type === 'player') return `<div class="item player" ${st}>${PL_HTML.replace('<div class="pl">', () => `<div class="pl" data-src="${esc(fileUrl(it.src))}">`).replace('<div class="pl-title">', () => '<div class="pl-title">' + esc(fill(it.title)))}</div>`;
+  if (it.type === 'musik') return `<div class="item musik" ${st}${it.sofort ? ' data-sofort' : ''}>${MUSIK.html(it, data.musik[it.liste])}</div>`;
   const img = `<img src="${esc(fileUrl(it.src))}" alt="${esc(fill(it.alt))}" loading="lazy">`;
   return a ? `<a class="item" ${st} ${a}>${img}</a>` : `<div class="item" ${st}>${img}</div>`;
 }
@@ -417,13 +429,13 @@ ${desc ? `<meta name="description" content="${desc}">\n<meta property="og:descri
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="seite.css">
-</head>
+${all.some(i => i.type === 'musik') ? '<link rel="stylesheet" href="musik-liste.css">\n' : ''}</head>
 <body class="seite${p.mobile ? ' hat-mobil' : ''}" style="background:${esc(p.background || '#ffffff')}">
 <main>
 ${view(p, 'desktop', data.width)}
 ${p.mobile ? view(p.mobile, 'mobil', data.mobileWidth) : ''}
 </main>
-${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}</body>
+${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(i => i.type === 'musik') ? '<script defer src="musik-liste.js"><\/script>\n' : ''}</body>
 </html>
 `;
 }
@@ -438,6 +450,10 @@ function makeEl(it) {
     el.textContent = fill(it.text);
   } else if (it.type === 'box') {
     // nur Farbe
+  } else if (it.type === 'musik') {
+    el.innerHTML = MUSIK.html(it, data.musik[it.liste]);
+    el.querySelectorAll('button,a').forEach(b => { b.tabIndex = -1; });
+    if (it.sofort) el.querySelectorAll('.ml-bild').forEach(b => { if (!b.dataset.b) return; const i = new Image(); i.alt = ''; i.onload = () => b.replaceChildren(i); i.src = b.dataset.b; });
   } else if (it.type === 'player') {
     el.innerHTML = PL_HTML; el.querySelector('.pl-title').textContent = fill(it.title);
     el.querySelector('.pl-fill').style.width = el.querySelector('.pl-knob').style.left = '30%';
@@ -458,7 +474,7 @@ function makeEl(it) {
 }
 function elOf(id) { return itemsEl.querySelector(`[data-id="${id}"]`); }
 function measureText() {
-  P().items.forEach(it => { if (it.type === 'text') { const el = elOf(it.id); if (el) it.h = r1(el.offsetHeight / zoom); } });
+  P().items.forEach(it => { if (waechst(it)) { const el = elOf(it.id); if (el) it.h = r1(el.offsetHeight / zoom); } });
 }
 function renderAll() {
   stage.style.width = W() * zoom + 'px';
@@ -475,7 +491,7 @@ function renderAll() {
 function refreshItem(it) {
   const old = elOf(it.id); if (!old) return;
   const el = makeEl(it); old.replaceWith(el);
-  if (it.type === 'text') it.h = r1(el.offsetHeight / zoom);
+  if (waechst(it)) it.h = r1(el.offsetHeight / zoom);
   renderSelection();
 }
 function renderSelection() {
@@ -483,7 +499,7 @@ function renderSelection() {
   itemsEl.querySelectorAll('.item').forEach(el => el.classList.toggle('sel', sel.has(el.dataset.id)));
   if (sel.size !== 1 || cleanView) return;
   const it = byId([...sel][0]); const el = elOf(it.id); if (!el) return;
-  const hs = it.type === 'text' ? ['nw', 'ne', 'se', 'sw', 'e', 'w', 'rot'] : ['nw', 'ne', 'se', 'sw', 'n', 'e', 's', 'w', 'rot'];
+  const hs = waechst(it) ? ['nw', 'ne', 'se', 'sw', 'e', 'w', 'rot'] : ['nw', 'ne', 'se', 'sw', 'n', 'e', 's', 'w', 'rot'];
   hs.forEach(h => { const d = document.createElement('div'); d.className = 'h' + ('nesw'.includes(h) && h.length === 1 ? ' side' : ''); d.dataset.h = h; griffe.appendChild(d); });
   placeGriffe(el, it);
 }
@@ -770,6 +786,22 @@ function addAtCenter(it) {
 }
 const addButton = () => addAtCenter({ type: 'button', text: 'Knopf', w: 240, h: 72, size: 26, weight: 600, fill: '#ff4a1c', color: '#1c0700', radius: 36, link: '', newTab: false });
 const addBox = () => addAtCenter({ type: 'box', w: r1(W() / 2), h: 300, fill: '#bfe3ff', radius: 0, link: '', newTab: false });
+/* Musik aus der App: eine geteilte Playlist (Datei) oder die Bibliothek (Sicherung). ziel: vorhandenes Element, das ersetzt wird. */
+let musikZiel = null;
+async function musikLaden(file, ziel) {
+  try {
+    const offen = async u => { try { const r = await fetch(u, { credentials: 'omit', signal: AbortSignal.timeout(12000) }); return r.ok ? r.url : ''; } catch { return ''; } };
+    toast('Musik wird gelesen …');
+    const m = await MUSIK.lesen(await file.text(), offen), alben = m.art === 'alben';
+    if (alben && !confirm(`Die Datei enthält deine Bibliothek mit ${m.alben.length} Alben. Nach dem Hochladen ist diese Auswahl für alle sichtbar. Übernehmen?`)) return;
+    let k = ziel?.liste; if (!k || !data.musik[k]) { k = 'musik'; let n = 1; while (data.musik[k]) k = 'musik' + ++n; }
+    data.musik[k] = m;
+    if (ziel) { commit(); renderAll(); return toast(`„${m.name}“ ersetzt.`); }
+    const mob = editMode === 'mobile', w = W() - (mob ? 48 : 200);
+    addAtCenter({ type: 'musik', liste: k, w, h: 400, size: mob ? 18 : 24, cols: alben ? mob ? 2 : 6 : mob ? 1 : 2, color: '#181718', accent: '#fca6af' });
+    renderAll(); commit();
+  } catch (e) { toast(e instanceof SyntaxError ? 'Diese Datei lässt sich nicht lesen.' : e.message); }
+}
 function removeSel() { if (!sel.size) return; P().items = P().items.filter(i => !sel.has(i.id)); sel.clear(); commit(); renderAll(); }
 function copySel() { clip = P().items.filter(i => sel.has(i.id)).map(i => JSON.parse(JSON.stringify(i))); if (clip.length) toast(clip.length + ' kopiert'); }
 function paste(offset) {
@@ -1125,9 +1157,9 @@ stage.addEventListener('pointermove', e => {
     const ox = sxn ? -sxn * s.w / 2 + sxn * w1 / 2 : 0, oy = syn ? -syn * s.h / 2 + syn * h1 / 2 : 0;
     const r = (s.rot || 0) * Math.PI / 180;
     const cx = s.x + s.w / 2 + ox * Math.cos(r) - oy * Math.sin(r), cy = s.y + s.h / 2 + ox * Math.sin(r) + oy * Math.cos(r);
-    it.w = r1(w1); if (it.type !== 'text') it.h = r1(h1);
+    it.w = r1(w1); if (!waechst(it)) it.h = r1(h1);
     it.x = r1(cx - w1 / 2); it.y = r1(cy - h1 / 2);
-    const el = elOf(it.id); applyGeom(el, it); if (it.type === 'text') it.h = r1(el.offsetHeight / zoom);
+    const el = elOf(it.id); applyGeom(el, it); if (waechst(it)) it.h = r1(el.offsetHeight / zoom);
     liveInspector();
   } else if (drag.mode === 'rot') {
     const it = drag.it, sr = stage.getBoundingClientRect();
@@ -1251,7 +1283,7 @@ const SHORTCUTS_HTML = `<div class="sec"><div class="t">Kurzbefehle</div><div cl
         <span><kbd>⌘</kbd>+Scrollen</span><span>Zoomen</span>
         <span><kbd>⌘S</kbd></span><span>Speichern</span>
       </div></div>`;
-const nameOf = it => it.type === 'text' ? 'Text' : it.type === 'player' ? 'Audio-Player' : it.type === 'button' ? 'Knopf' : it.type === 'box' ? 'Farbfläche' : it.src.split('/').pop();
+const nameOf = it => it.type === 'text' ? 'Text' : it.type === 'player' ? 'Audio-Player' : it.type === 'musik' ? 'Musik' : it.type === 'button' ? 'Knopf' : it.type === 'box' ? 'Farbfläche' : it.src.split('/').pop();
 const lockedHtml = list => list.length ? `<div class="sec"><div class="t">Gesperrte Elemente</div>${list.map(i => `<div class="locked-row"><span>${esc(nameOf(i))} bei ${i.y}</span><button data-unlock="${i.id}">Entsperren</button></div>`).join('')}</div>` : '';
 function renderInspector() {
   if (drag) return;
@@ -1296,7 +1328,7 @@ function renderInspector() {
       ${mixFields(its)}
       <div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="del" class="danger">Löschen</button></div></div>`;
   } else {
-    const it = its[0], isText = it.type === 'text', isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox;
+    const it = its[0], isMusik = it.type === 'musik', isText = waechst(it) && !isMusik, isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox && !isMusik;
     const title = nameOf(it);
     let h = `<h3>${esc(title)}</h3><div class="sub">${esc(it.srcOriginal || it.src || '')}</div>`;
     if (isText) h += `<div class="sec"><label class="f">Text<textarea data-k="text">${esc(it.text)}</textarea></label>
@@ -1318,11 +1350,18 @@ function renderInspector() {
       <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" data-k="color" value="${it.color || '#0c2233'}"></label>
       <label class="f">Akzentfarbe<input type="color" data-k="accent" value="${it.accent || '#ff4a1c'}"></label></div>
       <p class="note" style="margin-top:6px">Neue Audiodatei: oben auf <b>+ Player</b> klicken oder die Datei auf die Fläche ziehen.</p></div>`;
+    if (isMusik) h += `<div class="sec"><label class="f">Musik<select data-k="liste">${Object.entries(data.musik).map(([k, m]) => `<option value="${esc(k)}" ${k === it.liste ? 'selected' : ''}>${esc(m.name)} (${m.art === 'alben' ? m.alben.length + ' Alben' : m.songs.length + ' Songs'})</option>`).join('')}</select></label>
+      <div class="row" style="margin-top:6px">${num('Schriftgröße', 'size', it.size, 'step="1" min="8"')}${num('Spalten', 'cols', it.cols || 1, 'step="1" min="1" max="10"')}</div>
+      <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" data-k="color" value="${it.color || '#181718'}"></label>
+      <label class="f">Akzentfarbe<input type="color" data-k="accent" value="${it.accent || '#fca6af'}"></label></div>
+      <label class="check" style="margin-top:6px"><input type="checkbox" data-k="sofort" ${it.sofort ? 'checked' : ''}> Cover sofort laden</label>
+      <p class="note" style="margin-top:6px">Ohne Haken lädt die Seite Cover erst, wenn jemand etwas abspielt oder auf „Cover zeigen“ tippt. So erfahren fremde Server nicht schon beim Öffnen, wer die Seite besucht.</p>
+      <div class="btns"><button data-act="musikneu">Durch Datei aus der App ersetzen</button></div></div>`;
     h += `<div class="sec"><div class="t">Position und Größe</div>
       <div class="row">${num('X', 'x', it.x)}${num('Y', 'y', it.y)}</div>
-      <div class="row">${num('Breite', 'w', it.w, 'min="10"')}${isText ? '' : num('Höhe', 'h', it.h, 'min="10"')}</div>
-      <div class="row">${num('Drehung °', 'rot', it.rot || 0, 'step="0.5"')}${isText || isPlayer ? '' : num('Ecken', 'radius', it.radius || 0, 'min="0"')}</div>
-      <div class="btns"><button data-al="page">Auf Seitenmitte</button>${isImage ? '<button data-act="crop">✂ Zuschneiden</button>' : ''}${isImage && isCropped(it) ? '<button data-act="ratio">Originalproportion</button>' : ''}${!isText && it.drawing ? '<button data-act="editdraw">✎ Zeichnung bearbeiten</button>' : ''}</div></div>`;
+      <div class="row">${num('Breite', 'w', it.w, 'min="10"')}${isText || isMusik ? '' : num('Höhe', 'h', it.h, 'min="10"')}</div>
+      <div class="row">${num('Drehung °', 'rot', it.rot || 0, 'step="0.5"')}${isText || isPlayer || isMusik ? '' : num('Ecken', 'radius', it.radius || 0, 'min="0"')}</div>
+      <div class="btns"><button data-al="page">Auf Seitenmitte</button>${isImage ? '<button data-act="crop">✂ Zuschneiden</button>' : ''}${isImage && isCropped(it) ? '<button data-act="ratio">Originalproportion</button>' : ''}${isImage && it.drawing ? '<button data-act="editdraw">✎ Zeichnung bearbeiten</button>' : ''}</div></div>`;
     if (isImage) {
       const [px, py] = (it.pos || '50% 50%').split(' ').map(parseFloat);
       if (isCropped(it)) h += `<div class="sec"><div class="t">Bildausschnitt</div>
@@ -1335,7 +1374,7 @@ function renderInspector() {
         <input type="color" data-tint-custom value="${cur || '#ff4a1c'}" title="Eigene Farbe"></div></div>`;
     }
     h += mixFields(its);
-    if (!isPlayer) h += linkFields(it);
+    if (!isPlayer && !isMusik) h += linkFields(it);
     if (isImage) h += `<div class="sec"><label class="f">Beschreibung für Screenreader &amp; Google<input type="text" data-k="alt" value="${esc(it.alt)}"></label></div>`;
     h += `<div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="lock" title="Lässt sich dann nicht mehr aus Versehen verschieben">Sperren</button><button data-act="del" class="danger">Löschen</button></div></div>`;
     insp.innerHTML = h;
@@ -1371,14 +1410,17 @@ insp.addEventListener('input', e => {
   if (t.dataset.k) {
     const k = t.dataset.k;
     if (k === 'newTab') it.newTab = t.checked;
+    else if (k === 'sofort') it.sofort = t.checked;
+    else if (k === 'liste') it.liste = t.value;
+    else if (k === 'cols') it.cols = Math.min(10, Math.max(1, Math.round(+t.value) || 1));
     else if (['font', 'title', 'accent', 'src', 'tag', 'fill', 'download'].includes(k)) it[k] = t.value;
     else if (['text', 'link', 'alt', 'color'].includes(k)) it[k] = t.value.trim ? (k === 'text' ? t.value : t.value.trim()) : t.value;
     else if (k === 'weight') it.weight = +t.value;
     else { if (t.value === '' || isNaN(+t.value)) return; it[k] = +t.value; }
     if (k === 'link' && !it.link) it.newTab = false;
     if (k === 'link' && /^https?:/.test(it.link)) it.newTab = true;
-    if (k === 'text' || k === 'link' || k === 'tag' || it.type === 'player') refreshItem(it);
-    else { const el = elOf(it.id); applyGeom(el, it); if (it.type === 'text') it.h = r1(el.offsetHeight / zoom); }
+    if (k === 'text' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik') refreshItem(it);
+    else { const el = elOf(it.id); applyGeom(el, it); if (waechst(it)) it.h = r1(el.offsetHeight / zoom); }
   } else if (t.dataset.pos) {
     const [px, py] = (it.pos || '50% 50%').split(' ').map(parseFloat);
     it.pos = t.dataset.pos === 'x' ? `${t.value}% ${py}%` : `${px}% ${t.value}%`; applyGeom(elOf(it.id), it);
@@ -1402,7 +1444,7 @@ insp.addEventListener('click', e => {
   if (b.dataset.kAlign) { it.align = b.dataset.kAlign; commit(); refreshItem(it); return renderInspector(); }
   if (b.hasAttribute('data-tint')) return setTint(it, b.dataset.tint || null);
   ({ lock: () => { it.locked = true; sel.clear(); commit(); renderAll(); }, del: removeSel, dup: duplicate, front: () => layer('front'), back: () => layer('back'),
-     ratio: () => resetRatio(it), editdraw: () => openDraw(it), crop: () => openCrop(it), delpage: deletePage,
+     ratio: () => resetRatio(it), musikneu: () => { musikZiel = it; $('#musikFile').click(); }, editdraw: () => openDraw(it), crop: () => openCrop(it), delpage: deletePage,
      gomobile: () => setEditMode('mobile'),
      mobresync: () => { if (confirm('Die mobile Ansicht wird durch eine neue, von der Desktop-Version abgeleitete Kopie ersetzt. Eigene Anpassungen in der mobilen Ansicht gehen dabei verloren. Fortfahren?')) { delete rawPage().mobile; sel.clear(); commit(); renderAll(); } },
      mobremove: () => { if (confirm('Mobile Ansicht entfernen? Auf dem Handy wird die Seite danach automatisch aus der Desktop-Version verkleinert.')) { delete rawPage().mobile; setEditMode('desktop'); commit(); } },
@@ -1435,6 +1477,8 @@ $('#audioFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const path = await importAudio(f); if (path) { const c = viewCenter(); addPlayer(path, c.x, c.y); }
 };
+$('#btnMusik').onclick = () => { musikZiel = null; $('#musikFile').click(); };
+$('#musikFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) musikLaden(f, musikZiel); };
 $('#btnDraw').onclick = () => openDraw(null);
 $('#btnNewPage').onclick = newPage;
 $('#btnDesktopMode').onclick = () => setEditMode('desktop');

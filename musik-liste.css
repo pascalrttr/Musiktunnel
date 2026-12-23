@@ -1,0 +1,37 @@
+/* Songliste und Albumraster der Website. Alles in --k (Schriftgröße in Einheiten), damit es im Editor und auf der Seite gleich aussieht. */
+.item.musik { font-family: Outfit, sans-serif; font-size: var(--k); line-height: 1.25; }
+.ml-top { display: flex; gap: .7em; height: 2.6em; margin-bottom: 1em; }
+.ml-top > * { display: inline-flex; align-items: center; gap: .5em; height: 2.6em; padding: 0 1.2em; border: 0; border-radius: 99em; font: inherit; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; background: none; color: inherit; box-shadow: inset 0 0 0 .08em currentColor; }
+.ml-top > .haupt { background: var(--ac); color: var(--aufac); box-shadow: none; }
+.ml-top [hidden] { display: none; }
+.ml-liste { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 2em; margin: 0; padding: 0; list-style: none; }
+.ml-liste li { height: 3.4em; }
+.ml-go { display: flex; align-items: center; gap: .8em; width: 100%; height: 3.4em; padding: 0 .5em; border: 0; border-radius: .5em; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ml-go:hover, .ml-go.an { background: color-mix(in srgb, currentColor 10%, transparent); }
+.ml-go.an b { text-decoration: underline; text-underline-offset: .2em; }
+.ml-t { flex: 1; min-width: 0; }
+.ml-t b, .ml-t span, .ml-album b, .ml-album > span:last-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ml-t span, .ml-album > span:last-child { font-weight: 400; font-size: .85em; opacity: .75; }
+.ml-go time { font-size: .85em; opacity: .75; font-variant-numeric: tabular-nums; }
+.ml-bild { flex: none; display: grid; place-items: center; width: 2.6em; height: 2.6em; border-radius: .35em; overflow: hidden; background: var(--ac); color: var(--aufac); font-weight: 700; }
+.ml-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ml-raster { display: grid; gap: 1.4em 1em; }
+.ml-album { display: block; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ml-album .ml-bild { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: .5em; }
+.ml-album .ml-bild > span { font-size: 3em; line-height: 1; }
+.ml-album b { height: 1.3em; line-height: 1.3em; } .ml-album > span:last-child { height: 1.42em; line-height: 1.42em; }
+.seite :is(.ml-go, .ml-album, .ml-top > *, .ml-leiste button, .ml-fenster button, .ml-fenster a):focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Fenster mit den Songs eines Albums und Abspielleiste, nur auf der fertigen Seite */
+.ml-fenster, .ml-leiste { --k: 17px; font: 400 17px/1.3 Outfit, sans-serif; color: #181718; background: #fff; }
+.ml-fenster { width: min(480px, calc(100vw - 24px)); max-height: 84vh; box-sizing: border-box; overflow: auto; border: 0; border-radius: 18px; padding: 20px; }
+.ml-fenster::backdrop { background: #0009; }
+.ml-fenster h2 { margin: 0; font-size: 24px; line-height: 1.15; } .ml-fenster p { margin: 4px 0 16px; }
+.ml-fenster .ml-top { flex-wrap: wrap; height: auto; }
+.ml-leiste { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 20px #0003; }
+.ml-leiste[hidden] { display: none; }
+.ml-leiste .ml-t { margin: 0 8px; }
+.ml-leiste button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.ml-leiste button.haupt { background: var(--ac); color: var(--aufac); }
+.ml-leiste svg, .ml-top svg { width: 1.3em; height: 1.3em; fill: currentColor; }
+.ml-leiste input { position: absolute; left: 0; right: 0; top: -8px; width: 100%; height: 16px; margin: 0; accent-color: var(--ac); background: none; cursor: pointer; }
