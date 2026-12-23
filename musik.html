@@ -13476,7 +13476,7 @@ const sec = (title, body, more = '', key = '', free = false) => key
 const flaeche = `<div class="bg"${E('b', 'flaeche', 'Farbfläche oben')}></div>`;
 const head = (title, extra = '') => `<header class="head" data-w>${flaeche}<h1${E('t', 'titel', 'Titel', 1)}>${title}</h1>${extra}</header>`;
 const playBtns = (name, extra = '') => `<div class="btns" data-w><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="${name}">${ic('play')}Abspielen</button><button${E('n', 'zufaellig', 'Knopf „Zufällig“', 1)} class="btn line" data-act="mix" data-list="${name}">${ic('shuffle')}Zufällig</button>${extra}</div>`;
-const addForm = `<form id="add" class="sec" data-w><label${E('t', 'feed-text', 'Beschriftung Feed-Adresse')} for="feedurl"><b>Adresse des Feeds oder der Künstlerseite</b></label><input${E('n', 'feed-feld', 'Eingabefeld Feed-Adresse')} type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button${E('n', 'feed-knopf', 'Knopf „Feed abonnieren“', 1)} class="btn hot">${ic('plus')}Feed abonnieren</button><p${E('t', 'feed-meldung', 'Platz für Meldungen')} class="msg" id="addmsg" role="status"></p><div${E('a', 'feed-hilfe', 'Platz für Hilfe zum Feed')} id="help"></div></form>`;
+const addForm = `<form id="add" class="sec" data-w novalidate><label${E('t', 'feed-text', 'Beschriftung Feed-Adresse')} for="feedurl"><b>Adresse des Feeds oder der Künstlerseite</b></label><input${E('n', 'feed-feld', 'Eingabefeld Feed-Adresse')} type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button${E('n', 'feed-knopf', 'Knopf „Feed abonnieren“', 1)} class="btn hot">${ic('plus')}Feed abonnieren</button><p${E('t', 'feed-meldung', 'Platz für Meldungen')} class="msg" id="addmsg" role="status"></p><div${E('a', 'feed-hilfe', 'Platz für Hilfe zum Feed')} id="help"></div></form>`;
 const CORS = '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>';
 const helpFor = url => `<div class="note"><b>Trotzdem hinzufügen</b><p>1. <a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><u>Feed im Browser öffnen</u></a> und die Seite als Datei sichern.<br>2. Die Datei hier auswählen.</p><label class="btn line" tabindex="0">Feed-Datei auswählen<input type="file" id="feedfile" data-url="${esc(url)}" hidden></label><p class="soft">Neue Songs erscheinen dann erst, wenn du die Datei erneut auswählst.</p>
   <b>Dauerhaft lösen</b><p>Der Betreiber des Servers legt neben den Feed eine Datei <code>.htaccess</code> mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:</p><pre>${esc(CORS)}</pre><button type="button" class="btn line" data-act="cors">Text kopieren</button></div>`;
@@ -13631,6 +13631,7 @@ function dropLinks(box) {
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('abo-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void openAbo(h.slice(4)); }
   let [, view, id] = /^([a-z]+)(?:-(.+))?$/.exec(h) || [, ''];
   // Ohne Feeds zeigt die Startseite, wie man einen abonniert. Das bleibt auch, wenn „Start“ entfernt ist.
   if (!dz.edit && (!Object.hasOwn(V, view) || isGone(view))) view = lib.albums.length ? landing() : 'home';
@@ -13684,6 +13685,36 @@ function checkBackup(text) {
   const out = {};
   for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '' };
   return { feeds: out, playlists: d.playlists.map(p => ({ id: id(p.id), name: str(p.name).slice(0, 80), tracks: p.tracks.map(track) })), likes: d.likes.map(track) };
+}
+/* ---------- Abo-Link ----------
+   …/app/#abo-<Adresse des Feeds> zeigt ein Album und fragt, ob man es abonnieren möchte. Solche Links baut der Album-Packer. */
+let aboRun = null, aboUrl = '';
+dlg.addEventListener('close', () => { aboRun = null; });
+async function openAbo(raw) {
+  ask('<h2>Album wird geladen …</h2><button class="btn line" data-act="close">Abbrechen</button>');
+  const run = aboRun = {};
+  try {
+    aboUrl = normal(raw);
+    const f = await readFeed(aboUrl);
+    if (aboRun !== run) return;
+    const have = Object.values(feeds).find(x => x.id === f.id || x.url === f.url);
+    if (have) { dlg.close(); location.hash = 'album-' + albumsOf(have)[0].id; return toast('Dieses Album hast du schon abonniert.'); }
+    if (!f.tracks.length && !f.remotes.length) throw new Error('Der Feed ist lesbar, enthält aber keine Audiodateien.');
+    ask(`<div class="row"><div class="go">${art(f.image, f.title)}<span class="t"><b>${esc(f.title)}</b><span>${esc(f.artist)}${f.tracks.length ? ', ' + plural(f.tracks.length, 'Song', 'Songs') : ''}</span></span></div></div>
+      <button class="btn hot" data-act="abo2">${ic('plus')}Abonnieren</button><button class="btn line" data-act="abocopy">Adresse kopieren</button>
+      ${ios && !installed ? '<p class="soft">Du nutzt die App vom Home-Bildschirm? Sie hat eine eigene Bibliothek. Kopiere die Adresse und füge sie dort unter „Feeds“ ein.</p>' : ''}<button class="btn line" data-act="close">Abbrechen</button>`);
+  } catch (e) {
+    if (aboRun === run) ask(`<h2>Das Album lässt sich nicht laden</h2><p>${esc(e.message)}</p><p class="soft" style="overflow-wrap:anywhere">${esc(raw)}</p><button class="btn line" data-act="close">Schließen</button>`);
+  }
+}
+async function subscribeAbo() {
+  const b = dlg.querySelector('[data-act=abo2]'); b.disabled = true;
+  try {
+    const got = await subscribe(aboUrl);
+    navigator.storage?.persist?.();
+    dlg.close(); location.hash = 'album-' + albumsOf(got[0])[0].id;
+    toast(got.length === 1 ? `„${got[0].title}“ abonniert.` : `${got.length} Alben abonniert.`);
+  } catch (e) { b.disabled = false; toast(e.message); }
 }
 /* ---------- Abgleich mit einem anderen Gerät ---------- */
 let stopSync = () => {};
@@ -13777,6 +13808,7 @@ const A = {
   delpl2: d => { const p = me.playlists.find(x => x.id === d.id); me.gone.p[d.id] = after(Math.max(p.changed || 0, ...p.tracks.map(t => t.at || 0))); me.playlists = me.playlists.filter(p => p.id !== d.id); dlg.close(); keep(); location.hash = 'playlists'; sync(); },
   unsub: d => confirmDo('Feed abbestellen?', `„${esc(feeds[d.id].title)}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten.`, 'Abbestellen', 'unsub2', d.id),
   unsub2: d => { me.gone.f[feeds[d.id].url] = after(Math.floor((feeds[d.id].added || 0) / 1000)); delete feeds[d.id]; index(); keepFeeds(); done(); },
+  abo2: subscribeAbo, abocopy: () => navigator.clipboard.writeText(aboUrl).then(() => toast('Adresse kopiert.'), () => toast('Kopieren wurde nicht erlaubt.')),
   cors: () => navigator.clipboard.writeText(CORS).then(() => toast('Text kopiert.'), () => toast('Kopieren wurde nicht erlaubt.')),
   backup() {
     const d = new Date();
