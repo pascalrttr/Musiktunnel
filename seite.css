@@ -1,0 +1,47 @@
+/* Aussehen der Website. Wird von den fertigen Seiten und vom Editor benutzt.
+   --u = eine Einheit der Zeichenfläche (Desktop 1600 breit, mobil 480 breit). */
+@font-face { font-family: Outfit; src: url(fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Outfit; src: url(fonts/outfit-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(fonts/courier-prime-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(fonts/courier-prime-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(fonts/playfair-display-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url(fonts/permanent-marker-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+body.seite { margin: 0; -webkit-text-size-adjust: 100%; }
+.seite main { container-type: inline-size; }
+.ansicht { position: relative; overflow: hidden; }
+.desktop { --u: calc(100cqw / var(--breite)); }
+.mobil { --u: calc(100cqw / var(--breite)); display: none; }
+@media (max-width: 700px) {
+  .hat-mobil .desktop { display: none; }
+  .hat-mobil .mobil { display: block; }
+}
+.seite a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.seite a.button:hover { filter: brightness(1.08); }
+
+.item { position: absolute; box-sizing: border-box; margin: 0; transform-origin: 50% 50%; }
+.item img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: inherit; }
+.item.text { white-space: pre-wrap; overflow-wrap: break-word; }
+.item.text a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.item.button { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; line-height: 1.1; }
+.nav { position: absolute; z-index: 1; display: flex; font-family: Outfit, sans-serif; font-weight: 600; line-height: 1.2; }
+.nav a, .nav span { color: inherit; text-decoration: none; }
+.nav a:hover, .nav [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+
+/* Audio-Player: --k = Einheitsgröße, --ac = Akzentfarbe */
+.pl { display: flex; align-items: center; gap: calc(var(--k) * 14); width: 100%; height: 100%; font-family: Outfit, sans-serif; }
+.pl-btn { flex: none; width: calc(var(--k) * 64); height: calc(var(--k) * 64); border-radius: 50%; border: 0; padding: 0; background: var(--ac); color: #1c0700; display: grid; place-items: center; cursor: pointer; }
+.pl-btn svg { width: calc(var(--k) * 28); height: calc(var(--k) * 28); fill: currentColor; }
+.pl-btn .i-pause { display: none; }
+.pl.playing .i-pause { display: block; } .pl.playing .i-play { display: none; }
+.pl-main { flex: 1; min-width: 0; }
+.pl-title { font-size: calc(var(--k) * 24); font-weight: 500; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-row { display: flex; align-items: center; gap: calc(var(--k) * 14); margin-top: calc(var(--k) * 10); }
+.pl-track { position: relative; flex: 1; height: calc(var(--k) * 6); background: color-mix(in srgb, currentColor 22%, transparent); border-radius: 99px; cursor: pointer; touch-action: none; }
+.pl-track::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--k) * -12); bottom: calc(var(--k) * -12); }
+.pl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ac); border-radius: inherit; }
+.pl-knob { position: absolute; top: 50%; left: 0; width: calc(var(--k) * 16); height: calc(var(--k) * 16); margin: calc(var(--k) * -8) 0 0 calc(var(--k) * -8); border-radius: 50%; background: var(--ac); }
+.pl-time { font-size: calc(var(--k) * 18); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-btn:focus-visible, .pl-track:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

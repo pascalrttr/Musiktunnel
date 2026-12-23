@@ -1,0 +1,5 @@
+{
+  "name": "Musik aus Feeds", "short_name": "Musik", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#bfe3ff", "theme_color": "#bfe3ff",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}
