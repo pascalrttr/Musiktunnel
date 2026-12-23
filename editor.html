@@ -193,6 +193,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
   <button id="btnFit" title="Seitenbreite einpassen (⌘0)">Einpassen</button>
   <button id="btnClean" title="Rahmen und Link-Markierungen ausblenden">Ohne Rahmen</button>
   <div class="right"><span id="status"></span>
+  <button id="btnApp" title="Aussehen der App selbst bearbeiten">App gestalten</button>
   <button id="btnPreview" title="Gespeicherte Seite im neuen Tab öffnen">Vorschau</button>
   <button id="btnSave" class="primary" title="Speichern (⌘S)">Speichern</button></div>
 </header>
@@ -1380,6 +1381,7 @@ async function idbSet(k, v) { try { const db = await idb(); await new Promise(re
 
 $('#btnConnect').onclick = connect;
 $('#btnSave').onclick = save;
+$('#btnApp').onclick = () => window.open('app-editor.html', '_blank');
 $('#btnPreview').onclick = preview;
 $('#btnUndo').onclick = undo;
 $('#btnRedo').onclick = redo;

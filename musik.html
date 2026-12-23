@@ -45,10 +45,10 @@ main{min-height:100%;padding-bottom:calc(var(--tabs) + var(--barh) + var(--botto
 #nav a{flex:1;height:var(--tabs);display:grid;place-content:center;justify-items:center;gap:2px;font-size:13px;color:var(--soft)}
 #nav a[aria-current]{color:var(--ink);font-weight:600}#nav .wide{display:none}
 
-#bar{position:fixed;z-index:6;left:8px;right:8px;bottom:calc(var(--tabs) + var(--bottom) + 6px);height:var(--barh);background:var(--ink);color:var(--bg);border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px;overflow:hidden}
+#bar{position:fixed;z-index:6;left:var(--barx,8px);right:var(--barx,8px);bottom:calc(var(--tabs) + var(--bottom) + var(--bary,6px));height:var(--barh);background:var(--ink);color:var(--bg);border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px;overflow:hidden}
 #bar[hidden]{display:none}#bar .now{flex:1;display:flex;align-items:center;gap:10px;text-align:left;height:100%}
 #bar .now .art{width:50px;border-radius:8px;font-size:18px}#bar .now b{font-weight:600;display:block}#bar .now span span{display:block;font-size:14px;opacity:.75}
-#bar .line{position:absolute;left:0;bottom:0;height:3px;background:var(--hot);width:0}
+#bar .track{position:absolute;inset:auto 0 0;height:3px}#bar .line{height:100%;background:var(--hot);width:0}
 #bar .wide{display:none}
 .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
 .ic[aria-pressed=true]{color:var(--hot)}
@@ -67,7 +67,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,42vw),1fr));gap:22px 14px}
 .card{display:block}.card b{display:block;font-weight:600;margin-top:8px;line-height:1.25}.card span{font-size:14.5px;color:var(--soft);display:block}
 .links{display:grid}.links a{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
-.links a span:last-child{margin-left:auto;font-size:15px;font-weight:400;color:var(--soft)}
+.links a span:nth-of-type(2){margin-left:auto;font-size:15px;font-weight:400;color:var(--soft)}
 
 .list{display:grid;grid-template-columns:minmax(0,1fr);list-style:none;margin-inline:-8px}
 .row{display:flex;align-items:center;gap:4px;border-radius:10px}
@@ -102,13 +102,13 @@ dialog .menu{display:grid;margin-inline:-8px}dialog .menu button{display:flex;al
 
 @media(min-width:860px){
   :root{--tabs:0px;--barh:84px;--g:32px}
-  body{padding-left:236px}
-  #nav{inset:0 auto 0 0;width:236px;flex-direction:column;border:0;border-right:1px solid var(--line);padding:24px 12px 100px;overflow-y:auto}
+  body{padding-left:var(--side,236px)}
+  #nav{inset:0 auto 0 0;width:var(--side,236px);flex-direction:column;border:0;border-right:1px solid var(--line);padding:24px 12px 100px;overflow-y:auto}
   #nav a{flex:none;height:44px;display:flex;place-content:normal;align-items:center;gap:12px;font-size:16px;padding:0 12px;border-radius:10px}
   #nav a[aria-current]{background:var(--sky)}#nav .wide{display:flex}#nav a.small{display:none}#nav hr{width:100%;border:0;border-top:1px solid var(--line);margin:12px 0}
   .head,.hero{padding-top:36px}.body,.hero>*{max-width:1180px;width:100%}
   .hero .in{grid-template-columns:220px minmax(0,1fr);align-items:end}.hero .in>.art{width:220px}
-  #bar{left:0;right:0;bottom:0;border-radius:0;padding:10px 20px;gap:14px;z-index:7}#bar .line{display:none}#bar .wide{display:grid}#bar .now{flex:0 1 300px}
+  #bar{left:var(--barx,0px);right:var(--barx,0px);bottom:var(--bary,0px);border-radius:0;padding:10px 20px;gap:14px;z-index:7}#bar .track{display:none}#bar .wide{display:grid}#bar .now{flex:0 1 300px}
   #bar .seek{flex:1;display:flex;align-items:center;gap:10px}#bar .seek time{font-size:14px;font-variant-numeric:tabular-nums}#bar .vol{width:110px;display:block}
   .full{padding-bottom:140px}dialog{margin:auto;width:440px;border-radius:18px}
   .shelf>*{flex-basis:176px}
@@ -119,6 +119,27 @@ pre{margin:0;overflow-x:auto;background:var(--bg);padding:10px;border-radius:8px
 #qr{width:min(100%,56vh);aspect-ratio:1;justify-self:center;image-rendering:pixelated;border-radius:8px}
 #cam{width:min(100%,50vh);aspect-ratio:1;object-fit:cover;justify-self:center;border-radius:14px;background:#000}#cam.mirror{transform:scaleX(-1)}
 progress{width:100%;height:8px;accent-color:var(--hot)}.steps{padding-left:1.3em;display:grid;gap:8px}
+
+/* Freie Gestaltung, siehe design.js: data-w sind Hüllen ohne eigene Fläche, data-e steht frei. */
+.bg{display:none}.inh,.treffer{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.treffer{gap:34px}
+#main.frei{position:relative;isolation:isolate}#nav.frei{display:block;padding:0 0 var(--bottom)}#nav.frei{height:calc(var(--tabs) + var(--bottom) + 1px)}#bar.frei:not([hidden]){display:block;padding:0}
+.frei [data-w]:not([data-e] *){display:contents!important}
+.frei .now{position:static;display:block;width:100%;height:100%}
+.frei [data-e]:not([data-e] *){position:absolute;margin:0!important;max-width:none!important}.frei [data-k=n]:not([data-e] *),.frei [data-k=p]:not([data-e] *){min-height:0}
+.frei .bg:not([data-e] *){background:var(--sky)}
+.frei :is(button,label,a)[data-k=n]:not([data-e] *){align-items:center;justify-content:center;gap:8px;padding:0 6px;flex:none}
+#nav.frei a[data-e]{white-space:nowrap}.frei .cut[data-e]{white-space:nowrap}
+.frei .links a[data-e]:not([data-e] *){padding:0;justify-content:flex-start;gap:14px}
+.frei [data-e][hidden]{display:none!important}
+.frei .dc:not([aria-pressed=true]){color:var(--c)}.frei .dc[data-k=a] .soft{color:inherit}
+.frei .di svg{width:var(--ic);height:var(--ic)}.nur-text svg{display:none}.nur-bild{gap:0!important}
+.frei [data-x]{padding:0;white-space:pre-wrap;color:inherit;text-align:left}.frei [data-x][data-k=n]{text-align:center;border-radius:23px;font-weight:600}.frei img[data-x],.innen{width:100%;height:100%;object-fit:cover}.frei [data-x][data-k=p]{overflow:hidden}
+@media(max-width:859.98px){#nav.frei a[data-e]{flex-direction:column;gap:2px}}
+@media(min-width:860px){#nav.frei{height:auto}#nav.frei a[data-e]{justify-content:flex-start;gap:12px;padding:0 12px}#nav .wide.pls{display:block}}
+#nav hr[data-e]{height:1px}.frei hr[data-e]{border:0;background:var(--line);padding:0}
+.muster{padding-top:40px}
+/* Was nichts tut, fängt auch keine Berührung ab. Sonst läge ein Knopf unter einem breiten Text still. */
+.frei [data-e]:is(h1,h2,p,time,span,.bg,.art,[data-x]:not([data-act])):not([data-e] *,.now *){pointer-events:none}.frei p a{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -128,6 +149,7 @@ progress{width:100%;height:8px;accent-color:var(--hot)}.steps{padding-left:1.3em
 <div id="toast" role="status"></div>
 <dialog id="dlg"></dialog>
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="design">{}</script>
 <script>
 //---------------------------------------------------------------------
 //
@@ -12823,6 +12845,250 @@ function syncCollector() {
   };
 }
 
+/* Gestaltung: Der App-Editor (app-editor.html) legt fest, was auf jedem Bildschirm wo steht. Das Ergebnis liegt als JSON
+   im <script id="design"> dieser Datei. Bildschirme ohne Eintrag sehen aus wie in style.css.
+
+   Ein gestalteter Bildschirm ist eine freie Fläche: Jedes Element mit data-e hat einen festen Platz. Listen und Texte sind
+   im Alltag länger oder kürzer als im Editor, deshalb rückt alles darunter mit. data-k nennt die Art: t Text, n Knopf,
+   p Bild, b Farbfläche, a Bereich (Listen), s Regler. Vorlagen (Songzeile, Karten) gelten überall, ihre Teile heißen data-p. */
+const dz = { d: {}, edit: false, seen: null };
+try { dz.d = JSON.parse(document.querySelector('#design')?.textContent || '{}') || {}; } catch { /* ohne Gestaltung starten */ }
+
+const dzWide = matchMedia('(min-width:860px)');
+const dzDevice = () => dzWide.matches ? 'desktop' : 'mobile';
+const dzScreen = (s, dev = dzDevice()) => dz.d.screens?.[s]?.[dev];
+const DZ_TPL = { row: '.song:not(.num)', rown: '.song.num', card: '.card:not(.face)', face: '.card.face' };
+const DZ_COLORS = ['bg', 'ink', 'soft', 'sky', 'line', 'hover', 'hot', 'on-hot', 'link'];
+const dzHex = c => /^#[\da-f]{3,8}$/i.test(c) ? c : '';
+// "hell/dunkel" ist eine Farbe je Modus, alles andere gilt in beiden.
+const dzColor = c => String(c || '').includes('/') ? `light-dark(${c.split('/').map(p => dzColor(p) || 'transparent').join()})` : !c ? '' : c === 'none' ? 'transparent' : DZ_COLORS.includes(c) ? `var(--${c})` : dzHex(c);
+const dzName = f => String(f).replace(/[^\p{L}\p{N} _-]/gu, '');
+const dzFam = f => f ? `'${dzName(f)}',Outfit,system-ui,sans-serif` : '';
+const dzNum = (v, d = 0) => Number.isFinite(+v) ? +v : d;
+
+/** Wo haftet ein Element, wenn der Bildschirm breiter ist als im Editor? */
+function dzAnchor(it, D) {
+  if (it.anchor) return it.anchor;
+  const l = it.x, r = D - it.x - it.w;
+  if (l <= 1 && r <= 1) return 'full';
+  if (l <= 40 && r <= 40) return 'stretch';
+  if (Math.abs(l - r) <= 6) return 'center';
+  if (l < r && l < D * .25) return 'left';
+  if (r < l && r < D * .25) return 'right';
+  return 'center';
+}
+function dzAcross(it, D, W) {
+  const u = Math.min(1, W / D), a = dzAnchor(it, D), x = it.x * u, w = it.w * u, more = W - D * u;
+  if (a === 'full' || a === 'stretch') return [x, w + more];
+  return [x + (a === 'right' ? more : a === 'center' ? more / 2 : 0), w];
+}
+
+/* ---------- Farben und Schriften für die ganze App ---------- */
+let dzSheet = null, dzFonts = null;
+function dzTheme() {
+  const d = dz.d, t = d.theme || {}, L = t.light || {}, N = t.dark || {};
+  let css = '', faces = '';
+  for (const [name, list] of Object.entries(d.fonts || {})) for (const f of [].concat(list))
+    if (/^data:[\w/+.-]*;base64,[\w+/=]+$/.test(f.src)) faces += `@font-face{font-family:'${dzName(name)}';src:url(${f.src});font-weight:${/^\d+( \d+)?$/.test(f.weight) ? f.weight : 400};font-display:swap}\n`;
+  const base = { bg: ['#fff', '#0b1822'], ink: ['#0c2233', '#eef7fd'], soft: ['#4c6272', '#a3bccc'], sky: ['#bfe3ff', '#12324a'], line: ['#dbe7ef', '#1d3445'], hover: ['#eef7fe', '#122634'], hot: ['#ff4a1c', '#ff4a1c'], 'on-hot': ['#1c0700', '#1c0700'], link: ['#c22d05', '#ff8a69'] };
+  const vars = DZ_COLORS.filter(c => dzHex(L[c]) || dzHex(N[c])).map(c => `--${c}:light-dark(${dzHex(L[c]) || base[c][0]},${dzHex(N[c]) || base[c][1]})`);
+  if (vars.length) css += `:root{${vars.join(';')}}\n`;
+  if (t.body) css += `body{font-family:${dzFam(t.body)}}\n`;
+  if (t.head) css += `h1,h2{font-family:${dzFam(t.head)}}\n`;
+  if (t.cover != null) css += `.art:not(.round){border-radius:${dzNum(t.cover)}px!important}\n`;
+  if (t.btn != null) css += `.btn{border-radius:${dzNum(t.btn)}px}\n`;
+  for (const kind of Object.keys(DZ_TPL)) for (const dev of ['mobile', 'desktop']) {
+    const sc = dzScreen(kind, dev);
+    if (sc) css += `@media(${dev === 'desktop' ? 'min-width:860px' : 'max-width:859.98px'}){${dzTemplate(kind, sc)}}\n`;
+  }
+  if (!dzSheet) { dzFonts = document.createElement('style'); dzSheet = document.createElement('style'); document.head.append(dzFonts, dzSheet); }
+  if (dzFonts.textContent !== faces) dzFonts.textContent = faces;
+  dzSheet.textContent = css;
+  document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { const c = dzHex((i ? N : L).sky); m.dataset.o ??= m.content; m.content = c || m.dataset.o; });
+}
+function dzTemplate(kind, sc) {
+  const S = DZ_TPL[kind], D = dzNum(sc.w, 1) || 1, H = dzNum(sc.h, 1) || 1, isCard = kind === 'card' || kind === 'face';
+  const v = n => isCard ? `${+(n / D * 100).toFixed(3)}cqw` : `${+(+n).toFixed(2)}px`;
+  const common = `${sc.bg ? `background:${dzColor(sc.bg)};` : ''}${sc.radius != null ? `border-radius:${dzNum(sc.radius)}px;` : ''}`;
+  let css = isCard ? `${S}{position:relative;isolation:isolate;display:block;container-type:inline-size;aspect-ratio:${D}/${H};overflow:hidden;${common}}`
+    : `${S}{position:relative;isolation:isolate;display:block;height:${H}px;${common}}${S} .go{position:static;display:block;width:100%;height:100%;min-height:0;padding:0}${S} .t{display:contents}`;
+  css += `${S} [data-p]{display:none}`;
+  sc.items.forEach((it, z) => {
+    if (it.hide || !/^\w+$/.test(it.e)) return;
+    const P = `${S} [data-p=${it.e}]`, x = dzNum(it.x), w = dzNum(it.w), h = dzNum(it.h), a = dzAnchor(it, D), r = D - x - w;
+    const text = it.k === 't', lh = dzNum(it.lh, 1.3), lines = text ? Math.max(1, Math.floor((h + 3) / (dzNum(it.size, 16) * lh))) : 1;
+    let c = `position:absolute;margin:0;z-index:${z};top:${v(dzNum(it.y))};height:${v(h)};min-height:0;`;
+    if (isCard) c += `left:${v(x)};width:${v(w)};`;
+    else if (a === 'full' || a === 'stretch') c += `left:${v(x)};right:${v(r)};width:auto;`;
+    else if (a === 'right') c += `right:${v(r)};left:auto;width:${v(w)};`;
+    else if (a === 'center') c += `left:calc(50% + ${v(x - D / 2)});width:${v(w)};`;
+    else c += `left:${v(x)};width:${v(w)};`;
+    if (text) c += lines > 1 ? `display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${lines};white-space:normal;overflow:hidden;` : 'display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+    else c += it.k === 'n' ? 'display:grid;place-items:center;' : 'display:block;';
+    if (it.k === 'p' && kind !== 'face') c += 'aspect-ratio:auto;';
+    if (it.size && text) c += `font-size:${v(it.size)};line-height:${lh};`;
+    if (it.font) c += `font-family:${dzFam(it.font)};`;
+    if (it.weight) c += `font-weight:${dzNum(it.weight, 400)};`;
+    if (it.align) c += `text-align:${/^(left|center|right)$/.test(it.align) ? it.align : 'left'};`;
+    if (it.fill) c += `background:${dzColor(it.fill)};`;
+    if (it.radius != null) c += `border-radius:${v(dzNum(it.radius))}!important;`;
+    if (it.opacity != null) c += `opacity:${dzNum(it.opacity, 1)};`;
+    if (it.rot) c += `rotate:${dzNum(it.rot)}deg;`;
+    css += `${P}{${c}}`;
+    if (it.color) css += `${S}:not(.on) [data-p=${it.e}]{color:${dzColor(it.color)}!important}`;
+    if (it.ic) css += `${P} svg{width:${dzNum(it.ic)}px;height:${dzNum(it.ic)}px}`;
+  });
+  // Steht unter dem Titel kein Künstler, rückt der Titel in die Mitte der beiden Zeilen.
+  const t = sc.items.find(i => i.e === 'titel' && !i.hide), k = sc.items.find(i => i.e === 'kuenstler' && !i.hide);
+  if (!isCard && t && k && k.y >= t.y + t.h - 6 && k.y - t.y - t.h < 16) css += `${S}.solo [data-p=titel]{translate:0 ${v((k.y + k.h - t.y - t.h) / 2)}}`;
+  return css;
+}
+
+/* ---------- Ein Bildschirm ---------- */
+const dzAtoms = box => [...box.querySelectorAll('[data-e]')].filter(e => !e.parentElement.closest('[data-e]'));
+const dzGrows = k => k === 't' || k === 'a';
+const DZ_ACTS = ['toggle', 'next', 'prev', 'shuffle', 'repeat', 'back', 'refresh', 'newpl', 'surprise', 'synshow', 'synscan', 'backup', 'opml'];
+/** Baut ein im Editor hinzugefügtes Element. Ziele: "#albums" Bildschirm, "!toggle" Funktion, "https://…" Webseite. */
+function dzMake(it, icon) {
+  const to = String(it.to || ''), act = to[0] === '!' && DZ_ACTS.includes(to.slice(1)) ? to.slice(1) : /^#[\w-]+$|^https?:\/\//i.test(to) ? 'go' : '';
+  const el = document.createElement(act ? 'button' : it.k === 'p' ? 'img' : it.k === 't' ? 'p' : 'div');
+  Object.assign(el.dataset, { e: it.e, k: it.k, x: '', n: { t: 'Text', n: 'Knopf', p: 'Bild', b: 'Farbfläche' }[it.k] || 'Element' });
+  if (act) { el.type = 'button'; el.dataset.act = act; if (act === 'go') el.dataset.to = to; }
+  if (it.k === 'p') {
+    const img = act ? document.createElement('img') : el;
+    if (/^data:image\//.test(it.src)) img.src = it.src;
+    img.alt = it.alt || ''; if (act) { img.className = 'innen'; el.append(img); }
+  } else if (it.k !== 'b') { el.innerHTML = it.icon ? icon(it.icon) : ''; el.dataset.t = ''; el.append(it.text || ''); }
+  if (it.alt && it.k !== 'p') el.setAttribute('aria-label', it.alt);
+  return el;
+}
+function dzLabel(el, text) {
+  if (!('t' in el.dataset)) return;
+  const n = [...el.childNodes].find(c => c.nodeType === 3 && c.data.trim()) || ('x' in el.dataset ? el.lastChild : null);
+  if (!n || n.nodeType !== 3) return;
+  el.dataset.o ??= n.data; n.data = text ?? el.dataset.o;
+}
+let dzTop = null;
+const dzInset = () => {
+  if (dzTop == null) { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)'; document.body.append(p); dzTop = p.offsetHeight; p.remove(); }
+  return dzTop;
+};
+/** Setzt alle Elemente von box an ihren Platz. Liefert die tatsächlichen Maße (für den Editor) oder null ohne Gestaltung. */
+function dzLayout(box, s, icon) {
+  const sc = s && dzScreen(s), isMain = box.id === 'main';
+  box.classList.toggle('frei', !!sc);
+  if (isMain) { box.style.minHeight = ''; box.style.background = sc?.bg ? dzColor(sc.bg) : ''; }
+  else { box.style.background = sc?.bg ? dzColor(sc.bg) : ''; box.style.borderRadius = sc?.radius != null ? dzNum(sc.radius) + 'px' : ''; }
+  if (!sc) { dzWatch(box, []); return null; }
+  const W = box.clientWidth, D = dzNum(sc.w, W) || W, u = Math.min(1, W / D), px = v => v + 'px', placed = new Set(sc.items.map(i => i.e));
+  for (const el of box.querySelectorAll(':scope>[data-x]')) if (!placed.has(el.dataset.e)) el.remove();
+  for (const it of sc.items) if (it.own && !(it.to?.[0] === '#' && dz.d.off?.includes(it.to.slice(1))) && !box.querySelector(`:scope>[data-e="${CSS.escape(it.e)}"]`)) box.append(dzMake(it, icon));
+  const els = new Map(dzAtoms(box).map(e => [e.dataset.e, e]));
+  const top = isMain ? dzInset() : 0, recs = [];
+  sc.items.forEach((it, z) => {
+    const el = els.get(it.e), k = el?.dataset.k || it.k;
+    if (el) el.hidden = !!it.hide;
+    if (it.hide) return;
+    const r = { it, el, k, y: it.y * u, h: it.h * u }; [r.x, r.w] = dzAcross(it, D, W);
+    recs.push(r);
+    if (!el) return;
+    const st = el.style, n = k === 'n';
+    dzLabel(el, it.text);
+    st.display = k === 'a' ? el.classList.contains('pls') ? 'block' : '' : n ? 'flex' : k === 'p' && el.localName === 'div' ? 'grid' : 'block';
+    st.left = px(r.x); st.width = px(r.w); st.height = dzGrows(k) ? 'auto' : px(r.h); st.zIndex = z + 1;
+    st.fontFamily = dzFam(it.font); st.fontWeight = it.weight || ''; st.lineHeight = it.lh || '';
+    st.fontSize = it.sym === 'icon' ? '0' : it.size ? px(it.size * u) : '';
+    el.classList.toggle('dc', !!it.color); st.setProperty('--c', dzColor(it.color));
+    st.background = dzColor(it.fill); st.borderRadius = it.radius != null ? px(dzNum(it.radius) * u) : '';
+    st.boxShadow = it.fill && el.classList.contains('line') ? 'none' : '';
+    st.opacity = it.opacity ?? ''; st.rotate = it.rot ? it.rot + 'deg' : '';
+    st.textAlign = n ? '' : it.align || ''; st.justifyContent = n && it.align ? { left: 'flex-start', right: 'flex-end' }[it.align] || 'center' : '';
+    st.flexDirection = n && it.stack ? it.stack : '';
+    st.setProperty('--ic', it.ic ? px(it.ic * u) : ''); el.classList.toggle('di', !!it.ic);
+    el.classList.toggle('nur-text', it.sym === 'text'); el.classList.toggle('nur-bild', it.sym === 'icon');
+  });
+  // Elemente, die es beim Gestalten nicht gab (Hinweise, Fehlermeldungen, Neues aus einem Update), kommen ans Ende.
+  const rest = [...els].filter(([e]) => !placed.has(e)).map(([, el]) => el);
+  for (const el of rest) { el.hidden = !isMain; if (isMain) { el.style.left = '16px'; el.style.width = px(W - 32); } }
+
+  for (const r of recs) r.now = !r.el ? (dz.edit ? r.h : 0) : dzGrows(r.k) ? r.el.offsetHeight : r.h;
+  // 1. Lücken schließen, die fehlende oder kürzere Elemente hinterlassen.
+  const solid = recs.filter(r => r.k !== 'b'), bands = [];
+  if (!dz.edit) for (const r of solid) {
+    if (!r.el) { const after = solid.filter(o => o.y >= r.y + r.h - 1 && o !== r).map(o => o.y); bands.push([r.y, after.length ? Math.min(...after) : r.y + r.h]); }
+    else if (r.now < r.h) bands.push([r.y + r.now, r.y + r.h]);
+  }
+  let free = bands.filter(b => b[1] > b[0]);
+  for (const r of solid) if (r.el) {
+    const a = r.y, b = r.y + Math.min(r.now, r.h);
+    free = free.flatMap(([c, d]) => b <= c || a >= d ? [[c, d]] : [[c, Math.min(d, a)], [Math.max(c, b), d]].filter(q => q[1] > q[0]));
+  }
+  free.sort((a, b) => a[0] - b[0]);
+  const joined = []; for (const b of free) { const l = joined.at(-1); if (l && b[0] <= l[1]) l[1] = Math.max(l[1], b[1]); else joined.push([...b]); }
+  const cut = y => joined.reduce((s, [a, b]) => s + Math.max(0, Math.min(y, b) - a), 0);
+  for (const r of recs) { r.y1 = r.y - cut(r.y); r.b1 = r.k === 'b' ? r.y + r.h - cut(r.y + r.h) : r.y1 + Math.min(r.h, r.now); r.more = Math.max(0, r.now - r.h); }
+  // 2. Nach unten schieben, was unter längeren Elementen steht. Farbflächen wachsen mit ihrem Inhalt.
+  const live = recs.filter(r => r.el);
+  const shift = r => {
+    if (r.s != null) return r.s; r.s = 0;
+    return r.s = Math.max(0, ...live.filter(o => o !== r && o.b1 <= r.y1 + 4 && o.y1 < r.y1 && o.x < r.x + r.w && r.x < o.x + o.w).map(o => shift(o) + grow(o)));
+  };
+  const grow = r => {
+    if (r.k !== 'b') return r.more; if (r.g != null) return r.g; r.g = 0;
+    return r.g = Math.max(0, ...live.filter(o => o !== r && o.y1 >= r.y1 - 1 && o.b1 <= r.b1 + 1 && o.x >= r.x - 2 && o.x + o.w <= r.x + r.w + 2).map(o => shift(o) + grow(o) - shift(r)));
+  };
+  let end = 0; const out = [];
+  for (const r of live) {
+    let y = r.y1 + shift(r) + top, h = r.k === 'b' ? r.b1 - r.y1 + grow(r) : r.now;
+    if (r.k === 'b') { if (top && r.y <= 1) { h += y; y = 0; } r.el.style.height = px(h); }
+    r.el.style.top = px(y); end = Math.max(end, y + h);
+    out.push({ it: r.it, el: r.el, k: r.k, x: r.x, y: y - top, w: r.w, h });
+  }
+  if (isMain) {
+    for (const el of rest) { el.style.top = px(end + 24); end += 24 + el.offsetHeight; }
+    box.style.minHeight = `max(100%,calc(${Math.ceil(end)}px + var(--tabs) + var(--barh) + var(--bottom) + 32px))`;
+  }
+  dzWatch(box, live.filter(r => dzGrows(r.k)).map(r => r.el), () => dzLayout(box, s, icon));
+  return out;
+}
+/* Ändert sich später eine Höhe (aufgeklappter Text, Suchtreffer), wird neu gerechnet. */
+const dzWatched = new WeakMap();
+function dzWatch(box, els, run) {
+  dzWatched.get(box)?.disconnect(); dzWatched.delete(box);
+  if (!els.length || dz.edit) return;
+  const high = new Map(els.map(e => [e, e.offsetHeight]));
+  const o = new ResizeObserver(() => { if (els.some(e => e.isConnected && Math.abs(e.offsetHeight - high.get(e)) > 1)) requestAnimationFrame(run); });
+  els.forEach(e => o.observe(e)); dzWatched.set(box, o);
+}
+/** Höhe und Lage der Leisten, bevor der Rest gezeichnet wird. */
+function dzFrame() {
+  const r = document.documentElement.style, wide = dzWide.matches, nav = dzScreen('nav'), bar = dzScreen('bar');
+  const set = (n, v) => v == null ? r.removeProperty(n) : r.setProperty(n, dzNum(v) + 'px');
+  set('--tabs', wide ? null : nav?.h); set('--side', wide && nav ? nav.w + 1 : null); set('--barh', bar?.h);
+  set('--barx', bar?.mx); set('--bary', bar?.my);
+}
+/** Übernimmt das jetzige Aussehen als Ausgangspunkt für freies Gestalten. parts: Vorlage statt Bildschirm. */
+function dzCapture(box, parts) {
+  // Gerechnet wird ab der Innenkante, denn dort beginnen auch die freien Plätze.
+  const O = box.getBoundingClientRect(), B = { x: O.x + box.clientLeft, y: O.y + box.clientTop, width: box.id === 'nav' ? box.clientWidth : O.width, height: box.id === 'nav' ? box.clientHeight : O.height }, one = v => Math.round(v * 10) / 10, items = [];
+  for (const el of parts ? box.querySelectorAll('[data-p]') : dzAtoms(box)) {
+    const k = el.dataset.k, r = (el.classList.contains('bg') ? el.parentElement : el).getBoundingClientRect(), cs = getComputedStyle(el);
+    const seen = r.width > 0 && (r.height > 0 || k === 'a'), it = { e: parts ? el.dataset.p : el.dataset.e, k, x: one(r.x - B.x), y: one(r.y - B.y), w: one(r.width), h: one(r.height) };
+    if (k === 't' || k === 'n') it.size = one(parseFloat(cs.fontSize));
+    if (k === 't') {
+      it.w = Math.ceil(it.w) + (!parts && r.width < O.width - 80 ? 3 : 0);     // etwas Luft, sonst bricht gerundeter Text um
+      if (cs.display === 'inline') { const lh = parseFloat(cs.lineHeight) || it.h; it.y = one(it.y - (lh - it.h) / 2); it.h = one(lh); }
+      if (parts) it.lh = one(parseFloat(cs.lineHeight) / parseFloat(cs.fontSize)) || 1.3; }
+    if (!seen) Object.assign(it, { hide: true, x: 8, y: 8, w: k === 's' || k === 't' ? 110 : 44, h: k === 's' ? 28 : 44 });
+    items.push(it);
+  }
+  items.sort((a, b) => (b.k === 'b') - (a.k === 'b'));
+  const sc = { w: one(B.width), h: one(B.height), items };
+  if (box.querySelector('.full')) sc.bg = 'sky';
+  return sc;
+}
+
+
 
 
 
@@ -13040,13 +13306,13 @@ function offLabel(kind, id) {
   if (n === l.length) return ic('saved') + 'Heruntergeladen';
   return l.some(t => jobs.has(t.id)) ? `${ic('save')}${n} von ${l.length} geladen` : `${ic('save')}Nur ${n} von ${l.length} geladen`;
 }
-const offBtn = (kind, id = '') => `<button class="btn line" data-act="off" data-kind="${kind}" data-id="${id}" data-coll>${offLabel(kind, id)}</button>`;
+const offBtn = (kind, id = '') => `<button${E('n', 'laden', 'Knopf „Herunterladen“')} class="btn line" data-act="off" data-kind="${kind}" data-id="${id}" data-coll>${offLabel(kind, id)}</button>`;
 const offMark = id => id in saved ? `<span class="off" role="img" aria-label="Offline verfügbar">${ic('saved')}</span>` : jobs.has(id) ? `<span class="off wait" role="img" aria-label="Wird geladen">${ic('save')}</span>` : '';
 function paintOff() {
   document.querySelectorAll('[data-coll]').forEach(b => { b.innerHTML = offLabel(b.dataset.kind, b.dataset.id); });
   document.querySelectorAll('[data-off]').forEach(e => { e.innerHTML = offMark(e.dataset.off); });
   document.querySelectorAll('.row[data-id]').forEach(e => e.classList.toggle('gone', !playable(live(rowTrack(e)))));
-  if (location.hash === '#offline' && !dlg.open) route();
+  if (screen === 'offline' && !dlg.open) route(); else dzLayout(main, screen, ic);
 }
 const rowTrack = e => { const b = e.querySelector('[data-list]').dataset; return lists[b.list][b.i]; };
 
@@ -13188,22 +13454,29 @@ if ('mediaSession' in navigator) {
 }
 
 /* ---------- Bausteine ---------- */
-const art = (src, name, cls = '') => src ? `<img class="art ${cls}" src="${esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
+// Kennzeichnet Elemente, die der App-Editor verschieben kann: Art (siehe design.js), Kennung, Name, fester Text ja/nein.
+const E = (k, e, n, fixed) => ` data-e="${e}" data-k="${k}" data-n="${n}"${fixed ? ' data-t' : ''}`;
+const T = (k, p, n) => ` data-p="${p}" data-k="${k}" data-n="${n}"`;
+const art = (src, name, cls = '', tag = '') => src ? `<img${tag} class="art ${cls}" src="${esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
 const plural = (n, one, many) => `${n.toLocaleString('de')} ${n === 1 ? one : many}`;
-const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title)}<b>${esc(a.title)}</b><span class="cut">${esc(a.artist)}</span></a>`;
-const face = a => `<a class="card" href="#artist-${a.id}">${art((a.albums[0] || a.tracks[0]).image, a.name, 'round')}<b>${esc(a.name)}</b><span>${plural(a.tracks.length, 'Song', 'Songs')}</span></a>`;
+const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${esc(a.artist)}</span></a>`;
+const face = a => `<a class="card face" href="#artist-${a.id}">${art((a.albums[0] || a.tracks[0]).image, a.name, 'round', T('p', 'bild', 'Bild'))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.tracks.length, 'Song', 'Songs')}</span></a>`;
 let lists = {};                                         // Songlisten der aktuellen Ansicht, für Abspielen und Menüs
 const rows = (name, list, o = {}) => {
   lists[name] = list;
-  return `<ol class="list">${list.slice(0, o.limit || Infinity).map((t, i) => `<li class="row${playable(live(t)) ? '' : ' gone'}" data-id="${t.id}"${o.queue ? ` data-q="${i + o.queue}"` : ''}>
-    <button class="go" data-act="play" data-list="${name}" data-i="${i}">${o.numbers ? `<span class="n">${i + 1}</span>` : art(t.image, t.title)}
-    <span class="t"><b class="cut">${esc(t.title)}</b>${o.numbers && t.artist === o.artist ? '' : `<span class="cut">${esc(t.artist)}</span>`}</span><span data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time>${clock(t.seconds)}</time>` : ''}</button>
-    <button class="ic" data-act="menu" data-list="${name}" data-i="${i}" aria-label="Mehr zu ${esc(t.title)}">${ic('more')}</button></li>`).join('')}</ol>`;
+  return `<ol class="list">${list.slice(0, o.limit || Infinity).map((t, i) => `<li class="row song${o.numbers ? ' num' : ''}${o.numbers && t.artist === o.artist ? ' solo' : ''}${playable(live(t)) ? '' : ' gone'}" data-id="${t.id}"${o.queue ? ` data-q="${i + o.queue}"` : ''}>
+    <button class="go" data-act="play" data-list="${name}" data-i="${i}">${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover'))}
+    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && t.artist === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler')} class="cut">${esc(t.artist)}</span>`}</span><span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</button>
+    <button${T('n', 'mehr', 'Drei Punkte')} class="ic" data-act="menu" data-list="${name}" data-i="${i}" aria-label="Mehr zu ${esc(t.title)}">${ic('more')}</button></li>`).join('')}</ol>`;
 };
-const sec = (title, body, more = '') => `<section class="sec"><header><h2>${title}</h2>${more}</header>${body}</section>`;
-const head = (title, extra = '') => `<header class="head"><h1>${title}</h1>${extra}</header>`;
-const playBtns = (name, extra = '') => `<div class="btns"><button class="btn hot" data-act="all" data-list="${name}">${ic('play')}Abspielen</button><button class="btn line" data-act="mix" data-list="${name}">${ic('shuffle')}Zufällig</button>${extra}</div>`;
-const addForm = `<form id="add" class="sec"><label for="feedurl"><b>Adresse des Feeds oder der Künstlerseite</b></label><input type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button class="btn hot">${ic('plus')}Feed abonnieren</button><p class="msg" id="addmsg" role="status"></p><div id="help"></div></form>`;
+// key macht Überschrift, Zusatz und Inhalt einzeln beweglich. free: Der Inhalt kennzeichnet seine Teile selbst.
+const sec = (title, body, more = '', key = '', free = false) => key
+  ? `<section class="sec" data-w><header data-w><h2${E('t', key + '-titel', `Überschrift „${title}“`, 1)}>${title}</h2>${more}</header>${free ? body : `<div class="inh"${E('a', key, title)}>${body}</div>`}</section>`
+  : `<section class="sec"><header><h2>${title}</h2>${more}</header>${body}</section>`;
+const flaeche = `<div class="bg"${E('b', 'flaeche', 'Farbfläche oben')}></div>`;
+const head = (title, extra = '') => `<header class="head" data-w>${flaeche}<h1${E('t', 'titel', 'Titel', 1)}>${title}</h1>${extra}</header>`;
+const playBtns = (name, extra = '') => `<div class="btns" data-w><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="${name}">${ic('play')}Abspielen</button><button${E('n', 'zufaellig', 'Knopf „Zufällig“', 1)} class="btn line" data-act="mix" data-list="${name}">${ic('shuffle')}Zufällig</button>${extra}</div>`;
+const addForm = `<form id="add" class="sec" data-w><label${E('t', 'feed-text', 'Beschriftung Feed-Adresse')} for="feedurl"><b>Adresse des Feeds oder der Künstlerseite</b></label><input${E('n', 'feed-feld', 'Eingabefeld Feed-Adresse')} type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button${E('n', 'feed-knopf', 'Knopf „Feed abonnieren“', 1)} class="btn hot">${ic('plus')}Feed abonnieren</button><p${E('t', 'feed-meldung', 'Platz für Meldungen')} class="msg" id="addmsg" role="status"></p><div${E('a', 'feed-hilfe', 'Platz für Hilfe zum Feed')} id="help"></div></form>`;
 const CORS = '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>';
 const helpFor = url => `<div class="note"><b>Trotzdem hinzufügen</b><p>1. <a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><u>Feed im Browser öffnen</u></a> und die Seite als Datei sichern.<br>2. Die Datei hier auswählen.</p><label class="btn line" tabindex="0">Feed-Datei auswählen<input type="file" id="feedfile" data-url="${esc(url)}" hidden></label><p class="soft">Neue Songs erscheinen dann erst, wenn du die Datei erneut auswählst.</p>
   <b>Dauerhaft lösen</b><p>Der Betreiber des Servers legt neben den Feed eine Datei <code>.htaccess</code> mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:</p><pre>${esc(CORS)}</pre><button type="button" class="btn line" data-act="cors">Text kopieren</button></div>`;
@@ -13214,100 +13487,105 @@ const allTracks = () => [...lib.tracks.values()].sort(byName);
 /* ---------- Ansichten ---------- */
 const V = {
   home() {
-    if (!lib.albums.length) return head('Musik aus Feeds', '<p>Abonniere Künstler über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.</p>')
-      + `<div class="body">${addForm}<section class="sec"><p class="soft">Noch kein Feed zur Hand?</p><button class="btn line" data-act="demo">Mit Beispielmusik ausprobieren</button></section>${hint()}</div>`;
+    if (!lib.albums.length || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : 'Musik aus Feeds', `<p${E('t', 'text', 'Text', 1)}>Abonniere Künstler über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.</p>`)
+      + `<div class="body" data-w>${addForm}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">Noch kein Feed zur Hand?</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">Mit Beispielmusik ausprobieren</button></section>${hint()}</div>`;
     const recent = me.recent.map(id => lib.byId.get(id)).filter(Boolean);
     const artists = [...lib.artists.values()].filter(a => a.albums.length);
-    return head('Start') + `<div class="body">
-      ${recent.length ? sec('Zuletzt gehört', `<div class="shelf">${recent.map(card).join('')}</div>`) : ''}
-      ${sec('Neu in deinen Feeds', `<div class="shelf">${lib.albums.slice(0, 15).map(card).join('')}</div>`, '<a href="#albums">Alle Alben</a>')}
-      ${me.playlists.length ? sec('Deine Playlists', `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`) : ''}
-      ${sec('Künstler', `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, '<a href="#artists">Alle Künstler</a>')}${hint()}</div>`;
+    return head('Start') + `<div class="body" data-w>
+      ${recent.length ? sec('Zuletzt gehört', `<div class="shelf">${recent.map(card).join('')}</div>`, '', 'zuletzt') : ''}
+      ${sec('Neu in deinen Feeds', `<div class="shelf">${lib.albums.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">Alle Alben</a>`, 'neu')}
+      ${me.playlists.length ? sec('Deine Playlists', `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`, '', 'playlists') : ''}
+      ${sec('Künstler', `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler“', 1)} href="#artists">Alle Künstler</a>`, 'kuenstler')}${hint()}</div>`;
   },
   search() {
-    return head('Suche', `<input type="search" id="q" aria-label="Suche" placeholder="Song, Album oder Künstler" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" id="hits">${hits()}</div>`;
+    return head('Suche', `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="Suche" placeholder="Song, Album oder Künstler" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
   },
   library() {
-    return head('Bibliothek') + `<div class="body"><nav class="links" aria-label="Bibliothek">
-      <a href="#likes">${ic('heart')}<span>Lieblingssongs</span><span>${me.likes.length}</span></a>
-      <a href="#offline">${ic('saved')}<span>Offline</span><span>${Object.keys(saved).length}</span></a>
-      <a href="#playlists">${ic('list')}<span>Playlists</span><span>${me.playlists.length}</span></a>
-      <a href="#albums">${ic('album')}<span>Alben</span><span>${lib.albums.length}</span></a>
-      <a href="#artists">${ic('artist')}<span>Künstler</span><span>${lib.artists.size}</span></a>
-      <a href="#songs">${ic('song')}<span>Songs</span><span>${lib.tracks.size}</span></a>
-      <a href="#feeds">${ic('feed')}<span>Feeds</span><span>${Object.keys(feeds).length}</span></a>
-      <a href="#sync">${ic('pair')}<span>Geräte abgleichen</span></a></nav></div>`;
+    return head('Bibliothek') + `<div class="body" data-w><nav class="links" data-w aria-label="Bibliothek">
+      <a${E('n', 'likes', 'Eintrag „Lieblingssongs“')} href="#likes">${ic('heart')}<span>Lieblingssongs</span><span>${me.likes.length}</span></a>
+      <a${E('n', 'offline', 'Eintrag „Offline“')} href="#offline">${ic('saved')}<span>Offline</span><span>${Object.keys(saved).length}</span></a>
+      <a${E('n', 'playlists', 'Eintrag „Playlists“')} href="#playlists">${ic('list')}<span>Playlists</span><span>${me.playlists.length}</span></a>
+      <a${E('n', 'albums', 'Eintrag „Alben“')} href="#albums">${ic('album')}<span>Alben</span><span>${lib.albums.length}</span></a>
+      <a${E('n', 'artists', 'Eintrag „Künstler“')} href="#artists">${ic('artist')}<span>Künstler</span><span>${lib.artists.size}</span></a>
+      <a${E('n', 'songs', 'Eintrag „Songs“')} href="#songs">${ic('song')}<span>Songs</span><span>${lib.tracks.size}</span></a>
+      <a${E('n', 'feeds', 'Eintrag „Feeds“')} href="#feeds">${ic('feed')}<span>Feeds</span><span>${Object.keys(feeds).length}</span></a>
+      <a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>Geräte abgleichen</span></a></nav></div>`;
   },
-  albums: () => head('Alben') + `<div class="body"><div class="grid">${[...lib.albums].sort(byName).map(card).join('') || empty}</div></div>`,
-  artists: () => head('Künstler') + `<div class="body"><div class="grid">${[...lib.artists.values()].sort(byName).map(face).join('') || empty}</div></div>`,
+  albums: () => head('Alben') + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Alben')}>${[...lib.albums].sort(byName).map(card).join('') || empty}</div></div>`,
+  artists: () => head('Künstler') + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Künstler')}>${[...lib.artists.values()].sort(byName).map(face).join('') || empty}</div></div>`,
   songs() {
     const all = allTracks();
-    return head('Songs', all.length ? playBtns('songs') : '') + `<div class="body">${all.length ? rows('songs', all, { limit: songLimit }) : empty}${all.length > songLimit ? '<button class="btn line" data-act="more">Mehr anzeigen</button>' : ''}</div>`;
+    return head('Songs', all.length ? playBtns('songs') : '') + `<div class="body" data-w><div${E('a', 'liste', 'Songliste')}>${all.length ? rows('songs', all, { limit: songLimit }) : empty}</div>${all.length > songLimit ? `<button${E('n', 'mehr', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="more">Mehr anzeigen</button>` : ''}</div>`;
   },
   likes() {
     const l = me.likes.map(live);
-    return head('Lieblingssongs', l.length ? playBtns('likes', offBtn('likes')) : '') + `<div class="body">${l.length ? rows('likes', l) : '<p>Noch leer. Tippe bei einem Song auf die drei Punkte und dann auf „Zu Lieblingssongs“.</p>'}</div>`;
+    return head('Lieblingssongs', l.length ? playBtns('likes', offBtn('likes')) : '') + `<div class="body" data-w><div${E('a', 'liste', 'Songliste')}>${l.length ? rows('likes', l) : '<p>Noch leer. Tippe bei einem Song auf die drei Punkte und dann auf „Zu Lieblingssongs“.</p>'}</div></div>`;
   },
   offline() {
     const want = [...wanted().values()], here = want.filter(t => t.id in saved), bad = want.filter(t => failed.has(t.id)), left = want.filter(t => jobs.has(t.id)).length;
     const sum = Object.values(saved).reduce((a, b) => a + b, 0), colls = [...me.offline.albums.map(id => card(lib.byId.get(id))), ...me.offline.playlists.map(id => plCard(me.playlists.find(p => p.id === id)))];
     const block = bad.map(t => failed.get(t.id)).find(e => e.blocked);
     freeSpace();
-    return head('Offline', `<p>${plural(here.length, 'Song', 'Songs')}, ${size(sum)} auf diesem Gerät.<span id="free"></span>${left ? `<br>${plural(left, 'Song wird', 'Songs werden')} ${navigator.onLine ? 'gerade geladen.' : 'geladen, sobald du online bist.'}` : ''}</p>${here.length ? playBtns('offline') : ''}`)
-      + `<div class="body">${bad.length ? sec('Nicht gespeichert', `<ul class="list">${bad.map(t => `<li class="row"><div class="go">${art(t.image, t.title)}<span class="t"><b class="cut">${esc(t.title)}</b><span class="err">${esc(failed.get(t.id).message)}</span></span></div></li>`).join('')}</ul>${block ? `<div class="note"><p>Streamen geht trotzdem. Zum Speichern legt der Künstler in den Ordner mit seinen Songs eine Datei <code>.htaccess</code> mit diesem Inhalt (für Apache-Webspace):</p><pre>${esc(CORS)}</pre><button class="btn line" data-act="cors">Text kopieren</button></div>` : ''}`, '<button class="btn line" data-act="retry">Erneut versuchen</button>') : ''}
-      ${colls.length ? sec('Alben und Playlists', `<div class="shelf">${colls.join('')}</div>`) : ''}
-      ${here.length ? sec('Songs', rows('offline', here)) + '<button class="btn line" data-act="offclear">Alles entfernen</button>' : want.length ? '' : '<p>Noch nichts gespeichert. Öffne ein Album oder eine Playlist und tippe auf „Herunterladen“. Einzelne Songs speicherst du über die drei Punkte.</p>'}</div>`;
+    return head('Offline', `<p${E('t', 'angaben', 'Angaben zum Speicher')}>${plural(here.length, 'Song', 'Songs')}, ${size(sum)} auf diesem Gerät.<span id="free">${window.GESTALTEN ? ' Noch etwa 38 GB frei.' : ''}</span>${left ? `<br>${plural(left, 'Song wird', 'Songs werden')} ${navigator.onLine ? 'gerade geladen.' : 'geladen, sobald du online bist.'}` : ''}</p>${here.length ? playBtns('offline') : ''}`)
+      + `<div class="body" data-w>${bad.length ? sec('Nicht gespeichert', `<ul class="list">${bad.map(t => `<li class="row"><div class="go">${art(t.image, t.title)}<span class="t"><b class="cut">${esc(t.title)}</b><span class="err">${esc(failed.get(t.id).message)}</span></span></div></li>`).join('')}</ul>${block ? `<div class="note"><p>Streamen geht trotzdem. Zum Speichern legt der Künstler in den Ordner mit seinen Songs eine Datei <code>.htaccess</code> mit diesem Inhalt (für Apache-Webspace):</p><pre>${esc(CORS)}</pre><button class="btn line" data-act="cors">Text kopieren</button></div>` : ''}`, `<button${E('n', 'nochmal', 'Knopf „Erneut versuchen“', 1)} class="btn line" data-act="retry">Erneut versuchen</button>`, 'fehler') : ''}
+      ${colls.length ? sec('Alben und Playlists', `<div class="shelf">${colls.join('')}</div>`, '', 'sammlungen') : ''}
+      ${here.length ? sec('Songs', rows('offline', here), '', 'songs') + `<button${E('n', 'leeren', 'Knopf „Alles entfernen“', 1)} class="btn line" data-act="offclear">Alles entfernen</button>` : want.length ? '' : `<p${E('t', 'leer', 'Hinweis ohne Downloads')}>Noch nichts gespeichert. Öffne ein Album oder eine Playlist und tippe auf „Herunterladen“. Einzelne Songs speicherst du über die drei Punkte.</p>`}</div>`;
   },
-  playlists: () => head('Playlists', `<div class="btns"><button class="btn hot" data-act="newpl">${ic('plus')}Neue Playlist</button></div>`) + `<div class="body"><div class="grid">${me.playlists.map(plCard).join('') || '<p>Noch keine Playlist.</p>'}</div></div>`,
+  playlists: () => head('Playlists', `<div class="btns" data-w><button${E('n', 'neu', 'Knopf „Neue Playlist“', 1)} class="btn hot" data-act="newpl">${ic('plus')}Neue Playlist</button></div>`) + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Playlists')}>${me.playlists.map(plCard).join('') || '<p>Noch keine Playlist.</p>'}</div></div>`,
   feeds() {
     const all = Object.values(feeds).sort(byName);
-    return head('Feeds', '<p>Die App prüft deine Feeds beim Öffnen und danach jede Stunde.</p>') + `<div class="body">${addForm}
+    return head('Feeds', `<p${E('t', 'text', 'Text', 1)}>Die App prüft deine Feeds beim Öffnen und danach jede Stunde.</p>`) + `<div class="body" data-w>${addForm}
       ${all.length ? sec(plural(all.length, 'Abo', 'Abos'), `<ul class="list">${all.map(f => `<li class="row"><a class="go" href="#album-${albumsOf(f)[0].id}">${art(f.image, f.title)}<span class="t"><b class="cut">${esc(f.title)}</b><span class="${f.error ? 'err' : 'cut'}">${f.error ? esc(f.error) : esc(f.artist)}</span></span></a><button class="ic" data-act="unsub" data-id="${f.id}" aria-label="${esc(f.title)} abbestellen">${ic('x')}</button></li>`).join('')}</ul>`,
-        `<button class="btn line" data-act="refresh"${busy ? ' disabled' : ''}>${busy ? 'Wird geprüft …' : 'Jetzt prüfen'}</button>`) : ''}
-      ${me.wish.length ? sec('Noch nicht geladen', `<p class="soft">Diese Feeds kommen aus einem Abgleich.</p><ul class="list">${me.wish.map((w, i) => `<li class="row"><button class="go" data-act="wish" data-i="${i}"><span class="t"><b class="cut">${esc(w.url)}</b><span class="err">${esc(w.error || 'Wird geladen, sobald du online bist.')}</span></span></button><button class="ic" data-act="unwish" data-i="${i}" aria-label="${esc(w.url)} entfernen">${ic('x')}</button></li>`).join('')}</ul>`) : ''}
-      ${sec('Sicherung', `<p class="soft">Deine Bibliothek liegt nur in diesem Browser. Eine Sicherung bringt sie zurück, falls er sie löscht. Zwei Geräte bringst du unter <a href="#sync"><u>Geräte abgleichen</u></a> auf denselben Stand.</p><div class="btns"><button class="btn line" data-act="backup">Sicherung speichern</button><label class="btn line" tabindex="0">Sicherung laden<input type="file" id="restore" accept=".json,application/json" hidden></label></div>`)}
-      ${sec('Feed-Listen tauschen', `<p class="soft">Speichere deine Abos als Liste (OPML) und schick sie Freunden. Sie laden die Liste hier und haben dieselben Feeds.</p><div class="btns">${all.length ? '<button class="btn line" data-act="opml">Liste speichern</button>' : ''}<label class="btn line" tabindex="0">Liste laden<input type="file" id="opml" accept=".opml,.xml,text/xml,text/x-opml" hidden></label></div>`)}</div>`;
+        `<button${E('n', 'pruefen', 'Knopf „Jetzt prüfen“')} class="btn line" data-act="refresh"${busy ? ' disabled' : ''}>${busy ? 'Wird geprüft …' : 'Jetzt prüfen'}</button>`, 'abos') : ''}
+      ${me.wish.length ? sec('Noch nicht geladen', `<p class="soft">Diese Feeds kommen aus einem Abgleich.</p><ul class="list">${me.wish.map((w, i) => `<li class="row"><button class="go" data-act="wish" data-i="${i}"><span class="t"><b class="cut">${esc(w.url)}</b><span class="err">${esc(w.error || 'Wird geladen, sobald du online bist.')}</span></span></button><button class="ic" data-act="unwish" data-i="${i}" aria-label="${esc(w.url)} entfernen">${ic('x')}</button></li>`).join('')}</ul>`, '', 'wartend') : ''}
+      ${sec('Sicherung', `<p${E('t', 'sicherung-text', 'Text zur Sicherung')} class="soft">Deine Bibliothek liegt nur in diesem Browser. Eine Sicherung bringt sie zurück, falls er sie löscht. Zwei Geräte bringst du unter <a href="#sync"><u>Geräte abgleichen</u></a> auf denselben Stand.</p><div class="btns" data-w><button${E('n', 'sicherung-speichern', 'Knopf „Sicherung speichern“', 1)} class="btn line" data-act="backup">Sicherung speichern</button><label${E('n', 'sicherung-laden', 'Knopf „Sicherung laden“', 1)} class="btn line" tabindex="0">Sicherung laden<input type="file" id="restore" accept=".json,application/json" hidden></label></div>`, '', 'sicherung', true)}
+      ${sec('Feed-Listen tauschen', `<p${E('t', 'tauschen-text', 'Text zu Feed-Listen', 1)} class="soft">Speichere deine Abos als Liste (OPML) und schick sie Freunden. Sie laden die Liste hier und haben dieselben Feeds.</p><div class="btns" data-w>${all.length ? `<button${E('n', 'liste-speichern', 'Knopf „Liste speichern“', 1)} class="btn line" data-act="opml">Liste speichern</button>` : ''}<label${E('n', 'liste-laden', 'Knopf „Liste laden“', 1)} class="btn line" tabindex="0">Liste laden<input type="file" id="opml" accept=".opml,.xml,text/xml,text/x-opml" hidden></label></div>`, '', 'tauschen', true)}</div>`;
   },
-  sync: () => head('Geräte abgleichen', '<p>Bringt Feeds, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.</p>') + `<div class="body">
-    <ol class="steps"><li>Öffne die App auf beiden Geräten.</li><li>Tippe auf dem einen auf „Code zeigen“ und auf dem anderen auf „Code scannen“.</li><li>Danach zeigt das zweite Gerät seinen Code, und das erste scannt ihn.</li></ol>
-    <div class="btns"><button class="btn hot" data-act="synshow">Code zeigen</button><button class="btn line" data-act="synscan">Code scannen</button></div>
-    <p class="soft">Nichts wird überschrieben: Beide Bibliotheken werden zusammengeführt, bei Widersprüchen gilt die neuere Änderung. Heruntergeladene Musik lädt jedes Gerät selbst.</p>
-    ${sec('Ohne Kamera', `<p class="soft">Speichere den Abgleich als Datei, schick sie zum Beispiel per AirDrop auf das andere Gerät und lade sie dort.</p><div class="btns"><button class="btn line" data-act="synsave">Datei speichern</button><label class="btn line" tabindex="0">Datei laden<input type="file" id="synfile" hidden></label></div>`)}</div>`,
+  sync: () => head('Geräte abgleichen', `<p${E('t', 'text', 'Text', 1)}>Bringt Feeds, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.</p>`) + `<div class="body" data-w>
+    <ol${E('a', 'schritte', 'Anleitung')} class="steps"><li>Öffne die App auf beiden Geräten.</li><li>Tippe auf dem einen auf „Code zeigen“ und auf dem anderen auf „Code scannen“.</li><li>Danach zeigt das zweite Gerät seinen Code, und das erste scannt ihn.</li></ol>
+    <div class="btns" data-w><button${E('n', 'zeigen', 'Knopf „Code zeigen“', 1)} class="btn hot" data-act="synshow">Code zeigen</button><button${E('n', 'scannen', 'Knopf „Code scannen“', 1)} class="btn line" data-act="synscan">Code scannen</button></div>
+    <p${E('t', 'hinweis', 'Hinweis', 1)} class="soft">Nichts wird überschrieben: Beide Bibliotheken werden zusammengeführt, bei Widersprüchen gilt die neuere Änderung. Heruntergeladene Musik lädt jedes Gerät selbst.</p>
+    ${sec('Ohne Kamera', `<p${E('t', 'datei-text', 'Text zur Datei', 1)} class="soft">Speichere den Abgleich als Datei, schick sie zum Beispiel per AirDrop auf das andere Gerät und lade sie dort.</p><div class="btns" data-w><button${E('n', 'datei-speichern', 'Knopf „Datei speichern“', 1)} class="btn line" data-act="synsave">Datei speichern</button><label${E('n', 'datei-laden', 'Knopf „Datei laden“', 1)} class="btn line" tabindex="0">Datei laden<input type="file" id="synfile" hidden></label></div>`, '', 'datei', true)}</div>`,
   playing() {
     const t = now(); if (!t) return head('Player') + '<div class="body"><p>Gerade läuft nichts.</p></div>';
     const up = me.queue.slice(me.at + 1, me.at + 101).map(live);
-    return `<div class="full"><button class="ic" data-act="back" aria-label="Player schließen">${ic('down')}</button><div class="deck">${art(t.image, t.title)}
-      <div class="row"><div class="t"><h1>${esc(t.title)}</h1><a href="#artist-${key(t.artist)}">${esc(t.artist)}</a></div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="Lieblingssong">${ic('heart')}</button><button class="ic" data-act="nowmenu" aria-label="Mehr">${ic('more')}</button></div>
-      <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="Position"><div><span data-pos>0:00</span><span data-dur></span></div></div>
-      <div class="ctl"><button class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="Zufällige Reihenfolge">${ic('shuffle')}</button><button class="ic" data-act="prev" aria-label="Zurück">${ic('prev')}</button><button class="play big" data-act="toggle" aria-label="Wiedergabe">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="Weiter">${ic('next')}</button>${repBtn()}</div></div>
-      <section class="next"><h2>Als Nächstes</h2>${up.length ? rows('queue', up, { queue: me.at + 1 }) : '<p>Die Warteschlange ist leer.</p>'}</section></div>`;
+    return `<div class="full" data-w><button${E('n', 'zu', 'Player schließen')} class="ic" data-act="back" aria-label="Player schließen">${ic('down')}</button><div class="deck" data-w>${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}
+      <div class="row" data-w><div class="t" data-w><h1${E('t', 'titel', 'Songtitel')}>${esc(t.title)}</h1><a${E('t', 'kuenstler', 'Künstler')} href="#artist-${key(t.artist)}">${esc(t.artist)}</a></div><button${E('n', 'herz', 'Herz')} class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="Lieblingssong">${ic('heart')}</button><button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="nowmenu" aria-label="Mehr">${ic('more')}</button></div>
+      <div class="seek" data-w><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" value="0" aria-label="Position"><div data-w><span${E('t', 'zeit', 'Zeit')} data-pos>0:00</span><span${E('t', 'dauer', 'Gesamtdauer')} data-dur></span></div></div>
+      <div class="ctl" data-w><button${E('n', 'zufall', 'Zufall')} class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="Zufällige Reihenfolge">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic" data-act="prev" aria-label="Zurück">${ic('prev')}</button><button${E('n', 'play', 'Play-Knopf')} class="play big" data-act="toggle" aria-label="Wiedergabe">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="Weiter">${ic('next')}</button>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</div></div>
+      <section class="next" data-w><h2${E('t', 'naechste-titel', 'Überschrift „Als Nächstes“', 1)}>Als Nächstes</h2><div${E('a', 'naechste', 'Warteschlange')}>${up.length ? rows('queue', up, { queue: me.at + 1 }) : '<p>Die Warteschlange ist leer.</p>'}</div></section></div>`;
   },
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing;
     const secs = a.tracks.reduce((s, t) => s + t.seconds, 0);
-    return hero(a.image, a.title, `<a class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a><p>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, 'Song', 'Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), 'Minute', 'Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id))}`)
-      + `<div class="body">${rows('album', a.tracks, { numbers: true, artist: a.artist })}${a.about || a.link ? `<details class="about"><summary>Über dieses Album</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>Webseite des Künstlers</u></a></p>` : ''}</details>` : ''}</div>`;
+    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a><p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, 'Song', 'Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), 'Minute', 'Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id))}`)
+      + `<div class="body" data-w><div${E('a', 'liste', 'Songliste')}>${rows('album', a.tracks, { numbers: true, artist: a.artist })}</div>${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>Über dieses Album</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>Webseite des Künstlers</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return missing;
-    return hero((a.albums[0] || a.tracks[0]).image, a.name, `<p>${plural(a.tracks.length, 'Song', 'Songs')}</p>${playBtns('artist')}`, 'round')
-      + `<div class="body">${a.albums.length ? sec('Alben', `<div class="shelf">${a.albums.map(card).join('')}</div>`) : ''}${sec('Songs', rows('artist', a.tracks, { limit: 100 }))}</div>`;
+    return hero((a.albums[0] || a.tracks[0]).image, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, 'Song', 'Songs')}</p>${playBtns('artist')}`, 'round')
+      + `<div class="body" data-w>${a.albums.length ? sec('Alben', `<div class="shelf">${a.albums.map(card).join('')}</div>`, '', 'alben') : ''}${sec('Songs', rows('artist', a.tracks, { limit: 100 }), '', 'songs')}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing;
     const l = p.tracks.map(live);
-    return hero(l[0]?.image, p.name, `<p>${plural(l.length, 'Song', 'Songs')}</p>${l.length ? playBtns('pl', offBtn('playlists', p.id)) : ''}<div class="btns"><button class="ic" data-act="renamepl" data-id="${id}" aria-label="Umbenennen">${ic('edit')}</button><button class="ic" data-act="delpl" data-id="${id}" aria-label="Playlist löschen">${ic('x')}</button></div>`)
-      + `<div class="body">${l.length ? rows('pl', l) : '<p>Noch leer. Tippe bei einem Song auf die drei Punkte und dann auf „Zu Playlist“.</p>'}</div>`;
+    return hero(l[0]?.image, p.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, 'Song', 'Songs')}</p>${l.length ? playBtns('pl', offBtn('playlists', p.id)) : ''}<div class="btns" data-w><button${E('n', 'umbenennen', 'Umbenennen')} class="ic" data-act="renamepl" data-id="${id}" aria-label="Umbenennen">${ic('edit')}</button><button${E('n', 'loeschen', 'Playlist löschen')} class="ic" data-act="delpl" data-id="${id}" aria-label="Playlist löschen">${ic('x')}</button></div>`)
+      + `<div class="body" data-w><div${E('a', 'liste', 'Songliste')}>${l.length ? rows('pl', l) : '<p>Noch leer. Tippe bei einem Song auf die drei Punkte und dann auf „Zu Playlist“.</p>'}</div></div>`;
+  },
+  // Nur im App-Editor: zeigt die Vorlage für Songzeilen und Karten.
+  vorlage(kind) {
+    const l = allTracks();
+    return `<div class="body muster">${kind === 'row' ? rows('muster', l) : kind === 'rown' ? rows('muster', l, { numbers: true }) : `<div class="grid">${kind === 'face' ? [...lib.artists.values()].map(face).join('') : lib.albums.map(card).join('')}</div>`}</div>`;
   },
 };
-const freeSpace = () => navigator.storage?.estimate?.().then(e => { const el = $('#free'); if (el && e.quota) el.textContent = ` Noch etwa ${size(Math.max(0, e.quota - e.usage))} frei.`; }).catch(() => {});
+const freeSpace = () => window.GESTALTEN || navigator.storage?.estimate?.().then(e => { const el = $('#free'); if (el && e.quota) el.textContent = ` Noch etwa ${size(Math.max(0, e.quota - e.usage))} frei.`; }).catch(() => {});
 const empty = '<p>Hier erscheint Musik, sobald du einen <a href="#feeds"><u>Feed abonniert</u></a> hast.</p>';
-const missing = head('Nicht gefunden') + '<div class="body"><p>Das gibt es in deiner Bibliothek nicht mehr. <a href="#home"><u>Zur Startseite</u></a></p></div>';
-const plCard = p => `<a class="card" href="#playlist-${p.id}">${art(p.tracks[0] && live(p.tracks[0]).image, p.name)}<b>${esc(p.name)}</b><span>${plural(p.tracks.length, 'Song', 'Songs')}</span></a>`;
-const hero = (img, title, info, cls = '') => `<header class="hero"><button class="ic back" data-act="back" aria-label="Zurück">${ic('back')}</button><div class="in">${art(img, title, cls)}<div class="tx"><h1>${esc(title)}</h1>${info}</div></div></header>`;
-const hint = () => ios && location.protocol === 'https:' && !installed && me.hint ? `<section class="note"><b>Als App aufs iPhone</b><p>Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.</p><button class="btn line" data-act="nohint">Verstanden</button></section>` : '';
+const missing = head('Nicht gefunden') + '<div class="body"><p>Das gibt es in deiner Bibliothek nicht mehr. <a href="#"><u>Zum Anfang</u></a></p></div>';
+const plCard = p => `<a class="card" href="#playlist-${p.id}">${art(p.tracks[0] && live(p.tracks[0]).image, p.name, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(p.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(p.tracks.length, 'Song', 'Songs')}</span></a>`;
+const hero = (img, title, info, cls = '') => `<header class="hero" data-w>${flaeche}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="Zurück">${ic('back')}</button><div class="in" data-w>${art(img, title, cls, E('p', 'cover', 'Cover'))}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
+const hint = () => ios && location.protocol === 'https:' && !installed && me.hint ? `<section${E('a', 'hinweis', 'Hinweis fürs iPhone')} class="note"><b>Als App aufs iPhone</b><p>Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.</p><button class="btn line" data-act="nohint">Verstanden</button></section>` : '';
 const liked = t => me.likes.some(l => l.id === t.id);
-const repBtn = () => `<button class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="Wiederholen: ${{ off: 'aus', all: 'alle', one: 'diesen Song' }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
+const repBtn = tag => `<button${tag} class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="Wiederholen: ${{ off: 'aus', all: 'alle', one: 'diesen Song' }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
 function hits() {
   const q = searchText.trim().toLowerCase(); lists = {};
   if (!q) return '<p class="soft">Durchsucht alle Feeds, die du abonniert hast.</p>';
@@ -13319,10 +13597,11 @@ function hits() {
 /* ---------- Zeichnen ---------- */
 function drawNav(view) {
   const on = (...v) => v.includes(view) ? ' aria-current="page"' : '';
-  $('#nav').innerHTML = `<a href="#home"${on('home')}>${ic('home')}Start</a><a href="#search"${on('search')}>${ic('search')}Suche</a>
-    <a class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'playlist', 'feeds', 'sync')}>${ic('lib')}Bibliothek</a>
-    ${[['albums', 'album', 'Alben'], ['artists', 'artist', 'Künstler'], ['songs', 'song', 'Songs'], ['likes', 'heart', 'Lieblingssongs'], ['offline', 'saved', 'Offline'], ['feeds', 'feed', 'Feeds'], ['sync', 'pair', 'Geräte abgleichen']].map(([h, i, n]) => `<a class="wide" href="#${h}"${on(h)}>${ic(i)}${n}</a>`).join('')}
-    <hr class="wide"><a class="wide" href="#playlists"${on('playlists')}>${ic('list')}Playlists</a>${me.playlists.map(p => `<a class="wide" href="#playlist-${p.id}"><span class="cut">${esc(p.name)}</span></a>`).join('')}`;
+  $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}Start</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search')}>${ic('search')}Suche</a>
+    <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'playlist', 'feeds', 'sync')}>${ic('lib')}Bibliothek</a>
+    ${[['albums', 'album', 'Alben'], ['artists', 'artist', 'Künstler'], ['songs', 'song', 'Songs'], ['likes', 'heart', 'Lieblingssongs'], ['offline', 'saved', 'Offline'], ['feeds', 'feed', 'Feeds'], ['sync', 'pair', 'Geräte abgleichen']].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide" href="#${h}"${on(h)}>${ic(i)}${n}</a>`).join('')}
+    <hr${E('b', 'linie', 'Trennlinie')} class="wide"><a${E('n', 'playlists', 'Playlists', 1)} class="wide" href="#playlists"${on('playlists')}>${ic('list')}Playlists</a><div${E('a', 'playlist-liste', 'Deine Playlists')} class="wide pls">${me.playlists.map(p => `<a href="#playlist-${p.id}"><span class="cut">${esc(p.name)}</span></a>`).join('')}</div>`;
+  dropLinks($('#nav')); dzLayout($('#nav'), 'nav', ic);
 }
 function drawBar() {
   const t = now(), full = location.hash === '#playing' && innerWidth < 860;
@@ -13330,23 +13609,40 @@ function drawBar() {
   const big = main.querySelector('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
   main.querySelectorAll('.full [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
-  bar.innerHTML = `<button class="now" data-act="open" aria-label="Player öffnen">${art(t.image, t.title)}<span><b class="cut">${esc(t.title)}</b><span class="cut">${esc(t.artist)}</span></span></button>
-    <button class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="Zufällige Reihenfolge">${ic('shuffle')}</button><button class="ic wide" data-act="prev" aria-label="Zurück">${ic('prev')}</button>
-    <button class="play" data-act="toggle" aria-label="${audio.paused ? 'Abspielen' : 'Pause'}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="Weiter">${ic('next')}</button>
-    <span class="wide">${repBtn()}</span><span class="seek wide"><time data-pos></time><input type="range" data-seek min="0" max="1000" aria-label="Position"><time data-dur></time></span>
-    ${ios ? '' : `<input class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="Lautstärke">`}<div class="line"></div>`;
+  bar.innerHTML = `<button class="now" data-act="open" aria-label="Player öffnen">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler')} class="cut">${esc(t.artist)}</span></span></button>
+    <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="Zufällige Reihenfolge">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="Zurück">${ic('prev')}</button>
+    <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? 'Abspielen' : 'Pause'}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="Weiter">${ic('next')}</button>
+    <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="Position"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>
+    ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="Lautstärke">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`;
+  dzLayout(bar, 'bar', ic);
   tick();
 }
 const mark = () => { const id = now()?.id; document.querySelectorAll('.row[data-id]').forEach(r => r.classList.toggle('on', r.dataset.id === id && !r.dataset.q)); };
-let shown = '';
+let shown = '', screen = '';
+/* Im App-Editor entfernte Bildschirme (dz.d.off). Feeds bleibt immer, sonst käme niemand mehr an neue Musik. */
+const CAN_OFF = ['home', 'search', 'library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'sync'];
+const isGone = v => CAN_OFF.includes(v) && Array.isArray(dz.d.off) && dz.d.off.includes(v);
+/** Bildschirm, mit dem die App öffnet. */
+const landing = () => [dz.d.first, 'home', ...(dzDevice() === 'desktop' ? ['albums', 'library'] : ['library', 'albums']), 'playlists', 'songs', 'artists', 'feeds'].find(v => (v === 'feeds' || CAN_OFF.includes(v)) && !isGone(v));
+/** Nimmt Menüpunkte, Links und Knöpfe heraus, die auf entfernte Bildschirme zeigen. In Sätzen bleibt der Text stehen. */
+function dropLinks(box) {
+  if (!dz.d.off?.length) return;
+  for (const a of box.querySelectorAll('a[href^="#"],[data-to^="#"]')) if (isGone((a.dataset.to || a.getAttribute('href')).slice(1))) a.dataset.e ? a.remove() : a.replaceWith(...a.childNodes);
+}
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'home', [, view, id] = /^([a-z]+)(?:-(.+))?$/.exec(h) || [, 'home'];
+  const h = decodeURIComponent(location.hash.slice(1));
+  let [, view, id] = /^([a-z]+)(?:-(.+))?$/.exec(h) || [, ''];
+  // Ohne Feeds zeigt die Startseite, wie man einen abonniert. Das bleibt auch, wenn „Start“ entfernt ist.
+  if (!dz.edit && (!Object.hasOwn(V, view) || isGone(view))) view = lib.albums.length ? landing() : 'home';
   const typed = $('#feedurl')?.value, msg = $('#addmsg')?.textContent;
-  lists = {};
-  main.innerHTML = (Object.hasOwn(V, view) ? V[view] : V.home)(id);
+  lists = {}; screen = Object.hasOwn(V, view) ? view : 'home';
+  const html = V[screen](id);
+  main.innerHTML = html; dropLinks(main);
+  if (html === missing || screen === 'vorlage' || (screen === 'playing' && !now())) screen = '';
+  dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
-  drawNav(view); drawBar(); mark(); tick();
-  if (shown !== h) { scrollTo(0, 0); if (view === 'search') $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
+  drawNav(view); drawBar(); mark(); tick(); dzLayout(main, screen, ic);
+  if (shown !== h) { scrollTo(0, 0); if (window.GESTALTEN) return void (shown = h); if (view === 'search') $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
   shown = h;
 }
 let toastTimer;
@@ -13473,7 +13769,7 @@ const A = {
   toggle, next: () => next(), prev, shuffle: setShuffle,
   repeat: () => { me.repeat = { off: 'all', all: 'one', one: 'off' }[me.repeat]; keep(); drawBar(); if (location.hash === '#playing') route(); },
   open: () => { location.hash === '#playing' ? history.back() : location.hash = 'playing'; },
-  back: () => { history.length > 1 ? history.back() : location.hash = 'home'; },
+  back: () => { history.length > 1 ? history.back() : location.hash = ''; },
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
   refresh, demo: () => demo().then(route, e => toast(e.message)), nohint: () => { me.hint = false; keep(); route(); }, close: () => dlg.close(),
   newpl: () => { picked = null; nameForm('Neue Playlist', '', 'new'); }, renamepl: d => nameForm('Playlist umbenennen', me.playlists.find(p => p.id === d.id).name, d.id),
@@ -13507,6 +13803,8 @@ const A = {
   off2: d => { dlg.close(); const [kind, id] = d.id.split(' '); setOff(kind, id, false); },
   offclear: () => confirmDo('Alle Downloads entfernen?', 'Die Songs bleiben in deiner Bibliothek und lassen sich weiter streamen.', 'Entfernen', 'offclear2', ''),
   offclear2: () => { dlg.close(); me.offline = { songs: [], albums: [], playlists: [], likes: false }; sync(); },
+  go: d => { if (d.to[0] === '#') location.hash = d.to.slice(1); else open(d.to, '_blank', 'noopener,noreferrer'); },
+  surprise: () => lib.tracks.size ? playList(allTracks(), -1, true) : toast('Abonniere zuerst einen Feed.'),
   retry: () => { failed.clear(); full = false; told = false; sync(); },
   'm-pl': () => ask(`<h2>Zu Playlist</h2><div class="menu">${me.playlists.map(p => `<button data-act="topl" data-id="${p.id}">${ic('list')}<span class="cut">${esc(p.name)}</span></button>`).join('')}<button data-act="topl-new">${ic('plus')}Neue Playlist</button><button data-act="close">${ic('x')}Schließen</button></div>`),
   topl: d => { const p = me.playlists.find(x => x.id === d.id); if (p.tracks.some(t => t.id === picked.t.id)) toast('Der Song ist schon in dieser Playlist.'); else { p.tracks.push({ ...copy(picked.t), at: after(p.gone?.[picked.t.id]) }); p.changed = after(p.changed); toast(`Zu „${p.name}“ hinzugefügt.`); } done(); },
@@ -13541,7 +13839,7 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'q') { searchText = t.value; $('#hits').innerHTML = hits(); mark(); }
+  if (t.id === 'q') { searchText = t.value; $('#hits').innerHTML = hits(); mark(); dzLayout(main, screen, ic); }
   if (t.matches('[data-seek]')) { t.dragging = true; t.style.setProperty('--p', t.value / 10 + '%'); }
   if (t.matches('[data-vol]')) { me.volume = audio.volume = t.value / 100; t.style.setProperty('--p', t.value + '%'); keep(); }
 });
@@ -13572,13 +13870,18 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('error', e => {                // Cover nicht erreichbar: Anfangsbuchstabe zeigen
   const i = e.target; if (!i.matches?.('img.art')) return;
-  const d = document.createElement('div'); d.className = i.className; d.textContent = i.dataset.l; i.replaceWith(d);
+  const d = document.createElement('div'); d.className = i.className; d.textContent = i.dataset.l; d.style.cssText = i.style.cssText; for (const n of ['e', 'k', 'n', 'p']) if (i.dataset[n]) d.dataset[n] = i.dataset[n]; i.replaceWith(d);
 }, true);
 document.addEventListener('keydown', e => {
   if (e.key === ' ' && !e.target.closest('input,button,a,summary,select,label,dialog')) { e.preventDefault(); toggle(); }
 });
 addEventListener('hashchange', route);
-addEventListener('resize', () => { if (location.hash === '#playing') drawBar(); });
+let device = dzDevice();
+addEventListener('resize', () => {
+  if (device !== dzDevice()) { device = dzDevice(); if ($('#hits')) searchText = $('#q').value; return route(); }
+  if (location.hash === '#playing') drawBar(); else dzLayout(bar, 'bar', ic);
+  dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
+});
 addEventListener('pagehide', keep);
 
 /* ---------- Start ---------- */
@@ -13600,8 +13903,11 @@ try {
   for (const k of keys) if (!k.startsWith('c:') && !(k in saved)) dropFile(k).catch(() => {});
   ready = true;
 } catch { /* ohne Speicher gibt es keine Downloads */ }
+if (dz.d.name) document.title = dz.d.name;
+dzTheme();
 if (now()) cue(me.pos);
 route(); sync();
+document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
 if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js?datei=' + encodeURIComponent(location.pathname.split('/').pop())).catch(() => {});
@@ -13613,6 +13919,34 @@ const stale = () => Object.values(feeds).some(x => !x.manual && Date.now() - x.c
 stale() ? refresh() : loadWish();
 setInterval(() => { if (stale()) refresh(); }, 300e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && stale()) refresh(); });
+
+/* ---------- Schnittstelle für den App-Editor ----------
+   app-editor.html lädt diese Datei in einen Rahmen, setzt vorher window.GESTALTEN und bedient die App dann von außen. */
+if (window.GESTALTEN) {
+  dz.edit = true;
+  GESTALTEN.ready({
+    dz, dzTheme, dzLayout, dzCapture, dzScreen, dzAtoms, dzAnchor, dzDevice, DZ_TPL, icons: Object.keys(P), icon: ic, redraw: route, screen: () => screen, CAN_OFF, landing,
+    boxes: { main, nav: $('#nav'), bar }, redrawBar: drawBar,
+    layout(s) { return s === 'nav' ? dzLayout($('#nav'), s, ic) : s === 'bar' ? dzLayout(bar, s, ic) : dzLayout(main, s, ic); },
+    /** Füllt die App mit Beispielen, damit im Editor jeder Bereich etwas zeigt. */
+    async sample() {
+      feeds = {}; await demo();
+      const base = Object.values(feeds), names = [['Blaue Stunde', 'Mira Falk'], ['Unter Strom', 'Die Nachbarn'], ['Papierschiffe', 'Jonas Wieland'], ['Letzte Bahn', 'Mira Falk']];
+      names.forEach(([title, artist], n) => {
+        const f = structuredClone(base[n % base.length]), id = 'muster' + n;
+        feeds[id] = { ...f, id, url: f.url + '?' + n, title, artist, tracks: f.tracks.map((t, i) => ({ ...t, id: id + i, feed: id, artist, title: [...t.title.split(' ')].reverse().join(' ') })) };
+      });
+      index();
+      const l = allTracks(), some = a => a.map(i => copy(l[i % l.length]));
+      me = { ...me, playlists: [{ id: 'abend', name: 'Ruhiger Abend', tracks: some([1, 6, 11, 16]) }, { id: 'fahrt', name: 'Lange Fahrt', tracks: some([3, 8, 13]) }, { id: 'tanz', name: 'Küche, laut', tracks: some([5, 10, 2]) }],
+        likes: some([2, 7, 12, 17]), recent: lib.albums.slice(1, 5).map(a => a.id), hint: false, queue: some([3, 4, 8, 12, 9]), at: 0, pos: 21, wish: [],
+        offline: { songs: [], albums: [lib.albums[0].id], playlists: ['abend'], likes: false } };
+      saved = {}; cue();
+      saved = Object.fromEntries([...wanted().keys(), l[0].id].map(id => [id, 4.2e6]));
+    },
+    first: { album: () => lib.albums[0].id, artist: () => [...lib.artists.values()].find(a => a.albums.length > 1).id, playlist: () => me.playlists[0].id },
+  });
+}
 </script>
 </body>
 </html>
