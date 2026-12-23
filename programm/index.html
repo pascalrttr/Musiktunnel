@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musiktunnel für den Computer</title>
-<meta name="description" content="Musiktunnel als Programm für den Mac herunterladen.">
+<meta name="description" content="Musiktunnel als Programm für Mac und Linux herunterladen.">
 <link rel="icon" href="../assets/icon.png">
 <style>
 @font-face { font-family: Outfit; src: url(../fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -44,9 +44,10 @@ footer a { margin-right: 1.5rem; }
 </div></header>
 <main>
 <div class="breit systeme">
+<!-- Die großen Dateien für Linux liegen als Release bei GitHub, die Website selbst darf nur Dateien bis 100 MB enthalten. -->
 <section id="mac"><h2>Mac</h2><p>Ab macOS 11, für Apple-Chip und Intel. 4 MB.</p><a class="knopf" href="Musiktunnel-Mac.zip" download>Für Mac herunterladen</a></section>
 <section id="windows"><h2>Windows</h2><p class="bald">Kommt später</p></section>
-<section id="linux"><h2>Linux</h2><p class="bald">Kommt in Kürze</p></section>
+<section id="linux"><h2>Linux</h2><p>Für Ubuntu, Mint und Debian. 103 MB.</p><a class="knopf" href="https://github.com/pascalrttr/Musiktunnel/releases/latest/download/Musiktunnel-Linux.deb">Für Linux herunterladen</a><p class="klein">Anderes Linux? Nimm die <a href="https://github.com/pascalrttr/Musiktunnel/releases/latest/download/Musiktunnel-Linux.AppImage">AppImage-Datei</a>.</p></section>
 </div>
 <div class="breit hilfe">
 <h2 id="hilfe-mac">Beim ersten Öffnen auf dem Mac</h2>
@@ -58,6 +59,14 @@ footer a { margin-right: 1.5rem; }
 <li>Scroll nach unten und klick bei Musiktunnel auf „Dennoch öffnen“.</li>
 <li>Bestätige mit deinem Passwort oder Fingerabdruck.</li>
 </ol>
+</div>
+<div class="breit hilfe">
+<h2 id="hilfe-linux">Installieren unter Linux</h2>
+<ol>
+<li>Öffne die geladene Datei mit einem Doppelklick und klick auf „Installieren“.</li>
+<li>Öffnet sich kein Fenster zum Installieren, gib im Terminal ein: <code>sudo apt install ./Musiktunnel-Linux.deb</code></li>
+</ol>
+<p>Bei der AppImage-Datei erlaube in den Eigenschaften das Ausführen als Programm und öffne sie dann mit einem Doppelklick.</p>
 </div>
 </main>
 <footer class="breit"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
