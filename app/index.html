@@ -83,7 +83,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .btns.pair{flex-wrap:nowrap;gap:0}.hero.bn{position:relative;padding-top:0}.hero .banner{width:calc(100% + 2*var(--g));max-width:none;margin:0 calc(var(--g)*-1);height:clamp(calc(var(--top) + 130px),33vw,320px);object-fit:cover;display:block}
 .hero.bn .back{position:absolute;top:calc(var(--top) + 10px);left:var(--g);margin:0;border-radius:50%;background:var(--sky)}.hero.bn .in{position:relative;margin-top:-72px}.hero.bn .in>.art{width:min(40vw,190px);box-shadow:0 0 0 5px var(--sky)}
 .row .art.round{border-radius:50%}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips .btn{min-height:40px;padding:0 16px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}.grp{font-size:16px;margin:18px 0 4px}
-.about{max-width:65ch}.about h3{margin:16px 0 4px;font-size:1rem}.about ul{margin:0;padding-left:20px}.about li{margin:4px 0}.about summary{cursor:pointer;font-weight:600;padding:8px 0}
+.recht{display:flex;flex-wrap:wrap;gap:0 24px}.recht a{padding:12px 0;text-decoration:underline}.about{max-width:65ch}.about h3{margin:16px 0 4px;font-size:1rem}.about ul{margin:0;padding-left:20px}.about li{margin:4px 0}.about summary{cursor:pointer;font-weight:600;padding:8px 0}
 
 .full{min-height:100%;background:var(--sky);padding:calc(var(--top) + 8px) var(--g) 24px;margin-bottom:calc((var(--tabs) + var(--barh) + var(--bottom) + 32px)*-1);padding-bottom:calc(var(--tabs) + var(--bottom) + 30px)}
 .full .deck{display:grid;gap:20px;max-width:440px;margin:0 auto}.full .deck>.art{border-radius:14px;box-shadow:0 18px 44px #0c223345;font-size:90px;max-width:min(100%,46vh);justify-self:center}
@@ -13565,6 +13565,7 @@ const art = (src, name, cls = '', tag = '') => src ? `<img${tag} class="art ${cl
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.2.2', ['Impressum und Datenschutz findest du jetzt in der App, unten in der Bibliothek und unter „Feeds“.', 'Unter Android öffnen gescannte Codes und geteilte Links jetzt direkt die App.']],
   ['1.2', ['Songs in einer Playlist ordnest du jetzt durch Ziehen. Auch die Warteschlange.', 'Zieh Songs oder ganze Alben auf eine Playlist. Am Handy hältst du dafür kurz den Finger drauf.', 'Playlists können ein eigenes Cover und eine kleine Beschreibung haben.']],
   ['1.1', ['Song speichern, Album speichern und Künstler folgen sind jetzt getrennt. Du bekommst nur das, was du auswählst.', 'Wenn du einem Künstler folgst, kommen seine neuen Alben von selbst dazu.', 'Unter „Feeds“ kannst du nach Künstlern, Alben, Songs und Entferntem filtern und suchen.', 'Die App zeigt ihre Version und was neu ist.']],
   ['1.0', ['Die erste Fassung: Musik abonnieren, hören und für unterwegs herunterladen.', 'Songs, Alben, Playlists und Künstler per Link oder QR-Code teilen und aus der Bibliothek entfernen.', 'Künstlerseiten mit Foto, Banner und Bio.', 'Mit dem Programm für den Computer eigene Alben veröffentlichen.']],
@@ -13620,17 +13621,19 @@ function feedList() {
 }
 
 /* ---------- Ansichten ---------- */
+// Volle Adressen, weil die App in den Programmen unter einer eigenen Adresse läuft.
+const recht = () => `<p${E('t', 'recht', 'Links zu Impressum und Datenschutz')} class="soft recht"><a href="https://musiktunnel.de/impressum.html" target="_blank" rel="noopener">Impressum</a><a href="https://musiktunnel.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>`;
 const V = {
   home() {
     if (!lib.tracks.size || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : 'Musik aus Feeds', `<p${E('t', 'text', 'Text', 1)}>Abonniere Künstler über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.</p>`)
-      + `<div class="body" data-w>${addForm}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">Noch kein Feed zur Hand?</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">Mit Beispielmusik ausprobieren</button></section>${hint()}</div>`;
+      + `<div class="body" data-w>${addForm}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">Noch kein Feed zur Hand?</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">Mit Beispielmusik ausprobieren</button></section>${hint()}${recht()}</div>`;
     const recent = me.recent.map(id => lib.byId.get(id)).filter(Boolean);
     const artists = [...lib.artists.values()].filter(a => a.albums.length);
     return head('Start') + `<div class="body" data-w>
       ${recent.length ? sec('Zuletzt gehört', `<div class="shelf">${recent.map(card).join('')}</div>`, '', 'zuletzt') : ''}
       ${sec('Neu in deinen Feeds', `<div class="shelf">${lib.albums.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">Alle Alben</a>`, 'neu')}
       ${me.playlists.length ? sec('Deine Playlists', `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`, '', 'playlists') : ''}
-      ${sec('Künstler', `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler“', 1)} href="#artists">Alle Künstler</a>`, 'kuenstler')}${hint()}</div>`;
+      ${sec('Künstler', `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler“', 1)} href="#artists">Alle Künstler</a>`, 'kuenstler')}${hint()}${recht()}</div>`;
   },
   search() {
     return head('Suche', `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="Suche" placeholder="Song, Album oder Künstler" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
@@ -13644,9 +13647,9 @@ const V = {
       <a${E('n', 'artists', 'Eintrag „Künstler“')} href="#artists">${ic('artist')}<span>Künstler</span><span>${lib.artists.size}</span></a>
       <a${E('n', 'songs', 'Eintrag „Songs“')} href="#songs">${ic('song')}<span>Songs</span><span>${lib.tracks.size}</span></a>
       <a${E('n', 'feeds', 'Eintrag „Feeds“')} href="#feeds">${ic('feed')}<span>Feeds</span><span>${Object.keys(feeds).length}</span></a>
-      <a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>Geräte abgleichen</span></a></nav></div>`;
+      <a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>Geräte abgleichen</span></a></nav>${recht()}</div>`;
   },
-  albums: () => head('Alben') + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Alben')}>${[...lib.albums].sort(byName).map(card).join('') || empty}</div></div>`,
+  albums: () => head('Alben') + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Alben')}>${[...lib.albums].sort(byName).map(card).join('') || empty}</div>${recht()}</div>`,
   artists: () => head('Künstler') + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Künstler')}>${[...lib.artists.values()].sort(byName).map(face).join('') || empty}</div></div>`,
   songs() {
     const all = allTracks();
@@ -13675,7 +13678,7 @@ const V = {
       ${me.wish.length ? sec('Noch nicht geladen', `<p class="soft">Diese Feeds kommen aus einem Abgleich.</p><ul class="list">${me.wish.map((w, i) => `<li class="row"><button class="go" data-act="wish" data-i="${i}"><span class="t"><b class="cut">${esc(w.url)}</b><span class="err">${esc(w.error || 'Wird geladen, sobald du online bist.')}</span></span></button><button class="ic" data-act="unwish" data-i="${i}" aria-label="${esc(w.url)} entfernen">${ic('x')}</button></li>`).join('')}</ul>`, '', 'wartend') : ''}
       ${sec('Sicherung', `<p${E('t', 'sicherung-text', 'Text zur Sicherung')} class="soft">Deine Bibliothek liegt nur in diesem Browser. Eine Sicherung bringt sie zurück, falls er sie löscht. Zwei Geräte bringst du unter <a href="#sync"><u>Geräte abgleichen</u></a> auf denselben Stand.</p><div class="btns" data-w><button${E('n', 'sicherung-speichern', 'Knopf „Sicherung speichern“', 1)} class="btn line" data-act="backup">Sicherung speichern</button><label${E('n', 'sicherung-laden', 'Knopf „Sicherung laden“', 1)} class="btn line" tabindex="0">Sicherung laden<input type="file" id="restore" accept=".json,application/json" hidden></label></div>`, '', 'sicherung', true)}
       ${sec('Feed-Listen tauschen', `<p${E('t', 'tauschen-text', 'Text zu Feed-Listen', 1)} class="soft">Speichere deine Alben und Künstler als Liste (OPML) und schick sie Freunden. Sie laden die Liste hier und haben dieselbe Musik.</p><div class="btns" data-w>${all.length ? `<button${E('n', 'liste-speichern', 'Knopf „Liste speichern“', 1)} class="btn line" data-act="opml">Liste speichern</button>` : ''}<label${E('n', 'liste-laden', 'Knopf „Liste laden“', 1)} class="btn line" tabindex="0">Liste laden<input type="file" id="opml" accept=".opml,.xml,text/xml,text/x-opml" hidden></label></div>`, '', 'tauschen', true)}
-      ${sec('Version', `<p${E('t', 'version-nummer', 'Versionsnummer')}>Du benutzt Version ${VERSION}.</p><details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>Was ist neu</summary>${NEWS.map(([v, l]) => `<h3>Version ${v}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true)}</div>`;
+      ${sec('Version', `<p${E('t', 'version-nummer', 'Versionsnummer')}>Du benutzt Version ${VERSION}.</p><details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>Was ist neu</summary>${NEWS.map(([v, l]) => `<h3>Version ${v}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true)}${recht()}</div>`;
   },
   sync: () => head('Geräte abgleichen', `<p${E('t', 'text', 'Text', 1)}>Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.</p>`) + `<div class="body" data-w>
     <ol${E('a', 'schritte', 'Anleitung')} class="steps"><li>Öffne die App auf beiden Geräten.</li><li>Tippe auf dem einen auf „Code zeigen“ und auf dem anderen auf „Code scannen“.</li><li>Danach zeigt das zweite Gerät seinen Code, und das erste scannt ihn.</li></ol>

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.musiktunnel.app",
+      "sha256_cert_fingerprints": [
+        "87:05:E1:19:05:29:4C:0A:61:96:93:5C:9F:81:B8:17:01:D7:2B:6B:FC:1A:E6:5B:A2:06:E3:A0:BF:FA:FF:C5"
+      ]
+    }
+  }
+]
