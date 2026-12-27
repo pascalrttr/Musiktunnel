@@ -972,7 +972,7 @@ window.LAYOUT = {
       "rot": 0,
       "opacity": 1,
       "x": 120,
-      "y": 491,
+      "y": 483,
       "type": "button",
       "text": "Web-Player",
       "w": 240,
