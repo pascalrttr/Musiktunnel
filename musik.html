@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+LL3TkvkcE3ZqHs/ZaJZlNy0cRK+eTdSRBZFhgX0E5Y='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-5gXm9QeXtQ2ft3yJxcDmsYJxfvngGCyOWX57t/44nRY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13955,8 +13955,8 @@ function dropFeed(f) {
 const dropSong = t => { setWeg(t.id, 's', true, { title: t.title, artist: t.artist, ...(hasSong(t.id) ? { t: copy(t) } : {}) }); me.songs = me.songs.filter(x => x.id !== t.id); me.offline.songs = me.offline.songs.filter(x => x.id !== t.id); };
 /** Was sich zurückholen lässt, Neuestes zuerst. */
 function wegList() {
-  const da = new Set(Object.values(feeds).map(f => f.url)), name = u => { try { return new URL(u).host; } catch { return u; } };
-  const f = Object.entries(me.gone.f).filter(([u]) => !da.has(u) && !me.weg[u]?.file && !me.wish.some(w => w.url === u)).map(([u, at]) => ({ id: u, title: u, artist: name(u), ...me.weg[u], k: 'f', at }));
+  const da = new Set(Object.values(feeds).flatMap(f => [f.url, ...(f.was || [])])), name = u => { try { return new URL(u).host; } catch { return u; } };
+  const f = Object.entries(me.gone.f).filter(([u]) => !da.has(u) && !me.weg[u]?.file && !me.wish.some(w => w.url === u)).map(([u, at]) => ({ title: u, artist: name(u), ...me.weg[u], id: u, k: 'f', at }));
   return [...f, ...Object.entries(me.weg).filter(([, w]) => w.on && w.k !== 'f').map(([id, w]) => ({ id, ...w }))].sort((a, b) => b.at - a.at);
 }
 /** Lädt Feeds, die ein Abgleich mitgebracht hat. Was nicht klappt, bleibt vorgemerkt. */
@@ -14450,7 +14450,7 @@ function feedList() {
   const songs = !on('songs') ? [] : me.songs.filter(t => fits(t.title, t.artist)).map(t => row('artist-' + key(t.artist), art(t.image, t.title), t.title, t.artist, '', x('delsong', t.id, tr`${t.title} entfernen`)));
   const gone = !on('weg') ? [] : weg.filter(w => fits(w.title, w.artist || '')).slice(0, 200).map(w => row('', '', w.title, `${w.k === 's' ? tr`Song` : tr`Album`}${w.artist ? ', ' + w.artist : ''}`, '', `<button class="btn line" data-act="unweg" data-id="${esc(w.id)}" data-k="${w.k}" aria-label="${tr`${esc(w.title)} zurückholen`}">${tr`Zurückholen`}</button>`));
   const part = (title, l) => l.length ? `${feedFilter === 'alle' ? `<h3 class="grp">${title}</h3>` : ''}<ul class="list">${l.join('')}</ul>` : '';
-  return `<div class="chips" role="group" aria-label="${tr`Filter`}">${kinds.length > 2 ? kinds.map(([k, n, c]) => `<button class="btn line" data-act="ffilter" data-id="${k}" aria-pressed="${feedFilter === k}">${n}${c ? ' ' + c : ''}</button>`).join('') : ''}</div>`
+  return `<div class="chips" role="group" aria-label="${tr`Filter`}">${kinds.length > 2 || weg.length ? kinds.map(([k, n, c]) => `<button class="btn line" data-act="ffilter" data-id="${k}" aria-pressed="${feedFilter === k}">${n}${c ? ' ' + c : ''}</button>`).join('') : ''}</div>`
     + (part(tr`Künstler, denen du folgst`, artists) + part(tr`Einzelne Alben`, albums) + part(tr`Einzelne Songs`, songs) + part('', gone) || `<p class="soft">${words.length ? tr`Nichts gefunden.` : tr`Hier ist gerade nichts gespeichert.`}</p>`);
 }
 
