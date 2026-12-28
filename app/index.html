@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-yPB/DEj3EjCCMZppLp+imoHJ/fLJiL8z5vvqAKT3eA4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+LL3TkvkcE3ZqHs/ZaJZlNy0cRK+eTdSRBZFhgX0E5Y='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12618,6 +12618,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ersetzen": "Replace",
    "Dein bisheriges Album bleibt unverändert.": "Your current album stays unchanged.",
    "Der Feed enthält gerade keine Audiodateien.": "The feed currently contains no audio files.",
+   "{0} ist umgezogen. Die Musik kommt jetzt von {1}.": "{0} has moved. The music now comes from {1}.",
+   "{n} Alben sind umgezogen und kommen jetzt von neuen Adressen.": {
+    "one": "{n} album has moved and now comes from a new address.",
+    "other": "{n} albums have moved and now come from new addresses."
+   },
    "Neu von {0}: „{1}“": "New from {0}: “{1}”",
    "{n} neue Alben in deiner Bibliothek.": {
     "one": "{n} new album in your library.",
@@ -12659,6 +12664,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} plays"
    },
    "Meistgespielt": "Most played",
+   "Zieht eine Band mit ihrer Musik um, findet die App die neue Adresse von selbst. Playlists, Lieblingssongs und Downloads bleiben erhalten.": "When a band moves its music, the app finds the new address by itself. Playlists, favourite songs and downloads stay intact.",
+   "Album veröffentlichen: Mit „Umziehen“ bringt ihr alle eure Alben auf einmal zu einem neuen Webspace.": "Publish an album: “Move” takes all your albums to a new web space at once.",
    "Die App gibt es jetzt auch auf Englisch. Sie richtet sich nach der Sprache deines Geräts, umstellen kannst du sie unten in der Bibliothek und unter „Feeds“.": "The app is now available in English too. It follows your device’s language. You can change it at the bottom of the library and under “Feeds”.",
    "Tippe auf ein Cover, dann siehst du es groß.": "Tap a cover to see it full size.",
    "Beim Song stehen jetzt Format, Abtastrate und Bittiefe. Ausschalten kannst du das in den Einstellungen.": "Songs now show their format, sample rate and bit depth. You can turn this off in Settings.",
@@ -12912,6 +12919,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Wird geladen …": "Loading …",
    "Dieses Album hast du schon.": "You already have this album.",
    "Du folgst {0} schon.": "You’re already following {0}.",
+   "Neue Adresse übernehmen": "Use the new address",
    "Album speichern": "Save album",
    "Alle Alben kommen in deine Bibliothek, neue von selbst dazu.": "All albums are added to your library, and new ones automatically.",
    "Mit „Folgen“ bekommst du alle Alben, neue von selbst dazu.": "With “Follow” you get all albums, and new ones automatically.",
@@ -13192,6 +13200,7 @@ function parseFeed(xml, url, seed = url) {
     id, url, medium, title, artist, image,
     about: plain(text(ch, 'description', 'itunes:summary')).slice(0, 20000),
     link: link(text(ch, 'link'), url),
+    moved: link(text(ch, 'itunes:new-feed-url'), url),
     remotes: kids(ch, 'podcast:remoteitem').slice(0, MAX_ALBUMS).map(r => link(r.getAttribute('feedUrl'), url)).filter(Boolean),
     publisher: link(kids(ch, 'podcast:publisher').flatMap(p => kids(p, 'podcast:remoteitem'))[0]?.getAttribute('feedUrl'), url),
     banner: link(kids(ch, 'podcast:image').find(i => /\bbanner\b/i.test(i.getAttribute('purpose')))?.getAttribute('href'), url),
@@ -13820,13 +13829,41 @@ async function getText(url) {
   if (!r.ok) throw new Error(d.error);
   return d;
 }
-async function readFeed(url) {
+async function readFeedAt(url) {
   let d = await getText(url);
   const found = findFeedLink(d.text, d.url);
   if (found) d = await getText(found);
   // Gespeichert wird die eingegebene Adresse, damit spätere Umzüge des Servers per Weiterleitung greifen.
-  return { ...parseFeed(d.text, d.url, found || url), url: found || url };
+  const { moved, ...f } = parseFeed(d.text, d.url, found || url), at = found || url;
+  return { f: { ...f, url: at }, moved: [at, d.url, moved].every(u => /^https:/i.test(u)) && moved !== at ? moved : '' };
 }
+/** Liest einen Feed und folgt dabei einem Nachsendeauftrag (<itunes:new-feed-url>). Den kann nur geben, wer die alte Adresse in der Hand hat,
+    er gilt nur verschlüsselt und nur, wenn am neuen Ort dieselbe Kennung steht. was: die Adressen, die hierher geführt haben. */
+async function readFeed(url) {
+  let { f, moved } = await readFeedAt(url); const was = [];
+  for (let i = 0; moved && i < 5; i++) {
+    let next; try { next = await readFeedAt(moved); } catch { break; }      // neuer Ort nicht erreichbar: der alte gilt weiter
+    if (next.f.id !== f.id || next.f.medium !== f.medium || (f.tracks.length && !next.f.tracks.length) || was.includes(next.f.url)) break;
+    was.push(f.url); ({ f, moved } = next);
+  }
+  return was.length ? { ...f, was } : f;
+}
+/** Bisherige Adressen eines Albums. An ihnen erkennt die App es wieder, wenn ein anderes Gerät noch die alte kennt. */
+const wasUrls = (f, old) => { const l = [...new Set([...(old?.was || []), ...(old && old.url !== f.url ? [old.url] : []), ...(f.was || [])])].filter(u => u !== f.url).slice(-10); return l.length ? { was: l } : {}; };
+/** Offline gespeicherte Cover hängen an ihrer Adresse und ziehen deshalb mit. */
+function keepCovers(old, tracks) {
+  const by = new Map(old.map(t => [t.id, t.image]));
+  for (const t of tracks) { const a = by.get(t.id); if (!a || !t.image || a === t.image || !Object.hasOwn(covers, a) || Object.hasOwn(covers, t.image)) continue; covers[t.image] = covers[a]; getFile('c:' + a).then(p => p && putFile('c:' + t.image, p)).catch(() => {}); }
+}
+/** Gemerkte Kopien in Playlists und Lieblingssongs bekommen die neue Adresse. So spielen sie auch, wenn das Album später aus der Bibliothek verschwindet. */
+function freshen(tracks) {
+  const by = new Map(tracks.filter(t => t.src).map(t => [t.id, t])); let n = 0;
+  const neu = l => l.map(t => { const x = by.get(t.id); if (!x || !t.src || x.src === t.src) return t; n++; return { ...t, src: x.src, image: x.image || t.image }; });
+  me.likes = neu(me.likes); me.songs = neu(me.songs); me.offline.songs = neu(me.offline.songs); for (const p of me.playlists) p.tracks = neu(p.tracks);
+  return n;
+}
+/** Die Band ist umgezogen: Das Folgen zieht mit, sobald kein Album mehr auf die alte Adresse zeigt. */
+const moveFollow = (old, url, name) => { if (!follows(old) || old === url) return; if (!follows(url)) setFollow(url, true, name); if (!Object.values(feeds).some(f => f.publisher === old)) setFollow(old, false); };
 function normal(raw) {
   let url = raw.trim().replace(/^(feed|podcast|pcast|itpc):(\/\/)?(?=https?:)/i, '').replace(/^(feed|podcast|pcast|itpc):\/\//i, 'https://');
   if (!/^[a-z][\w+.-]*:/i.test(url)) url = 'https://' + url;
@@ -13835,8 +13872,10 @@ function normal(raw) {
 function store(got, manual = false, added = 0) {
   got = got.filter(f => f.tracks.length);
   if (!got.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`);
-  for (const f of got) feeds[f.id] = { ...f, manual, added: feeds[f.id]?.added || added || after(me.gone.f[f.url]) * 1000, checked: Date.now(), error: '' };
+  const before = new Map(got.map(f => [f.id, feeds[f.id]]));
+  for (const f of got) feeds[f.id] = { ...f, ...wasUrls(f, before.get(f.id)), manual, added: feeds[f.id]?.added || added || after(me.gone.f[f.url]) * 1000, checked: Date.now(), error: '' };
   me.wish = me.wish.filter(w => !got.some(f => f.url === w.url));
+  for (const f of got) { const old = before.get(f.id); if (old && old.url !== f.url) { keepCovers(old.tracks, f.tracks); freshen(f.tracks); if (f.publisher) moveFollow(old.publisher, f.publisher, f.artist); } }
   index(); keepFeeds();
   return got;
 }
@@ -13848,7 +13887,7 @@ async function readFeeds(urls) {
 }
 /* Jeder Feed nennt seine Kennung selbst. Kommt eine bekannte Kennung von einer anderen Adresse, entscheidet der Mensch. */
 const sameUrl = (old, neu) => old === neu || old.replace(/^http:/i, 'https:') === neu;
-const clash = f => f.tracks.length && Object.hasOwn(feeds, f.id) && !sameUrl(feeds[f.id].url, f.url);
+const clash = f => f.tracks.length && Object.hasOwn(feeds, f.id) && !sameUrl(feeds[f.id].url, f.url) && !f.was?.includes(feeds[f.id].url);
 let asking = Promise.resolve(), replaceOk = false;
 /** Fragt, ob die Alben in list vorhandene ersetzen dürfen. Mehrere Fragen kommen nacheinander. */
 const mayReplace = list => asking = asking.then(() => new Promise(ok => {
@@ -13876,7 +13915,7 @@ async function subscribe(raw, added = 0) {
   // Wer ein Album ausdrücklich abonniert, bekommt auch zurück, was er daraus entfernt hatte.
   if (!added) for (const f of got) for (const a of albumsOf(f)) for (const id of [a.id, ...a.tracks.map(t => t.id)]) if (isWeg(id)) setWeg(id, me.weg[id].k, false);
   if (got.length || !twice.length) store(got, false, added); else got = twice.map(f => feeds[f.id]);
-  if (band) { setFollow(url, true, first.title); keep(); }
+  if (band) { setFollow(first.url, true, first.title); keep(); }
   follow(got).then(neu => { if (neu) { index(); route(); sync(); } });
   return got;
 }
@@ -13888,17 +13927,20 @@ async function follow(list, extra = []) {
   await Promise.all(urls.map(async u => {
     try {
       const b = await readFeed(u); if (b.medium !== 'publisher') return;
+      if (b.url !== u) { const on = follows(u); moveFollow(u, b.url, b.title); if (on) u = b.url; }
       bands[u] = { name: b.title, image: b.image, banner: b.banner, about: b.about === b.title ? '' : b.about };
       if (!follows(u)) return;
       const da = new Set(Object.values(feeds).map(f => f.url));
       const all = await readFeeds(b.remotes.slice(0, 200).filter(r => !da.has(r) && !me.gone.f[r]));
       // Nur Alben, die selbst auf diese Band zeigen. So kann niemand fremde Feeds unterschieben.
-      for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id] && follows(u)) { store([f]); neu.push(f); }
+      for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id] && !removedBefore(f) && follows(u)) { store([f]); neu.push(f); }
     } catch { /* beim nächsten Mal wieder */ }
   }));
   if (urls.length) save('bands', bands);
   return urls.length ? neu : null;
 }
+/** Hat jemand dieses Album entfernt, als es noch eine andere Adresse hatte? Bei Einträgen vor 1.4 fehlt die Kennung, dort zählen Titel und Künstler. */
+const removedBefore = f => Object.entries(me.weg).some(([u, w]) => w.k === 'f' && w.on && u !== f.url && me.gone.f[u] && (w.id ? w.id === f.id : w.title === f.title && w.artist === f.artist));
 /** Nimmt ein Album aus der Bibliothek. Ist es der ganze Feed, wird er abbestellt. Playlists und Lieblingssongs bleiben. */
 function dropAlbum(a) {
   const f = feeds[a.feed]; if (!f) return;
@@ -13907,7 +13949,7 @@ function dropAlbum(a) {
 }
 function dropFeed(f) {
   me.gone.f[f.url] = after(Math.max(Math.floor((f.added || 0) / 1000), me.gone.f[f.url] || 0));
-  setWeg(f.url, 'f', true, { title: f.title, artist: f.artist, ...(f.manual ? { file: true } : {}) });
+  setWeg(f.url, 'f', true, { id: f.id, title: f.title, artist: f.artist, ...(f.manual ? { file: true } : {}) });
   delete feeds[f.id];
 }
 const dropSong = t => { setWeg(t.id, 's', true, { title: t.title, artist: t.artist, ...(hasSong(t.id) ? { t: copy(t) } : {}) }); me.songs = me.songs.filter(x => x.id !== t.id); me.offline.songs = me.offline.songs.filter(x => x.id !== t.id); };
@@ -13926,9 +13968,22 @@ async function loadWish() {
   }));
   keep(); route(); sync();
 }
+/** Songs in Playlists, deren Album man nicht hat, kennen keinen Feed. Bei Musik aus Musiktunnel liegt er im selben Ordner.
+    Einmal in der Woche sieht die App dort nach, ob die Band umgezogen ist. */
+const PACKED = /^(https:\/\/.+\/)\d\d-[a-z0-9-]+\.(?:mp3|m4a|aac|wav|flac)$/;
+async function loose() {
+  if (!navigator.onLine) return;
+  const dirs = new Set(), seen = me.looked = Object.fromEntries(Object.entries(me.looked || {}).filter(([, at]) => at > nowSec() - 7 * 86400));
+  for (const t of [...me.likes, ...me.songs, ...me.offline.songs, ...me.playlists.flatMap(p => p.tracks)]) { const d = PACKED.exec(t.src)?.[1]; if (d && !seen[d] && !Object.hasOwn(feeds, lib.tracks.get(t.id)?.feed)) dirs.add(d); }
+  await Promise.all([...dirs].slice(0, 20).map(async d => {
+    seen[d] = nowSec();
+    try { const f = await readFeed(d + 'feed.xml'); if (f.was) freshen(f.tracks); } catch { /* dort liegt kein Feed */ }
+  }));
+  if (dirs.size) keep();
+}
 async function refresh() {
   if (busy || !navigator.onLine) return;
-  busy = true; route(); const moved = new Set();
+  busy = true; route(); const moved = new Set(), away = [];
   // Vor dem Laden gemerkt: Bricht die App dabei ab, versucht sie es nicht bei jedem Start sofort wieder.
   for (const f of Object.values(feeds)) if (!f.manual) f.checked = Date.now();
   await keepFeeds();
@@ -13938,15 +13993,18 @@ async function refresh() {
       if (!feeds[old.id]) return;
       if (!f.tracks.length) throw new Error(tr`Der Feed enthält gerade keine Audiodateien.`);
       // Die Band ist umgezogen oder heißt jetzt anders: Das Folgen zieht mit.
-      if (f.publisher && f.publisher !== old.publisher && follows(old.publisher) && !me.follow[f.publisher]) { setFollow(f.publisher, true, f.artist); moved.add(old.publisher); }
-      feeds[old.id] = { ...f, id: old.id, tracks: f.tracks.map(t => ({ ...t, feed: old.id })), added: old.added, checked: Date.now(), error: '' };
+      if (f.publisher && f.publisher !== old.publisher && follows(old.publisher) && !follows(f.publisher)) { setFollow(f.publisher, true, f.artist); moved.add(old.publisher); }
+      feeds[old.id] = { ...f, ...wasUrls(f, old), id: old.id, tracks: f.tracks.map(t => ({ ...t, feed: old.id })), added: old.added, checked: Date.now(), error: '' };
+      if (f.url !== old.url) { away.push(f); keepCovers(old.tracks, f.tracks); freshen(f.tracks); }
     } catch (e) { if (feeds[old.id]) feeds[old.id] = { ...feeds[old.id], checked: Date.now(), error: e.message }; }
   }));
   for (const u of moved) if (!Object.values(feeds).some(f => f.publisher === u)) setFollow(u, false);
   const used = new Set([...Object.values(feeds).map(f => f.publisher), ...followed()]); for (const u of Object.keys(bands)) if (!used.has(u)) delete bands[u];
   const neu = await follow(Object.values(feeds), followed()) || [];
+  await loose();
   busy = false; index(); keepFeeds(); route(); sync(); loadWish();
-  if (neu.length) toast(neu.length === 1 ? tr`Neu von ${neu[0].artist}: „${neu[0].title}“` : plural(neu.length, '{n} neues Album in deiner Bibliothek.', '{n} neue Alben in deiner Bibliothek.'));
+  if (away.length) toast(new Set(away.map(f => f.artist)).size === 1 ? tr`${away[0].artist} ist umgezogen. Die Musik kommt jetzt von ${new URL(away[0].url).host}.` : plural(away.length, '{n} Album ist umgezogen und kommt jetzt von einer neuen Adresse.', '{n} Alben sind umgezogen und kommen jetzt von neuen Adressen.'));
+  else if (neu.length) toast(neu.length === 1 ? tr`Neu von ${neu[0].artist}: „${neu[0].title}“` : plural(neu.length, '{n} neues Album in deiner Bibliothek.', '{n} neue Alben in deiner Bibliothek.'));
 }
 
 /* ---------- Offline ----------
@@ -14335,6 +14393,8 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.4', ['Zieht eine Band mit ihrer Musik um, findet die App die neue Adresse von selbst. Playlists, Lieblingssongs und Downloads bleiben erhalten.',
+    'Album veröffentlichen: Mit „Umziehen“ bringt ihr alle eure Alben auf einmal zu einem neuen Webspace.']],
   ['1.3', ['Die App gibt es jetzt auch auf Englisch. Sie richtet sich nach der Sprache deines Geräts, umstellen kannst du sie unten in der Bibliothek und unter „Feeds“.',
     'Tippe auf ein Cover, dann siehst du es groß.', 'Beim Song stehen jetzt Format, Abtastrate und Bittiefe. Ausschalten kannst du das in den Einstellungen.',
     'Neu ist die Statistik: Sie zeigt, welche Songs, Alben, Künstler und Genres du am meisten hörst. Gezählt wird nur auf deinem Gerät.', 'Drei Playlists füllen sich von selbst mit deinen meistgespielten Songs: für den Monat, für das Jahr und für alle Zeiten.', 'Playlists, Alben, Künstlerseiten und Songlisten lassen sich nach „Meistgespielt“ sortieren.', 'Feature Artists stehen jetzt beim Song.', 'WAV-Dateien speichert die App auf Wunsch als kleinere MP3. Einschalten kannst du das in den Einstellungen.',
@@ -14681,10 +14741,10 @@ function checkBackup(text) {
   const id = v => /^[\w-]{1,40}$/.test(v) ? v : hash(String(v)), str = v => String(v ?? ''), num = v => Number(v) || 0, web = v => /^https?:\/\//i.test(v) ? String(v) : '';
   const track = t => ({ id: id(t.id), feed: id(t.feed), src: web(t.src), title: str(t.title), artist: str(t.artist), image: web(t.image), seconds: num(t.seconds), no: t.no == null ? null : num(t.no), season: num(t.season), seasonName: str(t.seasonName), date: num(t.date), ...(Array.isArray(t.genre) ? { genre: t.genre.slice(0, 5).map(g => str(g).slice(0, 40)) } : {}), ...(Array.isArray(t.feat) ? { feat: t.feat.slice(0, 20).map(g => ({ name: str(g?.name).slice(0, 100), url: web(g?.url) })) } : {}), ...(t.album ? { album: id(t.album), albumTitle: str(t.albumTitle) } : {}) });
   const out = {};
-  for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), publisher: web(f.publisher), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '' };
+  for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), publisher: web(f.publisher), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '', ...(Array.isArray(f.was) ? { was: f.was.map(web).filter(Boolean).slice(-10) } : {}) };
   return { stat: checkStat(d.stat, track), feeds: out, playlists: d.playlists.map(p => ({ id: id(p.id), name: str(p.name).slice(0, 80), about: str(p.about).slice(0, 300), cover: okCover(p.cover), tracks: p.tracks.map(track) })), likes: d.likes.map(track),
     songs: (Array.isArray(d.songs) ? d.songs : []).map(track), follow: d.follow && typeof d.follow === 'object' ? Object.fromEntries(Object.entries(d.follow).filter(([u, b]) => web(u) && b).map(([u, b]) => [u, { name: str(b.name), on: !!b.on, at: num(b.at) }])) : null,
-    weg: Object.fromEntries(Object.entries(d.weg || {}).filter(([i, w]) => w && (/^[sa]$/.test(w.k) ? /^[\w-]{1,40}$/.test(i) : w.k === 'f' && web(i))).map(([i, w]) => [i, { k: w.k, at: num(w.at), on: !!w.on, title: str(w.title), artist: str(w.artist), ...(w.file ? { file: true } : {}), ...(w.t ? { t: track(w.t) } : {}) }])) };
+    weg: Object.fromEntries(Object.entries(d.weg || {}).filter(([i, w]) => w && (/^[sa]$/.test(w.k) ? /^[\w-]{1,40}$/.test(i) : w.k === 'f' && web(i))).map(([i, w]) => [i, { k: w.k, at: num(w.at), on: !!w.on, title: str(w.title), artist: str(w.artist), ...(w.file ? { file: true } : {}), ...(w.id ? { id: id(w.id) } : {}), ...(w.t ? { t: track(w.t) } : {}) }])) };
 }
 /* ---------- Abo-Link ----------
    …/app/#abo-<Adresse des Feeds> zeigt ein Album oder einen Künstler und fragt, was man speichern oder wem man folgen möchte. Solche Links baut der Album-Packer. */
@@ -14699,13 +14759,14 @@ async function openAbo(raw) {
     const f = await readFeed(aboUrl);
     if (aboRun !== run) return;
     const have = Object.values(feeds).find(x => x.id === f.id || x.url === f.url);
-    if (have) { const a = albumsOf(have).find(x => lib.byId.has(x.id)); if (a) { dlg.close(); location.hash = 'album-' + a.id; return toast(tr`Dieses Album hast du schon.`); } }
+    const other = have && have.url !== f.url && clash(f);      // gleiche Kennung, andere Adresse: nach einem Umzug ohne Nachsendeauftrag
+    if (have && !other) { const a = albumsOf(have).find(x => lib.byId.has(x.id)); if (a) { dlg.close(); location.hash = 'album-' + a.id; return toast(tr`Dieses Album hast du schon.`); } }
     aboBand = f.medium === 'publisher' && !f.tracks.length;
     if (aboBand && follows(aboUrl) && lib.artists.has(key(f.title))) { dlg.close(); location.hash = 'artist-' + key(f.title); return toast(tr`Du folgst ${f.title} schon.`); }
     gift = { k: 'l', name: f.title, tracks: aboBand ? [] : albumsOf(f).flatMap(a => a.tracks), feeds: [] };
     if (!f.tracks.length && !f.remotes.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`);
     ask(`<div class="row"><div class="go">${art(f.image, f.title)}<span class="t"><b>${esc(f.title)}</b><span>${esc(f.artist)}${f.tracks.length ? ', ' + plural(f.tracks.length, '{n} Song', '{n} Songs') : f.remotes.length ? ', ' + plural(f.remotes.length, '{n} Album', '{n} Alben') : ''}</span></span></div></div>
-      <button class="btn hot" data-act="abo2">${ic('plus')}${aboBand ? tr`Folgen` : tr`Album speichern`}</button>${aboBand ? `<p class="soft">${tr`Alle Alben kommen in deine Bibliothek, neue von selbst dazu.`}</p>` : followBtn(f.publisher, tr`Künstler folgen`) + (f.publisher && !follows(f.publisher) ? `<p class="soft">${tr`Mit „Folgen“ bekommst du alle Alben, neue von selbst dazu.`}</p>` : '')}
+      <button class="btn hot" data-act="abo2">${ic('plus')}${aboBand ? tr`Folgen` : other ? tr`Neue Adresse übernehmen` : tr`Album speichern`}</button>${other ? `<p class="soft">${tr`Dieses Album hast du schon, aber von einer anderen Adresse.`}</p>` : ''}${aboBand ? `<p class="soft">${tr`Alle Alben kommen in deine Bibliothek, neue von selbst dazu.`}</p>` : followBtn(f.publisher, tr`Künstler folgen`) + (f.publisher && !follows(f.publisher) ? `<p class="soft">${tr`Mit „Folgen“ bekommst du alle Alben, neue von selbst dazu.`}</p>` : '')}
       ${aboBand ? '' : `<details><summary>${tr`Einzelne Songs`}</summary><ol class="list">${gift.tracks.map((t, i) => `<li class="row"><button class="go" data-act="g-one" data-i="${i}" aria-label="${tr`${esc(t.title)} abspielen`}">${ic('play').replace('<svg', '<svg width="18" height="18"')}<span class="t"><b class="cut">${esc(t.title)}</b></span></button><button class="ic" data-act="g-song" data-i="${i}" aria-label="${tr`${esc(t.title)} speichern`}"${lib.tracks.has(t.id) ? ' disabled' : ''}>${ic(lib.tracks.has(t.id) ? 'check' : 'plus')}</button></li>`).join('')}</ol></details>`}<button class="btn line" data-act="abocopy">${tr`Adresse kopieren`}</button>
       ${ios && !installed ? `<p class="soft">${tr`Du nutzt die App vom Home-Bildschirm? Sie hat eine eigene Bibliothek. Kopiere die Adresse und füge sie dort unter „Feeds“ ein.`}</p>` : ''}<button class="btn line" data-act="close">${tr`Abbrechen`}</button>`);
   } catch (e) {
@@ -14824,6 +14885,8 @@ dlg.addEventListener('close', () => stopSync());
 const syncData = full => syncPack(feeds, me, id => { const t = lib.tracks.get(id); return !!t && !!feeds[t.feed] && !feeds[t.feed].manual; }, full);
 function mergeSync(raw) {
   const d = syncCheck(raw), had = { p: new Set(me.playlists.map(p => p.id)), l: new Set(me.likes.map(t => t.id)), s: new Set(me.songs.map(t => t.id)), w: new Set(me.wish.map(w => w.url)) };
+  const now = new Map(Object.values(feeds).flatMap(f => (f.was || []).map(u => [u, f.url])));   // das andere Gerät kennt vielleicht noch die alte Adresse
+  if (now.size) { d.f = d.f.map(([u, at]) => [now.get(u) || u, at]); for (const [u, neu] of now) if (d.g.f[u]) d.g.f[neu] = Math.max(d.g.f[neu] || 0, d.g.f[u]); }
   const m = syncMerge(feeds, me, d, id => lib.tracks.get(id));
   feeds = m.feeds; const vor = new Set(followed()); Object.assign(me, { weg: m.weg, follow: m.follow, songs: m.songs, wish: m.wish, likes: m.likes, playlists: m.playlists, gone: m.gone });
   index(); keepFeeds(); keep(); route(); sync(); loadWish();
@@ -15203,7 +15266,7 @@ if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' i
 addEventListener('online', () => { failed.clear(); told = false; route(); sync(); loadWish(); });
 addEventListener('offline', () => { route(); toast(tr`Du bist offline. Heruntergeladene Musik läuft weiter.`); });
 const stale = () => Object.values(feeds).some(x => !x.manual && Date.now() - x.checked > 3600e3);
-stale() ? refresh() : loadWish();
+stale() ? refresh() : (loadWish(), loose());
 setInterval(() => { if (stale()) refresh(); }, 300e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && stale()) refresh(); });
 
