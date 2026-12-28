@@ -5,7 +5,8 @@ window.LAYOUT = {
  "site": {
   "name": "Musiktunnel",
   "programm": true,
-  "hoeren": true
+  "hoeren": true,
+  "adresse": "https://musiktunnel.de"
  },
  "pages": {
   "index": {
@@ -478,6 +479,22 @@ window.LAYOUT = {
      "radius": 36,
      "link": "app/index.html",
      "newTab": false
+    },
+    {
+     "id": "sp1",
+     "type": "sprache",
+     "font": "Outfit",
+     "weight": 400,
+     "lh": 1.3,
+     "align": "right",
+     "color": "#0c2233",
+     "rot": 0,
+     "opacity": 1,
+     "x": 1080,
+     "y": 49,
+     "w": 270,
+     "h": 47,
+     "size": 36
     }
    ],
    "mobile": {
@@ -984,6 +1001,22 @@ window.LAYOUT = {
       "radius": 36,
       "link": "app/index.html",
       "newTab": false
+     },
+     {
+      "id": "sp1",
+      "type": "sprache",
+      "font": "Outfit",
+      "weight": 400,
+      "lh": 1.3,
+      "align": "left",
+      "color": "#0c2233",
+      "rot": 0,
+      "opacity": 1,
+      "x": 367,
+      "y": 78,
+      "w": 110,
+      "h": 36,
+      "size": 27.9
      }
     ]
    }
@@ -1201,7 +1234,8 @@ window.LAYOUT = {
       "newTab": false
      }
     ]
-   }
+   },
+   "nurDeutsch": true
   },
   "datenschutz": {
    "title": "Datenschutz – {name}",
@@ -2056,7 +2090,8 @@ window.LAYOUT = {
       "newTab": false
      }
     ]
-   }
+   },
+   "nurDeutsch": true
   },
   "programm": {
    "title": "{name} herunterladen",
@@ -2658,6 +2693,22 @@ window.LAYOUT = {
      "opacity": 1,
      "link": "datenschutz.html",
      "newTab": false
+    },
+    {
+     "id": "sp1",
+     "type": "sprache",
+     "font": "Outfit",
+     "weight": 400,
+     "lh": 1.3,
+     "align": "right",
+     "color": "#0c2233",
+     "rot": 0,
+     "opacity": 1,
+     "x": 1230,
+     "y": 56,
+     "w": 270,
+     "h": 39,
+     "size": 30
     }
    ],
    "mobile": {
@@ -3253,6 +3304,22 @@ window.LAYOUT = {
       "opacity": 1,
       "link": "datenschutz.html",
       "newTab": false
+     },
+     {
+      "id": "sp1",
+      "type": "sprache",
+      "font": "Outfit",
+      "weight": 400,
+      "lh": 1.3,
+      "align": "right",
+      "color": "#0c2233",
+      "rot": 0,
+      "opacity": 1,
+      "x": 326,
+      "y": 26,
+      "w": 130,
+      "h": 26,
+      "size": 20
      }
     ]
    }
@@ -3522,6 +3589,22 @@ window.LAYOUT = {
      "w": 190,
      "h": 34,
      "size": 24
+    },
+    {
+     "id": "sp1",
+     "type": "sprache",
+     "font": "Outfit",
+     "weight": 400,
+     "lh": 1.3,
+     "align": "right",
+     "color": "#0c2233",
+     "rot": 0,
+     "opacity": 1,
+     "x": 1230,
+     "y": 56,
+     "w": 270,
+     "h": 39,
+     "size": 30
     }
    ],
    "mobile": {
@@ -3782,6 +3865,22 @@ window.LAYOUT = {
       "w": 160,
       "h": 29,
       "size": 20
+     },
+     {
+      "id": "sp1",
+      "type": "sprache",
+      "font": "Outfit",
+      "weight": 400,
+      "lh": 1.3,
+      "align": "right",
+      "color": "#0c2233",
+      "rot": 0,
+      "opacity": 1,
+      "x": 326,
+      "y": 26,
+      "w": 130,
+      "h": 26,
+      "size": 20
      }
     ]
    }
@@ -3935,6 +4034,92 @@ window.LAYOUT = {
      ]
     }
    ]
+  }
+ },
+ "sprachen": {
+  "en": {
+   "name": "English",
+   "texte": {
+    "{name}": "{name}",
+    "Ein Musik-Player für RSS-Feeds. Alben abonnieren wie Podcasts und direkt vom Server der Künstler hören.": "A music player for RSS feeds. Subscribe to albums like podcasts and listen straight from the artists’ own servers.",
+    "Musikstreaming aber dezentral. Musiktunnel funktioniert über RSS-Feeds. Such Dir deine Musik zusammen, wie deine Plattensammlung und teile deine kostbaren Playlist mit deinen Friends.": "Music streaming, but decentralized. Musiktunnel runs on RSS feeds. Put your music together like a record collection and share your precious playlists with your friends.",
+    "So streamst du hier Musik": "How streaming works here",
+    "Öffne die App": "Open the app",
+    "Öffne die App hier im Browser oder\nlad sie für Computer oder Android": "Open the app here in your browser or download it for computer or Android",
+    "RSS-Feed": "RSS feed",
+    "Füge Links von RSS-Feeds von Artist unter Feed ein und alle Alben der Künstler*in werden automatisch in deine Bibliothek hinzugefügt": "Paste the link to an artist’s RSS feed under Feeds and all of their albums are added to your library automatically",
+    "Wo finde ich RSS-Feeds": "Where to find RSS feeds",
+    "In unserem Forum teilen Hörer*innen ihre lieblings RSS-Feeds von Artists und ihre eigenen Playlist. \nMusiktunnel wächst so langsam zu deiner eigenen Plattensammlung.": "In our forum, listeners share their favourite artists’ RSS feeds and their own playlists. \nBit by bit, Musiktunnel grows into your own record collection.",
+    "Du machst Musik?": "You make music?",
+    "Wenn du noch keinen RSS-Feed für deine Musik hast, kannst du ihn mit Musiktunnel für Mac, Windows oder Linux über GitHub oder deinen Webspace erstellen.": "If you don’t have an RSS feed for your music yet, you can create one with Musiktunnel for Mac, Windows or Linux, using GitHub or your own web space.",
+    "Werde Teil unserer Bewegung im \nKampf gegen Kapital & Silicon Valley Bros": "Join our movement in the \nfight against capital & Silicon Valley bros",
+    "Impressum": "Imprint",
+    "Datenschutz": "Privacy",
+    "Download": "Download",
+    "Forum": "Forum",
+    "Du hast schon ein RSS-Feed, dann teile ihn bei uns im Forum!": "Already have an RSS feed? Then share it in our forum!",
+    "Wir sagen Nein zu den \ngroßen Streamingdiensten!": "We say no to the \nbig streaming services!",
+    "Playlist": "Playlist",
+    "Web-Player": "Web player",
+    "Streaming aber dezentral. Musiktunnel funktioniert über RSS-Feeds. Such Dir deine Musik zusammen & teile deine kostbaren Playlist mit deinen Friends.": "Streaming, but decentralized. Musiktunnel runs on RSS feeds. Put your music together & share your precious playlists with your friends.",
+    "1. Öffne die App": "1. Open the app",
+    "2. RSS-Feed": "2. RSS feed",
+    "3. Wo finde ich RSS-Feeds": "3. Where to find RSS feeds",
+    "App für Macos, Windows und Linux": "App for macOS, Windows and Linux",
+    "MUSIKTUNNEL": "MUSIKTUNNEL",
+    "Playlists": "Playlists",
+    "{name} herunterladen": "Download {name}",
+    "{name} für Mac, Windows, Linux und Android herunterladen.": "Download {name} for Mac, Windows, Linux and Android.",
+    "Musik hören und eigene Alben veröffentlichen, in einem Programm. Ohne Konto bei uns und ohne Nachverfolgung.": "Listen to music and publish your own albums, all in one program. No account with us and no tracking.",
+    "Mac": "Mac",
+    "Ab macOS 11, für Apple-Chip und Intel. 4 MB.": "macOS 11 or later, Apple & Intel. 4 MB.",
+    "Für Mac herunterladen": "Download for Mac",
+    "Windows": "Windows",
+    "Ab Windows 10, 64 Bit. 106 MB.": "Windows 10 or later, 64-bit. 106 MB.",
+    "Für Windows herunterladen": "Download for Windows",
+    "Linux": "Linux",
+    "Für Ubuntu, Mint und Debian. 103 MB.": "For Ubuntu, Mint and Debian. 103 MB.",
+    "Für Linux herunterladen": "Download for Linux",
+    "Anderes Linux? Nimm die AppImage-Datei.": "Different Linux? Use the AppImage file.",
+    "Android": "Android",
+    "Ab Android 8. 3 MB.": "Android 8 or later. 3 MB.",
+    "Für Android herunterladen": "Download for Android",
+    "Beim ersten Öffnen auf dem Mac": "Opening it for the first time on a Mac",
+    "macOS zeigt eine Warnung, weil das Programm nicht bei Apple angemeldet ist. Diese Schritte sind nur einmal nötig:": "macOS shows a warning because the program is not registered with Apple. You only need to do this once:",
+    "1. Öffne die geladene Zip-Datei und zieh {name} in den Ordner „Programme“.\n2. Öffne {name} und schließ die Warnung mit „Fertig“.\n3. Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“.\n4. Scroll nach unten und klick bei {name} auf „Dennoch öffnen“.\n5. Bestätige mit deinem Passwort oder Fingerabdruck.": "1. Open the downloaded zip file and drag {name} into the “Applications” folder.\n2. Open {name} and close the warning with “Done”.\n3. Open System Settings and go to “Privacy & Security”.\n4. Scroll down and click “Open Anyway” next to {name}.\n5. Confirm with your password or fingerprint.",
+    "Beim ersten Öffnen unter Windows": "Opening it for the first time on Windows",
+    "Windows zeigt eine Warnung, weil das Programm dort noch nicht bekannt ist. Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Das ist nur einmal nötig.": "Windows shows a warning because it does not know the program yet. Click “More info” and then “Run anyway”. You only need to do this once.",
+    "Installieren unter Linux": "Installing on Linux",
+    "1. Öffne die geladene Datei mit einem Doppelklick und klick auf „Installieren“.\n2. Öffnet sich kein Fenster zum Installieren, gib im Terminal ein:\nsudo apt install ./Musiktunnel-Linux.deb": "1. Double-click the downloaded file and click “Install”.\n2. If no installer window opens, type this in a terminal:\nsudo apt install ./Musiktunnel-Linux.deb",
+    "Bei der AppImage-Datei erlaube in den Eigenschaften das Ausführen als Programm und öffne sie dann mit einem Doppelklick.": "For the AppImage file, allow it to run as a program in its properties, then open it with a double-click.",
+    "Installieren unter Android": "Installing on Android",
+    "1. Öffne die geladene Datei.\n2. Android fragt, ob dein Browser Apps installieren darf. Erlaube es.\n3. Tippe auf „Installieren“. Neue Versionen meldet die App von selbst.": "1. Open the downloaded file.\n2. Android asks whether your browser may install apps. Allow it.\n3. Tap “Install”. The app tells you about new versions by itself.",
+    "Alben veröffentlichen geht nur mit dem Programm für den Computer.": "Publishing albums only works with the program for your computer.",
+    "Musik hören – {name}": "Listen – {name}",
+    "Unsere Playlist und unsere Musikauswahl, direkt zum Anhören und zum Öffnen in {name}.": "Our playlist and our picks, ready to play here or open in {name}.",
+    "Musik": "Music",
+    "Musik aus dem Tunnel": "Music from the tunnel",
+    "Hör hier direkt rein. Was dir gefällt, öffnest du mit einem Klick in {name} und behältst es.": "Listen right here. If you like something, open it in {name} with one click and keep it.",
+    "Willkommen im Tunnel": "Welcome to the tunnel",
+    "Unsere Playlist mit 3 Songs.": "Our playlist with 3 songs.",
+    "Unsere Musikauswahl": "Our picks",
+    "6 Veröffentlichungen, die wir gerade hören. Tippe auf ein Cover für die Songs.": "6 releases we are listening to right now. Tap a cover to see the songs.",
+    "Cover und Musik kommen direkt von den Servern der Künstler*innen und ihrer Anbieter. Sie werden erst geladen, wenn du etwas abspielst oder auf „Cover zeigen“ tippst. Der Server erfährt dann deine IP-Adresse.": "Covers and music come straight from the servers of the artists and their providers. They only load when you play something or tap “Show covers”. That server then sees your IP address."
+   },
+   "worte": {
+    "Pause": "Pause",
+    "Abspielen": "Play",
+    "Datei fehlt": "File missing",
+    "Player": "Player",
+    "Position": "Position",
+    "Zurück": "Back",
+    "Weiter": "Next",
+    "Player schließen": "Close player",
+    "Dieser Song ist gerade nicht erreichbar.": "This song can’t be reached right now.",
+    "In Musiktunnel öffnen": "Open in Musiktunnel",
+    "Schließen": "Close",
+    "Cover zeigen": "Show covers"
+   }
   }
  }
 };

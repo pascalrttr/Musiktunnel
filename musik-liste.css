@@ -4,6 +4,7 @@
 .ml-top > * { display: inline-flex; align-items: center; gap: .5em; height: 2.6em; padding: 0 1.2em; border: 0; border-radius: 99em; font: inherit; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; background: none; color: inherit; box-shadow: inset 0 0 0 .08em currentColor; }
 .ml-top > .haupt { background: var(--ac); color: var(--aufac); box-shadow: none; }
 .ml-top [hidden] { display: none; }
+.mobil .ml-top { font-size: .78em; }
 .ml-liste { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 2em; margin: 0; padding: 0; list-style: none; }
 .ml-liste li { height: 3.4em; }
 .ml-go { display: flex; align-items: center; gap: .8em; width: 100%; height: 3.4em; padding: 0 .5em; border: 0; border-radius: .5em; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
