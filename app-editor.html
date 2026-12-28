@@ -128,7 +128,7 @@ const frame = $('#frame'), overlay = $('#overlay'), stage = $('#stage'), viewpor
 
 const SCREENS = [
   ['Bildschirme', [['home', 'Start'], ['welcome', 'Start ohne Feeds'], ['search', 'Suche'], ['library', 'Bibliothek'], ['playing', 'Player'], ['album', 'Album'], ['artist', 'Künstler'], ['playlist', 'Playlist'],
-    ['albums', 'Alle Alben'], ['artists', 'Alle Künstler'], ['songs', 'Alle Songs'], ['likes', 'Lieblingssongs'], ['offline', 'Offline'], ['playlists', 'Alle Playlists'], ['feeds', 'Feeds'], ['sync', 'Geräte abgleichen']]],
+    ['albums', 'Alle Alben'], ['artists', 'Alle Künstler'], ['songs', 'Alle Songs'], ['likes', 'Lieblingssongs'], ['offline', 'Offline'], ['playlists', 'Alle Playlists'], ['feeds', 'Feeds'], ['sync', 'Geräte abgleichen'], ['stats', 'Statistik'], ['top', 'Meistgespielt'], ['settings', 'Einstellungen']]],
   ['Immer sichtbar', [['nav', 'Menü'], ['bar', 'Mini-Player']]],
   ['Bausteine in Listen', [['row', 'Songzeile'], ['rown', 'Songzeile im Album'], ['card', 'Karte für Alben und Playlists'], ['face', 'Karte für Künstler']]],
 ];
@@ -136,7 +136,7 @@ const NAME = Object.fromEntries(SCREENS.flatMap(g => g[1]));
 const isTpl = s => ['row', 'rown', 'card', 'face'].includes(s), isBox = s => s === 'nav' || s === 'bar';
 const COLORS = [['bg', 'Hintergrund'], ['sky', 'Fläche oben und im Player'], ['ink', 'Schrift'], ['soft', 'Schrift, leiser'], ['hot', 'Akzent'], ['on-hot', 'Schrift auf Akzent'], ['link', 'Link'], ['line', 'Linie'], ['hover', 'Zeile unter der Maus']];
 const SIZE = { mobile: [390, 844], desktop: [1280, 800] };
-const TARGETS = [['', 'Nichts'], ...SCREENS[0][1].filter(([k]) => !['welcome', 'album', 'artist', 'playlist'].includes(k)).map(([k, n]) => ['#' + k, 'Öffnet: ' + n]),
+const TARGETS = [['', 'Nichts'], ...SCREENS[0][1].filter(([k]) => !['welcome', 'album', 'artist', 'playlist', 'top'].includes(k)).map(([k, n]) => ['#' + k, 'Öffnet: ' + n]),
   ['!toggle', 'Abspielen und Pause'], ['!next', 'Nächster Song'], ['!prev', 'Vorheriger Song'], ['!shuffle', 'Zufall an und aus'], ['!repeat', 'Wiederholen'], ['!surprise', 'Alles zufällig abspielen'], ['!newpl', 'Neue Playlist'], ['!refresh', 'Feeds prüfen'], ['!synshow', 'Abgleich: Code zeigen'], ['!synscan', 'Abgleich: Code scannen'], ['!back', 'Zurück'], ['url', 'Webseite öffnen …']];
 
 /* ---------- Zustand ---------- */
