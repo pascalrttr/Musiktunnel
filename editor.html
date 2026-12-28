@@ -55,6 +55,7 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 .asset span { display: block; font-size: 10px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
 .note { color: var(--dim); font-size: 12px; line-height: 1.5; }
 .note.warn { color: #f0b26b; }
+#items .item.blass > * { opacity: .4; }
 
 /* Arbeitsfläche */
 #viewport { flex: 1; overflow: auto; position: relative; background-color: #081118;
@@ -460,6 +461,7 @@ function sprachwahl(n, live) {
   return `<details><summary>${esc(sprachname(sprache))}</summary>${andere.map(link).join('')}</details>`;
 }
 function itemHtml(it, n) {
+  if (it.nurUebersetzt && sprache === 'de') return '';   // zum Beispiel „Dies ist eine Übersetzung“
   const u = v => `calc(var(--u)*${Math.round(v * 1000) / 1000})`;
   const st = `style="${esc(styleOf(it, u))}"`, link = inEigener(safeLink(it.link || ''));
   const a = link ? `href="${esc(link)}"${it.download ? ` download="${esc(fill(it.download))}"` : ''}${it.newTab ? ' target="_blank" rel="noopener"' : ''}` : '';
@@ -505,7 +507,7 @@ const PL_HTML = '<div class="pl"><button class="pl-btn" type="button" aria-label
 const plHtml = () => PL_HTML.replace('Abspielen', () => esc(wort('Abspielen'))).replace('Position', () => esc(wort('Position')));
 function makeEl(it) {
   const el = document.createElement('div');
-  el.className = 'item' + (it.type && it.type !== 'image' ? ' ' + it.type : '') + (it.locked ? ' locked' : '') + (it.link ? ' has-link' : '') + (sel.has(it.id) ? ' sel' : '');
+  el.className = 'item' + (it.type && it.type !== 'image' ? ' ' + it.type : '') + (it.locked ? ' locked' : '') + (it.link ? ' has-link' : '') + (sel.has(it.id) ? ' sel' : '') + (it.nurUebersetzt && sprache === 'de' ? ' blass' : '');
   el.dataset.id = it.id;
   if (it.type === 'text') {
     const sp = document.createElement('span'); sp.textContent = zeigt(it.text); el.appendChild(sp);
@@ -1440,6 +1442,7 @@ function renderInspector() {
       <label class="check" style="margin-top:6px"><input type="checkbox" data-k="sofort" ${it.sofort ? 'checked' : ''}> Cover sofort laden</label>
       <p class="note" style="margin-top:6px">Ohne Haken lädt die Seite Cover erst, wenn jemand etwas abspielt oder auf „Cover zeigen“ tippt. So erfahren fremde Server nicht schon beim Öffnen, wer die Seite besucht.</p>
       <div class="btns"><button data-act="musikneu">Durch Datei aus der App ersetzen</button></div></div>`;
+    if (isText && !isSprache && Object.keys(data.sprachen).length) h += `<div class="sec"><label class="check"><input type="checkbox" data-k="nurUebersetzt" ${it.nurUebersetzt ? 'checked' : ''}> Nur auf übersetzten Seiten zeigen</label></div>`;
     h += `<div class="sec"><div class="t">Position und Größe</div>
       <div class="row">${num('X', 'x', it.x)}${num('Y', 'y', it.y)}</div>
       <div class="row">${num('Breite', 'w', it.w, 'min="10"')}${isText || isMusik ? '' : num('Höhe', 'h', it.h, 'min="10"')}</div>
@@ -1500,6 +1503,7 @@ insp.addEventListener('input', e => {
     const k = t.dataset.k;
     if (k === 'newTab') it.newTab = t.checked;
     else if (k === 'sofort') it.sofort = t.checked;
+    else if (k === 'nurUebersetzt') { if (t.checked) it.nurUebersetzt = true; else delete it.nurUebersetzt; }
     else if (k === 'liste') it.liste = t.value;
     else if (k === 'cols') it.cols = Math.min(10, Math.max(1, Math.round(+t.value) || 1));
     else if (['font', 'title', 'accent', 'src', 'tag', 'fill', 'download'].includes(k)) it[k] = t.value;
@@ -1508,7 +1512,7 @@ insp.addEventListener('input', e => {
     else { if (t.value === '' || isNaN(+t.value)) return; it[k] = +t.value; }
     if (k === 'link' && !it.link) it.newTab = false;
     if (k === 'link' && /^https?:/.test(it.link)) it.newTab = true;
-    if (k === 'text' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik') refreshItem(it);
+    if (k === 'text' || k === 'nurUebersetzt' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik') refreshItem(it);
     else { const el = elOf(it.id); applyGeom(el, it); merkHoehe(it, el); }
   } else if (t.dataset.pos) {
     const [px, py] = (it.pos || '50% 50%').split(' ').map(parseFloat);
