@@ -1,8 +1,7 @@
 {
-  "version": "1.2.2",
-  "code": 1020200,
+  "version": "1.2.3",
+  "code": 1020300,
   "neu": [
-    "Impressum und Datenschutz findest du jetzt in der App, unten in der Bibliothek und unter „Feeds“.",
-    "Unter Android öffnen gescannte Codes und geteilte Links jetzt direkt die App."
+    "Verbesserungen bei Sicherheit und Stabilität."
   ]
 }

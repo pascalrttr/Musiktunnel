@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-1pw/wJtgXFXW0zZ7oHA1YdNTTicVTL4b09yl8daxKPY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12607,6 +12609,24 @@ const cover = (el, base) => link(kids(el, 'itunes:image')[0]?.getAttribute('href
 
 const AUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|flac|wav)(\?|#|$)/i;
 
+/* Höchstwerte für Fremdes, damit ein kaputter oder riesiger Feed die App nicht lahmlegt. */
+const MAX_FEED = 15e6, MAX_SONG = 500e6, MAX_COVER = 20e6, MAX_TRACKS = 5000, MAX_ALBUMS = 1000;
+/** Liest eine Antwort höchstens bis max Byte und bricht sonst ab. Große Dateien wandern stückweise in Blobs, nicht in den Arbeitsspeicher. */
+async function readMax(r, max, message) {
+  const type = r.headers.get('content-type') || '', big = () => Object.assign(new Error(message), { big: true });
+  if (Number(r.headers.get('content-length')) > max) { r.body?.cancel().catch(() => {}); throw big(); }
+  if (!r.body) return new Blob([], { type });
+  const reader = r.body.getReader(), done = []; let part = [], n = 0, held = 0;
+  for (;;) {
+    const { done: end, value } = await reader.read(); if (end) break;
+    n += value.length; held += value.length;
+    if (n > max) { reader.cancel().catch(() => {}); throw big(); }
+    part.push(value);
+    if (held > 4e6) { done.push(new Blob(part)); part = []; held = 0; }
+  }
+  return new Blob([...done, ...part], { type });
+}
+
 /** Sucht auf einer normalen Webseite nach dem verlinkten Feed. */
 function findFeedLink(html, base) {
   if (!/<html|<!doctype html/i.test(html.slice(0, 2000))) return '';
@@ -12628,15 +12648,15 @@ function parseFeed(xml, url, seed = url) {
   const image = cover(ch, url);
   const feed = {
     id, url, medium, title, artist, image,
-    about: plain(text(ch, 'description', 'itunes:summary')),
+    about: plain(text(ch, 'description', 'itunes:summary')).slice(0, 20000),
     link: link(text(ch, 'link'), url),
-    remotes: kids(ch, 'podcast:remoteitem').map(r => link(r.getAttribute('feedUrl'), url)).filter(Boolean),
+    remotes: kids(ch, 'podcast:remoteitem').slice(0, MAX_ALBUMS).map(r => link(r.getAttribute('feedUrl'), url)).filter(Boolean),
     publisher: link(kids(ch, 'podcast:publisher').flatMap(p => kids(p, 'podcast:remoteitem'))[0]?.getAttribute('feedUrl'), url),
     banner: link(kids(ch, 'podcast:image').find(i => /\bbanner\b/i.test(i.getAttribute('purpose')))?.getAttribute('href'), url),
     tracks: [],
   };
 
-  for (const it of kids(ch, 'item')) {
+  for (const it of kids(ch, 'item').slice(0, MAX_TRACKS)) {
     const enc = kids(it, 'enclosure').find(e => /^audio\//i.test(e.getAttribute('type') || '') || AUDIO.test(e.getAttribute('url') || ''));
     const src = link(enc?.getAttribute('url'), url);
     if (!src) continue;
@@ -13215,7 +13235,7 @@ async function getText(url) {
   if (url.startsWith(SAMPLE)) return { url, text: new TextDecoder().decode(Uint8Array.from(atob(pack[url.slice(SAMPLE.length)]), c => c.charCodeAt(0))) };
   let r;
   try { r = await fetch(url, { signal: AbortSignal.timeout(15000), credentials: 'omit', cache: 'no-cache' }); } catch { /* gesperrt oder nicht erreichbar */ }
-  if (r?.ok) return { url: r.url || url, text: await r.text() };
+  if (r?.ok) return { url: r.url || url, text: await (await readMax(r, MAX_FEED, 'Dieser Feed ist zu groß. Die App liest höchstens 15 MB.')).text() };
   if (!api) {
     if (r) throw new Error(`Der Server meldet Fehler ${r.status}.`);
     // Ohne CORS-Freigabe klappt nur eine blinde Anfrage. Sie zeigt, ob der Server überhaupt da ist.
@@ -13247,19 +13267,43 @@ function store(got, manual = false, added = 0) {
   index(); keepFeeds();
   return got;
 }
+/** Liest viele Feeds, aber nur wenige zugleich. */
+async function readFeeds(urls) {
+  const out = [];
+  for (let i = 0; i < urls.length; i += 10) out.push(...await Promise.allSettled(urls.slice(i, i + 10).map(readFeed)));
+  return out;
+}
+/* Jeder Feed nennt seine Kennung selbst. Kommt eine bekannte Kennung von einer anderen Adresse, entscheidet der Mensch. */
+const sameUrl = (old, neu) => old === neu || old.replace(/^http:/i, 'https:') === neu;
+const clash = f => f.tracks.length && Object.hasOwn(feeds, f.id) && !sameUrl(feeds[f.id].url, f.url);
+let asking = Promise.resolve(), replaceOk = false;
+/** Fragt, ob die Alben in list vorhandene ersetzen dürfen. Mehrere Fragen kommen nacheinander. */
+const mayReplace = list => asking = asking.then(() => new Promise(ok => {
+  replaceOk = false;
+  ask(`<h2>${list.length === 1 ? 'Album ersetzen?' : 'Alben ersetzen?'}</h2><p>${list.length === 1 ? 'Dieses Album hast du schon, aber von einer anderen Adresse.' : 'Diese Alben hast du schon, aber von anderen Adressen.'} Ersetze nur, wenn du der neuen Adresse vertraust. Songs und Neues kommen dann von dort.</p>
+    ${list.slice(0, 20).map(f => `<p style="overflow-wrap:anywhere"><b>${esc(feeds[f.id].title)}</b><br>Bisher: ${esc(feeds[f.id].url)}<br>Neu: ${esc(f.url)}${f.title === feeds[f.id].title ? '' : `<br>Neuer Titel: ${esc(f.title)}`}</p>`).join('')}${list.length > 20 ? `<p>Und ${list.length - 20} weitere.</p>` : ''}
+    <div class="btns"><button class="btn hot" data-act="close">Bisheriges behalten</button><button class="btn line" data-act="replace">Ersetzen</button></div>`);
+  const end = () => { if (dlg.open) return; dlg.removeEventListener('close', end); ok(replaceOk); };
+  dlg.addEventListener('close', end);
+}));
 /** Speichert ein Album. Ein Künstler-Feed (podcast:medium publisher) bringt alle seine Alben mit, und man folgt ihm. */
 async function subscribe(raw, added = 0) {
   const url = normal(raw);
   const first = await readFeed(url);
   let got = [first];
   if (!first.tracks.length && first.medium === 'publisher' && first.remotes.length) {
-    const all = await Promise.allSettled(first.remotes.slice(0, 100).map(readFeed));
+    const all = await readFeeds(first.remotes.slice(0, 100));
     got = all.filter(r => r.status === 'fulfilled').map(r => r.value);
+  }
+  const band = first.medium === 'publisher' && !first.tracks.length, twice = got.filter(clash);
+  if (twice.length && (added || !await mayReplace(twice))) {   // aus einem Abgleich (added) wird nie etwas ersetzt
+    got = got.filter(f => !twice.includes(f));
+    if (!got.length && !band) throw Object.assign(new Error('Dein bisheriges Album bleibt unverändert.'), { kept: true });
   }
   // Wer ein Album ausdrücklich abonniert, bekommt auch zurück, was er daraus entfernt hatte.
   if (!added) for (const f of got) for (const a of albumsOf(f)) for (const id of [a.id, ...a.tracks.map(t => t.id)]) if (isWeg(id)) setWeg(id, me.weg[id].k, false);
-  store(got, false, added);
-  if (first.medium === 'publisher' && !first.tracks.length) { setFollow(url, true, first.title); keep(); }
+  if (got.length || !twice.length) store(got, false, added); else got = twice.map(f => feeds[f.id]);
+  if (band) { setFollow(url, true, first.title); keep(); }
   follow(got).then(neu => { if (neu) { index(); route(); sync(); } });
   return got;
 }
@@ -13274,7 +13318,7 @@ async function follow(list, extra = []) {
       bands[u] = { name: b.title, image: b.image, banner: b.banner, about: b.about === b.title ? '' : b.about };
       if (!follows(u)) return;
       const da = new Set(Object.values(feeds).map(f => f.url));
-      const all = await Promise.allSettled(b.remotes.slice(0, 200).filter(r => !da.has(r) && !me.gone.f[r]).map(readFeed));
+      const all = await readFeeds(b.remotes.slice(0, 200).filter(r => !da.has(r) && !me.gone.f[r]));
       // Nur Alben, die selbst auf diese Band zeigen. So kann niemand fremde Feeds unterschieben.
       for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id] && follows(u)) { store([f]); neu.push(f); }
     } catch { /* beim nächsten Mal wieder */ }
@@ -13305,13 +13349,16 @@ async function loadWish() {
   if (!me.wish.length || !navigator.onLine) return;
   await Promise.all(me.wish.map(async w => {
     try { await subscribe(w.url, w.added); me.wish = me.wish.filter(x => x.url !== w.url); }
-    catch (e) { w.error = e.message; }
+    catch (e) { if (e.kept) me.wish = me.wish.filter(x => x.url !== w.url); else w.error = e.message; }
   }));
   keep(); route(); sync();
 }
 async function refresh() {
   if (busy || !navigator.onLine) return;
   busy = true; route(); const moved = new Set();
+  // Vor dem Laden gemerkt: Bricht die App dabei ab, versucht sie es nicht bei jedem Start sofort wieder.
+  for (const f of Object.values(feeds)) if (!f.manual) f.checked = Date.now();
+  await keepFeeds();
   await Promise.all(Object.values(feeds).filter(f => !f.manual).map(async old => {
     try {
       const f = await readFeed(old.url);
@@ -13380,13 +13427,13 @@ async function download(t) {
   }
   if (!r.ok) throw new Error(`Der Server meldet Fehler ${r.status}.`);
   let blob;
-  try { blob = await r.blob(); } catch { throw new Error('Die Übertragung wurde unterbrochen.'); }
+  try { blob = await readMax(r, MAX_SONG, 'Dieser Song ist zu groß zum Speichern. Es gehen höchstens 500 MB.'); } catch (e) { throw e.big ? e : new Error('Die Übertragung wurde unterbrochen.'); }
   if (!blob.size || /^text\//.test(blob.type)) throw new Error('Unter der Adresse liegt keine Musik.');
   if (!/^(audio|video)\//.test(blob.type)) blob = new Blob([blob], { type: TYPE[/\.(\w+)(?:[?#]|$)/.exec(t.src)?.[1].toLowerCase()] || 'audio/mpeg' });
   await putFile(t.id, blob);
   if (t.image && !Object.hasOwn(covers, t.image) && !t.image.startsWith(SAMPLE)) {
     // Das Cover ist Beiwerk: Lässt der Server es nicht speichern, zeigt die App offline den Anfangsbuchstaben.
-    try { const p = await (await fetch(t.image, { credentials: 'omit', signal: AbortSignal.timeout(30000) })).blob(); if (/^image\//.test(p.type)) { await putFile('c:' + t.image, p); covers[t.image] = URL.createObjectURL(p); } } catch { /* ohne Cover */ }
+    try { const p = await readMax(await fetch(t.image, { credentials: 'omit', signal: AbortSignal.timeout(30000) }), MAX_COVER, 'Das Cover ist zu groß.'); if (/^image\//.test(p.type)) { await putFile('c:' + t.image, p); covers[t.image] = URL.createObjectURL(p); } } catch { /* ohne Cover */ }
   }
   return blob.size;
 }
@@ -13565,6 +13612,7 @@ const art = (src, name, cls = '', tag = '') => src ? `<img${tag} class="art ${cl
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.2.3', ['Verbesserungen bei Sicherheit und Stabilität.']],
   ['1.2.2', ['Impressum und Datenschutz findest du jetzt in der App, unten in der Bibliothek und unter „Feeds“.', 'Unter Android öffnen gescannte Codes und geteilte Links jetzt direkt die App.']],
   ['1.2', ['Songs in einer Playlist ordnest du jetzt durch Ziehen. Auch die Warteschlange.', 'Zieh Songs oder ganze Alben auf eine Playlist. Am Handy hältst du dafür kurz den Finger drauf.', 'Playlists können ein eigenes Cover und eine kleine Beschreibung haben.']],
   ['1.1', ['Song speichern, Album speichern und Künstler folgen sind jetzt getrennt. Du bekommst nur das, was du auswählst.', 'Wenn du einem Künstler folgst, kommen seine neuen Alben von selbst dazu.', 'Unter „Feeds“ kannst du nach Künstlern, Alben, Songs und Entferntem filtern und suchen.', 'Die App zeigt ihre Version und was neu ist.']],
@@ -14131,7 +14179,7 @@ const A = {
     if (!ok.length) { b.disabled = false; return toast(r[0].reason.message); }
     dlg.close(); location.hash = 'artist-' + key(ok[0].artist); toast(`${plural(ok.length, 'Album', 'Alben')} gespeichert.`);
   },
-  abo2: subscribeAbo, abocopy: () => navigator.clipboard.writeText(aboUrl).then(() => toast('Adresse kopiert.'), () => toast('Kopieren wurde nicht erlaubt.')),
+  replace: () => { replaceOk = true; dlg.close(); }, abo2: subscribeAbo, abocopy: () => navigator.clipboard.writeText(aboUrl).then(() => toast('Adresse kopiert.'), () => toast('Kopieren wurde nicht erlaubt.')),
   cors: () => navigator.clipboard.writeText(CORS).then(() => toast('Text kopiert.'), () => toast('Kopieren wurde nicht erlaubt.')),
   backup() {
     const d = new Date();
@@ -14287,7 +14335,10 @@ document.addEventListener('change', async e => {
   if (t.matches('[data-seek]')) { t.dragging = false; const s = total() * t.value / 1000; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); }
   if (t.id === 'feedfile' && t.files[0]) {
     try {
-      const url = t.dataset.url, got = store([{ ...parseFeed(await t.files[0].text(), url), url }], true);
+      const url = t.dataset.url; if (t.files[0].size > MAX_FEED) throw new Error('Diese Datei ist zu groß. Die App liest höchstens 15 MB.');
+      const f = { ...parseFeed(await t.files[0].text(), url), url };
+      if (clash(f) && !await mayReplace([f])) throw new Error('Dein bisheriges Album bleibt unverändert.');
+      const got = store([f], true);
       toast(`„${got[0].title}“ hinzugefügt.`); location.hash = 'album-' + albumsOf(got[0])[0].id;
     } catch (err) { t.value = ''; $('#addmsg').textContent = err.message; }
   }
