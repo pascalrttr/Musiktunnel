@@ -8,8 +8,8 @@
    "band": "Eauphil",
    "feed": "https://eauphil.com/chopsticks-single/feed.xml",
    "genre": [],
-   "ort": "",
-   "land": "",
+   "ort": "Leipzig",
+   "land": "DE",
    "seit": "2026-12-29"
   },
   {
@@ -17,8 +17,8 @@
    "band": "Eauphil",
    "feed": "https://eauphil.com/dtj-live-huehnerstall/feed.xml",
    "genre": [],
-   "ort": "",
-   "land": "",
+   "ort": "Leipzig",
+   "land": "DE",
    "seit": "2026-12-29"
   },
   {
@@ -26,8 +26,8 @@
    "band": "Eauphil",
    "feed": "https://eauphil.com/live-rampe/feed.xml",
    "genre": [],
-   "ort": "",
-   "land": "",
+   "ort": "Leipzig",
+   "land": "DE",
    "seit": "2026-12-29"
   },
   {
@@ -35,8 +35,8 @@
    "band": "SAMT",
    "feed": "https://saaaaaaamt.github.io/musik/dein-boyfriend/feed.xml",
    "genre": [],
-   "ort": "",
-   "land": "",
+   "ort": "Hannover",
+   "land": "DE",
    "seit": "2026-12-29"
   },
   {
@@ -44,8 +44,8 @@
    "band": "SAMT",
    "feed": "https://saaaaaaamt.github.io/musik/rockstar-girl/feed.xml",
    "genre": [],
-   "ort": "",
-   "land": "",
+   "ort": "Hannover",
+   "land": "DE",
    "seit": "2026-12-29"
   },
   {
@@ -53,8 +53,8 @@
    "band": "Stein Walter Frank Meier",
    "feed": "https://steinwalter.de/feed.xml",
    "genre": [],
-   "ort": "",
-   "land": "",
+   "ort": "Hannover",
+   "land": "DE",
    "seit": "2026-12-29"
   }
  ]
