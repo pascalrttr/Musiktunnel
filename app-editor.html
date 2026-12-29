@@ -665,7 +665,7 @@ async function connect() {
   if (!window.showDirectoryPicker) return gateNote('Dieser Browser kann keine Ordner verbinden. Nimm Chrome oder Edge, oder öffne eine einzelne App-Datei. Beim Speichern bekommst du sie dann als Download.');
   if (!discard()) return;
   try {
-    if (savedHandle && !dir && await savedHandle.requestPermission({ mode: 'readwrite' }) === 'granted') return await useDir(savedHandle);
+    if (savedHandle && !dir && await savedHandle.requestPermission({ mode: 'readwrite' }) === 'granted' && await savedHandle.getDirectoryHandle('app').then(() => true, () => false)) return await useDir(savedHandle);
     await useDir(await showDirectoryPicker({ id: 'website-repo', mode: 'readwrite' }));
   } catch (e) { if (e.name !== 'AbortError') gateNote('Der Ordner ließ sich nicht verbinden: ' + e.message); }
 }
