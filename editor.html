@@ -81,6 +81,8 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 #bibModal .liste span { display: block; color: var(--dim); font-size: 12px; }
 #bibModal form { display: grid; gap: 10px; align-content: start; }
 #bibModal .f { font-size: 13px; } #bibModal .f :is(input, select, textarea) { padding: 7px 8px; font-size: 14px; } #bibModal .row { margin: 0; gap: 10px; }
+#bibModal .hoeren { display: grid; gap: 4px; max-height: 190px; overflow: auto; } #bibModal .hoeren div { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 10px; align-items: center; } #bibModal .hoeren audio { width: 100%; height: 32px; }
+#bibModal .neue button { border-color: var(--hot); } #bibModal section { display: grid; gap: 10px; align-content: start; } #bibModal .liste { margin: 0; } #bibModal details { border-top: 1px solid var(--line); padding-top: 10px; } #bibModal details > * { margin-top: 8px; } #bibModal summary { cursor: pointer; margin: 0; }
 #bibModal p { margin: 0; } #bibModal [hidden] { display: none; }
 .item:hover { outline: 1px solid rgba(77,163,255,.55); }
 .item.sel { outline: 1.5px solid var(--sel); }
@@ -287,7 +289,9 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
 <script src="layout.js"></script>
 <script src="editor-farben.js"></script>
 <script src="editor-musik.js"></script>
+<script src="feed-lesen.js"></script>
 <script src="editor-bibliothek.js"></script>
+<script src="editor-absprache.js"></script>
 <script>
 'use strict';
 /* ───────────────── Zustand ───────────────── */
@@ -413,9 +417,11 @@ function restore(snap) {
 function undo() { if (undoStack.length) { redoStack.push(lastSnap); restore(undoStack.pop()); } }
 function redo() { if (redoStack.length) { undoStack.push(lastSnap); restore(redoStack.pop()); } }
 function updateUndoBtns() { $('#btnUndo').disabled = !undoStack.length; $('#btnRedo').disabled = !redoStack.length; }
+let absprache = null;                                 // wer gerade arbeitet und ob der Ordner aktuell ist, siehe editor-absprache.js
 function setDirty(v) {
   dirty = v; const s = $('#status');
   s.textContent = v ? '● Ungespeichert' : (dir ? 'Gespeichert' : ''); s.classList.toggle('dirty', v);
+  if (v) absprache?.geaendert();
 }
 
 /* ───────────────── Darstellung ───────────────── */
@@ -523,7 +529,7 @@ ${all.some(musik) ? '<link rel="stylesheet" href="musik-liste.css">\n' : ''}${bi
 ${view(p, 'desktop', data.width)}
 ${p.mobile ? view(p.mobile, 'mobil', data.mobileWidth) : ''}
 </main>
-${worte}${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(musik) ? '<script defer src="musik-liste.js"><\/script>\n' : ''}${bib ? '<script defer src="bibliothek.js"><\/script>\n' : ''}</body>
+${worte}${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(musik) ? '<script defer src="musik-liste.js"><\/script>\n' : ''}${bib ? '<script defer src="feed-lesen.js"><\/script>\n<script defer src="bibliothek.js"><\/script>\n' : ''}</body>
 </html>
 `;
 }
@@ -739,6 +745,30 @@ async function useDir(h) {
   await scanAssets();
   updateConnectUI(); renderAssets(); renderAll();
   toast('Verbunden mit „' + h.name + '“');
+  const e = await idbGet('entwurf-website'); if (e) { await idbSet('entwurf-website', null); uebernimm(e.basis, e.data); }
+  plattenStand = editorStand = ''; await absprache.verbunden();
+}
+/* Neuer Stand im Ordner, zum Beispiel nach „Pull origin“: Er kommt herein, eigene ungespeicherte Änderungen bleiben. */
+let plattenStand = '', editorStand = '';
+const normiert = d => { const alt = data; data = d; normalize(); const neu = data; data = alt; return neu; };
+function uebernimm(basis, meins) {
+  const ihr = normiert(JSON.parse(baseline)), n = { n: 0 }; data = meins ? ABSPRACHE.mische(normiert(JSON.parse(basis)), meins, ihr, n) : ihr;
+  undoStack = []; redoStack = []; updateUndoBtns(); lastSnap = JSON.stringify(data); if (!data.pages[page]) page = Object.keys(data.pages)[0];
+  sel.clear(); renderPageSel(); renderSprachen(); renderAll(); setDirty(lastSnap !== JSON.stringify(ihr));
+  toast(!dirty ? 'Der neueste Stand ist da.' : n.n ? `Der neueste Stand ist da. ${n.n === 1 ? 'Eine Stelle habt' : n.n + ' Stellen habt'} ihr beide geändert, dort gilt deine Fassung.` : 'Der neueste Stand ist da, deine Änderungen auch.');
+}
+async function frisch() {
+  const kennung = async l => (await Promise.all(l.map(f => readFile(f).then(x => x.lastModified + ':' + x.size, () => '')))).join();
+  const e = await kennung(['editor.html', 'editor-farben.js', 'editor-musik.js', 'feed-lesen.js', 'editor-bibliothek.js', 'editor-absprache.js']);
+  if (editorStand && e !== editorStand) {            // der Editor selbst wurde erneuert: neu laden, Ungespeichertes wartet solange im Browser
+    if (dirty) await idbSet('entwurf-website', { basis: baseline, data }); dirty = false; return location.reload();
+  }
+  editorStand = e;
+  const k = await kennung(['layout.js']); if (!k || k === plattenStand) return;
+  let neu; try { neu = JSON.stringify(parseLayout(await (await readFile('layout.js')).text())); } catch { return; }
+  plattenStand = k; if (neu === baseline) return;
+  if (insp.contains(document.activeElement)) document.activeElement.blur();
+  const basis = baseline; baseline = neu; uebernimm(basis, dirty ? data : null); await scanAssets(); renderAssets(); renderAll();
 }
 function parseLayout(txt) { return JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); }
 function layoutText() { return 'window.LAYOUT = ' + JSON.stringify(data, null, 1) + ';\n'; }
@@ -749,6 +779,8 @@ async function save() {
     if (!window.showDirectoryPicker) return toast('Speichern geht nur in Chrome oder Edge.');
     await connect(); if (!dir) return;
   }
+  if (!await absprache.darf()) return;
+  measureText(); commit();
   try {
     let old = null;
     if (await exists('layout.js')) {
@@ -767,7 +799,8 @@ async function save() {
     for (const [f] of old?.pages ? dateien(old) : []) {
       if (!neu.has(f) && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
     }
-    setDirty(JSON.stringify(data) !== snapshot);
+    setDirty(JSON.stringify(data) !== snapshot); absprache.gespeichert();
+    annahme.gespeichert().then(() => bibZahl(annahme.liste.length)).catch(() => {});   // Angenommenes auf dem Webspace löschen
     toast('Gespeichert' + (skipped.length ? ', aber nicht ersetzt: ' + skipped.join(', ') : '. Jetzt auf GitHub hochladen, dann ist es online.'));
   } catch (e) { toast('Speichern fehlgeschlagen: ' + e.message); }
 }
@@ -1581,6 +1614,10 @@ function idb() { return new Promise((res, rej) => { const r = indexedDB.open('mu
 async function idbGet(k) { try { const db = await idb(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); } catch { return null; } }
 async function idbSet(k, v) { try { const db = await idb(); await new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); } catch {} }
 
+absprache = ABSPRACHE.start({ wo: 'website', name: 'Website-Editor', datei: 'layout.js', wichtig: f => !/^(app\/|app-|musik\.html$|album-packer|servertest\/|annahme\/|programm\/(Musiktunnel|android))/.test(f),
+  dir: () => dir, dirty: () => dirty, hole: idbGet, merken: idbSet, frisch, meldung: toast,
+  sperren: an => { for (const s of ['#stage', '#inspector', '#assetPanel', '#btnSave', '#btnNewPage', '#btnText', '#btnButton', '#btnBox', '#btnImage', '#btnPlayer', '#btnMusik', '#btnBib', '#btnDraw']) $(s).inert = an; if (an) select([]); },
+  download: (t, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t])); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } });
 $('#btnConnect').onclick = connect;
 $('#btnSave').onclick = save;
 $('#btnApp').onclick = () => window.open('app-editor.html', '_blank');
@@ -1602,7 +1639,9 @@ $('#audioFile').onchange = async e => {
 };
 $('#btnMusik').onclick = () => { musikZiel = null; $('#musikFile').click(); };
 $('#musikFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) musikLaden(f, musikZiel); };
-$('#btnBib').onclick = BIBLIOTHEK.fenster({ daten: () => data.bibliothek, fertig: () => { renderAll(); commit(); }, meldung: toast });
+const annahme = BIBLIOTHEK.stelle({ daten: () => data.bibliothek, merken: idbSet, holeGemerktes: idbGet }), bibZahl = n => { $('#btnBib').textContent = n ? `Releases (${n} neu)` : 'Releases'; };
+annahme.start().then(() => annahme.laden()).then(l => bibZahl(l.length)).catch(() => {});
+$('#btnBib').onclick = BIBLIOTHEK.fenster({ annahme, zahl: bibZahl, website: () => data.site.adresse, vorlage: async () => { if (!dir) throw new Error('Erst den Website-Ordner verbinden.'); return (await readFile('annahme/einreichen.php')).text(); }, daten: () => data.bibliothek, fertig: () => { renderAll(); commit(); }, meldung: toast });
 $('#btnDraw').onclick = () => openDraw(null);
 $('#btnNewPage').onclick = newPage;
 $('#btnDesktopMode').onclick = () => setEditMode('desktop');

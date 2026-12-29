@@ -38,3 +38,9 @@
 .bib-form .ml-top { margin: 0; }
 .bib-form { --ac: #ff4a1c; --aufac: #181718; }
 .bibliothek .ml-album > span.bib-wo:nth-of-type(n+2) { height: 2.84em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bib-form .rest { display: grid; gap: 14px; } .bib-form [hidden] { display: none; }
+.bib-form .fund { padding: 12px 14px; border-radius: 12px; background: #bfe3ff; }
+.bib-form .fund > * { display: block; } .bib-form .fund b { font-size: 19px; }
+.bib-form .fund button { margin-top: 6px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.bib-form .bib-falle { position: absolute; left: -9999px; }
+.bib-form p.klein:empty { display: none; }
