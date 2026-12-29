@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' http: https: blob:; media-src http: https: blob:; connect-src http: https:; base-uri 'none'; form-action 'none'">
+<title>Server-Test – Musiktunnel</title>
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="servertest.css">
+</head>
+<body>
+<main>
+<p class="marke"><a href="../index.html">Musiktunnel</a></p>
+<h1>Server-Test</h1>
+<p>Diese Seite prüft, ob Musiktunnel auf diesem Gerät Musik von deinem eigenen Navidrome- oder Jellyfin-Server abspielen kann.</p>
+
+<form id="form" autocomplete="off">
+<label for="adresse">Adresse des Servers</label>
+<input id="adresse" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.10:4533" required>
+<label for="name">Name</label>
+<input id="name" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<label for="passwort">Passwort</label>
+<input id="passwort" type="password" autocomplete="off">
+<p class="klein">Die Angaben gehen nur direkt an deinen Server. Diese Seite speichert nichts, beim Schließen ist alles weg.</p>
+<button id="los" type="submit">Verbinden</button>
+</form>
+
+<p id="status" role="status"></p>
+<p id="pruefen" hidden><a id="oeffnen" target="_blank" rel="noopener noreferrer">Server in einem neuen Tab öffnen</a></p>
+
+<section id="musik" hidden>
+<h2 id="titel">Alben</h2>
+<button id="zurueck" type="button" class="hell" hidden>Zurück zu den Alben</button>
+<ul id="liste"></ul>
+</section>
+
+<section id="spieler" hidden>
+<p id="laeuft"></p>
+<audio id="audio" controls></audio>
+</section>
+
+<section id="bericht" hidden>
+<h2>Ergebnis</h2>
+<p>Adresse, Name und Passwort stehen nicht darin.</p>
+<pre id="ergebnis"></pre>
+<button id="kopieren" type="button" class="hell">Ergebnis kopieren</button>
+</section>
+<noscript><p>Für den Test muss JavaScript eingeschaltet sein.</p></noscript>
+</main>
+<script src="md5.js"></script>
+<script src="servertest.js"></script>
+</body>
+</html>
