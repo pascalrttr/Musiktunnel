@@ -175,7 +175,7 @@ const attr = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const build = (text, d) => {
   let t = text.replace(MARK, () => `<script type="application/json" id="design">${JSON.stringify(d).replaceAll('<', '\\u003c')}<\/script>`);
   return t.replace(/<title>[^<]*<\/title>/, () => `<title>${attr(d.name || 'Musik aus Feeds')}</title>`)
-    .replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, (m, a) => a + attr(d.name || 'Musik'));
+    .replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, (m, a) => a + attr(d.name || 'Tunnel'));
 };
 function loadApp(text, d) {
   html = text; D = d; last = pack(); undoStack = []; redoStack = [];
@@ -707,7 +707,7 @@ async function save() {
     await write('app-design.json', Object.keys(D).length ? JSON.stringify(D, null, 1) : '{}'); await write('app/index.html', fresh);
     const copy = await read('musik.html'); if (copy && designOf(copy)) await write('musik.html', build(copy, D));
     const man = await read('app/app.webmanifest');
-    if (man) try { const m = JSON.parse(man), n = D.name || 'Musik aus Feeds', sh = D.name || 'Musik'; if (m.name !== n || m.short_name !== sh) await write('app/app.webmanifest', JSON.stringify({ ...m, name: n, short_name: sh }, null, 2) + '\n'); } catch { /* unlesbar, dann bleibt es */ }
+    if (man) try { const m = JSON.parse(man), n = D.name || 'Musik aus Feeds', sh = D.name || 'Tunnel'; if (m.name !== n || m.short_name !== sh) await write('app/app.webmanifest', JSON.stringify({ ...m, name: n, short_name: sh }, null, 2) + '\n'); } catch { /* unlesbar, dann bleibt es */ }
     baseline = d; html = text; last = done; setDirty(pack() !== done);
     toast('Gespeichert. Jetzt auf GitHub hochladen, dann ist es online.');
   } catch (e) { toast('Speichern fehlgeschlagen: ' + e.message, 7000); }
