@@ -291,6 +291,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
 <script src="editor-musik.js"></script>
 <script src="feed-lesen.js"></script>
 <script src="editor-bibliothek.js"></script>
+<script src="editor-absprache.js"></script>
 <script>
 'use strict';
 /* ───────────────── Zustand ───────────────── */
@@ -416,9 +417,11 @@ function restore(snap) {
 function undo() { if (undoStack.length) { redoStack.push(lastSnap); restore(undoStack.pop()); } }
 function redo() { if (redoStack.length) { undoStack.push(lastSnap); restore(redoStack.pop()); } }
 function updateUndoBtns() { $('#btnUndo').disabled = !undoStack.length; $('#btnRedo').disabled = !redoStack.length; }
+let absprache = null;                                 // wer gerade arbeitet und ob der Ordner aktuell ist, siehe editor-absprache.js
 function setDirty(v) {
   dirty = v; const s = $('#status');
   s.textContent = v ? '● Ungespeichert' : (dir ? 'Gespeichert' : ''); s.classList.toggle('dirty', v);
+  if (v) absprache?.geaendert();
 }
 
 /* ───────────────── Darstellung ───────────────── */
@@ -742,6 +745,30 @@ async function useDir(h) {
   await scanAssets();
   updateConnectUI(); renderAssets(); renderAll();
   toast('Verbunden mit „' + h.name + '“');
+  const e = await idbGet('entwurf-website'); if (e) { await idbSet('entwurf-website', null); uebernimm(e.basis, e.data); }
+  plattenStand = editorStand = ''; await absprache.verbunden();
+}
+/* Neuer Stand im Ordner, zum Beispiel nach „Pull origin“: Er kommt herein, eigene ungespeicherte Änderungen bleiben. */
+let plattenStand = '', editorStand = '';
+const normiert = d => { const alt = data; data = d; normalize(); const neu = data; data = alt; return neu; };
+function uebernimm(basis, meins) {
+  const ihr = normiert(JSON.parse(baseline)), n = { n: 0 }; data = meins ? ABSPRACHE.mische(normiert(JSON.parse(basis)), meins, ihr, n) : ihr;
+  undoStack = []; redoStack = []; updateUndoBtns(); lastSnap = JSON.stringify(data); if (!data.pages[page]) page = Object.keys(data.pages)[0];
+  sel.clear(); renderPageSel(); renderSprachen(); renderAll(); setDirty(lastSnap !== JSON.stringify(ihr));
+  toast(!dirty ? 'Der neueste Stand ist da.' : n.n ? `Der neueste Stand ist da. ${n.n === 1 ? 'Eine Stelle habt' : n.n + ' Stellen habt'} ihr beide geändert, dort gilt deine Fassung.` : 'Der neueste Stand ist da, deine Änderungen auch.');
+}
+async function frisch() {
+  const kennung = async l => (await Promise.all(l.map(f => readFile(f).then(x => x.lastModified + ':' + x.size, () => '')))).join();
+  const e = await kennung(['editor.html', 'editor-farben.js', 'editor-musik.js', 'feed-lesen.js', 'editor-bibliothek.js', 'editor-absprache.js']);
+  if (editorStand && e !== editorStand) {            // der Editor selbst wurde erneuert: neu laden, Ungespeichertes wartet solange im Browser
+    if (dirty) await idbSet('entwurf-website', { basis: baseline, data }); dirty = false; return location.reload();
+  }
+  editorStand = e;
+  const k = await kennung(['layout.js']); if (!k || k === plattenStand) return;
+  let neu; try { neu = JSON.stringify(parseLayout(await (await readFile('layout.js')).text())); } catch { return; }
+  plattenStand = k; if (neu === baseline) return;
+  if (insp.contains(document.activeElement)) document.activeElement.blur();
+  const basis = baseline; baseline = neu; uebernimm(basis, dirty ? data : null); await scanAssets(); renderAssets(); renderAll();
 }
 function parseLayout(txt) { return JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); }
 function layoutText() { return 'window.LAYOUT = ' + JSON.stringify(data, null, 1) + ';\n'; }
@@ -752,6 +779,8 @@ async function save() {
     if (!window.showDirectoryPicker) return toast('Speichern geht nur in Chrome oder Edge.');
     await connect(); if (!dir) return;
   }
+  if (!await absprache.darf()) return;
+  measureText(); commit();
   try {
     let old = null;
     if (await exists('layout.js')) {
@@ -770,7 +799,7 @@ async function save() {
     for (const [f] of old?.pages ? dateien(old) : []) {
       if (!neu.has(f) && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
     }
-    setDirty(JSON.stringify(data) !== snapshot);
+    setDirty(JSON.stringify(data) !== snapshot); absprache.gespeichert();
     annahme.gespeichert().then(() => bibZahl(annahme.liste.length)).catch(() => {});   // Angenommenes auf dem Webspace löschen
     toast('Gespeichert' + (skipped.length ? ', aber nicht ersetzt: ' + skipped.join(', ') : '. Jetzt auf GitHub hochladen, dann ist es online.'));
   } catch (e) { toast('Speichern fehlgeschlagen: ' + e.message); }
@@ -1585,6 +1614,10 @@ function idb() { return new Promise((res, rej) => { const r = indexedDB.open('mu
 async function idbGet(k) { try { const db = await idb(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); } catch { return null; } }
 async function idbSet(k, v) { try { const db = await idb(); await new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); } catch {} }
 
+absprache = ABSPRACHE.start({ wo: 'website', name: 'Website-Editor', datei: 'layout.js', wichtig: f => !/^(app\/|app-|musik\.html$|album-packer|servertest\/|annahme\/|programm\/(Musiktunnel|android))/.test(f),
+  dir: () => dir, dirty: () => dirty, hole: idbGet, merken: idbSet, frisch, meldung: toast,
+  sperren: an => { for (const s of ['#stage', '#inspector', '#assetPanel', '#btnSave', '#btnNewPage', '#btnText', '#btnButton', '#btnBox', '#btnImage', '#btnPlayer', '#btnMusik', '#btnBib', '#btnDraw']) $(s).inert = an; if (an) select([]); },
+  download: (t, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t])); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } });
 $('#btnConnect').onclick = connect;
 $('#btnSave').onclick = save;
 $('#btnApp').onclick = () => window.open('app-editor.html', '_blank');

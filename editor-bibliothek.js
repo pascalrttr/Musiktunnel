@@ -77,7 +77,7 @@ window.BIBLIOTHEK = (() => {
         if (ids.length) await fragen('weg', { ids }); erledigt = []; await merken('annahme-erledigt', []); await this.laden();
       },
       async datei(vorlage, website) {
-        const z = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('');
+        const z = zugang || [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('');   // ein vorhandener Zugang bleibt, er gilt auch für die Absprache und bei der anderen Person
         const p = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(z)))].map(x => x.toString(16).padStart(2, '0')).join('');
         if (!/^https:\/\/[a-z0-9.-]+$/i.test(website) || !vorlage.includes('{{PRUEFSUMME}}')) throw new Error('Die Vorlage für die Annahmestelle fehlt.');
         return [z, vorlage.replace('{{PRUEFSUMME}}', p).replace('{{WEBSITE}}', website)];
