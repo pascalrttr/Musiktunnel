@@ -7,7 +7,9 @@
    "titel": "Chopsticks Single",
    "band": "Eauphil",
    "feed": "https://eauphil.com/chopsticks-single/feed.xml",
-   "genre": [],
+   "genre": [
+    "Jazz"
+   ],
    "ort": "Leipzig",
    "land": "DE",
    "seit": "2026-12-29"
@@ -16,7 +18,9 @@
    "titel": "DTJ Live @ Huehnerstall",
    "band": "Eauphil",
    "feed": "https://eauphil.com/dtj-live-huehnerstall/feed.xml",
-   "genre": [],
+   "genre": [
+    "Jazz"
+   ],
    "ort": "Leipzig",
    "land": "DE",
    "seit": "2026-12-29"
@@ -25,7 +29,9 @@
    "titel": "Live @ Rampe",
    "band": "Eauphil",
    "feed": "https://eauphil.com/live-rampe/feed.xml",
-   "genre": [],
+   "genre": [
+    "Jazz"
+   ],
    "ort": "Leipzig",
    "land": "DE",
    "seit": "2026-12-29"
@@ -34,7 +40,9 @@
    "titel": "Dein Boyfriend",
    "band": "SAMT",
    "feed": "https://saaaaaaamt.github.io/musik/dein-boyfriend/feed.xml",
-   "genre": [],
+   "genre": [
+    "Pop"
+   ],
    "ort": "Hannover",
    "land": "DE",
    "seit": "2026-12-29"
@@ -43,7 +51,9 @@
    "titel": "Rockstar Girl",
    "band": "SAMT",
    "feed": "https://saaaaaaamt.github.io/musik/rockstar-girl/feed.xml",
-   "genre": [],
+   "genre": [
+    "Pop"
+   ],
    "ort": "Hannover",
    "land": "DE",
    "seit": "2026-12-29"
@@ -52,7 +62,9 @@
    "titel": "stein walter frank meier",
    "band": "Stein Walter Frank Meier",
    "feed": "https://steinwalter.de/feed.xml",
-   "genre": [],
+   "genre": [
+    "Punk"
+   ],
    "ort": "Hannover",
    "land": "DE",
    "seit": "2026-12-29"
