@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-P5kuMz5InaLazVgLjm4U0+cX1fwV0iKpBlVQ4ttWZ6A='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-ggFuOqlSng5+Hsghr+0iZL2hAj6a+mm+cVijHTmxBOg='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12768,6 +12768,17 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "{n} play",
     "other": "{n} plays"
    },
+   "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.": "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
+   "Geskippt": "Skipped",
+   "Noch nichts geskippt.": "Nothing skipped yet.",
+   "Geskippt im {0}": "Skipped in {0}",
+   "Geskippt {0}": "Skipped in {0}",
+   "Geskippt, alle Zeiten": "Skipped, all time",
+   "Ein Song zählt als geskippt, wenn er mindestens 2 Sekunden lief und du auf „Weiter“ tippst, bevor er als gehört zählt.": "A song counts as skipped if it played for at least 2 seconds and you tap “Next” before it counts as played.",
+   "{n}-mal geskippt": {
+    "one": "skipped {n} time",
+    "other": "skipped {n} times"
+   },
    "Meistgespielt": "Most played",
    "Lade ein ganzes Profil auf einmal herunter. Neue Songs kommen von selbst dazu.": "Download a whole artist profile at once. New songs are added automatically.",
    "Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.": "The app loads the next song in advance, so the music keeps playing without a signal. You choose how many songs in the settings.",
@@ -12916,7 +12927,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Audioqualität anzeigen": "Show audio quality",
    "Zeigt beim Song das Format, die Abtastrate und die Bittiefe, zum Beispiel „FLAC, 44,1 kHz, 24 Bit“. MP3 hat keine Bittiefe, dort steht die Bitrate. Dafür liest die App den Anfang der Musikdatei.": "Shows a song’s format, sample rate and bit depth, for example “FLAC, 44.1 kHz, 24-bit”. MP3 has no bit depth, so you’ll see the bitrate instead. To find out, the app reads the start of the music file.",
    "Wiedergaben zählen": "Count plays",
-   "Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.": "For your stats and the playlists with your most played songs. The numbers stay on this device. Only if you save a backup yourself will they also be in that file.",
+   "Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Auch geskippte Songs zählen hier mit. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.": "For your stats and the playlists with your most played songs. Skipped songs are counted here too. The numbers stay on this device. Only if you save a backup yourself will they also be in that file.",
    "Statistik löschen": "Delete stats",
    "WAV als MP3 speichern": "Save WAV as MP3",
    "WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.": "WAV files are very large. When this is on, the app converts them to MP3 (256 kbps) on your device after downloading, so they take up only about a fifth of the space. On a phone, this can take a minute or more per song.",
@@ -13126,7 +13137,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.": "They also disappear from your playlists. Your originals on the device stay.",
    "Entfernen": "Remove",
    "Statistik löschen?": "Delete stats?",
-   "Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.": "All plays counted on this device will be deleted. This can’t be undone.",
+   "Alle gezählten Wiedergaben und geskippten Songs auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.": "All plays and skipped songs counted on this device will be deleted. This can’t be undone.",
    "Löschen": "Delete",
    "Statistik gelöscht.": "Stats deleted.",
    "Wie auf dem Gerät": "Same as device",
@@ -14451,29 +14462,35 @@ function paintSound() {
 
 /* ---------- Statistik ----------
    Zählt auf diesem Gerät, was gehört wurde, und schickt nichts weg. Ein Song zählt nach 30 Sekunden, ein sehr kurzer nach der Hälfte.
-   t: Song, damit auch Entferntes seinen Namen behält. m: Monat -> Song -> Anzahl. Jahr und alle Zeiten sind Summen davon. */
+   t: Song, damit auch Entferntes seinen Namen behält. m: Monat -> Song -> Anzahl. Jahr und alle Zeiten sind Summen davon.
+   s: Geskipptes, gebaut wie m. Fehlt in Statistiken vor 1.11. */
 let stat = { v: 1, t: {}, m: {} }, sums = {};
 const SPANS = ['monat', 'jahr', 'immer'], monthKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 const spanKey = p => p === 'monat' ? monthKey() : p === 'jahr' ? monthKey().slice(0, 4) : '';
 const spanName = p => p === 'monat' ? tr`Meistgespielt im ${new Date().toLocaleDateString(lang, { month: 'long' })}` : p === 'jahr' ? tr`Meistgespielt ${monthKey().slice(0, 4)}` : tr`Meistgespielt aller Zeiten`;
+const monthSum = (months, k) => { const m = new Map(); for (const [month, l] of Object.entries(months || {})) if (month.startsWith(k)) for (const [id, n] of Object.entries(l)) m.set(id, (m.get(id) || 0) + n); return m; };
 /** Wiedergaben je Song im Zeitraum. */
 function playsIn(p) {
   const k = spanKey(p); if (sums[k]) return sums[k];
-  const m = new Map(); for (const [month, l] of Object.entries(stat.m)) if (month.startsWith(k)) for (const [id, n] of Object.entries(l)) m.set(id, (m.get(id) || 0) + n);
+  const m = monthSum(stat.m, k);
   // „Alle Zeiten“ enthält auch, was der eigene Server gezählt hat, etwa mit anderen Apps. Was Musiktunnel spielt, zählt er nicht mit, nichts zählt also doppelt.
   if (!k) for (const t of lib.tracks.values()) if (t.plays && isSrv(t)) m.set(t.id, (m.get(t.id) || 0) + t.plays);
   return sums[k] = m;
 }
 const plays = id => playsIn('immer').get(id) || 0, sumPlays = l => l.reduce((n, t) => n + plays(t.id), 0);
-const topTracks = p => [...playsIn(p)].map(([id, n]) => ({ t: lib.tracks.get(id) || stat.t[id], n })).filter(x => x.t).sort((a, b) => b.n - a.n || byName(a.t, b.t));
+const ranked = m => [...m].map(([id, n]) => ({ t: lib.tracks.get(id) || stat.t[id], n })).filter(x => x.t).sort((a, b) => b.n - a.n || byName(a.t, b.t));
+const topTracks = p => ranked(playsIn(p)), skipsIn = p => monthSum(stat.s, spanKey(p));
 /** Fasst Songs zusammen, etwa nach Album. of(Song) liefert [Kennung, Name] oder mehrere davon. */
 function topGroups(top, of) {
   const m = new Map(); for (const { t, n } of top) for (const [id, name] of of(t)) if (id) { const g = m.get(id) || m.set(id, { id, name, t, n: 0 }).get(id); g.n += n; }
   return [...m.values()].sort((a, b) => b.n - a.n || byName(a, b));
 }
+function note(t, months) {
+  const { feat, ...rest } = copy(live(t)), m = months[monthKey()] ??= {}; stat.t[t.id] = feat ? { ...rest, feat } : rest; m[t.id] = (m[t.id] || 0) + 1;
+}
 function countPlay(t) {
   if (me.noCount) return;
-  const { feat, ...rest } = copy(live(t)), m = stat.m[monthKey()] ??= {}; stat.t[t.id] = feat ? { ...rest, feat } : rest; m[t.id] = (m[t.id] || 0) + 1;
+  note(t, stat.m);
   sums = {}; save('stat', stat);
   if ((screen === 'stats' || screen === 'top') && !dlg.open && !drag) route();
 }
@@ -14485,13 +14502,28 @@ function hear() {
   const at = audio.currentTime, t = performance.now(), step = at - heard.at, real = (t - heard.t) / 1000;
   if (!audio.seeking && step > 0 && step < real + 1) heard.s += step;
   heard.at = at; heard.t = t;
+  if (skipped.length && heard.s >= 1) { saveSkips(); if ((screen === 'stats' || screen === 'skips') && !dlg.open && !drag) route(); }
   if (!heard.done && now() && heard.s >= enough(total())) { heard.done = true; countPlay(now()); }
+}
+/** Geskippt ist ein Song, der mindestens 2 Sekunden lief, noch nicht als gehört zählt und mit „Weiter“ verlassen wird.
+    Gemerkt wird er sofort, gespeichert erst, wenn der nächste Song läuft. So wartet der Start nie darauf. */
+let skipped = [];
+const SKIP = 2;
+function skip() {
+  const t = now(), at = me.at, s = heard.s + (audio.paused || audio.seeking ? 0 : Math.min(.5, Math.max(0, audio.currentTime - heard.at))), counts = t && !me.noCount && !heard.done && s >= SKIP && s < enough(total());
+  next(); if (counts && me.at !== at) skipped.push(t);
+}
+function saveSkips() {
+  if (!skipped.length) return;
+  for (const t of skipped) note(t, stat.s ??= {});
+  skipped = []; save('stat', stat);
 }
 /** Prüft eine Statistik aus einer Sicherung. */
 function checkStat(d, track) {
   const out = { v: 1, t: {}, m: {} }; if (d?.v !== 1 || !d.t || !d.m) return null;
   for (const t of Object.values(d.t)) { const x = track(t); out.t[x.id] = x; }
-  for (const [k, l] of Object.entries(d.m)) if (/^\d{4}-\d\d$/.test(k) && l) out.m[k] = Object.fromEntries(Object.entries(l).filter(([id, n]) => Object.hasOwn(out.t, id) && Number.isSafeInteger(n) && n > 0));
+  const months = o => Object.fromEntries(Object.entries(o).filter(([k, l]) => /^\d{4}-\d\d$/.test(k) && l).map(([k, l]) => [k, Object.fromEntries(Object.entries(l).filter(([id, n]) => Object.hasOwn(out.t, id) && Number.isSafeInteger(n) && n > 0))]));
+  out.m = months(d.m); if (d.s) out.s = months(d.s);
   return out;
 }
 
@@ -15627,7 +15659,7 @@ function tick() {
 }
 if ('mediaSession' in navigator) {
   const on = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch { /* nicht unterstützt */ } };
-  on('play', () => audio.play()); on('pause', () => audio.pause()); on('nexttrack', () => next()); on('previoustrack', prev);
+  on('play', () => audio.play()); on('pause', () => audio.pause()); on('nexttrack', skip); on('previoustrack', prev);
   on('seekto', e => { audio.currentTime = e.seekTime; });
 }
 
@@ -15750,6 +15782,7 @@ const byline = t => t.artist + (t.feat?.length ? (isSrv(t) ? ', ' : ' feat. ') +
 const bylinks = t => isSrv(t) ? [t.artist, ...(t.feat || []).map(g => g.name)].map(n => lib.artists.has(key(n)) ? `<a href="#artist-${key(n)}">${esc(n)}</a>` : esc(n)).join(', ') : esc(byline(t));
 /** Feature Artists zum Antippen: ihre Seite in der Bibliothek, sonst ihr Feed. */
 const featLinks = t => t.feat?.length ? `<p${E('t', 'feature', 'Feature Artists')} class="feat">${isSrv(t) ? '' : 'feat. '}${t.feat.map((g, i) => lib.artists.has(key(g.name)) ? `<a href="#artist-${key(g.name)}">${esc(g.name)}</a>` : g.url ? `<button data-act="feat" data-i="${i}">${esc(g.name)}</button>` : esc(g.name)).join(', ')}</p>` : '';
+const skips = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="img" aria-label="${plural(n, '{n}-mal geskippt', '{n}-mal geskippt')}">${n.toLocaleString(lang)}×</span>`;
 const times = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="img" aria-label="${plural(n, '{n} Wiedergabe', '{n} Wiedergaben')}">${n.toLocaleString(lang)}×</span>`;
 /* Sortierung „Meistgespielt“: ein Knopf über der Liste, gemerkt je Seite (me.sort). Er erscheint, sobald es etwas zu sortieren gibt. */
 const sorted = (k, list, n) => me.sort[k] ? [...list].sort((a, b) => n(b) - n(a)) : list;
@@ -15759,6 +15792,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.11', ['In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.']],
   ['1.10', ['Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.', 'Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.', 'Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.', 'In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.']],
   ['1.9', ['Songs starten schneller. Auch Musik von deinem eigenen Server spielt sofort los, während sie noch lädt.', 'Der Anfang des nächsten Songs liegt früher bereit, und große Bibliotheken laufen flüssiger.']],
   ['1.8', ['Songtexte laufen beim Hören mit. Sie kommen von den Artists oder von deinem eigenen Navidrome- oder Jellyfin-Server. Tippe im Player auf „Songtext“.', 'Fehlt ein Text, sucht die App ihn auf Wunsch bei LRCLIB, einer freien Sammlung. Das schaltest du in den Einstellungen ein.']],
@@ -15788,7 +15822,7 @@ const rows = (name, list, o = {}) => {
   lists[name] = list;
   return `<ol class="list">${list.slice(0, o.limit || Infinity).map((t, i) => `<li class="row song${o.numbers ? ' num' : ''}${o.numbers && byline(t) === o.artist ? ' solo' : ''}${playable(live(t)) ? '' : ' gone'}" data-id="${t.id}"${o.queue ? ` data-q="${i + o.queue}"` : ''}>
     <${isSrv(t) ? 'div role="button" tabindex="0"' : 'button'} class="go" data-act="play" data-list="${name}" data-i="${i}">${o.rank ? `<span${T('t', 'platz', 'Platz')} class="platz">${i + 1}</span>` : ''}${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover'))}
-    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? times(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${isSrv(t) ? 'div' : 'button'}>
+    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? (o.skips ? skips : times)(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${isSrv(t) ? 'div' : 'button'}>
     ${o.queue || name === 'pl' ? `<span${T('n', 'griff', 'Griff zum Ziehen')} class="ic grip" aria-hidden="true">${ic('grip')}</span>` : ''}<button${T('n', 'mehr', 'Drei Punkte')} class="ic" data-act="menu" data-list="${name}" data-i="${i}" aria-label="${tr`Mehr zu ${esc(t.title)}`}">${ic('more')}</button></li>`).join('')}</ol>`;
 };
 // key macht Überschrift, Zusatz und Inhalt einzeln beweglich. free: Der Inhalt kennzeichnet seine Teile selbst.
@@ -15899,6 +15933,8 @@ const recht = () => `<p${E('t', 'recht', 'Links zu Impressum und Datenschutz')} 
 const langSec = () => sec(merk`Sprache`, `<p${E('t', 'sprache-text', 'Gewählte Sprache')}>${me.lang ? esc(langName(lang)) : tr`${esc(langName(lang))}, wie auf deinem Gerät`}</p><div class="btns" data-w><button${E('n', 'sprache-knopf', 'Knopf „Sprache ändern“', 1)} class="btn line" data-act="lang">${tr`Sprache ändern`}</button></div>`, '', 'sprache', true);
 let span = 'monat';                                     // gewählter Zeitraum der Statistik
 const rankRow = (i, href, img, name, sub, n) => `<li class="row"><${href ? `a class="go" href="${href}"` : 'div class="go"'}><span class="platz">${i + 1}</span>${img}<span class="t"><b class="cut">${esc(name)}</b>${sub ? `<span class="cut">${esc(sub)}</span>` : ''}</span>${times(n)}</${href ? 'a' : 'div'}></li>`;
+const skipRule = () => tr`Ein Song zählt als geskippt, wenn er mindestens 2 Sekunden lief und du auf „Weiter“ tippst, bevor er als gehört zählt.`;
+const skipName = p => p === 'monat' ? tr`Geskippt im ${new Date().toLocaleDateString(lang, { month: 'long' })}` : p === 'jahr' ? tr`Geskippt ${monthKey().slice(0, 4)}` : tr`Geskippt, alle Zeiten`;
 const topCard = p => { const l = topTracks(p); return `<a class="card" href="#top-${p}">${art(l[0]?.t.image, spanName(p), '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(spanName(p))}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(Math.min(100, l.length), '{n} Song', '{n} Songs')}</span></a>`; };
 const countRule = () => tr`Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.`;
 const V = {
@@ -15957,7 +15993,15 @@ const V = {
     return hero(cover, spanName(id), `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}, ${plural(l.reduce((s, x) => s + x.n, 0), '{n} Wiedergabe', '{n} Wiedergaben')}</p>${l.length ? playBtns('top', `<button${E('n', 'speichern', 'Knopf „Als Playlist speichern“', 1)} class="btn line" data-act="topsave" data-id="${id}">${ic('plus')}${tr`Als Playlist speichern`}</button>`) : ''}`)
       + `<div class="body" data-w><div${E('a', 'liste', 'Songliste')}>${l.length ? rows('top', l.map(x => x.t), { rank: true, plays: t => n.get(t.id) }) : `<p>${me.noCount ? tr`Das Zählen ist ausgeschaltet. Einschalten kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.` : tr`Noch leer. Diese Playlist füllt sich von selbst, wenn du Musik hörst.` + ' ' + countRule()}</p>`}</div></div>`;
   },
+  /** Alles, was im Zeitraum geskippt wurde. */
+  skips(id) {
+    if (!SPANS.includes(id)) return missing();
+    saveSkips(); const n = skipsIn(id), l = ranked(n);
+    return head(skipName(id), `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}, ${plural(l.reduce((s, x) => s + x.n, 0), '{n}-mal geskippt', '{n}-mal geskippt')}</p>`)
+      + `<div class="body" data-w><div${E('a', 'liste', 'Songliste')}>${l.length ? rows('skips', l.map(x => x.t), { rank: true, skips: true, plays: t => n.get(t.id) }) : `<p>${tr`Noch nichts geskippt.`}</p>`}</div><p class="soft">${skipRule()}</p></div>`;
+  },
   stats() {
+    saveSkips(); const sk = skipsIn(span), skl = ranked(sk);
     const top = topTracks(span), n = playsIn(span), sum = top.reduce((s, x) => s + x.n, 0), ten = l => l.slice(0, 10);
     const albums = topGroups(top, t => [[t.album || '', t.albumTitle || '']]), artists = topGroups(top, t => [[key(t.artist), t.artist]]), kinds = topGroups(top, t => (t.genre || []).map(g => [g.toLowerCase(), g]));
     return head(tr`Statistik`, `<div${E('a', 'zeitraum', 'Zeitraum')}><div class="chips" role="group" aria-label="${tr`Zeitraum`}">${[['monat', tr`Dieser Monat`], ['jahr', tr`Dieses Jahr`], ['immer', tr`Alle Zeiten`]].map(([p, name]) => `<button class="btn line" data-act="span" data-id="${p}" aria-pressed="${span === p}">${name}</button>`).join('')}</div></div><p${E('t', 'angaben', 'Anzahl Wiedergaben')}>${plural(sum, '{n} Wiedergabe', '{n} Wiedergaben')}, ${plural(top.length, '{n} Song', '{n} Songs')}</p>`)
@@ -15966,14 +16010,15 @@ const V = {
         + sec(merk`Künstler`, `<ol class="list">${ten(artists).map((a, i) => rankRow(i, lib.artists.has(a.id) ? '#artist-' + a.id : '', art(lib.artists.has(a.id) ? facePic(lib.artists.get(a.id)) : a.t.image, a.name, 'round', '', a.t.image), a.name, '', a.n)).join('')}</ol>`, '', 'kuenstler')
         + (kinds.length ? sec(merk`Genres`, `<ol class="list">${ten(kinds).map((g, i) => rankRow(i, '', '', g.name, '', g.n)).join('')}</ol>`, '', 'genres') : '')
         : `<p${E('t', 'leer', 'Hinweis ohne Wiedergaben')}>${me.noCount ? tr`Das Zählen ist ausgeschaltet.` : tr`Noch nichts gezählt.`}</p>`}
-      <p${E('t', 'hinweis', 'Hinweis zum Zählen')} class="soft">${countRule()} ${span === 'immer' && lib.tracks.size && [...lib.tracks.values()].some(t => t.plays && isSrv(t)) ? tr`Bei „Alle Zeiten“ zählt mit, was dein Server schon kennt, zum Beispiel aus anderen Apps. Für Monat und Jahr verrät er das nicht.` + ' ' : ''}${tr`Gezählt wird nur auf diesem Gerät, niemand sonst sieht es. Ausschalten oder löschen kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.`}</p>${recht()}</div>`;
+      ${skl.length || top.length && !me.noCount ? sec(merk`Geskippt`, skl.length ? rows('skips', ten(skl).map(x => x.t), { rank: true, skips: true, plays: t => sk.get(t.id) }) : `<p>${tr`Noch nichts geskippt.`}</p>`, skl.length ? `<a${E('t', 'geskippt-mehr', 'Link „Alle anzeigen“', 1)} href="#skips-${span}">${tr`Alle anzeigen`}</a>` : '', 'geskippt') : ''}
+      <p${E('t', 'hinweis', 'Hinweis zum Zählen')} class="soft">${countRule()} ${skipRule()} ${span === 'immer' && lib.tracks.size && [...lib.tracks.values()].some(t => t.plays && isSrv(t)) ? tr`Bei „Alle Zeiten“ zählt mit, was dein Server schon kennt, zum Beispiel aus anderen Apps. Für Monat und Jahr verrät er das nicht.` + ' ' : ''}${tr`Gezählt wird nur auf diesem Gerät, niemand sonst sieht es. Ausschalten oder löschen kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.`}</p>${recht()}</div>`;
   },
   settings: () => head(tr`Einstellungen`) + `<div class="body" data-w>
       ${dzWide.matches ? srvSec() : ''}
       ${sec(merk`Audioqualität`, schalter('setsound', !me.noSound, tr`Audioqualität anzeigen`, 'klang-schalter') + `<p${E('t', 'klang-text', 'Text zur Audioqualität', 1)} class="soft">${tr`Zeigt beim Song das Format, die Abtastrate und die Bittiefe, zum Beispiel „FLAC, 44,1 kHz, 24 Bit“. MP3 hat keine Bittiefe, dort steht die Bitrate. Dafür liest die App den Anfang der Musikdatei.`}</p>`, '', 'klang', true)}
       ${lrcSec()}
       ${dzWide.matches ? '' : bibSec()}
-      ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys(stat.m).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}
+      ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Auch geskippte Songs zählen hier mit. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys({ ...stat.m, ...stat.s }).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}
       ${sec(merk`Herunterladen`, schalter('setmp3', me.wavMp3, tr`WAV als MP3 speichern`, 'mp3-schalter') + `<p${E('t', 'mp3-text', 'Text zu WAV und MP3', 1)} class="soft">${tr`WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.`}</p><p${E('t', 'mp3-text2', 'Hinweis zu WAV und MP3', 1)} class="soft">${tr`Das gilt für neue Downloads. Was du schon gespeichert hast, entfernst du dafür einmal und lädst es neu herunter. Ohne Download hörst du weiter das Original.`}</p>`, '', 'mp3', true)}
       ${sec(merk`Puffer`, `<div${E('a', 'puffer-wahl', 'Auswahl Puffer')}><div class="chips" role="group" aria-label="${tr`Songs im Voraus laden`}">${BUFFERS.map(n => `<button class="btn line" data-act="setbuffer" data-id="${n}" aria-pressed="${bufferCount() === n}">${n ? plural(n, '{n} Song', '{n} Songs') : tr`Aus`}</button>`).join('')}</div></div><p${E('t', 'puffer-text', 'Text zum Puffer', 1)} class="soft">${tr`So viele Songs lädt die App im Voraus, während Musik läuft. Dann geht es auch im Tunnel oder im Funkloch weiter. Mehr Songs brauchen mehr Datenvolumen, wenn du oft weiterspringst.`}</p>`, '', 'puffer', true)}
       ${canExport ? sec(merk`Musik als Dateien`, `<p${E('t', 'export-text', 'Text zum Speichern als Dateien', 1)} class="soft">${tr`Speichert die Songs deiner Bibliothek als normale Musikdateien auf deinen Computer, geordnet nach Namen und Album. Einzelne Alben, Profile und Playlists speicherst du dort über das Ordner-Zeichen.`}</p><div class="btns" data-w><button${E('n', 'export-knopf', 'Knopf „Ganze Bibliothek speichern“', 1)} class="btn line" data-act="export" data-kind="all">${ic('folder')}${tr`Ganze Bibliothek speichern`}</button></div>`, '', 'export', true) : ''}
@@ -16062,8 +16107,8 @@ function hits() {
 function drawNav(view) {
   const on = (...v) => v.includes(view) ? ' aria-current="page"' : '';
   $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search', 'release')}>${ic('search')}${tr`Suche`}</a>
-    <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'playlist', 'top', 'stats', 'settings', 'sync')}>${ic('lib')}${tr`Bibliothek`}</a>
-    ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler`], ['songs', 'song', merk`Songs`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['sync', 'pair', merk`Geräte abgleichen`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
+    <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'playlist', 'top', 'stats', 'skips', 'settings', 'sync')}>${ic('lib')}${tr`Bibliothek`}</a>
+    ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler`], ['songs', 'song', merk`Songs`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['sync', 'pair', merk`Geräte abgleichen`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${h === 'stats' ? on(h, 'skips') : on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
     <hr${E('b', 'linie', 'Trennlinie')} class="wide"><a${E('n', 'playlists', 'Playlists', 1)} class="wide" href="#playlists"${on('playlists', 'top')}>${ic('list')}${tr`Playlists`}</a><div${E('a', 'playlist-liste', 'Deine Playlists')} class="wide pls">${me.playlists.map(p => `<a href="#playlist-${p.id}" data-drop="${p.id}"><span class="cut">${esc(p.name)}</span></a>`).join('')}</div>`;
   dropLinks($('#nav')); dzLayout($('#nav'), 'nav', ic);
 }
@@ -16446,7 +16491,7 @@ const A = {
   play: d => { if (d.list === 'queue') { me.at += Number(d.i) + 1; start(); } else playList(lists[d.list], Number(d.i)); },
   all: d => playList(lists[d.list], 0, false), mix: d => playList(lists[d.list], -1, true),
   menu: d => songMenu(lists[d.list][d.i], d.list, Number(d.i)), nowmenu: () => songMenu(live(now()), '', 0),
-  toggle, next: () => next(), prev, shuffle: setShuffle,
+  toggle, next: skip, prev, shuffle: setShuffle,
   repeat: () => { me.repeat = { off: 'all', all: 'one', one: 'off' }[me.repeat]; keep(); prepare(); drawBar(); if (location.hash === '#playing') route(); },
   open: () => { location.hash === '#playing' ? history.back() : location.hash = 'playing'; },
   back: () => { history.length > 1 ? history.back() : location.hash = ''; },
@@ -16468,8 +16513,8 @@ const A = {
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
   setbib: () => { me.noBib = !me.noBib; keep(); route(); }, bibcover: () => { me.bibCover = !me.bibCover; keep(); route(); }, bibload: () => { bibError = ''; bibPaint(); bibLoad(); }, bibadd: (d, b) => bibAdd(d.id, b), bibagain: d => { bibBad.delete(d.id); route(); },
   setlrc: () => { me.lrc = !me.lrc; textForget(); keep(); route(); },
-  statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
-  statclear2: () => { stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
+  statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben und geskippten Songs auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
+  statclear2: () => { skipped = []; stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
   srvneu: () => srvForm(), srvedit: d => srvForm(servers[d.id]), srvload: () => loadServers(true),
   srvweg: d => confirmDo(tr`Server trennen?`, tr`Die Musik von ${esc(srvName(servers[d.id]))} verschwindet aus der App, auch die Downloads. Auf dem Server ändert sich nichts. In Playlists bleiben die Songs stehen und spielen wieder, sobald du ihn neu verbindest.`, tr`Trennen`, 'srvweg2', d.id), srvweg2: d => srvDrop(d.id),
   refresh, demo: () => demo().then(route, e => toast(e.message)), nohint: () => { me.hint = false; keep(); route(); }, close: () => dlg.close(),
@@ -16543,7 +16588,7 @@ const A = {
     for (const w of Object.values(pending.weg)) if (w.k !== 'f') w.at = t;
     me.weg = pending.weg; me.songs = pending.songs; const war = me.follow || {}; me.follow = pending.follow;
     feeds = pending.feeds; me.playlists = pending.playlists; me.likes = pending.likes; firstFollow();
-    if (pending.stat) { stat = pending.stat; sums = {}; save('stat', stat); }
+    if (pending.stat) { skipped = []; stat = pending.stat; sums = {}; save('stat', stat); }
     for (const [u, b] of Object.entries(war)) me.follow[u] ??= { ...b, on: false };
     for (const b of Object.values(me.follow)) b.at = t;
     index(); keepFeeds(); done(); toast(tr`Sicherung geladen.`); },
@@ -16742,7 +16787,7 @@ addEventListener('resize', () => {
   if (location.hash === '#playing') drawBar(); else dzLayout(bar, 'bar', ic);
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
-addEventListener('pagehide', () => { fillUp?.(); keep(); });
+addEventListener('pagehide', () => { fillUp?.(); keep(); saveSkips(); });
 
 /* ---------- Start ---------- */
 /** Liest die eigenen Dateien. Räumt auf, was der Browser gelöscht hat oder was beim Aufnehmen liegen blieb. */
@@ -16822,11 +16867,11 @@ if (window.GESTALTEN) {
       me = { ...me, playlists: [{ id: 'abend', name: 'Ruhiger Abend', tracks: some([1, 6, 11, 16]) }, { id: 'fahrt', name: 'Lange Fahrt', tracks: some([3, 8, 13]) }, { id: 'tanz', name: 'Küche, laut', tracks: some([5, 10, 2]) }],
         likes: some([2, 7, 12, 17]), recent: lib.albums.slice(1, 5).map(a => a.id), hint: false, queue: some([3, 4, 8, 12, 9]), at: 0, pos: 21, wish: [],
         offline: { songs: [], albums: [lib.albums[0].id], artists: [], playlists: ['abend'], likes: false } };
-      stat = { v: 1, t: Object.fromEntries(l.map(t => [t.id, copy({ ...t, genre: ['Indie', 'Folk', 'Elektronik'].slice(t.title.length % 3, t.title.length % 3 + 1) })])), m: { [monthKey()]: Object.fromEntries(l.map((t, i) => [t.id, 42 - i])) } }; sums = {};
+      stat = { v: 1, t: Object.fromEntries(l.map(t => [t.id, copy({ ...t, genre: ['Indie', 'Folk', 'Elektronik'].slice(t.title.length % 3, t.title.length % 3 + 1) })])), m: { [monthKey()]: Object.fromEntries(l.map((t, i) => [t.id, 42 - i])) }, s: { [monthKey()]: Object.fromEntries(l.slice(-4).map((t, i) => [t.id, 6 - i])) } }; sums = {};
       saved = {}; cue();
       saved = Object.fromEntries([...wanted().keys(), l[0].id].map(id => [id, 4.2e6]));
     },
-    first: { album: () => (lib.albums.find(a => feeds[a.feed].publisher) || lib.albums[0]).id, artist: () => [...lib.artists.values()].find(a => a.albums.length > 1).id, playlist: () => me.playlists[0].id, top: () => 'jahr' },
+    first: { album: () => (lib.albums.find(a => feeds[a.feed].publisher) || lib.albums[0]).id, artist: () => [...lib.artists.values()].find(a => a.albums.length > 1).id, playlist: () => me.playlists[0].id, top: () => 'jahr', skips: () => 'jahr' },
   });
 }
 </script>
