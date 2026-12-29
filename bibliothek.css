@@ -37,4 +37,4 @@
 .bib-form .fehler:empty { display: none; }
 .bib-form .ml-top { margin: 0; }
 .bib-form { --ac: #ff4a1c; --aufac: #181718; }
-.bibliothek .ml-album > .bib-wo { height: 2.84em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bibliothek .ml-album > span.bib-wo:nth-of-type(n+2) { height: 2.84em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
