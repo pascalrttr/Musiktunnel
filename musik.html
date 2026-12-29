@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-bD+nuzK2tT8nvrO773UQ571Ygyuzh60wDoEUug3vTMA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-bH+7PzjuEkMBOMtltQlc5QHC1lXZcs8YMoca53rsbhw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12769,7 +12769,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "{n} play",
     "other": "{n} plays"
    },
-   "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.": "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
+   "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
+  "Hier lässt sich gerade nichts abspielen.": "Nothing here can be played right now.",
+  "Du bist offline, und nichts davon ist heruntergeladen.": "You’re offline, and none of this is downloaded.",
+  "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.": "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
    "Geskippt": "Skipped",
    "Noch nichts geskippt.": "Nothing skipped yet.",
    "Geskippt im {0}": "Skipped in {0}",
@@ -15853,6 +15856,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
   ['1.12', ['Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.']],
   ['1.11', ['In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.']],
   ['1.10', ['Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.', 'Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.', 'Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.', 'In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.']],
@@ -16801,6 +16805,25 @@ document.addEventListener('drop', async e => {
   try { const v = await smallPic(f); if ($('#plform')) { plDraft = v; return drawPics(); } setCover(p, v); keep(); route(); toast(tr`Neues Cover gespeichert.`); } catch (err) { toast(err.message); }
 });
 
+/** Doppelklick links im Menü: ein zufälliges Album der Reihe nach, ein zufälliger Artist gemischt oder ein zufälliger Song und danach die Bibliothek gemischt. */
+function randomPlay(view) {
+  const cur = now(), can = t => playable(live(t));
+  // Erst mischen, dann den ersten Treffer nehmen, so wird nicht die ganze Bibliothek geprüft. Was gerade läuft, kommt nur dran, wenn es nichts anderes gibt.
+  const pick = (l, same, ok) => { mix(l); return l.find(x => !same(x) && ok(x)) || l.find(ok); };
+  let list, i = 0, shuffle = view !== 'albums';
+  if (view === 'songs') { list = lists.songs?.length ? lists.songs : zeitTracks(); const t = pick([...list], t => t.id === cur?.id, can); i = list.indexOf(t); }
+  else if (view === 'albums') { const a = pick([...zeitAlben()], a => a.id === (cur && live(cur).album), a => zeitTeil(a.tracks).some(can)); list = a && zeitTeil(a.tracks).filter(can); }
+  else { const a = pick(zeitArtists(), a => a.id === (cur && key(live(cur).artist)), a => zeitTeil(a.songs).some(can)); list = a && zeitTeil(a.songs).filter(can); i = list ? Math.floor(Math.random() * list.length) : 0; }
+  if (list?.[i]) return playList(list, i, shuffle);
+  toast(!lib.tracks.size ? tr`Füge zuerst Musik hinzu.` : lib.zu.size === lib.tracks.size ? tr`Deine Musik gehört gerade zu anderen Jahreszeiten.` : navigator.onLine ? tr`Hier lässt sich gerade nichts abspielen.` : tr`Du bist offline, und nichts davon ist heruntergeladen.`);
+}
+/* Der erste Klick zeichnet das Menü neu, deshalb zählt die Zeit zwischen zwei Klicks und nicht „dblclick“ am selben Knopf. */
+let navLast = null;
+$('#nav').addEventListener('click', e => {
+  const to = e.target.closest('a')?.getAttribute('href'); if (!e.detail || dz.edit || !['#albums', '#artists', '#songs'].includes(to)) return void (navLast = null);
+  const twice = navLast?.to === to && e.timeStamp - navLast.at < 500; navLast = { to: twice ? '' : to, at: e.timeStamp };
+  if (twice) randomPlay(to.slice(1));
+});
 document.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
   const b = e.target.closest('[data-act]'); if (b && !(b.matches('div.go') && e.target.closest('a'))) A[b.dataset.act]?.(b.dataset, b);
