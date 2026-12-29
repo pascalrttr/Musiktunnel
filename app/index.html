@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-cZrzqXXNpyFev/8UXHyPeyrdsD3KjWhBqYeXX36WZ3E='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-bFiEGXjKZzmXDyeR0vmAWk6f7K47vYyvFkQo9qGWGcU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -163,6 +163,7 @@ img.art[data-act]{cursor:zoom-in}
 .klang{font-size:14px;color:var(--soft)}.klang:empty{display:none}#bar .klang{display:none;color:inherit;opacity:.75;white-space:nowrap}
 .mal{font-size:14.5px;color:var(--soft);font-variant-numeric:tabular-nums;flex:none}.row .platz{width:20px;text-align:center;color:var(--soft);flex:none;font-variant-numeric:tabular-nums}
 .ord{display:flex;margin-bottom:10px}.ord .btn{min-height:40px;padding:0 16px}.ord [aria-pressed=true]{background:var(--ink);color:var(--bg)}.ord.wahl{flex-wrap:wrap;align-items:center;gap:8px 14px}.ord label{position:relative;display:inline-flex;align-items:center}.ord select.btn{appearance:none;-webkit-appearance:none;border:0;max-width:100%;padding-right:42px;cursor:pointer;font-size:16px}.ord option{background:var(--bg);color:var(--ink);font-weight:400}.ord label svg{position:absolute;right:14px;width:18px;height:18px;pointer-events:none}.ord p{margin:0}
+.fade{display:grid;grid-template-columns:1fr auto;gap:4px 14px;max-width:420px;font-weight:600}.fade input{grid-column:1/-1}
 .schalter{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;font-weight:600}.schalter i{flex:none;width:50px;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px currentColor;position:relative}
 .schalter i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:currentColor;left:6px;top:6px;transition:translate .15s}.schalter[aria-checked=true] i{background:var(--ink);color:var(--bg);box-shadow:none}.schalter[aria-checked=true] i::after{translate:20px 0}
 .feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go .t a:hover,div.go .t a:focus-visible{text-decoration:underline}@media(hover:none){div.go .t a{pointer-events:none}}
@@ -12615,6 +12616,21 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Player": "Player",
    "Sprache": "Language",
    "Verschiedene": "Various artists",
+   "Übergänge": "Transitions",
+   "Crossfade": "Crossfade",
+   "Lückenloses Album": "Gapless album",
+   "Lückenlos: an": "Gapless: on",
+   "Lückenlos: aus": "Gapless: off",
+   "Auf iPhone und iPad kann eine Website Songs nicht ineinander überblenden. Sie laufen dort nacheinander.": "On iPhone and iPad, a website can’t crossfade songs. They play one after another there.",
+   "Der nächste Song beginnt, während der letzte leiser wird. Tippst du selbst auf einen Song, startet er sofort. Lückenlose Alben bleiben, wie sie sind, wenn du sie der Reihe nach hörst.": "The next song starts while the last one fades out. If you tap a song yourself, it starts right away. Gapless albums stay as they are when you play them in order.",
+   "„{0}“ läuft der Reihe nach ohne Pause und ohne Crossfade.": "“{0}” now plays in order without pauses or crossfade.",
+   "„{0}“ läuft wie andere Alben.": "“{0}” now plays like other albums.",
+   "Songs können jetzt ineinander überblenden. Wie lange, stellst du in den Einstellungen unter „Übergänge“ ein. Am Anfang ist es aus.": "Songs can now crossfade into each other. Set how long in the settings under “Transitions”. It’s off to begin with.",
+   "Lückenlose Alben laufen der Reihe nach ohne Pause. Artists geben das beim Veröffentlichen an, auf der Albumseite kannst du es selbst einschalten.": "Gapless albums play in order without pauses. Artists set this when publishing, and you can turn it on yourself on the album page.",
+   "{n} Sekunden": {
+    "one": "{n} second",
+    "other": "{n} seconds"
+   },
    "Produktion": "Production",
    "Songwriting": "Songwriting",
    "Komposition": "Composition",
@@ -13534,6 +13550,9 @@ function findFeedLink(html, base) {
   return link(el?.getAttribute('href'), base);
 }
 
+/** Lückenlos: <musiktunnel:gapless>yes</musiktunnel:gapless>, beim Album für alle Songs, beim Song für den Übergang in den nächsten. */
+const jaTag = el => /^(yes|true)$/i.test(text(el, 'musiktunnel:gapless'));
+
 /** url: Basis für relative Links. seed: Adresse, aus der ohne podcast:guid die feste Kennung entsteht. */
 function parseFeed(xml, url, seed = url) {
   const doc = new DOMParser().parseFromString(xml.replace(/^\s+/, ''), 'text/xml');
@@ -13553,7 +13572,7 @@ function parseFeed(xml, url, seed = url) {
     remotes: kids(ch, 'podcast:remoteitem').slice(0, MAX_ALBUMS).map(r => link(r.getAttribute('feedUrl'), url)).filter(Boolean),
     publisher: link(kids(ch, 'podcast:publisher').flatMap(p => kids(p, 'podcast:remoteitem'))[0]?.getAttribute('feedUrl'), url),
     banner: link(kids(ch, 'podcast:image').find(i => /\bbanner\b/i.test(i.getAttribute('purpose')))?.getAttribute('href'), url),
-    tracks: [],
+    ...(jaTag(ch) ? { naht: 1 } : {}), tracks: [],
   };
   const genre = genres(ch), alle = credits(ch, url);
 
@@ -13573,7 +13592,7 @@ function parseFeed(xml, url, seed = url) {
       season: season ? number(season.textContent) || 0 : 0,
       seasonName: season?.getAttribute('name') || '',
       date: date(text(it, 'pubDate', 'pubdate')),
-      ...(own.length || genre.length ? { genre: own.length ? own : genre } : {}), ...(feat.length ? { feat } : {}), ...(worte ? { worte } : {}), ...(cr.length ? { cr } : {}),
+      ...(own.length || genre.length ? { genre: own.length ? own : genre } : {}), ...(feat.length ? { feat } : {}), ...(worte ? { worte } : {}), ...(cr.length ? { cr } : {}), ...(jaTag(it) ? { naht: 1 } : {}),
     });
   }
   return feed;
@@ -13591,7 +13610,7 @@ function albumsOf(feed) {
     const id = many ? hash(feed.id + '#' + season) : feed.id;
     const name = list.find(t => t.seasonName)?.seasonName;
     return {
-      id, feed: feed.id, artist: feed.artist, ...(feed.mit ? { mit: feed.mit } : {}), about: feed.about, link: feed.link, medium: feed.medium,
+      id, feed: feed.id, artist: feed.artist, ...(feed.mit ? { mit: feed.mit } : {}), ...(feed.naht ? { naht: 1 } : {}), about: feed.about, link: feed.link, medium: feed.medium,
       title: many ? name || (season ? tr`${feed.title}, Teil ${season}` : feed.title) : feed.title,
       image: many && new Set(list.map(t => t.image)).size === 1 ? list[0].image : feed.image || list[0].image,
       date: Math.max(...list.map(t => t.date)),
@@ -14049,7 +14068,8 @@ function dzCapture(box, parts) {
 
 
 const $ = s => document.querySelector(s);
-const main = $('#main'), bar = $('#bar'), dlg = $('#dlg'), audio = $('#audio');
+const main = $('#main'), bar = $('#bar'), dlg = $('#dlg');
+let audio = $('#audio');                                // wechselt bei einem Übergang, siehe „Übergänge“
 
 /* ---------- Sprache ----------
    Deutsch steht im Code, jede weitere Sprache in <script id="sprachen">: { en: { name, texte: { "deutscher Text": "Übersetzung" } } }.
@@ -14107,6 +14127,7 @@ const P = {
   shuffle: 'M16.5 3 21 7l-4.5 4V8.3h-1.7L7.6 17.500H3v-2.500h3.400l7.200-9.200h2.900zM3 6.500h4.600l2.300 3-1.600 2L6.400 9H3zm13.500 6.500L21 17l-4.500 4v-2.800h-2.900l-2.200-2.900 1.600-2 1.800 2.400h1.700z',
   repeat: 'M17 2.500 21.500 6.500 17 10.500V7.700H6.500V12H4V5.300h13zM7 21.500 2.500 17.500 7 13.500v2.800h10.500V12H20v6.700H7z', more: 'M5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4m7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4m7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4',
   save: 'M10.800 3h2.400v9.200l3.600-3.600 1.700 1.700L12 16.800l-6.500-6.500 1.700-1.700 3.600 3.600zM4 18.600h16V21H4z', saved: 'M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19M10.900 6h2.200v6.300l2.700-2.700 1.500 1.500L12 16.400l-5.300-5.300 1.500-1.500 2.700 2.700z',
+  naht: 'M1.500 6H11v12H1.500zM13 6h9.500v12H13zM11 10.500h2v3h-2z',
   auge: 'M12 5C6.500 5 2.700 9.200 1.300 12c1.400 2.800 5.200 7 10.700 7s9.300-4.200 10.700-7C21.300 9.200 17.500 5 12 5m0 2.300a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400m0 2.400a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600',
   zu: 'M3.700 2.300 21.700 20.300l-1.600 1.600-3.600-3.600A11.600 11.600 0 0 1 12 19c-5.500 0-9.300-4.200-10.700-7 .8-1.600 2.400-3.700 4.600-5.200L2.100 3.900zM7.900 8.800a4.700 4.700 0 0 0 6.400 6.400l-1.800-1.800a2.300 2.300 0 0 1-2.800-2.800zM12 5c5.500 0 9.300 4.200 10.700 7-.7 1.300-1.800 2.900-3.400 4.200l-2.900-2.900a4.700 4.700 0 0 0-5.700-5.700L8.700 5.600C9.700 5.200 10.800 5 12 5',
   chart: 'M4 13h4v8H4zm6-9h4v17h-4zm6 5h4v12h-4z', zahn: 'M10 2h4l.5 2.700 1.700.700 2.200-1.600 2.900 2.900-1.600 2.200.700 1.700 2.600.400v4l-2.600.400-.700 1.700 1.600 2.200-2.900 2.900-2.200-1.600-1.700.700L14 23h-4l-.5-2.700-1.700-.700-2.200 1.600-2.900-2.900 1.600-2.200-.700-1.700L1 14v-4l2.600-.400.700-1.700-1.600-2.200 2.900-2.900 2.200 1.600 1.700-.700zM12 8.300a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400', regler: 'M3 6.200h8v2.300H3zm12 0h6v2.300h-6zM12 4h2.300v6.700H12zM3 15.500h3v2.300H3zm7 0h11v2.300H10zM7 13.300h2.300V20H7z',
@@ -14119,7 +14140,7 @@ const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/>
 
 /* ---------- Daten ---------- */
 let feeds = {}, bands = {};                              // bands: Adresse des Band-Feeds -> Name, Foto, Text
-let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], artists: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [], weg: {}, zeit: {}, zeitAn: false, aus: {}, songs: [], follow: null, sort: {}, noSound: false, noCount: false, wavMp3: false, mp3: {}, buffer: 1 };
+let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], artists: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [], weg: {}, zeit: {}, zeitAn: false, aus: {}, songs: [], follow: null, sort: {}, noSound: false, noCount: false, wavMp3: false, mp3: {}, buffer: 1, fade: 0, naht: {} };
 let lib = { albums: [], byId: new Map(), artists: new Map(), tracks: new Map(), zu: new Set() };
 let api = false, busy = false, searchText = '', songLimit = 200;
 
@@ -15267,7 +15288,7 @@ async function srvSubmit(form) {
 }
 /** Trennt einen Server. In Playlists bleiben seine Songs stehen und spielen wieder, sobald er neu verbunden ist. */
 function srvDrop(id) {
-  const cur = now(), weg = t => srvId(t?.src) === id; if (weg(cur)) { audio.pause(); audio.removeAttribute('src'); current = {}; turn++; }
+  const cur = now(), weg = t => srvId(t?.src) === id; if (bereit) ablegen(); if (weg(cur)) { audio.pause(); audio.removeAttribute('src'); current = {}; turn++; }
   delete servers[id]; delete srvMusic[id]; delete srvFaces[id]; delete srvLeer[id]; srvDown.delete(id); for (const [k, u] of srvPics) if (srvId(k) === id) { srvPics.delete(k); URL.revokeObjectURL(u); }
   me.queue = me.queue.filter(t => !weg(t)); me.at = weg(cur) ? -1 : me.queue.indexOf(cur);
   keepServers(); save('servermusik', srvMusic); save('serverleute', srvFaces); index(); done(); toast(tr`Server getrennt.`);
@@ -15702,7 +15723,7 @@ function buffer() {
   const calm = current.url || audio.currentTime >= 10 && reserve();
   if (loading) return;
   if (!calm && !(strom && audio.currentTime > .5 && reserve())) return;
-  const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && playable(t) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t || !calm && (heads[t.id] || noHead.has(t.id) || noStrom.has(media(t.src)))) return;
+  const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && playable(t) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && bereit?.id !== t.id && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t || !calm && (heads[t.id] || noHead.has(t.id) || noStrom.has(media(t.src)))) return;
   const c = new AbortController(), timer = setTimeout(() => c.abort(), 900e3); loading = { id: t.id, abort: () => c.abort() };
   if (!calm) return void loadHead(t, c.signal).catch(() => { if (!c.signal.aborted) noHead.add(t.id); }).finally(() => { clearTimeout(timer); loading = null; buffer(); });
   fetchSong(t, c.signal).then(async blob => { await putFile('v:' + t.id, blob); buffered[t.id] = 1; prepare(); })
@@ -15767,7 +15788,7 @@ function cue(at = 0, still = false) {
   clearTimeout(skipTimer);
   const t = now(), mine = ++turn;
   if (!t) return;
-  const old = current; hearNew(at); srvStop?.abort(); srvStop = null;
+  const old = current, b = bereit; hearNew(at); srvStop?.abort(); srvStop = null; stille();
   const set = file => {
     current = file || {}; dropFlows(f => f.way.id === t.id);
     audio.src = file?.url || file?.strom && stromOf(live(t)) || media(live(t).src);
@@ -15775,7 +15796,8 @@ function cue(at = 0, still = false) {
     if (at) audio.addEventListener('loadedmetadata', () => { audio.currentTime = at; }, { once: true });
   };
   let wait;
-  if (current.id === t.id && current.url) set(current);
+  if (b?.id === t.id && !at && b.a.readyState > 1) wechseln(b, old);                       // steht schon bereit
+  else if (ablegen(), current.id === t.id && current.url) set(current);
   else if (ahead.id === t.id && ahead.url) { const f = ahead; ahead = {}; set(f); }
   else if (!onDisk(t) && stromOf(live(t))) set({ strom: 1 });                              // spielt, während er noch lädt
   else if (still && !onDisk(t) && srvOf(live(t).src)?.space) current = {};           // erst laden, wenn jemand auf Play tippt
@@ -15806,12 +15828,17 @@ function toggle() {
   if (!audio.getAttribute('src') || audio.error) return start(me.pos);
   audio.paused ? audio.play().catch(() => {}) : audio.pause();
 }
-function next(auto = false) {
-  if (auto && me.repeat === 'one') { audio.currentTime = 0; hearNew(); return audio.play(); }
-  fillUp?.(); const ok = i => playable(live(me.queue[i])), n = me.queue.length;
+/** Stelle des nächsten spielbaren Songs in der Warteschlange, sonst -1. */
+function naechster() {
+  const ok = i => playable(live(me.queue[i])), n = me.queue.length;
   let to = me.at + 1; while (to < n && !ok(to)) to++;
   if (to >= n && me.repeat !== 'off') { to = 0; while (to < me.at && !ok(to)) to++; }
-  if (to < n && ok(to)) { me.at = to; start(); }
+  return to < n && ok(to) ? to : -1;
+}
+function next(auto = false) {
+  if (auto && me.repeat === 'one') { audio.currentTime = 0; hearNew(); return audio.play(); }
+  fillUp?.(); const to = naechster();
+  if (to >= 0) { me.at = to; start(); }
   else if (auto) { audio.pause(); drawBar(); }
 }
 function prev() { if (audio.currentTime > 4 || me.at <= 0) { audio.currentTime = 0; hearNew(); } else { me.at--; start(); } }
@@ -15833,10 +15860,12 @@ function enqueue(t, soon) {
   me.queue.forEach((q, i) => { if (!me.shuffle) q.order = i; else q.order ??= me.queue.length; });
   keep(); toast(soon ? tr`Kommt als Nächstes.` : tr`In der Warteschlange.`); if (location.hash === '#playing') route();
 }
-audio.onplay = audio.onpause = () => { drawBar(); mark(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing'; };
-audio.onended = () => { hear(); next(true); };
-audio.onplaying = () => { fails = 0; };
-audio.onerror = () => {
+/* Alle Meldungen gelten nur für den Player, der gerade der aktuelle ist. */
+const TON = {}, tonAn = a => { for (const n in TON) a.addEventListener(n, () => { if (a === audio) TON[n](); }); return a; };
+TON.play = TON.pause = () => { if (audio.paused) stille(); drawBar(); mark(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing'; };
+TON.ended = () => { hear(); if (!nahtlosWeiter()) next(true); };
+TON.playing = () => { fails = 0; };
+TON.error = () => {
   if (!audio.getAttribute('src')) return;
   const t = now(); let host = '';
   if (t && current.strom && navigator.onLine) { noStrom.add(media(live(t).src)); delete heads[t.id]; return start(me.pos); }     // Durchreichen klappt hier nicht: wie bisher laden
@@ -15849,12 +15878,13 @@ audio.onerror = () => {
   if (++fails < 4 && me.at < me.queue.length - 1) skipTimer = setTimeout(() => next(), 2500);
 };
 let lastSave = 0;
-audio.ontimeupdate = () => {
-  me.pos = audio.currentTime; hear(); buffer();
+TON.timeupdate = () => {
+  me.pos = audio.currentTime; hear(); buffer(); uebergang();
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); spot(); }
   tick();
 };
-audio.onloadedmetadata = () => tick();
+TON.loadedmetadata = () => tick();
+tonAn(audio);
 const total = () => (Number.isFinite(audio.duration) && audio.duration) || now()?.seconds || 0;
 function tick() {
   const d = total(), p = d ? Math.min(100, me.pos / d * 100) : 0;
@@ -15870,6 +15900,83 @@ if ('mediaSession' in navigator) {
   const on = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch { /* nicht unterstützt */ } };
   on('play', () => audio.play()); on('pause', () => audio.pause()); on('nexttrack', skip); on('previoustrack', prev);
   on('seekto', e => { audio.currentTime = e.seekTime; });
+}
+
+/* ---------- Übergänge ----------
+   Für Crossfade (me.fade Sekunden) und lückenlose Alben gibt es einen zweiten Player. Er bekommt den nächsten Song erst kurz vor dem Ende des laufenden
+   und ist sonst leer. Beim Übergang tauschen beide die Rollen: audio ist immer der Song, der in der Leiste steht. Beide Songs laufen nur während der
+   Überblendung zusammen. Wer selbst weiterschaltet, hört den neuen Song sofort. Klappt etwas nicht, startet der nächste Song am Ende wie ohne Übergang.
+   Auf iPhone und iPad bleibt es bei einem Player: Dort darf eine Website die Lautstärke nicht regeln. */
+const zweiPlayer = !/iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) && !window.GESTALTEN;
+const FADE_MAX = 12, VORLAUF = 10;                       // VORLAUF: Sekunden zum Laden
+let zweit = null, bereit = null, blende = null, gesperrt = false, geholt = '';
+const fadeSek = () => Math.min(FADE_MAX, Math.max(0, Math.round(me.fade) || 0));
+const istNaht = a => me.naht[a.id] ?? !!a.naht;
+/** So viele Sekunden braucht ein Player vom Befehl bis zum Ton. Das ist je Gerät anders, deshalb misst die App bei jedem lückenlosen Übergang nach (me.frueh). */
+const frueh = () => me.frueh ?? .06;
+const messen = b => { const l = performance.now() / 1000 - audio.currentTime - b.schluss; if (!audio.paused && Math.abs(l) < .5) me.frueh = Math.min(.3, Math.max(0, frueh() + l * .7)); };
+/** Folgt b auf dem Album direkt auf a, und gehen die beiden lückenlos ineinander über? */
+function nahtlos(a, b) {
+  const al = !me.shuffle && a.album && a.album === b.album && lib.byId.get(a.album); if (!al || !istNaht(al) && !a.naht) return false;
+  const i = al.tracks.findIndex(t => t.id === a.id); return i >= 0 && al.tracks[i + 1]?.id === b.id;
+}
+function neuerPlayer() { const a = tonAn(new Audio()); a.preload = 'auto'; a.addEventListener('loadstart', farbStopp); return a; }
+// Safari erlaubt einem Player Ton erst, wenn er einmal bei einem Tippen geladen wurde.
+if (zweiPlayer) for (const n of ['click', 'keydown']) addEventListener(n, () => { if (!zweit) { zweit = neuerPlayer(); zweit.load(); } }, { once: true });
+const leeren = a => { a.pause(); if (a.getAttribute('src')) { a.removeAttribute('src'); a.load(); } };
+/** Räumt einen vorbereiteten Song wieder weg. */
+function ablegen() { if (!bereit) return; clearTimeout(bereit.timer); leeren(bereit.a); bereit = null; }
+/** Beendet eine laufende Überblendung sofort. */
+function stille() { if (!blende) return; const b = blende; blende = null; clearInterval(b.timer); clearTimeout(b.timer); b.ende(); audio.volume = me.volume; }
+/** Läuft bei jeder Zeitmeldung, tut aber nur in den letzten Sekunden eines Songs etwas. */
+function uebergang() {
+  if (!zweiPlayer || gesperrt || blende || audio.paused || audio.seeking) return;
+  const d = audio.duration, rest = d - audio.currentTime; if (!Number.isFinite(d)) return;
+  if (rest > fadeSek() + VORLAUF) return ablegen();
+  const i = me.repeat === 'one' ? -1 : naechster(), t = i < 0 ? null : live(me.queue[i]), cur = live(now()), naht = !!t && nahtlos(cur, t);
+  const sek = naht || !t ? 0 : Math.min(fadeSek(), d / 3, (t.seconds || 1e9) / 3);
+  if (!t || t.id === cur.id || !naht && !sek) return ablegen();
+  if (bereit?.id !== t.id) { ablegen(); return holen(t, rest); }
+  if (bereit.los || bereit.a.readyState < 3) return;
+  if (naht) { const b = bereit; if (rest < .8) b.timer ||= setTimeout(() => { b.timer = 0; if (bereit === b && !audio.paused && audio.duration - audio.currentTime < .4) { b.schluss = performance.now() / 1000 + audio.duration - audio.currentTime; los(0); } }, Math.max(0, rest - frueh()) * 1000); }
+  else if (rest <= sek && rest > .5) los(rest);
+}
+function holen(t, rest) {
+  let file = null, src = '';
+  if (ahead.id === t.id && ahead.url) { file = ahead; src = ahead.url; }
+  else if (onDisk(t)) { if (geholt !== t.id) { geholt = t.id; prepare(); } return; }
+  else if (loading?.id === t.id && rest > fadeSek() + 3) return;                             // liegt gleich ganz auf dem Gerät
+  else if (src = stromOf(t)) file = { strom: 1 };
+  else if (srvOf(t.src)?.space) return;
+  else src = media(t.src);
+  if (loading?.id === t.id) loading.abort();                                               // nicht doppelt laden
+  bereit = { id: t.id, a: zweit ||= neuerPlayer(), file, los: false, timer: 0 }; bereit.a.src = src;
+}
+/** Startet den vorbereiteten Song. Erst wenn er wirklich spielt, wird er zum aktuellen. */
+function los(sek) {
+  const b = bereit, mine = turn; b.los = true; b.sek = sek; b.a.volume = sek ? 0 : me.volume;
+  b.a.play().then(() => {
+    if (bereit !== b) return;
+    const i = naechster(); if (mine !== turn || audio.paused && !audio.ended || live(me.queue[i] || {}).id !== b.id) return ablegen();
+    hear(); me.at = i; start();
+  }, e => { if (bereit !== b) return; ablegen(); if (e.name === 'NotAllowedError') gesperrt = true; if (audio.ended) next(true); });
+}
+/** Am Ende eines Songs: Läuft der nächste schon an oder steht er bereit? */
+function nahtlosWeiter() {
+  if (bereit?.los) return true;
+  if (!bereit || me.repeat === 'one' || bereit.a.readyState < 3 || live(me.queue[naechster()] || {}).id !== bereit.id) return false;
+  clearTimeout(bereit.timer); los(0); return true;
+}
+/** Tauscht die beiden Player. b.sek: so lange klingt der alte Song noch nach. */
+function wechseln(b, old) {
+  const alt = audio, t0 = performance.now(), sek = b.los ? b.sek : 0; clearTimeout(b.timer); bereit = null; audio = b.a; zweit = alt; current = b.file || {}; if (b.file === ahead) ahead = {};
+  const ende = () => { leeren(alt); if (old.url) URL.revokeObjectURL(old.url); dropFlows(f => f.way.id === now()?.id); };
+  if (!sek) audio.volume = me.volume;
+  if (!b.los) return ende();
+  blende = { ende, timer: !sek ? setTimeout(() => { if (b.schluss) messen(b); stille(); }, 700) : setInterval(() => {                 // gleich laut in der Mitte: Sinus und Kosinus
+    const x = Math.min(1, (performance.now() - t0) / 1000 / sek); if (x === 1) return stille();
+    alt.volume = me.volume * Math.cos(x * Math.PI / 2); audio.volume = me.volume * Math.sin(x * Math.PI / 2);
+  }, 50) };
 }
 
 /* ---------- Songtexte ----------
@@ -16128,6 +16235,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.21', ['Am Handy zeigt die Suche die Cover der Musikbibliothek jetzt sofort. Es sind kleine Kopien, die auf musiktunnel.de liegen.']],
+  ['1.19', ['Songs können jetzt ineinander überblenden. Wie lange, stellst du in den Einstellungen unter „Übergänge“ ein. Am Anfang ist es aus.', 'Lückenlose Alben laufen der Reihe nach ohne Pause. Artists geben das beim Veröffentlichen an, auf der Albumseite kannst du es selbst einschalten.']],
   ['1.18', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.', 'Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.']],
   ['1.17', ['Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstlern, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.']],
   ['1.16', ['Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.']],
@@ -16191,6 +16299,7 @@ const allTracks = () => [...nachTitel()];
 const zeitTracks = () => lib.zu.size ? nachTitel().filter(zeitSong) : allTracks(), zeitAlben = () => lib.zu.size ? lib.albums.filter(zeitAlbum) : lib.albums, zeitArtists = () => mainArtists().filter(zeitArtist);
 const zeitBtn = (k, id) => !zeitAn() ? '' : `<button${E('n', 'jahreszeit', 'Jahreszeit zuordnen')} class="ic" data-act="zeit" data-kind="${k}" data-id="${id}" aria-label="${tr`Jahreszeit`}" title="${tr`Jahreszeit`}">${ic('zeit')}</button>`;
 const ausBtn = id => `<button${E('n', 'ausblenden', 'Aus der Albumübersicht nehmen')} class="ic" data-act="aus" data-id="${id}" aria-pressed="${isAus(id)}" aria-label="${isAus(id) ? tr`Wieder in der Albumübersicht zeigen` : tr`Aus der Albumübersicht nehmen`}" title="${isAus(id) ? tr`Wieder in der Albumübersicht zeigen` : tr`Aus der Albumübersicht nehmen`}">${ic(isAus(id) ? 'zu' : 'auge')}</button>`;
+const nahtBtn = a => { if (ios || a.tracks.length < 2) return ''; const an = istNaht(a), l = an ? tr`Lückenlos: an` : tr`Lückenlos: aus`; return `<button${E('n', 'lueckenlos', 'Lückenloses Album')} class="ic" data-act="naht" data-id="${a.id}" aria-pressed="${an}" aria-label="${tr`Lückenloses Album`}" title="${l}">${ic('naht')}</button>`; };
 const zeigAlben = () => zeitAlben().filter(a => !isAus(a.id));
 /** Unter der Albumübersicht: was man herausgenommen hat. */
 const ausListe = () => { const l = lib.albums.filter(a => isAus(a.id)).sort(byName); return l.length ? `<details${E('a', 'ausgeblendet', 'Ausgeblendete Alben')} class="about"${ausOffen ? ' open' : ''} id="auslist"><summary>${tr`Ausgeblendete Alben`} (${l.length})</summary><ul class="list">${l.map(a => `<li class="row"><a class="go" href="#album-${a.id}">${art(a.image, a.title)}<span class="t"><b class="cut">${esc(a.title)}</b><span class="cut">${esc(a.artist)}</span></span></a><button class="ic" data-act="aus" data-id="${a.id}" aria-label="${tr`${esc(a.title)} wieder zeigen`}" title="${tr`Wieder in der Albumübersicht zeigen`}">${ic('auge')}</button></li>`).join('')}</ul></details>` : ''; };
@@ -16337,6 +16446,8 @@ const recht = (immer = false) => !dzWide.matches ? immer ? `<p${E('t', 'recht', 
 const sichSec = () => sec(merk`Sicherung`, `<p${E('t', 'sicherung-text', 'Text zur Sicherung')} class="soft">${tr`Deine Bibliothek liegt nur in diesem Browser. Eine Sicherung bringt sie zurück, falls er sie löscht. Zwei Geräte bringst du unter ${'<a href="#sync"><u>'}Geräte abgleichen${'</u></a>'} auf denselben Stand.`}</p><div class="btns" data-w><button${E('n', 'sicherung-speichern', 'Knopf „Sicherung speichern“', 1)} class="btn line" data-act="backup">${tr`Sicherung speichern`}</button><label${E('n', 'sicherung-laden', 'Knopf „Sicherung laden“', 1)} class="btn line" tabindex="0">${tr`Sicherung laden`}<input type="file" id="restore" accept=".json,application/json" hidden></label></div>`, '', 'sicherung', true);
 const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p><details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
 const syncSec = () => sec(merk`Geräte abgleichen`, `<p${E('t', 'sync-text', 'Text zum Abgleich', 1)} class="soft">${tr`Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.`}</p><div class="btns" data-w><a${E('n', 'sync-knopf', 'Knopf „Geräte abgleichen“', 1)} class="btn line" href="#sync">${ic('pair')}${tr`Geräte abgleichen`}</a></div>`, '', 'abgleich', true);
+const fadeText = n => n ? plural(n, '{n} Sekunde', '{n} Sekunden') : tr`Aus`;
+const fadeSec = () => sec(merk`Übergänge`, (ios ? '' : `<div${E('a', 'fade-wahl', 'Regler Crossfade')} class="fade"><label for="fade">${tr`Crossfade`}</label><output id="fadewert">${fadeText(fadeSek())}</output><input type="range" id="fade" data-fade min="0" max="${FADE_MAX}" step="1" value="${fadeSek()}" style="--p:${fadeSek() / FADE_MAX * 100}%" aria-valuetext="${fadeText(fadeSek())}"></div>`) + `<p${E('t', 'fade-text', 'Text zu den Übergängen', 1)} class="soft">${ios ? tr`Auf iPhone und iPad kann eine Website Songs nicht ineinander überblenden. Sie laufen dort nacheinander.` : tr`Der nächste Song beginnt, während der letzte leiser wird. Tippst du selbst auf einen Song, startet er sofort. Lückenlose Alben bleiben, wie sie sind, wenn du sie der Reihe nach hörst.`}</p>`, '', 'uebergaenge', true);
 const zeitSec = () => sec(merk`Jahreszeiten`, schalter('setzeit', !!me.zeitAn, tr`Musik nach Jahreszeiten zeigen`, 'zeit-schalter') + `<p${E('t', 'zeit-text', 'Text zu den Jahreszeiten', 1)} class="soft">${tr`Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.`} ${tr`Schaltest du das aus, siehst du immer alles. Deine Zuordnungen bleiben gespeichert.`}</p>`, '', 'jahreszeiten', true);
 const langSec = () => sec(merk`Sprache`, `<p${E('t', 'sprache-text', 'Gewählte Sprache')}>${me.lang ? esc(langName(lang)) : tr`${esc(langName(lang))}, wie auf deinem Gerät`}</p><div class="btns" data-w><button${E('n', 'sprache-knopf', 'Knopf „Sprache ändern“', 1)} class="btn line" data-act="lang">${tr`Sprache ändern`}</button></div>`, '', 'sprache', true);
 let span = 'monat';                                     // gewählter Zeitraum der Statistik
@@ -16440,6 +16551,7 @@ const V = {
       ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Auch geskippte Songs zählen hier mit. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys({ ...stat.m, ...stat.s }).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}
       ${sec(merk`Herunterladen`, schalter('setmp3', me.wavMp3, tr`WAV als MP3 speichern`, 'mp3-schalter') + `<p${E('t', 'mp3-text', 'Text zu WAV und MP3', 1)} class="soft">${tr`WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.`}</p><p${E('t', 'mp3-text2', 'Hinweis zu WAV und MP3', 1)} class="soft">${tr`Das gilt für neue Downloads. Was du schon gespeichert hast, entfernst du dafür einmal und lädst es neu herunter. Ohne Download hörst du weiter das Original.`}</p>`, '', 'mp3', true)}
       ${zeitSec()}
+      ${fadeSec()}
       ${sec(merk`Puffer`, `<div${E('a', 'puffer-wahl', 'Auswahl Puffer')}><div class="chips" role="group" aria-label="${tr`Songs im Voraus laden`}">${BUFFERS.map(n => `<button class="btn line" data-act="setbuffer" data-id="${n}" aria-pressed="${bufferCount() === n}">${n ? plural(n, '{n} Song', '{n} Songs') : tr`Aus`}</button>`).join('')}</div></div><p${E('t', 'puffer-text', 'Text zum Puffer', 1)} class="soft">${tr`So viele Songs lädt die App im Voraus, während Musik läuft. Dann geht es auch im Tunnel oder im Funkloch weiter. Mehr Songs brauchen mehr Datenvolumen, wenn du oft weiterspringst.`}</p>`, '', 'puffer', true)}
       ${canExport ? sec(merk`Musik als Dateien`, `<p${E('t', 'export-text', 'Text zum Speichern als Dateien', 1)} class="soft">${tr`Speichert die Songs deiner Bibliothek als normale Musikdateien auf deinen Computer, geordnet nach Namen und Album. Einzelne Alben, Profile und Playlists speicherst du dort über das Ordner-Zeichen.`}</p><div class="btns" data-w><button${E('n', 'export-knopf', 'Knopf „Ganze Bibliothek speichern“', 1)} class="btn line" data-act="export" data-kind="all">${ic('folder')}${tr`Ganze Bibliothek speichern`}</button></div>`, '', 'export', true) : ''}
       ${dzWide.matches ? '' : syncSec() + sichSec()}${langSec()}${dzWide.matches ? '' : versSec()}${recht(true)}</div>`,
@@ -16472,7 +16584,7 @@ const V = {
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing();
     const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = sorted(k, da, songPlays);
-    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${ausBtn(a.id)}${zeitBtn('a', a.id)}${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
+    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${ausBtn(a.id)}${nahtBtn(a)}${zeitBtn('a', a.id)}${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
       + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: zahlBei(k) })}</div>${zeitHint(k, a.tracks.length - da.length)}${a.tracks.some(t => t.cr) ? `<details${E('a', 'mitwirkende', 'Mitwirkende')} class="about" open><summary>${tr`Mitwirkende`}</summary>${crListe(a.tracks)}</details>` : ''}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
@@ -16688,7 +16800,8 @@ function checkBackup(text) {
   for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), publisher: web(f.publisher), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '', ...(Array.isArray(f.was) ? { was: f.was.map(web).filter(Boolean).slice(-10) } : {}) };
   const zeit = d.zeit && typeof d.zeit === 'object' ? Object.fromEntries(Object.entries(d.zeit).filter(([i, e]) => /^[\w-]{1,40}$/.test(i) && e).map(([i, e]) => [i, { z: okZeit(e.z), at: num(e.at) }])) : null;   // fehlt vor 1.12
   const aus = d.aus && typeof d.aus === 'object' ? Object.fromEntries(Object.entries(d.aus).filter(([i, e]) => /^[\w-]{1,40}$/.test(i) && e).map(([i, e]) => [i, { on: !!e.on, at: num(e.at) }])) : null;   // fehlt vor 1.13
-  return { zeit, aus, zeitAn: typeof d.zeitAn === 'boolean' ? d.zeitAn : null, stat: checkStat(d.stat, track), feeds: out, playlists: d.playlists.map(p => ({ id: id(p.id), name: str(p.name).slice(0, 80), about: str(p.about).slice(0, 300), cover: okCover(p.cover), tracks: p.tracks.map(track) })), likes: d.likes.map(track),
+  const naht = d.naht && typeof d.naht === 'object' ? Object.fromEntries(Object.entries(d.naht).filter(([i]) => /^[\w-]{1,40}$/.test(i)).map(([i, x]) => [i, !!x])) : null;   // fehlt vor 1.19
+  return { zeit, aus, naht, zeitAn: typeof d.zeitAn === 'boolean' ? d.zeitAn : null, stat: checkStat(d.stat, track), feeds: out, playlists: d.playlists.map(p => ({ id: id(p.id), name: str(p.name).slice(0, 80), about: str(p.about).slice(0, 300), cover: okCover(p.cover), tracks: p.tracks.map(track) })), likes: d.likes.map(track),
     songs: (Array.isArray(d.songs) ? d.songs : []).map(track), follow: d.follow && typeof d.follow === 'object' ? Object.fromEntries(Object.entries(d.follow).filter(([u, b]) => web(u) && b).map(([u, b]) => [u, { name: str(b.name), on: !!b.on, at: num(b.at) }])) : null,
     weg: Object.fromEntries(Object.entries(d.weg || {}).filter(([i, w]) => w && (/^[sa]$/.test(w.k) ? /^[\w-]{1,40}$/.test(i) : w.k === 'f' && web(i))).map(([i, w]) => [i, { k: w.k, at: num(w.at), on: !!w.on, title: str(w.title), artist: str(w.artist), ...(w.file ? { file: true } : {}), ...(w.id ? { id: id(w.id) } : {}), ...(w.t ? { t: track(w.t) } : {}) }])) };
 }
@@ -16949,6 +17062,7 @@ const A = {
   ownclear: () => confirmDo(tr`Alle eigenen Dateien entfernen?`, tr`Die Songs verschwinden aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'ownclear2', ''),
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
   setzeit: () => { me.zeitAn = !me.zeitAn; zeitRechnen(); keep(); route(); },
+  naht: d => { const a = lib.byId.get(d.id); if (!a) return; const on = !istNaht(a); if (on === !!a.naht) delete me.naht[a.id]; else me.naht[a.id] = on; keep(); route(); toast(on ? tr`„${a.title}“ läuft der Reihe nach ohne Pause und ohne Crossfade.` : tr`„${a.title}“ läuft wie andere Alben.`); },
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
   setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
@@ -17011,7 +17125,7 @@ const A = {
   cors: () => navigator.clipboard.writeText(CORS).then(() => toast(tr`Text kopiert.`), () => toast(tr`Kopieren wurde nicht erlaubt.`)),
   backup() {
     const d = new Date();
-    saveFile(JSON.stringify({ art: 'musik-sicherung', version: 1, feeds, playlists: me.playlists, likes: me.likes, weg: me.weg, zeit: me.zeit, zeitAn: !!me.zeitAn, aus: me.aus, songs: me.songs, follow: me.follow, stat }),
+    saveFile(JSON.stringify({ art: 'musik-sicherung', version: 1, feeds, playlists: me.playlists, likes: me.likes, weg: me.weg, zeit: me.zeit, zeitAn: !!me.zeitAn, aus: me.aus, naht: me.naht, songs: me.songs, follow: me.follow, stat }),
       tr`musik-sicherung` + `-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, 'application/json');
   },
   synshow: showCode, synscan: scanCode,
@@ -17031,6 +17145,7 @@ const A = {
     for (const w of Object.values(pending.weg)) if (w.k !== 'f') w.at = t;
     if (pending.zeit) { for (const i of Object.keys(me.zeit)) pending.zeit[i] ??= { z: '' }; for (const e of Object.values(pending.zeit)) e.at = t; me.zeit = pending.zeit; }
     if (pending.aus) { for (const i of Object.keys(me.aus)) pending.aus[i] ??= { on: false }; for (const e of Object.values(pending.aus)) e.at = t; me.aus = pending.aus; }
+    if (pending.naht) me.naht = pending.naht;
     if (pending.zeitAn != null) me.zeitAn = pending.zeitAn;
     me.weg = pending.weg; me.songs = pending.songs; const war = me.follow || {}; me.follow = pending.follow;
     feeds = pending.feeds; me.playlists = pending.playlists; me.likes = pending.likes; firstFollow();
@@ -17215,7 +17330,8 @@ document.addEventListener('input', e => {
   }
   if (t.id === 'fq') { feedText = t.value; $('#flist').innerHTML = feedList(); dzLayout(main, screen, ic); }
   if (t.matches('[data-seek]')) { t.dragging = true; t.style.setProperty('--p', t.value / 10 + '%'); }
-  if (t.matches('[data-vol]')) { me.volume = audio.volume = t.value / 100; t.style.setProperty('--p', t.value + '%'); keep(); }
+  if (t.matches('[data-fade]')) { me.fade = +t.value; const w = fadeText(me.fade); $('#fadewert').textContent = w; t.setAttribute('aria-valuetext', w); t.style.setProperty('--p', me.fade / FADE_MAX * 100 + '%'); keep(); }
+  if (t.matches('[data-vol]')) { me.volume = t.value / 100; if (!blende) audio.volume = me.volume; t.style.setProperty('--p', t.value + '%'); keep(); }
 });
 document.addEventListener('change', async e => {
   const t = e.target;
@@ -17292,7 +17408,7 @@ async function loadOwn() {
 }
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
