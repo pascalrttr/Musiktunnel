@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-VapkkKnEPEYMBiiE/x0/NILL/i+BkfgakD0RaC4+MYc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-u5moHpARxesfNlyBmkqbyOLZGZGNu/UOsKvLYVI357w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -62,7 +62,7 @@ main{min-height:100%;padding-bottom:calc(var(--tabs) + var(--barh) + var(--botto
 .btn{min-height:46px;padding:0 20px;border-radius:23px;background:var(--ink);color:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn.hot{background:var(--hot);color:var(--on-hot)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .btn svg{width:20px;height:20px}
-input[type=text],input[type=url],input[type=search]{width:100%;height:50px;border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;font-size:17px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=password],input[type=url],input[type=search]{width:100%;height:50px;border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;font-size:17px;background:var(--bg);color:var(--ink)}
 input::placeholder{color:var(--soft);opacity:1}
 
 .shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--g)*-1);padding:2px var(--g) 6px;scroll-padding:var(--g);scrollbar-width:none}
@@ -13148,6 +13148,45 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    },
    "Das ist keine Sicherung dieser App.": "This isn’t a backup from this app.",
    "In der Datei stehen keine Feeds.": "There are no feeds in this file.",
+   "Dein Server {0} ist gerade nicht erreichbar.": "Your server {0} can’t be reached right now.",
+   "Name oder Passwort stimmen nicht.": "The name or password is wrong.",
+   "Der Server meldet: {0}": "The server says: {0}",
+   "Die Anmeldung gilt nicht mehr. Gib dein Passwort noch einmal ein.": "Your login is no longer valid. Enter your password again.",
+   "Dort antwortet ein Server, aber kein Navidrome oder Jellyfin. Prüfe bitte die Adresse.": "A server answers there, but it isn’t Navidrome or Jellyfin. Please check the address.",
+   "Zu viele Versuche. Warte eine Minute und probiere es dann noch einmal.": "Too many attempts. Wait a minute, then try again.",
+   "Der Server zeigt gerade keine Musik. Deine Bibliothek bleibt, wie sie war.": "The server isn’t showing any music right now. Your library stays as it was.",
+   "Verbinde deinen Server wieder, um diesen Song zu hören.": "Reconnect your server to play this song.",
+   "Musik wird geholt …": "Getting your music …",
+   "Zugang ändern": "Change login",
+   "Server trennen": "Disconnect server",
+   "Eigener Server": "Your own server",
+   "Du hast Navidrome oder Jellyfin? Dann steht die Musik von dort in deiner Bibliothek, zusammen mit allem anderen. Der Zugang bleibt auf diesem Gerät.": "Do you use Navidrome or Jellyfin? Its music then appears in your library along with everything else. Your login stays on this device.",
+   "Server verbinden": "Connect a server",
+   "Neue Musik suchen": "Check for new music",
+   "Adresse des Servers": "Server address",
+   "Passwort": "Password",
+   "Nimm die Adresse, mit der du den Server sonst im Browser öffnest. Fragt der Browser nach dem Zugriff auf dein lokales Netzwerk, erlaube ihn.": "Use the address you normally open the server with in your browser. If the browser asks for access to your local network, allow it.",
+   "Auf dem iPhone und iPad geht es nur mit einer Adresse, die mit https:// anfängt.": "On iPhone and iPad this only works with an address that starts with https://.",
+   "Verbinden": "Connect",
+   "Gib die Adresse und deinen Namen ein.": "Enter the address and your name.",
+   "Verbindung wird geprüft …": "Checking the connection …",
+   "Verbunden. Die Musik wird geholt …": "Connected. Getting your music …",
+   "{n} Songs von deinem Server sind jetzt in deiner Bibliothek.": {
+    "one": "{n} song from your server is now in your library.",
+    "other": "{n} songs from your server are now in your library."
+   },
+   "Verbunden, aber auf dem Server ist noch keine Musik.": "Connected, but there’s no music on the server yet.",
+   "Der Browser darf nicht auf dein lokales Netzwerk zugreifen. Tippe auf das Symbol links neben der Internetadresse, erlaube es dort und versuch es noch einmal.": "The browser isn’t allowed to access your local network. Tap the icon to the left of the web address, allow it there and try again.",
+   "Der Server ist nicht erreichbar. Stimmt die Adresse, und ist dieses Gerät im selben WLAN? Bei Tailscale muss es auf diesem Gerät eingeschaltet sein.": "The server can’t be reached. Is the address right, and is this device on the same Wi-Fi? If you use Tailscale, it must be turned on on this device.",
+   "Vielleicht blockiert auch der Browser die Verbindung, weil die Adresse mit http:// anfängt. Mit Chrome, Edge oder Brave am Computer klappt es meist.": "The browser may also be blocking the connection because the address starts with http://. It usually works with Chrome, Edge or Brave on a computer.",
+   "Server getrennt.": "Server disconnected.",
+   "Server trennen?": "Disconnect server?",
+   "Trennen": "Disconnect",
+   "Die Musik von {0} verschwindet aus der App, auch die Downloads. Auf dem Server ändert sich nichts. In Playlists bleiben die Songs stehen und spielen wieder, sobald du ihn neu verbindest.": "The music from {0} disappears from the app, including downloads. Nothing changes on the server. The songs stay in your playlists and play again once you reconnect it.",
+   "Neu in deiner Bibliothek": "New in your library",
+   "Musik von deinem Server lässt sich nicht teilen.": "Music from your server can’t be shared.",
+   "Musik von deinem Server ist nicht dabei.": "Music from your server isn’t included.",
+   "Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.": "Listen to music from your own Navidrome or Jellyfin server. It sits in your library alongside everything else. You can connect it in the settings.",
    "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing."
   }
  }
@@ -13829,6 +13868,7 @@ const covers = {};                                      // offline gespeicherte 
 function media(src) {
   if (Object.hasOwn(covers, src)) return covers[src];
   if (src?.startsWith(OWN)) return ownPics[src] || '';
+  if (src?.startsWith(SRV)) return srvPics.get(src) || srvUrl(src);
   if (!src?.startsWith(SAMPLE)) return src;
   const name = src.slice(SAMPLE.length);
   if (!Object.hasOwn(pack, name)) return '';
@@ -13886,7 +13926,7 @@ function saveSong(t, back) {
 const isWeg = id => !!me.weg[id]?.on;
 const setWeg = (id, k, on, o = {}) => { me.weg[id] = { ...me.weg[id], ...o, k, on, at: after(me.weg[id]?.at) }; };
 function index() {
-  const mine = ownFeeds(), all = [...Object.values(feeds), ...mine.albums].flatMap(albumsOf), every = new Map([...all.flatMap(a => a.tracks), ...mine.solo].map(t => [t.id, t]));
+  const mine = ownFeeds(), all = [...Object.values(feeds), ...srvFeeds(), ...mine.albums].flatMap(albumsOf), every = new Map([...all.flatMap(a => a.tracks), ...mine.solo].map(t => [t.id, t]));
   const albums = all.filter(a => !isWeg(a.id)).map(a => ({ ...a, tracks: a.tracks.filter(t => !isWeg(t.id)) })).filter(a => a.tracks.length).sort((a, b) => b.date - a.date);
   const artists = new Map(), tracks = new Map();
   const artist = name => artists.get(key(name)) || artists.set(key(name), { id: key(name), name, albums: [], tracks: [] }).get(key(name));
@@ -13911,7 +13951,8 @@ const after = s => Math.max(nowSec(), (s || 0) + 1);
 const live = t => lib.tracks.get(t.id) || t;            // aktuelle Daten, sonst die gemerkte Kopie
 const keepFeeds = () => save('feeds', feeds);
 const keep = () => save('me', me);
-const byName = (a, b) => (a.title || a.name).localeCompare(b.title || b.name, lang, { numeric: true });
+let sorter = null;                                     // einmal je Sprache, sonst dauert das Sortieren großer Bibliotheken lange
+const byName = (a, b) => { if (sorter?.lang !== lang) sorter = { lang, cmp: new Intl.Collator(lang, { numeric: true }).compare }; return sorter.cmp(a.title || a.name, b.title || b.name); };
 
 const blocked = url => Object.assign(new Error(tr`Der Server ist erreichbar, erlaubt Browsern aber nicht, den Feed zu lesen.`), { blocked: url });
 async function getText(url) {
@@ -14049,6 +14090,7 @@ const removedBefore = f => Object.entries(me.weg).some(([u, w]) => w.k === 'f' &
 /** Nimmt ein Album aus der Bibliothek. Ist es der ganze Feed, wird er abbestellt. Playlists und Lieblingssongs bleiben. */
 function dropAlbum(a) {
   if (a.tracks.every(isOwn)) return dropOwn(a.tracks.map(t => t.id));
+  if (a.id.startsWith('srv-')) return setWeg(a.id, 'a', true, { title: a.title, artist: a.artist });
   const f = feeds[a.feed]; if (!f) return;
   if (albumsOf(f).length > 1) return setWeg(a.id, 'a', true, { title: a.title, artist: a.artist });
   dropFeed(f);
@@ -14121,8 +14163,8 @@ const jobs = new Map(), failed = new Map();             // Song -> 'wait' | 'loa
 let running = 0, full = false, ready = false;
 const TYPE = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', wav: 'audio/wav' };
 /** Hat eine Adresse, bei eigenen Dateien liegt die Datei noch in der App. */
-const usable = t => !!t.src && (!isOwn(t) || Object.hasOwn(own, t.id));
-const playable = t => usable(t) && (navigator.onLine || isOwn(t) || t.id in saved || t.id in buffered || t.src.startsWith(SAMPLE));
+const usable = t => !!t.src && (!isOwn(t) || Object.hasOwn(own, t.id)) && (!isSrv(t) || !!srvOf(t.src));
+const playable = t => usable(t) && (navigator.onLine && !(isSrv(t) && srvDown.has(srvId(t.src))) || isOwn(t) || t.id in saved || t.id in buffered || t.src.startsWith(SAMPLE));
 const size = b => b >= 1e9 ? (b / 1e9).toLocaleString(lang, { maximumFractionDigits: 1 }) + ' GB' : Math.max(b ? 1 : 0, Math.round(b / 1e6)).toLocaleString(lang) + ' MB';
 
 /** Alles aus einem Profil: eigene Songs und die ganzen Alben, auch wenn dort Gäste singen. */
@@ -14131,7 +14173,7 @@ const isOff = (kind, id) => kind === 'likes' ? me.offline.likes : me.offline[kin
 const tracksOf = (kind, id) => (kind === 'likes' ? me.likes : kind === 'albums' ? lib.byId.get(id)?.tracks : kind === 'artists' ? artistTracks(id) : kind === 'playlists' ? me.playlists.find(p => p.id === id)?.tracks : me.offline.songs.filter(t => t.id === id)) || [];
 function wanted() {
   const all = [...me.offline.songs, ...me.offline.albums.flatMap(id => tracksOf('albums', id)), ...me.offline.artists.flatMap(id => tracksOf('artists', id)), ...me.offline.playlists.flatMap(id => tracksOf('playlists', id)), ...(me.offline.likes ? me.likes : [])];
-  return new Map(all.map(t => [t.id, live(t)]).filter(([, t]) => t.src && !isOwn(t)));
+  return new Map(all.map(t => [t.id, live(t)]).filter(([, t]) => usable(t) && !isOwn(t)));
 }
 function sync() {
   if (!ready) return;
@@ -14170,8 +14212,9 @@ const toMp3 = file => converting = converting.then(() => new Promise(ok => {
 /** Holt die Musikdatei eines Songs aus dem Netz. */
 async function fetchSong(t, signal = AbortSignal.timeout(900e3)) {
   const src = media(t.src); let r;
-  try { r = await fetch(src, { credentials: 'omit', signal }); } catch (e) {
+  try { r = await fetch(src, { credentials: 'omit', signal, ...srvOpt(t.src) }); } catch (e) {
     if (signal.reason?.name === 'AbortError') throw e;
+    if (isSrv(t) && srvOf(t.src)) throw new Error(srvGone(srvOf(t.src)));
     if (!navigator.onLine) throw new Error(tr`Keine Verbindung.`);
     const probe = new AbortController(), timer = setTimeout(() => probe.abort(), 10000);
     const there = await fetch(src, { mode: 'no-cors', credentials: 'omit', signal: probe.signal }).then(() => true, () => false);
@@ -14181,7 +14224,7 @@ async function fetchSong(t, signal = AbortSignal.timeout(900e3)) {
   if (!r.ok) throw new Error(tr`Der Server meldet Fehler ${r.status}.`);
   let blob;
   try { blob = await readMax(r, MAX_SONG, tr`Dieser Song ist zu groß zum Speichern. Es gehen höchstens 500 MB.`); } catch (e) { throw e.big ? e : new Error(tr`Die Übertragung wurde unterbrochen.`); }
-  if (!blob.size || /^text\//.test(blob.type)) throw new Error(tr`Unter der Adresse liegt keine Musik.`);
+  if (!blob.size || /^text\/|[/+](json|xml)\b/.test(blob.type)) throw new Error(tr`Unter der Adresse liegt keine Musik.`);
   if (!/^(audio|video)\//.test(blob.type)) blob = new Blob([blob], { type: TYPE[/\.(\w+)(?:[?#]|$)/.exec(t.src)?.[1].toLowerCase()] || 'audio/mpeg' });
   return blob;
 }
@@ -14192,7 +14235,7 @@ async function download(t) {
   await putFile(t.id, blob); keep();                     // gleich merken, ob der Song hier als MP3 liegt
   if (t.image && !Object.hasOwn(covers, t.image) && !t.image.startsWith(SAMPLE)) {
     // Das Cover ist Beiwerk: Lässt der Server es nicht speichern, zeigt die App offline den Anfangsbuchstaben.
-    try { const p = await readMax(await fetch(t.image, { credentials: 'omit', signal: AbortSignal.timeout(30000) }), MAX_COVER, tr`Das Cover ist zu groß.`); if (/^image\//.test(p.type)) { await putFile('c:' + t.image, p); covers[t.image] = URL.createObjectURL(p); } } catch { /* ohne Cover */ }
+    try { const p = await readMax(await fetch(media(t.image), { credentials: 'omit', signal: AbortSignal.timeout(30000), ...srvOpt(t.image) }), MAX_COVER, tr`Das Cover ist zu groß.`); if (/^image\//.test(p.type)) { await putFile('c:' + t.image, p); covers[t.image] = URL.createObjectURL(p); } } catch { /* ohne Cover */ }
   }
   return blob.size;
 }
@@ -14283,7 +14326,7 @@ function loadSound(t) {
       if (file) k = await readSound(async (at, n) => new Uint8Array(await file.slice(at, at + n).arrayBuffer()));
       else {
         if (!navigator.onLine && !t.src.startsWith(SAMPLE)) throw 0;
-        const r = await fetch(media(t.src), { credentials: 'omit', signal: AbortSignal.timeout(30000) }); if (!r.ok) throw 0;
+        const r = await fetch(media(t.src), { credentials: 'omit', signal: AbortSignal.timeout(30000), ...srvOpt(t.src) }); if (!r.ok) throw 0;
         const reader = r.body.getReader(); let buf = new Uint8Array(65536), have = 0, end = false; stop = () => reader.cancel().catch(() => {});
         k = await readSound(async (at, n) => {
           if (at + n > MAX_HEAD) throw 0;
@@ -14351,6 +14394,215 @@ function checkStat(d, track) {
   for (const t of Object.values(d.t)) { const x = track(t); out.t[x.id] = x; }
   for (const [k, l] of Object.entries(d.m)) if (/^\d{4}-\d\d$/.test(k) && l) out.m[k] = Object.fromEntries(Object.entries(l).filter(([id, n]) => Object.hasOwn(out.t, id) && Number.isSafeInteger(n) && n > 0));
   return out;
+}
+
+/* ---------- Eigener Server ----------
+   Musik vom eigenen Navidrome- oder Jellyfin-Server. Sie steht in der Bibliothek zwischen allem anderen.
+   servers[Kennung] hält Adresse und Anmeldung, srvMusic[Kennung] die Alben, gebaut wie Feeds. Beides bleibt auf diesem Gerät.
+   Songs und Cover haben Adressen der Form „server:<Kennung>/s/<Nummer>.<Endung>“ und „server:<Kennung>/b/<Nummer>“. Die Anmeldung steht nie
+   darin, erst srvUrl() setzt sie beim Laden ein. Songs und Alben haben Kennungen mit „srv-“: kein Abgleich, kein Teilen. */
+const SRV = 'server:', SRV_MAX = 100000;
+let servers = {}, srvMusic = {};
+const srvPics = new Map(), srvDown = new Set(), srvBusy = new Set(), srvMp3 = new Set();   // srvMp3: Songs, deren Format dieses Gerät nicht kann
+const isSrv = t => !!t?.src?.startsWith(SRV), privat = t => isOwn(t) || isSrv(t);
+const srvId = src => /^server:([\w-]+)\//.exec(src || '')?.[1] || '', srvOf = src => servers[srvId(src)];
+const srvName = s => { try { return new URL(s.url).host; } catch { return s.url; } };
+const srvGone = s => tr`Dein Server ${srvName(s)} ist gerade nicht erreichbar.`;
+const srvSafe = v => encodeURIComponent(v).replace(/\./g, '%2E');
+const srvFeeds = () => Object.keys(servers).flatMap(id => srvMusic[id] || []);
+/** Steht der Server unverschlüsselt im Heimnetz, lassen manche Browser nur ausdrücklich gekennzeichnete Anfragen zu, aber weder <audio> noch <img>. */
+const srvOpt = src => { const space = srvOf(src)?.space; return space ? { targetAddressSpace: space } : {}; };
+const canPlay = end => !!audio.canPlayType({ ogg: 'audio/ogg; codecs="vorbis"', oga: 'audio/ogg; codecs="vorbis"', opus: 'audio/ogg; codecs="opus"', m4a: 'audio/mp4; codecs="mp4a.40.2"' }[end] || TYPE[end] || 'audio/x-unbekannt');
+const subUrl = (s, what, more = {}) => `${s.url}/rest/${what}?${new URLSearchParams({ u: s.user, t: s.token, s: s.salt, v: '1.16.1', c: 'Musiktunnel', f: 'json', ...more })}`;
+const jellyAuth = s => `MediaBrowser Client="Musiktunnel", Device="Musiktunnel", DeviceId="${s.salt}", Version="${VERSION}"${s.token ? `, Token="${s.token}"` : ''}`;
+function srvUrl(src) {
+  const [, sid, kind, raw, end = ''] = /^server:([\w-]+)\/([sb])\/([^./]*)(?:\.(\w+))?$/.exec(src) || [], s = servers[sid]; if (!s) return '';
+  const id = decodeURIComponent(raw), mp3 = kind === 's' && (srvMp3.has(src) || !canPlay(end));
+  if (s.art === 'jellyfin') {
+    const at = `${s.url}/${kind === 'b' ? 'Items' : 'Audio'}/${encodeURIComponent(id)}`;
+    return kind === 'b' ? `${at}/Images/Primary?maxWidth=600` : `${at}/stream${mp3 ? '.mp3' : ''}?${new URLSearchParams({ ...(mp3 ? { audioCodec: 'mp3', audioBitRate: 320000 } : { static: true }), ApiKey: s.token, api_key: s.token })}`;
+  }
+  return kind === 'b' ? subUrl(s, 'getCoverArt', { id, size: 600 }) : subUrl(s, 'stream', { id, ...(mp3 ? { format: 'mp3', maxBitRate: 320 } : {}) });
+}
+const srvFail = (text, o) => Object.assign(new Error(text), { klar: true }, o);
+const srvWrong = () => srvFail(tr`Name oder Passwort stimmen nicht.`, { login: true });
+async function srvAsk(s, url, o = {}, wait = 20000) {
+  const go = space => fetch(url, { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(wait), ...o, ...(space ? { targetAddressSpace: space } : {}) });
+  if (s.space || !s.neu || !/^http:/i.test(url)) return go(s.space);
+  try { return await go(); } catch (e) {
+    if (e.name === 'TimeoutError') throw e;
+    const space = /^(localhost|127\.[\d.]+|\[::1\])$/i.test(new URL(url).hostname) ? 'loopback' : 'local', r = await go(space); s.space = space; return r;
+  }
+}
+/** Anfrage an Navidrome und andere Server mit Subsonic-Schnittstelle. null: Dort antwortet etwas anderes. */
+async function subAsk(s, what, more, wait) {
+  const d = await (await srvAsk(s, subUrl(s, what, more), {}, wait)).json().catch(() => null), a = d?.['subsonic-response']; if (!a) return null;
+  if (a.status !== 'ok') throw a.error?.code === 40 ? srvWrong() : srvFail(tr`Der Server meldet: ${String(a.error?.message || a.error?.code || '?').slice(0, 200)}`);
+  return a;
+}
+async function jellyAsk(s, path, more, wait) {
+  const r = await srvAsk(s, `${s.url}/${path}?${new URLSearchParams({ userId: s.userId, ...more })}`, { headers: { Authorization: jellyAuth(s) } }, wait);
+  if (r.status === 401) throw srvFail(tr`Die Anmeldung gilt nicht mehr. Gib dein Passwort noch einmal ein.`, { login: true });
+  if (!r.ok) throw srvFail(tr`Der Server meldet Fehler ${r.status}.`);
+  return r.json();
+}
+/** MD5 nach RFC 1321. Die Subsonic-Schnittstelle verlangt es für die Anmeldung, Browser bringen es nicht mit. */
+function md5(text) {
+  const b = new TextEncoder().encode(text), n = b.length, len = ((n + 8 >> 6) + 1) * 64, v = new DataView(new ArrayBuffer(len));
+  b.forEach((x, i) => v.setUint8(i, x)); v.setUint8(n, 128); v.setUint32(len - 8, n * 8 >>> 0, true); v.setUint32(len - 4, Math.floor(n / 536870912), true);
+  const S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21], K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296));
+  let s = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476];
+  for (let o = 0; o < len; o += 64) {
+    let [A, B, C, D] = s;
+    for (let i = 0; i < 64; i++) {
+      const r = i >> 4, [f, g] = r === 0 ? [B & C | ~B & D, i] : r === 1 ? [D & B | ~D & C, (5 * i + 1) % 16] : r === 2 ? [B ^ C ^ D, (3 * i + 5) % 16] : [C ^ (B | ~D), 7 * i % 16];
+      const x = A + f + K[i] + v.getUint32(o + g * 4, true) >>> 0, q = S[r * 4 + i % 4];
+      [A, D, C, B] = [D, C, B, B + (x << q | x >>> 32 - q) >>> 0];
+    }
+    s = [s[0] + A >>> 0, s[1] + B >>> 0, s[2] + C >>> 0, s[3] + D >>> 0];
+  }
+  const out = new DataView(new ArrayBuffer(16)); s.forEach((x, i) => out.setUint32(i * 4, x, true));
+  return [...new Uint8Array(out.buffer)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function srvBase(raw) {
+  let s = raw.trim(); if (!/^[a-z][a-z\d+.-]*:\/\//i.test(s)) s = 'http://' + s;
+  let u; try { u = new URL(s); } catch { /* unten */ } if (!u || !/^https?:$/.test(u.protocol)) throw srvFail(tr`Das ist keine gültige Adresse.`);
+  return u.origin + u.pathname.replace(/\/(app|web)(\/.*)?$/, '').replace(/\/+$/, '');
+}
+/** Meldet sich an und findet dabei heraus, was für ein Server es ist. Das Passwort wird nicht gespeichert, nur der Zugang, der daraus entsteht. */
+async function srvLogin(url, user, pass, id) {
+  const salt = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const s = { id: id || 's' + hash(url.toLowerCase() + '|' + user.toLowerCase()), art: 'navidrome', url, user, salt, token: md5(pass + salt), name: '', space: '', neu: true, checked: 0, error: '' }, wait = 60000;   // lang, der Browser fragt vielleicht erst um Erlaubnis
+  const a = await subAsk(s, 'ping', {}, wait); delete s.neu;
+  if (a) return { ...s, name: a.type === 'navidrome' || !a.type ? 'Navidrome' : String(a.type).slice(0, 40) };
+  Object.assign(s, { art: 'jellyfin', token: '' });
+  const info = await (await srvAsk(s, `${url}/System/Info/Public`, {}, wait)).json().catch(() => null); if (!info?.Version) throw srvFail(tr`Dort antwortet ein Server, aber kein Navidrome oder Jellyfin. Prüfe bitte die Adresse.`);
+  const r = await srvAsk(s, `${url}/Users/AuthenticateByName`, { method: 'POST', headers: { Authorization: jellyAuth(s), 'Content-Type': 'application/json' }, body: JSON.stringify({ Username: user, Pw: pass }) });
+  if (r.status === 401) throw srvWrong(); if (r.status === 429) throw srvFail(tr`Zu viele Versuche. Warte eine Minute und probiere es dann noch einmal.`); if (!r.ok) throw srvFail(tr`Der Server meldet Fehler ${r.status}.`);
+  const d = await r.json(); return { ...s, name: 'Jellyfin', token: String(d.AccessToken), userId: String(d.User?.Id || '') };
+}
+/** Holt eine lange Liste seitenweise. page(ab) liefert die nächsten Einträge. */
+async function srvAll(page, n = 500) { const out = new Map(); for (let at = 0; at < SRV_MAX; at += n) { const l = await page(at, n); for (const x of l) out.set(x.id, x); if (l.length < n) break; } return [...out.values()]; }
+const srvYear = y => y > 0 ? Date.UTC(y, 0, 2) : 0;
+/** Alle Alben und Songs, bei beiden Arten von Servern in derselben Form. null: seit dem letzten Mal unverändert. */
+async function srvRead(s, force) {
+  if (s.art === 'jellyfin') {
+    await jellyAsk(s, 'System/Info', {}, 15000).catch(e => { if (e.login || !e.klar) throw e; });
+    if (!force && Date.now() - s.checked < 3600e3) return null;
+    const all = (type, make) => srvAll(async (startIndex, limit) => ((await jellyAsk(s, 'Items', { includeItemTypes: type, recursive: true, sortBy: 'SortName', fields: 'Genres,DateCreated,MediaSources', enableUserData: false, startIndex, limit })).Items || []).map(make));
+    const albums = await all('MusicAlbum', a => ({ id: a.Id, title: a.Name, artist: a.AlbumArtist || a.Artists?.[0], pic: a.ImageTags?.Primary ? a.Id : '', since: date(a.DateCreated), year: a.ProductionYear }));
+    const songs = await all('Audio', t => ({ id: t.Id, album: t.AlbumId, title: t.Name, artist: t.Artists?.join(', ') || t.AlbumArtist, albumTitle: t.Album, band: t.AlbumArtist, seconds: t.RunTimeTicks / 1e7, disc: t.ParentIndexNumber, no: t.IndexNumber, year: t.ProductionYear, genres: t.Genres, end: t.MediaSources?.[0]?.MediaStreams?.some(m => m.Codec === 'alac') ? 'alac' : t.MediaSources?.[0]?.Container || t.Container, pic: t.AlbumPrimaryImageTag ? t.AlbumId : t.ImageTags?.Primary ? t.Id : '' }));
+    return { albums, songs, stand: '' };
+  }
+  const scan = (await subAsk(s, 'getScanStatus', {}, 15000).catch(e => { if (e.login || !e.klar) throw e; }))?.scanStatus, stand = scan?.lastScan ? scan.lastScan + '|' + scan.count : '';
+  if (!force && (stand ? stand === s.stand : Date.now() - s.checked < 3600e3)) return null;
+  const albums = await srvAll(async (offset, size) => ((await subAsk(s, 'getAlbumList2', { type: 'alphabeticalByName', size, offset }))?.albumList2?.album || []).map(a => ({ id: a.id, title: a.name, artist: a.displayArtist || a.artist, pic: a.coverArt, since: date(a.created), year: a.year })));
+  const song = t => ({ id: t.id, album: t.albumId, title: t.title, artist: t.displayArtist || t.artist, albumTitle: t.album, band: t.displayAlbumArtist, seconds: t.duration, disc: t.discNumber, no: t.track, year: t.year, genres: t.genres?.map(g => g.name) || (t.genre ? [t.genre] : []), end: t.suffix, pic: t.coverArt });
+  let songs = await srvAll(async (songOffset, songCount) => ((await subAsk(s, 'search3', { query: '', artistCount: 0, albumCount: 0, songCount, songOffset }))?.searchResult3?.song || []).map(song));
+  if (!songs.length) for (let i = 0; i < albums.length; i += 6) songs.push(...(await Promise.all(albums.slice(i, i + 6).map(a => subAsk(s, 'getAlbum', { id: a.id })))).flatMap(d => (d?.album?.song || []).map(song)));   // andere Subsonic-Server kennen die leere Suche nicht
+  return { albums, songs, stand };
+}
+/** Macht daraus Alben, gebaut wie Feeds. Mehrere CDs bleiben ein Album. */
+function srvBuild(s, { albums, songs }) {
+  const str = v => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 500), num = v => Number.isFinite(Number(v)) ? Number(v) : 0, pic = p => p ? `${SRV}${s.id}/b/${srvSafe(p)}` : '';
+  const by = new Map(albums.map(a => [a.id, a])), out = new Map();
+  for (const t of songs) {
+    const a = by.get(t.album) || { id: t.album || 'ohne-' + t.id, title: t.albumTitle || t.title, artist: t.band || t.artist, pic: t.pic, since: 0, year: t.year }, id = 'srv-' + hash(`${s.id}|a|${a.id}`), end = String(t.end || '').split(',').map(x => x.trim().toLowerCase()).map(x => ({ mp4: 'm4a' }[x] || x)).find((x, i, l) => !l.includes('m4a') || x === 'm4a')?.replace(/\W/g, '') || '';
+    if (!out.has(id)) out.set(id, { id, medium: 'music', title: str(a.title) || tr`Ohne Titel`, artist: str(a.artist) || tr`Unbekannt`, image: pic(a.pic || t.pic), about: '', link: '', since: num(a.since), tracks: [] });
+    const genre = (Array.isArray(t.genres) ? t.genres : []).map(str).filter(Boolean).slice(0, 5), f = out.get(id);
+    f.tracks.push({ id: 'srv-' + hash(`${s.id}|${t.id}`), feed: id, src: `${SRV}${s.id}/s/${srvSafe(t.id)}${end ? '.' + end : ''}`, title: str(t.title) || tr`Ohne Titel`, artist: str(t.artist) || f.artist, image: f.image || pic(t.pic), seconds: Math.round(num(t.seconds)), no: num(t.no) ? Math.max(0, num(t.disc) - 1) * 1000 + num(t.no) : null, season: 0, seasonName: '', date: srvYear(num(t.year) || num(a.year)), ...(genre.length ? { genre } : {}) });
+  }
+  // Fehlt irgendwo die Nummer, bleiben die nummerierten Songs vorn.
+  for (const f of out.values()) if (f.tracks.some(t => t.no === null)) { f.tracks.sort((a, b) => (a.no ?? 1e9) - (b.no ?? 1e9) || byName(a, b)); f.tracks.forEach((t, i) => { t.no = i + 1; }); }
+  return [...out.values()];
+}
+const keepServers = () => save('server', servers);
+/** Merkt sich, ob ein Server erreichbar ist, und zeigt es bei seinen Songs. */
+function srvState(s, up) {
+  if (up === !srvDown.has(s.id)) return; up ? srvDown.delete(s.id) : srvDown.add(s.id);
+  if (up) { for (const [id] of failed) if (srvId(live({ id }).src) === s.id) failed.delete(id); noBuffer.clear(); sync(); } else paintOff();
+}
+async function srvLoad(s, force) {
+  if (srvBusy.has(s.id)) return; srvBusy.add(s.id); srvPaint();
+  try {
+    const d = await srvRead(s, force), neu = d && srvBuild(s, d); if (servers[s.id] !== s) return;
+    if (neu && !neu.length && srvMusic[s.id]?.length) throw srvFail(tr`Der Server zeigt gerade keine Musik. Deine Bibliothek bleibt, wie sie war.`);
+    s.error = ''; s.checked = d ? Date.now() : s.checked;
+    if (neu) { s.stand = d.stand; srvMusic[s.id] = neu; await save('servermusik', srvMusic); index(); if (screen !== 'settings') route(); }
+    srvState(s, true); if (neu) sync();
+  } catch (e) {
+    if (servers[s.id] !== s) return;
+    s.error = e.klar ? e.message : srvGone(s); srvState(s, !!e.klar && !e.login);
+  } finally { srvBusy.delete(s.id); if (servers[s.id] === s) keepServers(); srvPaint(); }
+}
+const loadServers = force => Promise.all(navigator.onLine && !window.GESTALTEN ? Object.values(servers).map(s => srvLoad(s, force)) : []);
+/** Ein Song vom Server spielt nicht. Entweder ist der Server weg, oder das Gerät kann das Format nicht, dann schickt der Server ihn als MP3. */
+async function srvTrouble(t) {
+  const s = srvOf(t.src), mine = turn; if (!s) return toast(tr`Verbinde deinen Server wieder, um diesen Song zu hören.`);
+  const up = await (s.art === 'jellyfin' ? jellyAsk(s, 'System/Info/Public', {}, 8000) : subAsk(s, 'ping', {}, 8000)).then(() => true, e => !!e.klar && !e.login);
+  srvState(s, up); if (mine !== turn) return;
+  if (up && !srvMp3.has(t.src)) { srvMp3.add(t.src); if (current.id === t.id && current.url) { URL.revokeObjectURL(current.url); current = {}; } if (t.id in buffered) { delete buffered[t.id]; dropFile('v:' + t.id).catch(() => {}); } return start(me.pos); }
+  toast(up ? tr`„${t.title}“ lässt sich nicht abspielen.` : srvGone(s)); drawBar();
+  if (++fails < 4 && me.at < me.queue.length - 1) skipTimer = setTimeout(() => next(), 2500);
+}
+let srvStop = null;
+/** Darf der Browser den Server nicht direkt abspielen, holt die App den Song zuerst ganz. */
+async function fromServer(t) {
+  if (!srvOf(live(t).src)?.space) return null;
+  srvStop = new AbortController(); toast(tr`Wird geladen …`);
+  try { return { id: t.id, url: URL.createObjectURL(await fetchSong(live(t), srvStop.signal)) }; } catch (e) { return { why: e }; }
+}
+/* Cover von solchen Servern: Das Bild kommt erst, wenn es ins Blickfeld rückt. */
+const NIX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const srvWait = src => !!srvOf(src)?.space && !srvPics.has(src) && !Object.hasOwn(covers, src);
+const srvEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { srvEye.unobserve(e.target); srvPic(e.target); } }, { rootMargin: '300px' });
+async function srvPic(img) {
+  const src = img.dataset.srv;
+  try {
+    if (!srvPics.has(src)) {
+      const p = await picOf(src, AbortSignal.timeout(30000)); if (!p) throw 0; const url = URL.createObjectURL(p); srvPics.has(src) ? URL.revokeObjectURL(url) : srvPics.set(src, url);
+      if (srvPics.size > 600) { const [[old, u]] = srvPics; srvPics.delete(old); URL.revokeObjectURL(u); }
+    }
+    img.src = srvPics.get(src);
+  } catch { img.src = 'data:,'; }                       // zeigt den Anfangsbuchstaben
+}
+new MutationObserver(() => { for (const i of document.querySelectorAll('img[data-srv]:not([data-da])')) { i.dataset.da = ''; srvEye.observe(i); } }).observe(document.body, { childList: true, subtree: true });
+
+/** Abschnitt „Eigener Server“ in den Einstellungen. */
+const srvList = () => { const l = Object.values(servers); return l.length ? `<ul class="list">${l.map(s => { const n = (srvMusic[s.id] || []).reduce((x, f) => x + f.tracks.length, 0); return `<li class="row"><div class="go"><span class="t"><b class="cut">${esc(srvName(s))}</b><span class="${s.error && !srvBusy.has(s.id) ? 'err' : 'cut'}">${srvBusy.has(s.id) ? tr`Musik wird geholt …` : esc(s.error || `${s.name}, ${plural(n, '{n} Song', '{n} Songs')}`)}</span></span></div><button class="ic" data-act="srvedit" data-id="${s.id}" aria-label="${tr`Zugang ändern`}" title="${tr`Zugang ändern`}">${ic('edit')}</button><button class="ic" data-act="srvweg" data-id="${s.id}" aria-label="${tr`Server trennen`}" title="${tr`Server trennen`}">${ic('x')}</button></li>`; }).join('')}</ul>` : ''; };
+const srvPaint = () => { const el = $('#srvlist'); if (el) { el.innerHTML = srvList(); dzLayout(main, screen, ic); } };
+const srvSec = () => sec(merk`Eigener Server`, `<p${E('t', 'server-text', 'Text zum eigenen Server', 1)} class="soft">${tr`Du hast Navidrome oder Jellyfin? Dann steht die Musik von dort in deiner Bibliothek, zusammen mit allem anderen. Der Zugang bleibt auf diesem Gerät.`}</p><div${E('a', 'server-liste', 'Verbundene Server')} id="srvlist">${srvList()}</div><div class="btns" data-w><button${E('n', 'server-neu', 'Knopf „Server verbinden“', 1)} class="btn line" data-act="srvneu">${ic('plus')}${tr`Server verbinden`}</button>${Object.keys(servers).length ? `<button${E('n', 'server-pruefen', 'Knopf „Neue Musik suchen“', 1)} class="btn line" data-act="srvload">${tr`Neue Musik suchen`}</button>` : ''}</div>`, '', 'server', true);
+function srvForm(s) {
+  ask(`<form id="srvform" class="sec" data-id="${s?.id || ''}" novalidate autocomplete="off"><h2>${s ? tr`Zugang ändern` : tr`Server verbinden`}</h2>
+    <label for="srvurl">${tr`Adresse des Servers`}</label><input type="url" id="srvurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.10:4533" value="${esc(s?.url || '')}">
+    <label for="srvuser">${tr`Name`}</label><input type="text" id="srvuser" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(s?.user || '')}">
+    <label for="srvpass">${tr`Passwort`}</label><input type="password" id="srvpass" autocomplete="off">
+    <p class="soft">${tr`Nimm die Adresse, mit der du den Server sonst im Browser öffnest. Fragt der Browser nach dem Zugriff auf dein lokales Netzwerk, erlaube ihn.`}${ios && location.protocol === 'https:' ? ' ' + tr`Auf dem iPhone und iPad geht es nur mit einer Adresse, die mit https:// anfängt.` : ''}</p>
+    <p class="msg" id="srvmsg" role="status"></p><div class="btns"><button class="btn hot">${tr`Verbinden`}</button><button type="button" class="btn line" data-act="close">${tr`Abbrechen`}</button></div></form>`);
+}
+async function srvSubmit(form) {
+  const btn = form.querySelector('.btn.hot'), say = text => { if (form.isConnected) $('#srvmsg').textContent = text; }, id = form.dataset.id, user = $('#srvuser').value.trim(), pass = $('#srvpass').value, raw = $('#srvurl').value; let url = '';
+  if (!raw.trim() || !user) return say(tr`Gib die Adresse und deinen Namen ein.`);
+  btn.disabled = true; say(tr`Verbindung wird geprüft …`);
+  try {
+    url = srvBase(raw); const s = await srvLogin(url, user, pass, id); if (!form.isConnected || !dlg.open) return;     // inzwischen abgebrochen
+    servers[s.id] = s; srvDown.delete(s.id); keepServers(); navigator.storage?.persist?.().catch(() => {}); dlg.close(); route(); toast(tr`Verbunden. Die Musik wird geholt …`);
+    await srvLoad(s, true); if (servers[s.id] !== s) return; route(); const n = (srvMusic[s.id] || []).reduce((x, f) => x + f.tracks.length, 0);
+    toast(s.error || (n ? plural(n, '{n} Song von deinem Server ist jetzt in deiner Bibliothek.', '{n} Songs von deinem Server sind jetzt in deiner Bibliothek.') : tr`Verbunden, aber auf dem Server ist noch keine Musik.`));
+  } catch (e) {
+    btn.disabled = false; if (e.klar) return say(e.message);
+    let state = ''; for (const name of ['local-network-access', 'local-network']) try { state ||= (await navigator.permissions.query({ name })).state; } catch { /* kennt nicht jeder Browser */ }
+    const mixed = location.protocol === 'https:' && url.startsWith('http:');
+    say(mixed && state === 'denied' ? tr`Der Browser darf nicht auf dein lokales Netzwerk zugreifen. Tippe auf das Symbol links neben der Internetadresse, erlaube es dort und versuch es noch einmal.`
+      : `${tr`Der Server ist nicht erreichbar. Stimmt die Adresse, und ist dieses Gerät im selben WLAN? Bei Tailscale muss es auf diesem Gerät eingeschaltet sein.`}${mixed && state !== 'granted' ? ' ' + tr`Vielleicht blockiert auch der Browser die Verbindung, weil die Adresse mit http:// anfängt. Mit Chrome, Edge oder Brave am Computer klappt es meist.` : ''}`);
+  }
+}
+/** Trennt einen Server. In Playlists bleiben seine Songs stehen und spielen wieder, sobald er neu verbunden ist. */
+function srvDrop(id) {
+  const cur = now(), weg = t => srvId(t?.src) === id; if (weg(cur)) { audio.pause(); audio.removeAttribute('src'); current = {}; turn++; }
+  delete servers[id]; delete srvMusic[id]; srvDown.delete(id); for (const [k, u] of srvPics) if (srvId(k) === id) { srvPics.delete(k); URL.revokeObjectURL(u); }
+  me.queue = me.queue.filter(t => !weg(t)); me.at = weg(cur) ? -1 : me.queue.indexOf(cur);
+  keepServers(); save('servermusik', srvMusic); index(); done(); toast(tr`Server getrennt.`);
 }
 
 /* ---------- Eigene Dateien ----------
@@ -14600,7 +14852,7 @@ const safe = (s, max = 80) => {
 function places() {
   const out = new Map(), used = new Map();
   const free = (id, dir, name) => { for (let i = 1; ; i++) { const n = i > 1 ? `${name} (${i})` : name, k = [...dir, n].join('/').toLowerCase(); if ((used.get(k) ?? id) === id) { used.set(k, id); return n; } } };
-  for (const a of [...Object.values(feeds), ...ownFeeds().albums].flatMap(albumsOf).sort((a, b) => a.id < b.id ? -1 : 1)) {
+  for (const a of [...Object.values(feeds), ...srvFeeds(), ...ownFeeds().albums].flatMap(albumsOf).sort((a, b) => a.id < b.id ? -1 : 1)) {
     const band = safe(a.artist), dir = [band, free(a.id, [band], safe(a.title))], w = a.tracks.length > 99 ? 3 : 2;
     a.tracks.forEach((t, i) => out.set(t.id, { dir, name: `${String(i + 1).padStart(w, '0')} ${safe(t.title)}` }));
   }
@@ -14699,7 +14951,7 @@ async function runExport() {
 }
 /** Die Musikdatei eines Songs, falls sie schon auf dem Gerät liegt. */
 const fileOf = async (t, mayAsk = true) => (isOwn(t) ? await ownFile(t.id, mayAsk) : t.id in saved ? await getFile(t.id) : t.id in buffered ? await getFile('v:' + t.id) : null) || null;
-async function picOf(src, signal) { const r = await fetch(media(src), { credentials: 'omit', signal }); if (!r.ok) return null; const p = await readMax(r, MAX_COVER, ''); return /^image\//.test(p.type) ? p : null; }
+async function picOf(src, signal) { const r = await fetch(media(src), { credentials: 'omit', signal, ...srvOpt(src) }); if (!r.ok) return null; const p = await readMax(r, MAX_COVER, ''); return /^image\//.test(p.type) ? p : null; }
 const expBtn = (kind, id) => canExport ? `<button${E('n', 'export', 'Als Dateien speichern')} class="ic" data-act="export" data-kind="${kind}" data-id="${esc(id)}" aria-label="${tr`Als Dateien speichern`}" title="${tr`Als Dateien speichern`}">${ic('folder')}</button>` : '';
 
 /* ---------- Puffer ----------
@@ -14722,7 +14974,7 @@ function buffer() {
   // Zuerst kommt, was gerade läuft: Vorgeladen wird erst, wenn es 10 Sekunden spielt und selbst genug Vorrat hat.
   const b = audio.buffered, left = total() - audio.currentTime;
   if (!current.url && (audio.currentTime < 10 || !b.length || b.end(b.length - 1) - audio.currentTime < Math.min(20, left - 1))) return;
-  const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t) return;
+  const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && playable(t) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t) return;
   const c = new AbortController(), timer = setTimeout(() => c.abort(), 900e3); loading = { id: t.id, abort: () => c.abort() };
   fetchSong(t, c.signal).then(async blob => { await putFile('v:' + t.id, blob); buffered[t.id] = 1; prepare(); })
     .catch(e => { if (isFull(e)) bufferFull = true; else if (navigator.onLine && (!c.signal.aborted || want.has(t.id))) noBuffer.add(t.id); })
@@ -14738,6 +14990,7 @@ let fails = 0, skipTimer = 0;
 function playList(list, i = 0, shuffle = me.shuffle) {
   const chosen = list[i];
   if (isOwn(live(chosen || {})) && !usable(live(chosen))) return toast(tr`Diese Datei ist nicht mehr in der App.`);
+  if (isSrv(live(chosen || {})) && !usable(live(chosen))) return toast(tr`Verbinde deinen Server wieder, um diesen Song zu hören.`);
   if (chosen && !live(chosen).src) return toast(tr`Der Feed zu diesem Song ist auf diesem Gerät noch nicht geladen.`);
   list = list.filter(t => usable(live(t)));
   if (!list.length) return;
@@ -14772,11 +15025,11 @@ async function prepare() {
   ahead = got || {};
 }
 /** Stellt den aktuellen Song ein. Liefert ein Promise, falls er erst aus dem Speicher geholt werden muss. */
-function cue(at = 0) {
+function cue(at = 0, still = false) {
   clearTimeout(skipTimer);
   const t = now(), mine = ++turn;
   if (!t) return;
-  const old = current; hearNew(at);
+  const old = current; hearNew(at); srvStop?.abort(); srvStop = null;
   const set = file => {
     current = file || {};
     audio.src = file?.url || media(live(t).src);
@@ -14786,7 +15039,8 @@ function cue(at = 0) {
   let wait;
   if (current.id === t.id && current.url) set(current);
   else if (ahead.id === t.id && ahead.url) { const f = ahead; ahead = {}; set(f); }
-  else if (onDisk(t)) { audio.pause(); wait = fromDisk(t, true).then(f => { if (mine !== turn) { if (f?.url) URL.revokeObjectURL(f.url); return false; } if (f?.why) { if (old.url) URL.revokeObjectURL(old.url); current = {}; audio.removeAttribute('src'); return f.why; } set(f); return true; }); }
+  else if (still && !onDisk(t) && srvOf(live(t).src)?.space) current = {};           // erst laden, wenn jemand auf Play tippt
+  else if (onDisk(t) || srvOf(live(t).src)?.space) { audio.pause(); wait = fromDisk(t, true).then(f => f || fromServer(t)).then(f => { if (mine !== turn) { if (f?.url) URL.revokeObjectURL(f.url); return false; } if (f?.why) { if (old.url) URL.revokeObjectURL(old.url); current = {}; audio.removeAttribute('src'); return f.why; } set(f); return true; }); }
   else set(null);
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: byline(live(t)), album: t.albumTitle || '', artwork: t.image ? [{ src: media(t.image), sizes: '512x512' }] : [] });
@@ -14804,6 +15058,7 @@ function start(at = 0) {
 }
 /** Das Original eines eigenen Songs ist nicht lesbar. Fehlt es, geht es mit dem nächsten weiter. */
 function noOriginal(why) {
+  if (why instanceof Error) { toast(why.message); drawBar(); if (isSrv(live(now() || {}))) srvTrouble(live(now())); return; }
   toast(why === DENIED ? deniedText() : why === LOCKED ? tr`Erlaube der App, deine Musikdateien zu lesen. Tippe dafür auf Play.` : tr`„${now()?.title}“ liegt nicht mehr dort, wo du die Datei ausgewählt hast. Ist die Festplatte angeschlossen? Sonst wähle sie unter „Feeds“ noch einmal aus.`);
   drawBar(); if (why === GONE && ++fails < 4 && me.at < me.queue.length - 1) skipTimer = setTimeout(() => next(), 4000);
 }
@@ -14843,6 +15098,7 @@ audio.onplaying = () => { fails = 0; };
 audio.onerror = () => {
   if (!audio.getAttribute('src')) return;
   const t = now(); let host = '';
+  if (t && navigator.onLine && isSrv(live(t)) && !(t.id in saved)) return void srvTrouble(live(t));
   if (current.url) { toast(tr`„${t?.title}“ lässt sich auf diesem Gerät nicht abspielen.`); drawBar(); return; }
   if (!navigator.onLine) { toast(tr`Du bist offline, und dieser Song ist nicht heruntergeladen.`); drawBar(); return; }
   try { host = new URL(live(t).src).host; } catch { /* egal */ }
@@ -14878,9 +15134,10 @@ if ('mediaSession' in navigator) {
 // Kennzeichnet Elemente, die der App-Editor verschieben kann: Art (siehe design.js), Kennung, Name, fester Text ja/nein.
 const E = (k, e, n, fixed) => ` data-e="${e}" data-k="${k}" data-n="${n}"${fixed ? ' data-t' : ''}`;
 const T = (k, p, n) => ` data-p="${p}" data-k="${k}" data-n="${n}"`;
-const art = (src, name, cls = '', tag = '') => src && (!src.startsWith(OWN) || ownPics[src]) ? `<img${tag} class="art ${cls}" src="${esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
+const hasPic = src => !!src && (src.startsWith(OWN) ? !!ownPics[src] : !src.startsWith(SRV) || !!srvOf(src) || Object.hasOwn(covers, src));
+const art = (src, name, cls = '', tag = '') => hasPic(src) ? `<img${tag} class="art ${cls}" src="${srvWait(src) ? `${NIX}" data-srv="${esc(src)}` : esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
 /** Macht ein Cover antippbar, es öffnet sich dann groß. */
-const zoom = (src, name) => src && (!src.startsWith(OWN) || ownPics[src]) ? ` data-act="cover" data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
+const zoom = (src, name) => hasPic(src) ? ` data-act="cover" data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
 const byline = t => t.artist + (t.feat?.length ? ' feat. ' + t.feat.map(g => g.name).join(', ') : '');
 /** Feature Artists zum Antippen: ihre Seite in der Bibliothek, sonst ihr Feed. */
@@ -14894,6 +15151,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.6', ['Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.']],
   ['1.5', ['Lade ein ganzes Profil auf einmal herunter. Neue Songs kommen von selbst dazu.', 'Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.',
     'Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.', 'Am Computer speicherst du Alben, Playlists, Profile oder deine ganze Bibliothek als normale Musikdateien, fertig in Ordner sortiert.']],
   ['1.4.1', ['Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach.', 'Ist ein Link kaputt oder antwortet ein Server sehr langsam, sagt die App das jetzt verständlich.',
@@ -14975,10 +15233,10 @@ const V = {
     if (!lib.tracks.size || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : tr`Musik aus Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Abonniere Künstler über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.`}</p>`)
       + `<div class="body" data-w>${addForm()}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">${tr`Noch kein Feed zur Hand?`}</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">${tr`Mit Beispielmusik ausprobieren`}</button></section>${hint()}${recht()}</div>`;
     const recent = me.recent.map(id => lib.byId.get(id)).filter(Boolean);
-    const artists = [...lib.artists.values()].filter(a => a.albums.length), fresh = lib.albums.filter(a => feeds[a.feed]), mine = lib.albums.filter(a => !feeds[a.feed]);
+    const artists = [...lib.artists.values()].filter(a => a.albums.length), since = new Map(srvFeeds().map(f => [f.id, f.since || 1])), at = a => since.get(a.id) ?? a.date, fresh = lib.albums.filter(a => feeds[a.feed] || since.has(a.id)).sort((a, b) => at(b) - at(a)), mine = lib.albums.filter(a => !feeds[a.feed] && !since.has(a.id));
     return head(tr`Start`) + `<div class="body" data-w>
       ${recent.length ? sec(merk`Zuletzt gehört`, `<div class="shelf">${recent.map(card).join('')}</div>`, '', 'zuletzt') : ''}
-      ${fresh.length ? sec(merk`Neu in deinen Feeds`, `<div class="shelf">${fresh.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">${tr`Alle Alben`}</a>`, 'neu') : ''}
+      ${fresh.length ? sec(since.size ? merk`Neu in deiner Bibliothek` : merk`Neu in deinen Feeds`, `<div class="shelf">${fresh.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">${tr`Alle Alben`}</a>`, 'neu') : ''}
       ${mine.length ? sec(merk`Von diesem Gerät`, `<div class="shelf">${mine.slice(0, 15).map(card).join('')}</div>`, '', 'eigene') : ''}
       ${me.playlists.length ? sec(merk`Deine Playlists`, `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`, '', 'playlists') : ''}
       ${sec(merk`Künstler`, `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler“', 1)} href="#artists">${tr`Alle Künstler`}</a>`, 'kuenstler')}${hint()}${recht()}</div>`;
@@ -15038,6 +15296,7 @@ const V = {
       <p${E('t', 'hinweis', 'Hinweis zum Zählen')} class="soft">${countRule()} ${tr`Gezählt wird nur auf diesem Gerät, niemand sonst sieht es. Ausschalten oder löschen kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.`}</p>${recht()}</div>`;
   },
   settings: () => head(tr`Einstellungen`) + `<div class="body" data-w>
+      ${srvSec()}
       ${sec(merk`Audioqualität`, schalter('setsound', !me.noSound, tr`Audioqualität anzeigen`, 'klang-schalter') + `<p${E('t', 'klang-text', 'Text zur Audioqualität', 1)} class="soft">${tr`Zeigt beim Song das Format, die Abtastrate und die Bittiefe, zum Beispiel „FLAC, 44,1 kHz, 24 Bit“. MP3 hat keine Bittiefe, dort steht die Bitrate. Dafür liest die App den Anfang der Musikdatei.`}</p>`, '', 'klang', true)}
       ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys(stat.m).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}
       ${sec(merk`Herunterladen`, schalter('setmp3', me.wavMp3, tr`WAV als MP3 speichern`, 'mp3-schalter') + `<p${E('t', 'mp3-text', 'Text zu WAV und MP3', 1)} class="soft">${tr`WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.`}</p><p${E('t', 'mp3-text2', 'Hinweis zu WAV und MP3', 1)} class="soft">${tr`Das gilt für neue Downloads. Was du schon gespeichert hast, entfernst du dafür einmal und lädst es neu herunter. Ohne Download hörst du weiter das Original.`}</p>`, '', 'mp3', true)}
@@ -15072,13 +15331,13 @@ const V = {
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing();
     const secs = a.tracks.reduce((s, t) => s + t.seconds, 0), k = 'album-' + id, l = sorted(k, a.tracks, songPlays);
-    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a><p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
+    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a><p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
       + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: me.sort[k] && songPlays })}</div>${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return missing();
     const k = 'artist-' + id, l = sorted(k, a.tracks, songPlays);
-    return hero(a.image || (a.albums[0] || a.tracks[0]).image, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(isOwn) ? '' : shareBtn('artist', a.id)}<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`, 'round', a.banner)
+    return hero(a.image || (a.albums[0] || a.tracks[0]).image, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`, 'round', a.banner)
       + `<div class="body" data-w>${a.about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(a.about)}</p></details>` : ''}${sortBtn(k, l, songPlays)}${a.albums.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, a.albums, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
   },
   playlist(id) {
@@ -15182,7 +15441,7 @@ function songMenu(t, from, i) {
     ${item('m-like', 'heart', liked(t) ? tr`Aus Lieblingssongs entfernen` : tr`Zu Lieblingssongs`)}${item('m-pl', 'plus', tr`Zu Playlist`)}
     ${me.offline.songs.some(x => x.id === t.id) ? item('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : item('m-save', 'save', tr`Herunterladen`)}
     ${pl ? (own && i > 0 ? item('m-up', 'up', tr`Nach oben`) : '') + (own && i < last ? item('m-down', 'down', tr`Nach unten`) : '') + item('m-rm', 'x', tr`Aus Playlist entfernen`) : ''}
-    ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zum Künstler`) : ''}${t.src && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
+    ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zum Künstler`) : ''}${t.src && !isSrv(t) && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src && !isSrv(live(t)) ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
   if (!me.noSound) loadSound(live(t)).then(() => { if (picked?.t === t && $('#mklang')) $('#mklang').textContent = soundText(soundKnown(live(t))); });
 }
 /** Zeigt ein Cover so groß wie möglich. Ist das Bild größer als der Bildschirm, zeigt ein Klick jeden Bildpunkt. */
@@ -15212,7 +15471,7 @@ function editPl(p) {
 }
 function drawPics() {
   const p = me.playlists.find(x => x.id === $('#plform')?.dataset.do); if (!p) return;
-  const own = [...new Set(p.tracks.map(t => live(t).image).filter(u => u && !u.startsWith(OWN)))].slice(0, 12);
+  const own = [...new Set(p.tracks.map(t => live(t).image).filter(u => u && !u.startsWith(OWN) && !u.startsWith(SRV)))].slice(0, 12);
   $('#plpics').innerHTML = `<div class="sec"><div class="plc">${art(plDraft || plCover({ tracks: p.tracks }), p.name)}<label class="btn line" tabindex="0">${tr`Eigenes Bild wählen`}<input type="file" id="plimg" accept="image/*" hidden></label></div>
     ${own.length ? `<p class="soft">${tr`Oder nimm ein Cover aus der Playlist:`}</p><div class="pick">${own.map((u, i) => `<button type="button" data-act="plpick" data-u="${i ? esc(u) : ''}" aria-pressed="${i ? plDraft === u : !plDraft || plDraft === u}" aria-label="${i ? tr`Cover ${i + 1}` : tr`Cover des ersten Songs`}">${art(u, p.name)}</button>`).join('')}</div>` : ''}</div>`;
 }
@@ -15321,7 +15580,7 @@ function secret(url) {
 }
 const slim = t => { t = live(t); return [t.id, t.src, t.title, t.artist, t.image || '', t.seconds || 0, t.albumTitle || '']; };
 async function share(kind, x) {
-  const real = u => u && !u.startsWith(SAMPLE) && !u.startsWith(OWN);
+  const real = u => u && !u.startsWith(SAMPLE) && !u.startsWith(OWN) && !u.startsWith(SRV);
   let title, data = null, feed = '', own = '';
   if (kind === 'album') { const a = lib.byId.get(x); title = a.title; feed = feeds[a.feed].url; }
   else if (kind === 'song') { const t = live(x); title = t.title; data = { v: 1, k: 's', n: t.title, s: [slim(t)], f: [feeds[t.feed]?.url].filter(real) }; }
@@ -15331,10 +15590,10 @@ async function share(kind, x) {
     if (a.feed) feed = a.feed; else if (urls.length === 1) [feed] = urls;
     else data = urls.length ? { v: 1, k: 'a', n: a.name, s: [], f: urls.filter(real) } : { v: 1, k: 'p', n: a.name, s: a.tracks.map(slim), f: [] };
   }
-  const local = !!data?.s.some(t => t[1].startsWith(OWN));
+  const local = !!data?.s.some(t => t[1].startsWith(OWN)), fern = !!data?.s.some(t => t[1].startsWith(SRV));
   if (data) data.s = data.s.filter(t => real(t[1]));
-  if (feed ? !real(feed) : !data.s.length && !data.f.length) return toast(local ? tr`Musik von diesem Gerät lässt sich nicht teilen.` : tr`Die Beispielmusik lässt sich nicht teilen.`);
-  offer = { title, data, feed, own, local };
+  if (feed ? !real(feed) : !data.s.length && !data.f.length) return toast(fern ? tr`Musik von deinem Server lässt sich nicht teilen.` : local ? tr`Musik von diesem Gerät lässt sich nicht teilen.` : tr`Die Beispielmusik lässt sich nicht teilen.`);
+  offer = { title, data, feed, own, local, fern };
   if ([feed, ...(data ? [...data.f, ...data.s.map(t => t[1])] : [])].some(secret)) return ask(`<h2>${tr`Wirklich teilen?`}</h2><p>${tr`Die Adresse dieser Musik sieht nach einem persönlichen Zugang aus, zum Beispiel aus einem bezahlten Abo. Wer den Link hat, könnte ihn mitbenutzen.`}</p><div class="btns"><button class="btn line" data-act="sharego">${tr`Trotzdem teilen`}</button><button class="btn hot" data-act="close">${tr`Abbrechen`}</button></div>`);
   shareLink(offer);
 }
@@ -15351,7 +15610,7 @@ async function shareLink(o) {
   if (!qr && list) try { codes = await syncFrames({ art: 'musiktunnel-playlist', ...o.data }); } catch { /* zu lang, dann bleibt die Datei */ }
   stopSync();
   ask(`<h2>${tr`${esc(o.title)} teilen`}</h2>${qr || codes ? `<canvas id="qr" role="img" aria-label="${tr`QR-Code zum Teilen`}"></canvas>` : ''}
-    <p class="soft">${qr ? tr`Mit der Handykamera scannen oder den Link verschicken.` : codes ? tr`Für einen einzelnen QR-Code ist die Playlist zu lang, deshalb wechseln sich ${codes.length} Codes ab. Lesen kann sie Musiktunnel auf dem anderen Gerät: „Geräte abgleichen“, dann „Code scannen“.` : tr`Für einen QR-Code ist das zu lang.`}${ok ? '' : ' ' + tr`Auch für einen Link ist die Playlist zu lang, verschick sie als Datei.`}${o.own ? ' ' + tr`Dein eigenes Cover ist nur in der Datei dabei.` : ''}${o.local ? ' ' + tr`Musik von diesem Gerät ist nicht dabei.` : ''}${list && (!qr || o.own) ? ' ' + tr`Eine Datei lädt man unter „Playlists“ mit „Playlist laden“.` : ''}</p>
+    <p class="soft">${qr ? tr`Mit der Handykamera scannen oder den Link verschicken.` : codes ? tr`Für einen einzelnen QR-Code ist die Playlist zu lang, deshalb wechseln sich ${codes.length} Codes ab. Lesen kann sie Musiktunnel auf dem anderen Gerät: „Geräte abgleichen“, dann „Code scannen“.` : tr`Für einen QR-Code ist das zu lang.`}${ok ? '' : ' ' + tr`Auch für einen Link ist die Playlist zu lang, verschick sie als Datei.`}${o.own ? ' ' + tr`Dein eigenes Cover ist nur in der Datei dabei.` : ''}${o.local ? ' ' + tr`Musik von diesem Gerät ist nicht dabei.` : ''}${o.fern ? ' ' + tr`Musik von deinem Server ist nicht dabei.` : ''}${list && (!qr || o.own) ? ' ' + tr`Eine Datei lädt man unter „Playlists“ mit „Playlist laden“.` : ''}</p>
     ${ok ? `${navigator.share && location.protocol === 'https:' ? `<button class="btn hot" data-act="sharesys">${tr`Link verschicken`}</button>` : ''}<button class="btn line" data-act="sharecopy">${tr`Link kopieren`}</button>` : ''}
     ${list ? `<button class="btn line" data-act="sharefile">${tr`Als Datei speichern`}</button>` : ''}<button class="btn line" data-act="close">${tr`Fertig`}</button>`);
   if (codes) return playCodes(codes);
@@ -15407,8 +15666,8 @@ function showGift(g) {
 /* ---------- Abgleich mit einem anderen Gerät ---------- */
 let stopSync = () => {};
 dlg.addEventListener('close', () => stopSync());
-const noOwn = l => l.filter(t => !t.id.startsWith('eigen-'));
-const syncData = full => syncPack(feeds, { ...me, likes: noOwn(me.likes), playlists: me.playlists.map(p => ({ ...p, tracks: noOwn(p.tracks) })) }, id => { const t = lib.tracks.get(id); return !!t && !!feeds[t.feed] && !feeds[t.feed].manual; }, full);
+const noOwn = l => l.filter(t => !/^(eigen|srv)-/.test(t.id));
+const syncData = full => syncPack(feeds, { ...me, songs: noOwn(me.songs), weg: Object.fromEntries(Object.entries(me.weg).filter(([id]) => !id.startsWith('srv-'))), likes: noOwn(me.likes), playlists: me.playlists.map(p => ({ ...p, tracks: noOwn(p.tracks) })) }, id => { const t = lib.tracks.get(id); return !!t && !!feeds[t.feed] && !feeds[t.feed].manual; }, full);
 function mergeSync(raw) {
   const d = syncCheck(raw), had = { p: new Set(me.playlists.map(p => p.id)), l: new Set(me.likes.map(t => t.id)), s: new Set(me.songs.map(t => t.id)), w: new Set(me.wish.map(w => w.url)) };
   const now = new Map(Object.values(feeds).flatMap(f => (f.was || []).map(u => [u, f.url])));   // das andere Gerät kennt vielleicht noch die alte Adresse
@@ -15514,6 +15773,8 @@ const A = {
   setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); },
   statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
   statclear2: () => { stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
+  srvneu: () => srvForm(), srvedit: d => srvForm(servers[d.id]), srvload: () => loadServers(true),
+  srvweg: d => confirmDo(tr`Server trennen?`, tr`Die Musik von ${esc(srvName(servers[d.id]))} verschwindet aus der App, auch die Downloads. Auf dem Server ändert sich nichts. In Playlists bleiben die Songs stehen und spielen wieder, sobald du ihn neu verbindest.`, tr`Trennen`, 'srvweg2', d.id), srvweg2: d => srvDrop(d.id),
   refresh, demo: () => demo().then(route, e => toast(e.message)), nohint: () => { me.hint = false; keep(); route(); }, close: () => dlg.close(),
   lang: () => ask(`<h2>${langLabel()}</h2><div class="menu">${['', ...langs].map(l => `<button data-act="setlang" data-id="${l}"${l ? ` lang="${l}"` : ''} aria-pressed="${(me.lang || '') === l}">${(me.lang || '') === l ? ic('check') : '<svg></svg>'}${l ? esc(langName(l)) : tr`Wie auf dem Gerät`}</button>`).join('')}${`<button data-act="close">${ic('x')}${tr`Schließen`}</button>`}</div>`),
   setlang: d => {
@@ -15715,6 +15976,7 @@ document.addEventListener('submit', async e => {
     } catch (err) { btn.disabled = false; if (err.blocked && $('#help')) $('#help').innerHTML = helpFor(err.blocked); $('#addmsg') ? $('#addmsg').textContent = err.message : toast(err.message); }
   }
   if (e.target.id === 'ownform') return saveOwn();
+  if (e.target.id === 'srvform') return srvSubmit(e.target);
   if (e.target.id === 'plform') {
     const name = $('#plname').value.trim(); if (!name) return;
     if (e.target.dataset.do === 'new') { const p = { id: 'p' + Date.now().toString(36), name, changed: nowSec(), tracks: picked ? (picked.all || [picked.t]).map(copy) : [] }; me.playlists.push(p); toast(tr`„${name}“ angelegt.`); }
@@ -15799,7 +16061,7 @@ async function loadOwn() {
 }
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
@@ -15818,7 +16080,7 @@ try {
 } catch { /* ohne Speicher gibt es keine Downloads */ }
 document.title = dz.d.name || tr`Musik aus Feeds`;
 dzTheme();
-if (now()) cue(me.pos);
+if (now()) cue(me.pos, true);
 route(); sync();
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
@@ -15826,12 +16088,13 @@ if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' i
   navigator.serviceWorker.register('sw.js?datei=' + encodeURIComponent(location.pathname.split('/').pop())).catch(() => {});
   document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'app.webmanifest' }));
 }
-addEventListener('online', () => { failed.clear(); noBuffer.clear(); told = false; route(); sync(); loadWish(); });
+addEventListener('online', () => { failed.clear(); noBuffer.clear(); told = false; route(); sync(); loadWish(); loadServers(); });
 addEventListener('offline', () => { route(); toast(tr`Du bist offline. Heruntergeladene Musik läuft weiter.`); });
 const stale = () => Object.values(feeds).some(x => !x.manual && Date.now() - x.checked > 3600e3);
-stale() ? refresh() : (loadWish(), loose());
-setInterval(() => { if (stale()) refresh(); }, 300e3);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && stale()) refresh(); });
+stale() ? refresh() : (loadWish(), loose()); loadServers(); let srvLast = Date.now();
+const srvAgain = () => { if (srvDown.size || Date.now() - srvLast > 3600e3) { srvLast = Date.now(); loadServers(); } };
+setInterval(() => { if (stale()) refresh(); srvAgain(); }, 300e3);
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (stale()) refresh(); srvAgain(); });
 
 /* ---------- Schnittstelle für den App-Editor ----------
    app-editor.html lädt diese Datei in einen Rahmen, setzt vorher window.GESTALTEN und bedient die App dann von außen. */
