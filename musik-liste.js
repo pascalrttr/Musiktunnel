@@ -1,6 +1,8 @@
 // Songlisten und Alben auf der Website. Wird nur auf Seiten geladen, die welche haben.
 // Cover und Musik liegen bei den Künstler*innen. Geladen wird dort erst, wenn jemand etwas abspielt oder die Cover zeigt.
 (() => {
+  // Übersetzte Seiten bringen ihre Beschriftungen in <script id="worte"> mit. Auf der deutschen Seite steht der Text hier.
+  const worte = JSON.parse(document.getElementById('worte')?.textContent || '{}'), wort = w => worte[w] || w;
   const bild = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
   const Z = { play: 'M8 5v14l11-7z', pause: 'M6 5h4v14H6zM14 5h4v14h-4z', vor: 'M5 5v14l10-7zM16 5h3v14h-3z', zur: 'M19 5v14L9 12zM5 5h3v14H5z', zu: 'M5.700 4 12 10.300 18.300 4 20 5.700 13.700 12l6.300 6.300-1.700 1.700L12 13.700 5.700 20 4 18.300 10.300 12 4 5.700z' };
   const zeit = s => { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -18,12 +20,12 @@
     document.querySelectorAll('.ml-cover').forEach(b => { b.hidden = true; });
   };
 
-  const leiste = el('section', { className: 'ml-leiste', hidden: true }); leiste.setAttribute('aria-label', 'Player');
+  const leiste = el('section', { className: 'ml-leiste', hidden: true }); leiste.setAttribute('aria-label', wort('Player'));
   const knopf = (z, name, tu, cls = '') => { const b = el('button', { type: 'button', innerHTML: bild(Z[z]), onclick: tu, className: cls }); b.setAttribute('aria-label', name); return b; };
-  const regler = el('input', { type: 'range', min: 0, max: 1000, value: 0 }); regler.setAttribute('aria-label', 'Position');
+  const regler = el('input', { type: 'range', min: 0, max: 1000, value: 0 }); regler.setAttribute('aria-label', wort('Position'));
   const bildchen = el('span', { className: 'ml-bild' }), titel = el('b'), wer = el('span');
-  const los = knopf('play', 'Abspielen', () => audio.paused ? audio.play().catch(() => {}) : audio.pause(), 'haupt');
-  leiste.append(regler, bildchen, el('span', { className: 'ml-t' }, titel, wer), knopf('zur', 'Zurück', () => audio.currentTime > 4 ? audio.currentTime = 0 : spiel(an - 1)), los, knopf('vor', 'Weiter', () => spiel(an + 1)), knopf('zu', 'Player schließen', () => { audio.pause(); leiste.hidden = true; document.body.style.paddingBottom = ''; }));
+  const los = knopf('play', wort('Abspielen'), () => audio.paused ? audio.play().catch(() => {}) : audio.pause(), 'haupt');
+  leiste.append(regler, bildchen, el('span', { className: 'ml-t' }, titel, wer), knopf('zur', wort('Zurück'), () => audio.currentTime > 4 ? audio.currentTime = 0 : spiel(an - 1)), los, knopf('vor', wort('Weiter'), () => spiel(an + 1)), knopf('zu', wort('Player schließen'), () => { audio.pause(); leiste.hidden = true; document.body.style.paddingBottom = ''; }));
   document.body.append(leiste);
 
   function spiel(n, neu) {
@@ -37,11 +39,11 @@
     zeig();
   }
   const zeig = () => document.querySelectorAll('.ml-go').forEach(b => { const ja = !leiste.hidden && b.dataset.u === liste[an]?.u; b.classList.toggle('an', ja); ja ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-  const stand = () => { los.innerHTML = bild(Z[audio.paused ? 'play' : 'pause']); los.setAttribute('aria-label', audio.paused ? 'Abspielen' : 'Pause'); };
+  const stand = () => { los.innerHTML = bild(Z[audio.paused ? 'play' : 'pause']); los.setAttribute('aria-label', audio.paused ? wort('Abspielen') : wort('Pause')); };
   audio.addEventListener('play', stand); audio.addEventListener('pause', stand);
   audio.addEventListener('playing', () => { fehler = 0; });
   audio.addEventListener('ended', () => spiel(an + 1));
-  audio.addEventListener('error', () => { wer.textContent = 'Dieser Song ist gerade nicht erreichbar.'; if (++fehler < 3) setTimeout(() => audio.error && spiel(an + 1), 1800); });
+  audio.addEventListener('error', () => { wer.textContent = wort('Dieser Song ist gerade nicht erreichbar.'); if (++fehler < 3) setTimeout(() => audio.error && spiel(an + 1), 1800); });
   audio.addEventListener('timeupdate', () => { if (audio.duration && !regler.matches(':active')) regler.value = audio.currentTime / audio.duration * 1000; });
   regler.addEventListener('change', () => { if (audio.duration) audio.currentTime = regler.value / 1000 * audio.duration; });
   if ('mediaSession' in navigator) for (const [k, f] of [['previoustrack', () => spiel(an - 1)], ['nexttrack', () => spiel(an + 1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch { /* kennt der Browser nicht */ }
@@ -56,7 +58,7 @@
     const a = JSON.parse(b.dataset.a), farbe = getComputedStyle(b);
     for (const f of ['--ac', '--aufac']) { fenster.style.setProperty(f, farbe.getPropertyValue(f)); }
     const auf = el('ol', { className: 'ml-liste' }, ...a.s.map(([t, u, d]) => zeile({ t, u, d, k: a.k, b: a.b }))); auf.style.gridTemplateRows = `repeat(${a.s.length},auto)`;
-    const top = el('div', { className: 'ml-top' }, el('button', { type: 'button', className: 'haupt', innerHTML: bild(Z.play) + 'Abspielen', onclick: () => { spiel(0, songs(fenster)); fenster.close(); } }), el('a', { href: a.l, textContent: 'In Musiktunnel öffnen' }), el('button', { type: 'button', textContent: 'Schließen', onclick: () => fenster.close() }));
+    const top = el('div', { className: 'ml-top' }, el('button', { type: 'button', className: 'haupt', innerHTML: bild(Z.play) + wort('Abspielen'), onclick: () => { spiel(0, songs(fenster)); fenster.close(); } }), el('a', { href: a.l, textContent: wort('In Musiktunnel öffnen') }), el('button', { type: 'button', textContent: wort('Schließen'), onclick: () => fenster.close() }));
     fenster.replaceChildren(el('h2', { textContent: a.t }), el('p', { textContent: a.k }), top, auf); fenster.showModal(); zeig();
   }
   document.addEventListener('click', e => {

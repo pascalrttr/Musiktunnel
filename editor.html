@@ -55,6 +55,7 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 .asset span { display: block; font-size: 10px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
 .note { color: var(--dim); font-size: 12px; line-height: 1.5; }
 .note.warn { color: #f0b26b; }
+#items .item.blass > * { opacity: .4; }
 
 /* Arbeitsfläche */
 #viewport { flex: 1; overflow: auto; position: relative; background-color: #081118;
@@ -177,6 +178,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
   <span class="sep"></span>
   <select id="pageSel" title="Seite wählen"></select>
   <button id="btnNewPage" title="Neue Seite anlegen">+ Seite</button>
+  <select id="spracheSel" title="Sprache der Texte. Die Anordnung gilt für alle Sprachen." aria-label="Sprache der Texte"></select>
   <span class="sep"></span>
   <div class="seg" role="group" aria-label="Ansicht">
     <button id="btnDesktopMode" class="on" title="Desktop-Ansicht bearbeiten">Desktop</button>
@@ -286,7 +288,7 @@ const PROGRAMM = {"title": "{name} für den Computer", "description": "{name} al
 function normalize() {
   data.mobileWidth ||= 480; data.site ||= { name: '' };
   if (!data.site.programm) { data.site.programm = true; data.pages.programm ||= JSON.parse(JSON.stringify(PROGRAMM)); }
-  data.musik ||= {};
+  data.musik ||= {}; data.sprachen ||= {};
   if (!data.site.hoeren && window.MUSIK) {              // Seite musiktunnel.de/hoeren, kommt einmal als Vorlage dazu
     data.site.hoeren = true;
     if (!data.pages.hoeren) { data.pages.hoeren = JSON.parse(JSON.stringify(MUSIK.SEITE)); Object.assign(data.musik, JSON.parse(JSON.stringify(MUSIK.DATEN))); }
@@ -295,6 +297,49 @@ function normalize() {
 /* Datei einer Seite: name.html oder, mit eigenem Ordner, name/index.html */
 const fileOf = (n, pages = data.pages) => pages[n]?.folder ? n + '/index.html' : n + '.html';
 normalize();
+/* ───────────────── Sprachen ─────────────────
+   Deutsch steht in den Elementen selbst. Übersetzungen stehen einmal in layout.js unter "sprachen", nach dem deutschen Text
+   geordnet, und gelten damit für Desktop, Handy und alle Seiten zugleich:
+   { en: { name: 'English', texte: { 'deutscher Text': 'Übersetzung' }, worte: { … }, pruefen: [ … ] } }
+   worte: Beschriftungen von Audio-Player und Musiklisten. pruefen: deutsche Texte, die nach dem Übersetzen geändert wurden.
+   Beim Speichern entsteht je Sprache ein Ordner (en/index.html, en/programm/index.html …). */
+let sprache = 'de';                                   // Sprache, die gerade gezeigt, bearbeitet oder geschrieben wird
+const tx = t => sprache !== 'de' && data.sprachen[sprache]?.texte[t] || t;
+const wort = w => sprache !== 'de' && data.sprachen[sprache]?.worte?.[w] || w;
+const zeigt = t => fill(tx(t));
+/* Eine Seite gibt es in einer Sprache, sobald ihr Titel übersetzt ist */
+const inSprache = (n, l, d = data) => !!d.pages[n] && (l === 'de' || !d.pages[n].nurDeutsch && !!d.sprachen?.[l]?.texte[d.pages[n].title]);
+const sprachenVon = n => ['de', ...Object.keys(data.sprachen).sort()].filter(l => inSprache(n, l));
+const sprachname = l => l === 'de' ? 'Deutsch' : data.sprachen[l].name;
+const pfad = (n, l, d = data) => (l === 'de' ? '' : l + '/') + fileOf(n, d.pages);
+/* Alle Dateien, die beim Speichern entstehen: [Datei, Seite, Sprache] */
+const dateien = d => Object.keys(d.pages).flatMap(n => ['de', ...Object.keys(d.sprachen || {})].filter(l => inSprache(n, l, d)).map(l => [pfad(n, l, d), n, l]));
+/* Übersetzbare Texte einer Seite: [deutscher Text, Element oder nichts] */
+const TEXTFELD = { text: 'text', button: 'text', player: 'title', image: 'alt' };
+function texteVon(p) {
+  return [[p.title], [p.description], [p.navLabel], ...[...p.items, ...(p.mobile?.items || [])].map(i => [i[TEXTFELD[i.type || 'image']], i])].filter(([t]) => t?.trim());
+}
+const offen = (n, l) => { const s = data.sprachen[l], da = new Set(); return data.pages[n].nurDeutsch ? [] : texteVon(data.pages[n]).filter(([t]) => !da.has(t) && da.add(t) && (!s.texte[t] || s.pruefen?.includes(t))); };
+const geprueft = (s, t) => { if (s.pruefen) { s.pruefen = s.pruefen.filter(x => x !== t); if (!s.pruefen.length) delete s.pruefen; } };
+function uebersetze(t, neu) {
+  const s = data.sprachen[sprache]; if (!t) return;
+  if (neu.trim()) s.texte[t] = neu; else delete s.texte[t];
+  geprueft(s, t);
+}
+/* Der deutsche Text wurde geändert: Die Übersetzung zieht mit um und wird zum Nachsehen vorgemerkt. */
+function umziehen(alt, neu) {
+  if (!alt || !neu || alt === neu) return;
+  const nochDa = Object.values(data.pages).some(p => texteVon(p).some(([t]) => t === alt));
+  for (const s of Object.values(data.sprachen)) {
+    if (!s.texte[alt]) continue;
+    if (!s.texte[neu]) { s.texte[neu] = s.texte[alt]; s.pruefen = [...new Set([...s.pruefen || [], neu])]; }
+    if (!nochDa) { delete s.texte[alt]; geprueft(s, alt); }
+  }
+}
+function renderSprachen() {
+  const s = $('#spracheSel'), alle = Object.keys(data.sprachen).sort(); s.hidden = !alle.length; if (!data.sprachen[sprache]) sprache = 'de';
+  s.innerHTML = '<option value="de">Deutsch</option>' + alle.map(l => { const n = offen(page, l).length; return `<option value="${esc(l)}">${esc(data.sprachen[l].name)}${n ? ` (${n} offen)` : ''}</option>`; }).join(''); s.value = sprache;
+}
 const fill = t => String(t ?? '').replaceAll('{name}', data.site.name.trim() || 'Name der App');
 let page = localStorage.getItem('musik-editor.page');
 if (!data.pages[page]) page = Object.keys(data.pages)[0];
@@ -342,7 +387,7 @@ function commit() {
   const s = JSON.stringify(data);
   if (s === lastSnap) return;
   undoStack.push(lastSnap); if (undoStack.length > 200) undoStack.shift();
-  redoStack = []; lastSnap = s; setDirty(true); updateUndoBtns();
+  redoStack = []; lastSnap = s; setDirty(true); updateUndoBtns(); renderSprachen();
 }
 function restore(snap) {
   data = JSON.parse(snap); normalize(); lastSnap = snap;
@@ -368,7 +413,8 @@ const MISCHEN = [['', 'Normal'], ['multiply', 'Multiplizieren'], ['screen', 'Neg
   ['hue', 'Farbton'], ['saturation', 'Sättigung'], ['color', 'Farbe'], ['luminosity', 'Helligkeit']];
 const mischt = it => !!it.blend && MISCHEN.some(([k]) => k === it.blend);
 /* Stil eines Elements. u macht aus Einheiten eine CSS-Länge: im Editor Pixel, auf der Seite calc(). */
-const waechst = it => it.type === 'text' || it.type === 'musik';   // Höhe ergibt sich aus dem Inhalt
+const waechst = it => it.type === 'text' || it.type === 'musik' || it.type === 'sprache';   // Höhe ergibt sich aus dem Inhalt
+const merkHoehe = (it, el) => { if (sprache === 'de' && el && waechst(it)) it.h = r1(el.offsetHeight / zoom); };   // gemessen wird am deutschen Text
 function styleOf(it, u) {
   const type = it.type || 'image';
   let c = `left:${u(it.x)};top:${u(it.y)};width:${u(it.w)};`;
@@ -377,8 +423,8 @@ function styleOf(it, u) {
   if (it.opacity != null && it.opacity !== 1) c += `opacity:${it.opacity};`;
   if (mischt(it)) c += `mix-blend-mode:${it.blend};`;
   if (it.radius) c += `border-radius:${u(it.radius)};`;
-  if (type === 'text' || type === 'button') c += `font:${it.weight || 400} ${u(it.size)}/${type === 'text' ? it.lh || 1.3 : 1.1} '${it.font || 'Outfit'}',sans-serif;color:${it.color || '#0c2233'};`;
-  if (type === 'text') c += `text-align:${it.align || 'left'};` + (/^h[12]$/.test(it.tag) ? 'letter-spacing:-.02em;' : '');
+  if (type === 'text' || type === 'button' || type === 'sprache') c += `font:${it.weight || 400} ${u(it.size)}/${type !== 'button' ? it.lh || 1.3 : 1.1} '${it.font || 'Outfit'}',sans-serif;color:${it.color || '#0c2233'};`;
+  if (type === 'text' || type === 'sprache') c += `text-align:${it.align || 'left'};` + (/^h[12]$/.test(it.tag) ? 'letter-spacing:-.02em;' : '');
   if (type === 'button' || type === 'box') c += `background:${it.fill || '#bfe3ff'};`;
   if (type === 'musik') c += MUSIK.stil(it, u);
   if (type === 'player') c += `color:${it.color || '#0c2233'};--k:${u(it.h / 64)};--ac:${it.accent || '#ff4a1c'};`;
@@ -394,39 +440,57 @@ function navHtml(u, mobile, current, live) {
   if (names.length < 2) return '';
   const c = `top:${u(mobile ? 26 : 60)};right:${u(mobile ? 24 : 100)};gap:${u(mobile ? 16 : 36)};font-size:${u(mobile ? 18 : 24)};color:${data.pages[current].navColor || '#0c2233'}`;
   return `<nav class="nav" style="${c}">` + names.map(n => {
-    const label = esc(fill(data.pages[n].navLabel || (n === 'index' ? 'Start' : n.charAt(0).toUpperCase() + n.slice(1)))), cur = n === current ? ' aria-current="page"' : '';
-    return live ? `<a href="${fileOf(n)}"${cur}>${label}</a>` : `<span${cur}>${label}</span>`;
+    const label = esc(zeigt(data.pages[n].navLabel || (n === 'index' ? 'Start' : n.charAt(0).toUpperCase() + n.slice(1)))), cur = n === current ? ' aria-current="page"' : '';
+    return live ? `<a href="${pfad(n, inSprache(n, sprache) ? sprache : 'de')}"${cur}>${label}</a>` : `<span${cur}>${label}</span>`;
   }).join('') + '</nav>';
 }
 /* ───────────────── Fertige Seite schreiben ───────────────── */
 const MARK = '<meta name="generator" content="Seiten-Editor">';
 const fileUrl = p => p.split('/').map(encodeURIComponent).join('/');
 const safeLink = l => { l = fill(l).trim(); return /^(https?:|mailto:|tel:)/i.test(l) || !/^[^/?#]*:/.test(l) ? l : ''; };
-function itemHtml(it) {
+/* Links auf eigene Seiten führen zur Fassung in derselben Sprache, wenn es sie gibt */
+const inEigener = l => {
+  if (sprache === 'de') return l;
+  const a = data.site.adresse, eigen = !!a && (l === a || l.startsWith(a + '/')), m = (eigen ? l.slice(a.length + 1) : l).match(/^([^?#]*)(.*)$/s), f = eigen && !m[1] ? 'index.html' : m[1].replace(/\/$/, '/index.html');
+  const n = Object.keys(data.pages).find(n => fileOf(n) === f); return n && inSprache(n, sprache) ? pfad(n, sprache) + m[2] : l;
+};
+/* Sprachwahl: bei zwei Sprachen ein Link zur anderen, ab drei Sprachen eine Liste zum Aufklappen */
+function sprachwahl(n, live) {
+  const andere = sprachenVon(n).filter(l => l !== sprache), link = l => live ? `<a href="${pfad(n, l)}" lang="${l}" hreflang="${l}">${esc(sprachname(l))}</a>` : `<span class="sprachlink">${esc(sprachname(l))}</span>`;
+  if (andere.length < 2) return andere.map(link).join('') || (live ? '' : 'Sprachwahl');
+  return `<details><summary>${esc(sprachname(sprache))}</summary>${andere.map(link).join('')}</details>`;
+}
+function itemHtml(it, n) {
+  if (it.nurUebersetzt && sprache === 'de') return '';   // zum Beispiel „Dies ist eine Übersetzung“
   const u = v => `calc(var(--u)*${Math.round(v * 1000) / 1000})`;
-  const st = `style="${esc(styleOf(it, u))}"`, link = safeLink(it.link || '');
+  const st = `style="${esc(styleOf(it, u))}"`, link = inEigener(safeLink(it.link || ''));
   const a = link ? `href="${esc(link)}"${it.download ? ` download="${esc(fill(it.download))}"` : ''}${it.newTab ? ' target="_blank" rel="noopener"' : ''}` : '';
-  if (it.type === 'text') { const t = /^h[12]$/.test(it.tag) ? it.tag : 'p', x = esc(fill(it.text)); return `<${t} class="item text" ${st}>${a ? `<a ${a}>${x}</a>` : x}</${t}>`; }
-  if (it.type === 'button') return a ? `<a class="item button" ${st} ${a}>${esc(fill(it.text))}</a>` : `<span class="item button" ${st}>${esc(fill(it.text))}</span>`;
+  if (it.type === 'text') { const t = /^h[12]$/.test(it.tag) ? it.tag : 'p', x = esc(zeigt(it.text)); return `<${t} class="item text" ${st}>${a ? `<a ${a}>${x}</a>` : x}</${t}>`; }
+  if (it.type === 'button') return a ? `<a class="item button" ${st} ${a}>${esc(zeigt(it.text))}</a>` : `<span class="item button" ${st}>${esc(zeigt(it.text))}</span>`;
+  if (it.type === 'sprache') { const x = sprachwahl(n, true); return x ? `<div class="item text sprachwahl" ${st}>${x}</div>` : ''; }
   if (it.type === 'box') return a ? `<a class="item" ${st} ${a} aria-label="${esc(it.link)}"></a>` : `<div class="item" ${st}></div>`;
-  if (it.type === 'player') return `<div class="item player" ${st}>${PL_HTML.replace('<div class="pl">', () => `<div class="pl" data-src="${esc(fileUrl(it.src))}">`).replace('<div class="pl-title">', () => '<div class="pl-title">' + esc(fill(it.title)))}</div>`;
-  if (it.type === 'musik') return `<div class="item musik" ${st}${it.sofort ? ' data-sofort' : ''}>${MUSIK.html(it, data.musik[it.liste])}</div>`;
-  const img = `<img src="${esc(fileUrl(it.src))}" alt="${esc(fill(it.alt))}" loading="lazy">`;
+  if (it.type === 'player') return `<div class="item player" ${st}>${plHtml().replace('<div class="pl">', () => `<div class="pl" data-src="${esc(fileUrl(it.src))}">`).replace('<div class="pl-title">', () => '<div class="pl-title">' + esc(zeigt(it.title)))}</div>`;
+  if (it.type === 'musik') return `<div class="item musik" ${st}${it.sofort ? ' data-sofort' : ''}>${MUSIK.html(it, data.musik[it.liste], wort)}</div>`;
+  const img = `<img src="${esc(fileUrl(it.src))}" alt="${esc(zeigt(it.alt))}" loading="lazy">`;
   return a ? `<a class="item" ${st} ${a}>${img}</a>` : `<div class="item" ${st}>${img}</div>`;
 }
-function pageHtml(n) {
+function pageHtml(n, l) { const vorher = sprache; sprache = l; try { return seiteHtml(n); } finally { sprache = vorher; } }
+function seiteHtml(n) {
   const p = data.pages[n], u = v => `calc(var(--u)*${v})`;
-  const view = (v, cls, w) => `<div class="ansicht ${cls}" style="--breite:${w};height:${u(v.height)}${v.items.some(mischt) ? `;background:${esc(p.background || '#ffffff')};isolation:isolate` : ''}">\n${navHtml(u, cls === 'mobil', n, true)}\n${v.items.map(itemHtml).join('\n')}\n</div>`;
-  const all = [...p.items, ...(p.mobile ? p.mobile.items : [])], title = esc(fill(p.title)), desc = esc(fill(p.description));
+  const view = (v, cls, w) => `<div class="ansicht ${cls}" style="--breite:${w};height:${u(v.height)}${v.items.some(mischt) ? `;background:${esc(p.background || '#ffffff')};isolation:isolate` : ''}">\n${navHtml(u, cls === 'mobil', n, true)}\n${v.items.map(it => itemHtml(it, n)).filter(Boolean).join('\n')}\n</div>`;
+  const all = [...p.items, ...(p.mobile ? p.mobile.items : [])], title = esc(zeigt(p.title)), desc = esc(zeigt(p.description));
+  const tiefe = pfad(n, sprache).split('/').length - 1, fassungen = sprachenVon(n), adr = l => esc(data.site.adresse + '/' + pfad(n, l).replace(/(^|\/)index\.html$/, '$1'));
+  const andere = data.site.adresse && fassungen.length > 1 ? fassungen.map(l => `<link rel="alternate" hreflang="${l}" href="${adr(l)}">\n`).join('') + `<link rel="alternate" hreflang="x-default" href="${adr('de')}">\n` : '';
+  const worte = sprache !== 'de' && all.some(i => i.type === 'player' || i.type === 'musik') ? `<script type="application/json" id="worte">${JSON.stringify(data.sprachen[sprache].worte || {}).replace(/</g, '\\u003c')}<\/script>\n` : '';
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="${sprache}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${p.folder ? '<base href="../">\n' : ''}${MARK}
+${tiefe ? `<base href="${'../'.repeat(tiefe)}">\n` : ''}${MARK}
 <title>${title}</title>
 ${desc ? `<meta name="description" content="${desc}">\n<meta property="og:description" content="${desc}">\n` : ''}<meta property="og:title" content="${title}">
-<link rel="icon" href="assets/icon.png">
+${andere}<link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="seite.css">
 ${all.some(i => i.type === 'musik') ? '<link rel="stylesheet" href="musik-liste.css">\n' : ''}</head>
@@ -435,27 +499,30 @@ ${all.some(i => i.type === 'musik') ? '<link rel="stylesheet" href="musik-liste.
 ${view(p, 'desktop', data.width)}
 ${p.mobile ? view(p.mobile, 'mobil', data.mobileWidth) : ''}
 </main>
-${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(i => i.type === 'musik') ? '<script defer src="musik-liste.js"><\/script>\n' : ''}</body>
+${worte}${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(i => i.type === 'musik') ? '<script defer src="musik-liste.js"><\/script>\n' : ''}</body>
 </html>
 `;
 }
 const PL_HTML = '<div class="pl"><button class="pl-btn" type="button" aria-label="Abspielen"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div class="pl-main"><div class="pl-title"></div><div class="pl-row"><div class="pl-track" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pl-fill"></div><div class="pl-knob"></div></div><div class="pl-time">0:00</div></div></div></div>';
+const plHtml = () => PL_HTML.replace('Abspielen', () => esc(wort('Abspielen'))).replace('Position', () => esc(wort('Position')));
 function makeEl(it) {
   const el = document.createElement('div');
-  el.className = 'item' + (it.type && it.type !== 'image' ? ' ' + it.type : '') + (it.locked ? ' locked' : '') + (it.link ? ' has-link' : '') + (sel.has(it.id) ? ' sel' : '');
+  el.className = 'item' + (it.type && it.type !== 'image' ? ' ' + it.type : '') + (it.locked ? ' locked' : '') + (it.link ? ' has-link' : '') + (sel.has(it.id) ? ' sel' : '') + (it.nurUebersetzt && sprache === 'de' ? ' blass' : '');
   el.dataset.id = it.id;
   if (it.type === 'text') {
-    const sp = document.createElement('span'); sp.textContent = fill(it.text); el.appendChild(sp);
+    const sp = document.createElement('span'); sp.textContent = zeigt(it.text); el.appendChild(sp);
   } else if (it.type === 'button') {
-    el.textContent = fill(it.text);
+    el.textContent = zeigt(it.text);
+  } else if (it.type === 'sprache') {
+    el.classList.add('text', 'sprachwahl'); el.innerHTML = sprachwahl(page, false);
   } else if (it.type === 'box') {
     // nur Farbe
   } else if (it.type === 'musik') {
-    el.innerHTML = MUSIK.html(it, data.musik[it.liste]);
+    el.innerHTML = MUSIK.html(it, data.musik[it.liste], wort);
     el.querySelectorAll('button,a').forEach(b => { b.tabIndex = -1; });
     if (it.sofort) el.querySelectorAll('.ml-bild').forEach(b => { if (!b.dataset.b) return; const i = new Image(); i.alt = ''; i.onload = () => b.replaceChildren(i); i.src = b.dataset.b; });
   } else if (it.type === 'player') {
-    el.innerHTML = PL_HTML; el.querySelector('.pl-title').textContent = fill(it.title);
+    el.innerHTML = PL_HTML; el.querySelector('.pl-title').textContent = zeigt(it.title);
     el.querySelector('.pl-fill').style.width = el.querySelector('.pl-knob').style.left = '30%';
     el.querySelector('.pl-time').textContent = '0:00';
   } else {
@@ -474,9 +541,10 @@ function makeEl(it) {
 }
 function elOf(id) { return itemsEl.querySelector(`[data-id="${id}"]`); }
 function measureText() {
-  P().items.forEach(it => { if (waechst(it)) { const el = elOf(it.id); if (el) it.h = r1(el.offsetHeight / zoom); } });
+  P().items.forEach(it => merkHoehe(it, elOf(it.id)));
 }
 function renderAll() {
+  renderSprachen();
   stage.style.width = W() * zoom + 'px';
   stage.style.height = P().height * zoom + 'px';
   stage.style.background = rawPage().background || '#ffffff';
@@ -491,7 +559,7 @@ function renderAll() {
 function refreshItem(it) {
   const old = elOf(it.id); if (!old) return;
   const el = makeEl(it); old.replaceWith(el);
-  if (waechst(it)) it.h = r1(el.offsetHeight / zoom);
+  merkHoehe(it, el);
   renderSelection();
 }
 function renderSelection() {
@@ -516,7 +584,7 @@ function newPage() {
   let n = prompt('Name der neuen Seite – wird zur Datei name.html.\nNur Kleinbuchstaben, Zahlen und Bindestriche, z. B. „producing“.');
   if (!n) return; n = n.trim().toLowerCase().replace(/\.html$/, '');
   if (!/^[a-z0-9-]+$/.test(n)) return toast('Bitte nur a–z, 0–9 und Bindestriche verwenden.');
-  if (['editor'].includes(n)) return toast(`„${n}“ ist schon für etwas anderes vergeben.`);
+  if (['editor', 'app'].includes(n) || data.sprachen[n]) return toast(`„${n}“ ist schon für etwas anderes vergeben.`);
   if (data.pages[n]) return toast(`Die Seite „${n}“ gibt es schon.`);
   data.pages[n] = { title: n.charAt(0).toUpperCase() + n.slice(1) + ' – {name}', background: rawPage().background || '#ffffff', height: 3000, items: [] };
   commit(); switchPage(n);
@@ -524,7 +592,7 @@ function newPage() {
 }
 function deletePage() {
   if (Object.keys(data.pages).length < 2) return toast('Die letzte Seite kann nicht gelöscht werden.');
-  if (!confirm(`Seite „${page}“ mit allen Elementen löschen?\nBeim nächsten Speichern verschwindet auch die Datei ${fileOf(page)} aus dem Ordner.`)) return;
+  if (!confirm(`Seite „${page}“ mit allen Elementen löschen?\nBeim nächsten Speichern verschwindet auch die Datei ${fileOf(page)} aus dem Ordner, samt ihren Übersetzungen.`)) return;
   delete data.pages[page]; commit(); switchPage(Object.keys(data.pages)[0]);
 }
 
@@ -665,14 +733,13 @@ async function save() {
     const snapshot = JSON.stringify(data), skipped = [];
     await writeFile('layout.js', layoutText()); baseline = snapshot;
     const mine = async f => (await (await readFile(f)).text()).includes(MARK);
-    for (const n of Object.keys(data.pages)) {
-      const f = fileOf(n);
+    for (const [f, n, l] of dateien(data)) {
       if (await exists(f) && !await mine(f) && n !== 'programm' && !confirm(`${f} stammt nicht aus diesem Editor.\nErsetzen?`)) { skipped.push(f); continue; }
-      await writeFile(f, pageHtml(n));
+      await writeFile(f, pageHtml(n, l));
     }
-    for (const n of Object.keys(old?.pages || {})) {
-      const f = fileOf(n, old.pages);
-      if (!data.pages[n] && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
+    const neu = new Set(dateien(data).map(([f]) => f));
+    for (const [f] of old?.pages ? dateien(old) : []) {
+      if (!neu.has(f) && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
     }
     setDirty(JSON.stringify(data) !== snapshot);
     toast('Gespeichert' + (skipped.length ? ', aber nicht ersetzt: ' + skipped.join(', ') : '. Jetzt auf GitHub hochladen, dann ist es online.'));
@@ -681,7 +748,7 @@ async function save() {
 async function preview() {
   if (dirty && dir) await save();
   else if (dirty) toast('Achtung: Vorschau zeigt den zuletzt gespeicherten Stand.');
-  window.open(fileOf(page), '_blank');
+  window.open(pfad(page, inSprache(page, sprache) ? sprache : 'de'), '_blank');
 }
 
 /* Bilder aus dem Finder übernehmen */
@@ -785,6 +852,7 @@ function addAtCenter(it) {
   sel = new Set([P().items.at(-1).id]); commit(); renderAll();
 }
 const addButton = () => addAtCenter({ type: 'button', text: 'Knopf', w: 240, h: 72, size: 26, weight: 600, fill: '#ff4a1c', color: '#1c0700', radius: 36, link: '', newTab: false });
+const addSprache = () => addAtCenter({ type: 'sprache', w: 240, h: 48, font: 'Outfit', size: 28, weight: 400, lh: 1.2, color: '#0c2233', align: 'right' });
 const addBox = () => addAtCenter({ type: 'box', w: r1(W() / 2), h: 300, fill: '#bfe3ff', radius: 0, link: '', newTab: false });
 /* Musik aus der App: eine geteilte Playlist (Datei) oder die Bibliothek (Sicherung). ziel: vorhandenes Element, das ersetzt wird. */
 let musikZiel = null;
@@ -1159,7 +1227,7 @@ stage.addEventListener('pointermove', e => {
     const cx = s.x + s.w / 2 + ox * Math.cos(r) - oy * Math.sin(r), cy = s.y + s.h / 2 + ox * Math.sin(r) + oy * Math.cos(r);
     it.w = r1(w1); if (!waechst(it)) it.h = r1(h1);
     it.x = r1(cx - w1 / 2); it.y = r1(cy - h1 / 2);
-    const el = elOf(it.id); applyGeom(el, it); if (waechst(it)) it.h = r1(el.offsetHeight / zoom);
+    const el = elOf(it.id); applyGeom(el, it); merkHoehe(it, el);
     liveInspector();
   } else if (drag.mode === 'rot') {
     const it = drag.it, sr = stage.getBoundingClientRect();
@@ -1283,7 +1351,21 @@ const SHORTCUTS_HTML = `<div class="sec"><div class="t">Kurzbefehle</div><div cl
         <span><kbd>⌘</kbd>+Scrollen</span><span>Zoomen</span>
         <span><kbd>⌘S</kbd></span><span>Speichern</span>
       </div></div>`;
-const nameOf = it => it.type === 'text' ? 'Text' : it.type === 'player' ? 'Audio-Player' : it.type === 'musik' ? 'Musik' : it.type === 'button' ? 'Knopf' : it.type === 'box' ? 'Farbfläche' : it.src.split('/').pop();
+const nameOf = it => it.type === 'sprache' ? 'Sprachwahl' : it.type === 'text' ? 'Text' : it.type === 'player' ? 'Audio-Player' : it.type === 'musik' ? 'Musik' : it.type === 'button' ? 'Knopf' : it.type === 'box' ? 'Farbfläche' : it.src.split('/').pop();
+/* Übersetzen: Hinweis unter einem Textfeld und Liste der offenen Texte einer Seite */
+const feldWert = t => sprache === 'de' ? t || '' : t && data.sprachen[sprache].texte[t] || '';
+const feldHinweis = t => {
+  if (sprache === 'de' || !t) return '';
+  const s = data.sprachen[sprache];
+  return `<div class="note" style="margin:6px 0 0;white-space:pre-wrap">Deutsch: ${esc(t)}</div>` + (s.pruefen?.includes(t) ? `<p class="note warn" style="margin:6px 0 0">Der deutsche Text wurde geändert. Passt die Übersetzung noch? <button data-act="passt" data-t="${esc(t)}">Passt noch</button></p>`
+    : s.texte[t] ? '' : '<p class="note warn" style="margin:6px 0 0">Noch nicht übersetzt. Bis dahin steht hier der deutsche Text.</p>');
+};
+const offenHtml = () => {
+  if (sprache === 'de') return '';
+  const l = offen(page, sprache), name = esc(sprachname(sprache));
+  return `<div class="sec"><div class="t">Übersetzung: ${name}</div><p class="note">${rawPage().nurDeutsch ? 'Diese Seite gibt es nur auf Deutsch.' : !inSprache(page, sprache) ? `Diese Seite gibt es noch nicht auf ${name}. Sie entsteht, sobald der Titel im Browser-Tab übersetzt ist.` : l.length ? 'Diese Texte fehlen noch oder sollten geprüft werden:' : 'Alle Texte dieser Seite sind übersetzt.'} Eine Übersetzung gilt überall, wo derselbe deutsche Text steht. Die Anordnung ist in allen Sprachen gleich.</p>
+    ${l.map(([t, i]) => `<div class="locked-row"><span>${esc(t.slice(0, 40))}</span>${i && byId(i.id) ? `<button data-zeig="${i.id}">Zeigen</button>` : ''}</div>`).join('')}</div>`;
+};
 const lockedHtml = list => list.length ? `<div class="sec"><div class="t">Gesperrte Elemente</div>${list.map(i => `<div class="locked-row"><span>${esc(nameOf(i))} bei ${i.y}</span><button data-unlock="${i.id}">Entsperren</button></div>`).join('')}</div>` : '';
 function renderInspector() {
   if (drag) return;
@@ -1295,7 +1377,7 @@ function renderInspector() {
       insp.innerHTML = `<h3>${fileOf(page)} — Mobil</h3><div class="sub">Eigene Anordnung für schmale Bildschirme</div>
         <div class="sec"><label class="f">Länge (mobil)<input type="number" data-p="height" value="${p.height}" min="400" step="10"></label>
         <p class="note" style="margin-top:8px">Wird automatisch anstelle der Desktop-Version gezeigt, wenn jemand die Seite auf einem schmalen Bildschirm öffnet. Hier kannst du völlig frei anordnen, unabhängig von der Desktop-Ansicht. Änderungen am Desktop erscheinen hier nicht von selbst.</p></div>
-        ${lockedHtml(p.items.filter(i => i.locked))}
+        ${offenHtml()}${lockedHtml(p.items.filter(i => i.locked))}
         <div class="sec"><div class="btns"><button data-act="mobresync">↻ Von Desktop neu übernehmen</button><button data-act="mobremove" class="danger">Mobile Ansicht entfernen</button></div></div>
         ${SHORTCUTS_HTML}`;
     } else {
@@ -1304,15 +1386,18 @@ function renderInspector() {
       insp.innerHTML = `<h3>${fileOf(page)}</h3><div class="sub">Seiteneinstellungen</div>
       <div class="sec"><label class="f">Name der App (gilt überall)<input type="text" data-site="name" value="${esc(data.site.name)}"></label>
       <p class="note" style="margin:6px 0 0">Schreib in Texten <b>{name}</b>, dann steht dort immer der aktuelle Name.</p></div>
-      ${lockedHtml(locked)}
-      <div class="sec"><label class="f">Titel im Browser-Tab<input type="text" data-p="title" value="${esc(p.title)}"></label>
-      <label class="f" style="margin-top:6px">Beschreibung für Google und Link-Vorschau<textarea data-p="description">${esc(p.description)}</textarea></label>
+      ${offenHtml()}${lockedHtml(locked)}
+      <div class="sec"><label class="f">Titel im Browser-Tab<input type="text" data-p="title" value="${esc(feldWert(p.title))}"></label>${feldHinweis(p.title)}
+      <label class="f" style="margin-top:6px">Beschreibung für Google und Link-Vorschau<textarea data-p="description" ${sprache !== 'de' && !p.description ? 'disabled' : ''}>${esc(feldWert(p.description))}</textarea></label>${feldHinweis(p.description)}
       <div class="row" style="margin-top:6px"><label class="f">Hintergrund<input type="color" data-p="background" value="${p.background || '#ffffff'}"></label>
       ${`<label class="f">Länge<input type="number" data-p="height" value="${p.height}" min="400" step="10"></label>`}</div></div>
       <div class="sec"><div class="t">Navigation (erscheint ab zwei Seiten oben rechts)</div>
-      <label class="f">Linktext<input type="text" data-p="navLabel" placeholder="${page.charAt(0).toUpperCase() + page.slice(1)}" value="${esc(p.navLabel || '')}"></label>
+      <label class="f">Linktext<input type="text" data-p="navLabel" placeholder="${page.charAt(0).toUpperCase() + page.slice(1)}" value="${esc(feldWert(p.navLabel))}" ${sprache !== 'de' && !p.navLabel ? 'disabled' : ''}></label>${feldHinweis(p.navLabel)}
       <label class="check"><input type="checkbox" data-p="showInNav" ${p.showInNav === false ? '' : 'checked'}> In der Navigation zeigen</label>
       <label class="f" style="margin-top:6px">Farbe der Navigation auf dieser Seite<input type="color" data-p="navColor" value="${p.navColor || '#0c2233'}"></label></div>
+      ${Object.keys(data.sprachen).length ? `<div class="sec"><div class="t">Sprachen</div>
+      <label class="check"><input type="checkbox" data-p="nurDeutsch" ${p.nurDeutsch ? 'checked' : ''}> Diese Seite nur auf Deutsch</label>
+      <div class="btns" style="margin-top:6px"><button data-act="addsprache">Sprachwahl einfügen</button></div></div>` : ''}
       <div class="sec"><div class="t">Mobile Ansicht</div>
       <p class="note">${rp.mobile ? 'Diese Seite hat schon eine eigene mobile Anordnung.' : 'Noch keine eigene mobile Anordnung – auf dem Handy wird die Desktop-Version automatisch verkleinert gezeigt.'}</p>
       <div class="btns"><button data-act="gomobile">Mobile Ansicht bearbeiten</button></div></div>
@@ -1328,24 +1413,24 @@ function renderInspector() {
       ${mixFields(its)}
       <div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="del" class="danger">Löschen</button></div></div>`;
   } else {
-    const it = its[0], isMusik = it.type === 'musik', isText = waechst(it) && !isMusik, isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox && !isMusik;
+    const it = its[0], isMusik = it.type === 'musik', isSprache = it.type === 'sprache', isText = waechst(it) && !isMusik, isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox && !isMusik;
     const title = nameOf(it);
     let h = `<h3>${esc(title)}</h3><div class="sub">${esc(it.srcOriginal || it.src || '')}</div>`;
-    if (isText) h += `<div class="sec"><label class="f">Text<textarea data-k="text">${esc(it.text)}</textarea></label>
+    if (isText) h += `<div class="sec">${isSprache ? '<p class="note">Führt zur selben Seite in den anderen Sprachen. Der Text entsteht von selbst.</p>' : `<label class="f">Text<textarea data-k="text">${esc(feldWert(it.text))}</textarea></label>${feldHinweis(it.text)}`}
       <label class="f" style="margin-top:6px">Schrift<select data-k="font">${FONTS.map(([v, l]) => `<option value="${v}" ${(it.font || 'Outfit') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="row three" style="margin-top:6px">${num('Größe', 'size', it.size, 'step="1" min="4"')}
       <label class="f">Stärke<select data-k="weight">${[300, 400, 500, 600, 700, 800].map(w => `<option ${+it.weight === w ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
       <label class="f">Farbe<input type="color" data-k="color" value="${it.color || '#0c2233'}"></label></div>
       <div class="row">${num('Zeilenabstand', 'lh', it.lh || 1.3, 'step="0.05" min="0.7" max="3"')}
-      <label class="f">Bedeutung<select data-k="tag">${[['p', 'Text'], ['h1', 'Titel der Seite'], ['h2', 'Überschrift']].map(([v, l]) => `<option value="${v}" ${(it.tag || 'p') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+      ${isSprache ? '' : `<label class="f">Bedeutung<select data-k="tag">${[['p', 'Text'], ['h1', 'Titel der Seite'], ['h2', 'Überschrift']].map(([v, l]) => `<option value="${v}" ${(it.tag || 'p') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`}</div>
       <div class="btns">${['left', 'center', 'right'].map(a => `<button data-k-align="${a}" ${it.align === a ? 'class="ok"' : ''}>${{ left: 'Links', center: 'Zentriert', right: 'Rechts' }[a]}</button>`).join('')}</div></div>`;
-    if (isButton) h += `<div class="sec"><label class="f">Beschriftung<input type="text" data-k="text" value="${esc(it.text)}"></label>
+    if (isButton) h += `<div class="sec"><label class="f">Beschriftung<input type="text" data-k="text" value="${esc(feldWert(it.text))}"></label>${feldHinweis(it.text)}
       <label class="f" style="margin-top:6px">Schrift<select data-k="font">${FONTS.map(([v, l]) => `<option value="${v}" ${(it.font || 'Outfit') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="row three" style="margin-top:6px">${num('Größe', 'size', it.size, 'step="1" min="4"')}
       <label class="f">Schriftfarbe<input type="color" data-k="color" value="${it.color}"></label>
       <label class="f">Knopffarbe<input type="color" data-k="fill" value="${it.fill}"></label></div></div>`;
     if (isBox) h += `<div class="sec"><label class="f">Farbe<input type="color" data-k="fill" value="${it.fill}"></label></div>`;
-    if (isPlayer) h += `<div class="sec"><label class="f">Titel<input type="text" data-k="title" value="${esc(it.title || '')}"></label>
+    if (isPlayer) h += `<div class="sec"><label class="f">Titel<input type="text" data-k="title" value="${esc(feldWert(it.title))}"></label>${feldHinweis(it.title)}
       <label class="f" style="margin-top:6px">Audiodatei<select data-k="src">${(audios.includes(it.src) ? audios : [it.src, ...audios]).map(a => `<option value="${esc(a)}" ${a === it.src ? 'selected' : ''}>${esc(a.replace(/^assets\//, ''))}</option>`).join('')}</select></label>
       <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" data-k="color" value="${it.color || '#0c2233'}"></label>
       <label class="f">Akzentfarbe<input type="color" data-k="accent" value="${it.accent || '#ff4a1c'}"></label></div>
@@ -1357,6 +1442,7 @@ function renderInspector() {
       <label class="check" style="margin-top:6px"><input type="checkbox" data-k="sofort" ${it.sofort ? 'checked' : ''}> Cover sofort laden</label>
       <p class="note" style="margin-top:6px">Ohne Haken lädt die Seite Cover erst, wenn jemand etwas abspielt oder auf „Cover zeigen“ tippt. So erfahren fremde Server nicht schon beim Öffnen, wer die Seite besucht.</p>
       <div class="btns"><button data-act="musikneu">Durch Datei aus der App ersetzen</button></div></div>`;
+    if (isText && !isSprache && Object.keys(data.sprachen).length) h += `<div class="sec"><label class="check"><input type="checkbox" data-k="nurUebersetzt" ${it.nurUebersetzt ? 'checked' : ''}> Nur auf übersetzten Seiten zeigen</label></div>`;
     h += `<div class="sec"><div class="t">Position und Größe</div>
       <div class="row">${num('X', 'x', it.x)}${num('Y', 'y', it.y)}</div>
       <div class="row">${num('Breite', 'w', it.w, 'min="10"')}${isText || isMusik ? '' : num('Höhe', 'h', it.h, 'min="10"')}</div>
@@ -1374,8 +1460,8 @@ function renderInspector() {
         <input type="color" data-tint-custom value="${cur || '#ff4a1c'}" title="Eigene Farbe"></div></div>`;
     }
     h += mixFields(its);
-    if (!isPlayer && !isMusik) h += linkFields(it);
-    if (isImage) h += `<div class="sec"><label class="f">Beschreibung für Screenreader &amp; Google<input type="text" data-k="alt" value="${esc(it.alt)}"></label></div>`;
+    if (!isPlayer && !isMusik && !isSprache) h += linkFields(it);
+    if (isImage) h += `<div class="sec"><label class="f">Beschreibung für Screenreader &amp; Google<input type="text" data-k="alt" value="${esc(feldWert(it.alt))}" ${sprache !== 'de' && !it.alt ? 'disabled' : ''}></label>${feldHinweis(it.alt)}</div>`;
     h += `<div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="lock" title="Lässt sich dann nicht mehr aus Versehen verschieben">Sperren</button><button data-act="del" class="danger">Löschen</button></div></div>`;
     insp.innerHTML = h;
   }
@@ -1387,8 +1473,14 @@ function liveInspector() {
     inp.value = it[k] ?? 0;
   });
 }
+/* Text vor dem Bearbeiten merken, damit die Übersetzungen beim Ändern des deutschen Textes mitziehen */
+const TEXTE = { k: ['text', 'title', 'alt'], p: ['title', 'description', 'navLabel'] };
+const textZiel = t => TEXTE.k.includes(t.dataset.k) && sel.size === 1 ? [byId([...sel][0]), t.dataset.k] : TEXTE.p.includes(t.dataset.p) ? [rawPage(), t.dataset.p] : null;
+let vorher = null;
+insp.addEventListener('focusin', e => { const z = textZiel(e.target); vorher = z?.[0] && sprache === 'de' ? { z: z[0], k: z[1], t: z[0][z[1]] } : null; });
 insp.addEventListener('input', e => {
-  const t = e.target;
+  const t = e.target, ziel = sprache !== 'de' && textZiel(t);
+  if (ziel) { const [o, k] = ziel; if (!o) return; uebersetze(o[k], t.value); if (t.dataset.k) refreshItem(o); return; }
   if (t.dataset.site) { data.site[t.dataset.site] = t.value; return; }
   if (t.dataset.p) {
     const p = P(), k = t.dataset.p;
@@ -1411,6 +1503,7 @@ insp.addEventListener('input', e => {
     const k = t.dataset.k;
     if (k === 'newTab') it.newTab = t.checked;
     else if (k === 'sofort') it.sofort = t.checked;
+    else if (k === 'nurUebersetzt') { if (t.checked) it.nurUebersetzt = true; else delete it.nurUebersetzt; }
     else if (k === 'liste') it.liste = t.value;
     else if (k === 'cols') it.cols = Math.min(10, Math.max(1, Math.round(+t.value) || 1));
     else if (['font', 'title', 'accent', 'src', 'tag', 'fill', 'download'].includes(k)) it[k] = t.value;
@@ -1419,8 +1512,8 @@ insp.addEventListener('input', e => {
     else { if (t.value === '' || isNaN(+t.value)) return; it[k] = +t.value; }
     if (k === 'link' && !it.link) it.newTab = false;
     if (k === 'link' && /^https?:/.test(it.link)) it.newTab = true;
-    if (k === 'text' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik') refreshItem(it);
-    else { const el = elOf(it.id); applyGeom(el, it); if (waechst(it)) it.h = r1(el.offsetHeight / zoom); }
+    if (k === 'text' || k === 'nurUebersetzt' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik') refreshItem(it);
+    else { const el = elOf(it.id); applyGeom(el, it); merkHoehe(it, el); }
   } else if (t.dataset.pos) {
     const [px, py] = (it.pos || '50% 50%').split(' ').map(parseFloat);
     it.pos = t.dataset.pos === 'x' ? `${t.value}% ${py}%` : `${px}% ${t.value}%`; applyGeom(elOf(it.id), it);
@@ -1432,6 +1525,7 @@ insp.addEventListener('change', e => {
     const it = byId([...sel][0]); if (it && t.value) { it.link = t.value; it.newTab = false; commit(); refreshItem(it); renderInspector(); } return;
   }
   if (t.hasAttribute('data-tint-custom')) { const it = byId([...sel][0]); if (it) setTint(it, t.value); return; }
+  if (vorher && sprache === 'de' && textZiel(t)?.[0] === vorher.z) { umziehen(vorher.t, vorher.z[vorher.k]); vorher.t = vorher.z[vorher.k]; }
   commit();
   if (t.dataset.site || t.dataset.p) return renderAll();
   if (t.dataset.k === 'link' || t.dataset.k === 'newTab') renderInspector();
@@ -1440,12 +1534,14 @@ insp.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const it = byId([...sel][0]);
   if (b.dataset.unlock) { delete byId(b.dataset.unlock).locked; sel = new Set([b.dataset.unlock]); commit(); return renderAll(); }
+  if (b.dataset.zeig) { select([b.dataset.zeig]); return elOf(b.dataset.zeig)?.scrollIntoView({ block: 'center', inline: 'center' }); }
   if (b.dataset.al) return align(b.dataset.al);
   if (b.dataset.kAlign) { it.align = b.dataset.kAlign; commit(); refreshItem(it); return renderInspector(); }
   if (b.hasAttribute('data-tint')) return setTint(it, b.dataset.tint || null);
   ({ lock: () => { it.locked = true; sel.clear(); commit(); renderAll(); }, del: removeSel, dup: duplicate, front: () => layer('front'), back: () => layer('back'),
      ratio: () => resetRatio(it), musikneu: () => { musikZiel = it; $('#musikFile').click(); }, editdraw: () => openDraw(it), crop: () => openCrop(it), delpage: deletePage,
-     gomobile: () => setEditMode('mobile'),
+     gomobile: () => setEditMode('mobile'), addsprache: addSprache,
+     passt: () => { geprueft(data.sprachen[sprache], b.dataset.t); commit(); renderInspector(); },
      mobresync: () => { if (confirm('Die mobile Ansicht wird durch eine neue, von der Desktop-Version abgeleitete Kopie ersetzt. Eigene Anpassungen in der mobilen Ansicht gehen dabei verloren. Fortfahren?')) { delete rawPage().mobile; sel.clear(); commit(); renderAll(); } },
      mobremove: () => { if (confirm('Mobile Ansicht entfernen? Auf dem Handy wird die Seite danach automatisch aus der Desktop-Version verkleinert.')) { delete rawPage().mobile; setEditMode('desktop'); commit(); } },
    }[b.dataset.act] || (() => {}))();
@@ -1485,6 +1581,7 @@ $('#btnDesktopMode').onclick = () => setEditMode('desktop');
 $('#btnMobileMode').onclick = () => setEditMode('mobile');
 $('#btnFit').onclick = fit;
 $('#btnClean').onclick = () => { cleanView = !cleanView; stage.classList.toggle('clean', cleanView); $('#btnClean').textContent = cleanView ? 'Mit Rahmen' : 'Ohne Rahmen'; renderSelection(); };
+$('#spracheSel').onchange = e => { document.activeElement?.blur(); sprache = e.target.value; renderAll(); };
 $('#pageSel').onchange = e => switchPage(e.target.value);
 $('#zoom').oninput = e => setZoom(e.target.value / 100);
 $('#assetSearch').oninput = renderAssets;

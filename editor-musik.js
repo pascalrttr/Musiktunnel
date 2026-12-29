@@ -17,12 +17,12 @@ window.MUSIK = (() => {
   }
   const stil = (it, u) => `color:${it.color || '#181718'};--k:${u(it.size || 24)};--ac:${it.accent || '#fca6af'};--aufac:${hell(it.accent || '#fca6af') ? '#181718' : '#ffffff'};`;
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  function html(it, m) {
+  function html(it, m, wort = w => w) {   // wort: übersetzt die Beschriftungen
     if (!m) return '<p>Diese Musik fehlt in der layout.js.</p>';
     const n = Math.max(1, it.cols || 1), B = (src, name) => `<span class="ml-bild" data-b="${esc(src)}"><span>${esc((name || '?')[0].toUpperCase())}</span></span>`;
-    const zeigen = it.sofort ? '' : '<button type="button" class="ml-cover">Cover zeigen</button>';
+    const zeigen = it.sofort ? '' : '<button type="button" class="ml-cover">' + esc(wort('Cover zeigen')) + '</button>';
     if (m.art === 'alben') return `${zeigen ? `<div class="ml-top">${zeigen}</div>` : ''}<div class="ml-raster" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${m.alben.map(a => `<button type="button" class="ml-album" data-a="${esc(JSON.stringify(a))}">${B(a.b, a.t)}<b>${esc(a.t)}</b><span>${esc(a.k)}</span></button>`).join('')}</div>`;
-    return `<div class="ml-top"><button type="button" class="haupt ml-alle">${PLAY}Abspielen</button><a href="${esc(m.link)}">In Musiktunnel öffnen</a>${zeigen}</div>
+    return `<div class="ml-top"><button type="button" class="haupt ml-alle">${PLAY}${esc(wort('Abspielen'))}</button><a href="${esc(m.link)}">${esc(wort('In Musiktunnel öffnen'))}</a>${zeigen}</div>
 <ol class="ml-liste" style="grid-template-rows:repeat(${Math.ceil(m.songs.length / n)},auto)">${m.songs.map(s => `<li><button type="button" class="ml-go" data-u="${esc(s.u)}" data-k="${esc(s.k)}" data-c="${esc(s.b)}">${B(s.b, s.t)}<span class="ml-t"><b>${esc(s.t)}</b><span>${esc(s.k)}</span></span><time>${s.d ? zeit(s.d) : ''}</time></button></li>`).join('')}</ol>`;
   }
   /** Liest eine Datei aus der App. offen(url) sagt, ob der Browser den Feed lesen darf. */

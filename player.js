@@ -1,4 +1,6 @@
 // Audio-Player der Website. Wird nur auf Seiten geladen, die einen Player haben.
+// Übersetzte Seiten bringen ihre Beschriftungen in <script id="worte"> mit. Auf der deutschen Seite steht der Text hier.
+const worte = JSON.parse(document.getElementById('worte')?.textContent || '{}'), wort = w => worte[w] || w;
 const alle = [];
 const zeit = s => { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 document.querySelectorAll('.pl').forEach(pl => {
@@ -17,9 +19,9 @@ document.querySelectorAll('.pl').forEach(pl => {
   };
   audio.addEventListener('loadedmetadata', () => { if (wunsch != null) { audio.currentTime = wunsch * audio.duration; wunsch = null; } });
   audio.addEventListener('timeupdate', () => { if (audio.duration) zeig(audio.currentTime / audio.duration); time.textContent = zeit(audio.currentTime); });
-  audio.addEventListener('play', () => { alle.forEach(a => a !== audio && a.pause()); pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause'); });
-  audio.addEventListener('pause', () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Abspielen'); });
-  audio.addEventListener('error', () => { time.textContent = 'Datei fehlt'; });
+  audio.addEventListener('play', () => { alle.forEach(a => a !== audio && a.pause()); pl.classList.add('playing'); btn.setAttribute('aria-label', wort('Pause')); });
+  audio.addEventListener('pause', () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', wort('Abspielen')); });
+  audio.addEventListener('error', () => { time.textContent = wort('Datei fehlt'); });
   btn.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
   const zieh = e => { const r = track.getBoundingClientRect(); spring((e.clientX - r.left) / r.width); };
   track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); zieh(e); });

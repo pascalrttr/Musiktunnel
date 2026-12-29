@@ -97,6 +97,7 @@ details summary { cursor: pointer; padding: 3px 0; }
   <span class="sep"></span>
   <div class="seg" role="group" aria-label="Gerät"><button id="devM" class="on">Handy</button><button id="devD">Computer</button></div>
   <div class="seg" role="group" aria-label="Farbmodus"><button id="thL" class="on">Hell</button><button id="thD">Dunkel</button></div>
+  <select id="spracheSel" title="In welcher Sprache die App hier erscheint. Die Anordnung gilt für alle Sprachen." aria-label="Sprache der App" hidden></select>
   <span class="sep"></span>
   <button id="addT">+ Text</button><button id="addN">+ Knopf</button><button id="addB">+ Fläche</button><button id="addP">+ Bild</button>
   <input type="file" id="imgFile" accept="image/*" hidden>
@@ -127,7 +128,7 @@ const frame = $('#frame'), overlay = $('#overlay'), stage = $('#stage'), viewpor
 
 const SCREENS = [
   ['Bildschirme', [['home', 'Start'], ['welcome', 'Start ohne Feeds'], ['search', 'Suche'], ['library', 'Bibliothek'], ['playing', 'Player'], ['album', 'Album'], ['artist', 'Künstler'], ['playlist', 'Playlist'],
-    ['albums', 'Alle Alben'], ['artists', 'Alle Künstler'], ['songs', 'Alle Songs'], ['likes', 'Lieblingssongs'], ['offline', 'Offline'], ['playlists', 'Alle Playlists'], ['feeds', 'Feeds'], ['sync', 'Geräte abgleichen']]],
+    ['albums', 'Alle Alben'], ['artists', 'Alle Künstler'], ['songs', 'Alle Songs'], ['likes', 'Lieblingssongs'], ['offline', 'Offline'], ['playlists', 'Alle Playlists'], ['feeds', 'Feeds'], ['sync', 'Geräte abgleichen'], ['stats', 'Statistik'], ['top', 'Meistgespielt'], ['settings', 'Einstellungen']]],
   ['Immer sichtbar', [['nav', 'Menü'], ['bar', 'Mini-Player']]],
   ['Bausteine in Listen', [['row', 'Songzeile'], ['rown', 'Songzeile im Album'], ['card', 'Karte für Alben und Playlists'], ['face', 'Karte für Künstler']]],
 ];
@@ -135,7 +136,7 @@ const NAME = Object.fromEntries(SCREENS.flatMap(g => g[1]));
 const isTpl = s => ['row', 'rown', 'card', 'face'].includes(s), isBox = s => s === 'nav' || s === 'bar';
 const COLORS = [['bg', 'Hintergrund'], ['sky', 'Fläche oben und im Player'], ['ink', 'Schrift'], ['soft', 'Schrift, leiser'], ['hot', 'Akzent'], ['on-hot', 'Schrift auf Akzent'], ['link', 'Link'], ['line', 'Linie'], ['hover', 'Zeile unter der Maus']];
 const SIZE = { mobile: [390, 844], desktop: [1280, 800] };
-const TARGETS = [['', 'Nichts'], ...SCREENS[0][1].filter(([k]) => !['welcome', 'album', 'artist', 'playlist'].includes(k)).map(([k, n]) => ['#' + k, 'Öffnet: ' + n]),
+const TARGETS = [['', 'Nichts'], ...SCREENS[0][1].filter(([k]) => !['welcome', 'album', 'artist', 'playlist', 'top'].includes(k)).map(([k, n]) => ['#' + k, 'Öffnet: ' + n]),
   ['!toggle', 'Abspielen und Pause'], ['!next', 'Nächster Song'], ['!prev', 'Vorheriger Song'], ['!shuffle', 'Zufall an und aus'], ['!repeat', 'Wiederholen'], ['!surprise', 'Alles zufällig abspielen'], ['!newpl', 'Neue Playlist'], ['!refresh', 'Feeds prüfen'], ['!synshow', 'Abgleich: Code zeigen'], ['!synscan', 'Abgleich: Code scannen'], ['!back', 'Zurück'], ['url', 'Webseite öffnen …']];
 
 /* ---------- Zustand ---------- */
@@ -182,8 +183,21 @@ function loadApp(text, d) {
   const intro = `<base href="about:srcdoc"><script>Object.defineProperty(window,'indexedDB',{value:undefined});window.GESTALTEN={ready:a=>parent.appReady(a)}<\/script>`;
   frame.srcdoc = build(text, {}).replace('<head>', () => '<head>' + intro);
 }
+/* Eigene Texte je Sprache: Deutsch steht in text und alt, andere Sprachen in texts und alts, zum Beispiel texts.en.
+   Ohne Eintrag nimmt die App die Übersetzung aus ihrer Wortliste oder den deutschen Text. */
+let sprache = 'de';
+const textIn = (i, k) => sprache === 'de' ? i[k] : i[k + 's']?.[sprache];
+function setText(x, k, v) {
+  if (sprache === 'de') { if (v == null) delete x[k]; else x[k] = v; return; }
+  const o = { ...x[k + 's'] }; if (v == null || !v.trim()) delete o[sprache]; else o[sprache] = v;
+  if (Object.keys(o).length) x[k + 's'] = o; else delete x[k + 's'];
+}
+function sprachen() {
+  const s = $('#spracheSel'), l = A.langs || ['de']; s.hidden = l.length < 2; if (!l.includes(sprache)) sprache = 'de';
+  s.replaceChildren(...l.map(x => mk('option', { value: x, textContent: A.langName ? A.langName(x) : x }))); s.value = sprache; A.setLang?.(sprache);
+}
 window.appReady = async a => {
-  A = a; W = frame.contentWindow; A.dz.d = D;
+  A = a; W = frame.contentWindow; A.dz.d = D; sprachen();
   await A.sample();
   W.document.fonts.addEventListener('loadingdone', () => { if (!live) { A.layout(screen); drawOverlay(); } });
   W.document.addEventListener('keydown', e => { if (!live || e.metaKey || e.ctrlKey) keys(e); });
@@ -558,16 +572,18 @@ function inspItems(l) {
     if (t.length) insp.append(section(mk('p', { className: 'note', textContent: 'Wie ein Eintrag in dieser Liste aussieht, legst du einmal für die ganze App fest:' }), mk('div', { className: 'btns' }, ...t.map(([, s]) => btn(NAME[s] + ' gestalten', () => { setScreen(s); updateUI(); })))));
   }
   if (solo && (i.own ? k === 't' || k === 'n' : el && 't' in el.dataset)) {
-    const node = el && [...el.childNodes].find(c => c.nodeType === 3 && c.data.trim()), t = mk('textarea', { value: i.text ?? (node?.data.trim() || '') });
-    t.oninput = () => change(x => { x.text = t.value; }, true);
-    const s = section(field('Beschriftung', t)); if (!i.own && i.text != null) s.append(btn('Ursprünglicher Text', () => change(x => { delete x.text; })));
+    const node = el && [...el.childNodes].find(c => c.nodeType === 3 && c.data.trim()), da = node?.data.trim() || '', t = mk('textarea', sprache === 'de' ? { value: i.text ?? da } : { value: textIn(i, 'text') || '', placeholder: da });
+    t.oninput = () => change(x => setText(x, 'text', t.value), true);
+    const s = section(field(sprache === 'de' ? 'Beschriftung' : `Beschriftung auf ${A.langName(sprache)}`, t));
+    if (sprache !== 'de') s.append(mk('p', { className: 'note', textContent: (i.text ? `Deutsch: ${i.text}\n` : '') + 'Leer lassen: Dann nimmt die App ihre eigene Übersetzung oder, wenn es keine gibt, den deutschen Text.' }));
+    if (!i.own && textIn(i, 'text') != null) s.append(btn('Ursprünglicher Text', () => change(x => setText(x, 'text', null))));
     insp.append(s);
   }
   if (solo && i.own) {
     const url = i.to && !/^[#!]/.test(i.to), s = section(pick('Beim Antippen', url ? 'url' : i.to || '', TARGETS, v => put('to')(v === 'url' ? 'https://' : v)));
     if (url) { const u = mk('input', { type: 'url', value: i.to }); u.onchange = () => put('to')(u.value.trim()); s.append(field('Adresse', u)); if (!/^https?:\/\/./i.test(i.to)) s.append(mk('p', { className: 'note', textContent: 'Trage eine vollständige Adresse mit https:// ein.' })); }
     if (k === 'n') { const g = mk('div', { className: 'cols' }); for (const n of ['', ...A.icons]) { const b = btn(n ? '' : 'ohne', () => put('icon')(n)); if (n) { b.innerHTML = A.icon(n); b.firstChild.style.cssText = 'width:18px;height:18px;fill:currentColor;display:block'; b.setAttribute('aria-label', 'Symbol ' + n); b.style.padding = '4px'; } if ((i.icon || '') === n) b.style.borderColor = '#fff'; g.append(b); } s.append(mk('details', { open: false }, mk('summary', { textContent: 'Symbol wählen' }), g)); }
-    if (k === 'p' || k === 'b') { const a = mk('input', { type: 'text', value: i.alt || '' }); a.onchange = () => put('alt')(a.value); s.append(field('Beschreibung für Vorlese-Software', a)); }
+    if (k === 'p' || k === 'b') { const a = mk('input', { type: 'text', value: textIn(i, 'alt') || '', placeholder: sprache === 'de' ? '' : i.alt || '' }); a.onchange = () => sprache === 'de' ? put('alt')(a.value) : change(x => setText(x, 'alt', a.value)); s.append(field('Beschreibung für Vorlese-Software' + (sprache === 'de' ? '' : ` auf ${A.langName(sprache)}`), a)); }
     insp.append(s);
   }
   if (all('t', 'n', 'a')) {
@@ -633,7 +649,7 @@ async function setLive(on) {
   if (on) lastMain = main; live = on; document.body.classList.toggle('live', on); $('#testW').hidden = !on; testWidths();
   $('#modeL').classList.toggle('on', on); $('#modeE').classList.toggle('on', !on); sel.clear();
   if (on) { screen = main; W.GESTALTEN.leer = false; W.location.hash = '#' + hashFor(main); }
-  else { W.document.querySelector('dialog')?.close(); W.document.querySelector('audio').pause(); const at = A.screen(); if (at && NAME[at]) screen = at; await A.sample(); }
+  else { W.document.querySelector('dialog')?.close(); W.document.querySelector('audio').pause(); const at = A.screen(); if (at && NAME[at]) screen = at; A.setLang?.(sprache); await A.sample(); }
   resize(); fit(); drawSide(); drawInsp(); updateUI();
 }
 
@@ -721,6 +737,7 @@ const setTheme = t => { theme = t; applyTheme(); drawInsp(); }; $('#thL').onclic
 $('#addT').onclick = () => add({ k: 't', text: 'Text', w: 200, h: 28, size: 20 }); $('#addN').onclick = () => add({ k: 'n', text: 'Knopf', w: isBox(screen) ? 90 : 150, h: 46, size: 16, fill: 'hot', color: 'on-hot', to: '' });
 $('#addB').onclick = () => add({ k: 'b', w: isBox(screen) ? 60 : 220, h: isBox(screen) ? 30 : 120, fill: 'sky', radius: 12 }); $('#addP').onclick = () => $('#imgFile').click();
 $('#btnUndo').onclick = undo; $('#btnRedo').onclick = redo; $('#btnSave').onclick = save; $('#btnFit').onclick = fit; $('#zoom').oninput = e => setZoom(e.target.value / 100);
+$('#spracheSel').onchange = e => { insp.contains(document.activeElement) && document.activeElement.blur(); sprache = e.target.value; A.setLang(sprache); show(); drawSide(); drawInsp(); };
 $('#modeE').onclick = () => setLive(false); $('#modeL').onclick = () => setLive(true); $('#testW').onchange = () => { resize(); fit(); };
 function keys(e) {
   const typing = e.target.closest?.('input,textarea,select'), mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
