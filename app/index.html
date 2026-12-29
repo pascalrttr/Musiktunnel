@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-I6eJK0dcSkRHWYSJCNdym7VZMzqldZoX4b8AvcarYuA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-KOCHsw7jEnNTUDG4vyRwQwqka3Ga7KxexbkGL7kgVSg='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#bfe3ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12324a" media="(prefers-color-scheme: dark)">
@@ -12597,6 +12598,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Player": "Player",
    "Sprache": "Language",
    "Der Server ist erreichbar, erlaubt Browsern aber nicht, den Feed zu lesen.": "The server can be reached, but it doesn’t allow browsers to read the feed.",
+   "Der Server antwortet gerade sehr langsam. Versuch es später noch einmal.": "The server is responding very slowly right now. Please try again later.",
    "Dieser Feed ist zu groß. Die App liest höchstens 15 MB.": "This feed is too large. The app reads up to 15 MB.",
    "Die Übertragung wurde unterbrochen.": "The transfer was interrupted.",
    "Der Server meldet Fehler {0}.": "The server reports error {0}.",
@@ -12664,6 +12666,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} plays"
    },
    "Meistgespielt": "Most played",
+   "Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach.": "The app now asks before a shared link loads anything from the internet.",
+   "Ist ein Link kaputt oder antwortet ein Server sehr langsam, sagt die App das jetzt verständlich.": "If a link is broken or a server is very slow, the app now tells you clearly.",
+   "Album veröffentlichen: Mit „Zugang entfernen“ löschst du gespeicherte Zugangsdaten von diesem Computer.": "Publish an album: “Remove access” deletes saved login details from this computer.",
+   "Verbesserungen bei Sicherheit und Stabilität.": "Security and stability improvements.",
    "Zieht eine Band mit ihrer Musik um, findet die App die neue Adresse von selbst. Playlists, Lieblingssongs und Downloads bleiben erhalten.": "When a band moves its music, the app finds the new address by itself. Playlists, favourite songs and downloads stay intact.",
    "Album veröffentlichen: Mit „Umziehen“ bringt ihr alle eure Alben auf einmal zu einem neuen Webspace.": "Publish an album: “Move” takes all your albums to a new web space at once.",
    "Die App gibt es jetzt auch auf Englisch. Sie richtet sich nach der Sprache deines Geräts, umstellen kannst du sie unten in der Bibliothek und unter „Feeds“.": "The app is now available in English too. It follows your device’s language. You can change it at the bottom of the library and under “Feeds”.",
@@ -12677,7 +12683,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Album veröffentlichen: WAV und FLAC auf Wunsch im Original hochladen, Features und Genre eintragen.": "Publish an album: upload WAV and FLAC as originals if you like, add featured artists and a genre.",
    "Einladungen für andere Bands laufen nach 7 Tagen ab und zeigen, auf welchen Server die Musik kommt.": "Invites for other bands expire after 7 days and show which server the music goes to.",
    "Alben kannst du jetzt auch bei lima-city veröffentlichen, der Ordner wird von selbst gefunden.": "You can now publish albums on lima-city too. The folder is found automatically.",
-   "Verbesserungen bei Sicherheit und Stabilität.": "Security and stability improvements.",
    "Impressum und Datenschutz findest du jetzt in der App, unten in der Bibliothek und unter „Feeds“.": "You’ll now find the legal notice and privacy policy in the app, at the bottom of the library and under “Feeds”.",
    "Unter Android öffnen gescannte Codes und geteilte Links jetzt direkt die App.": "On Android, scanned codes and shared links now open the app directly.",
    "Songs in einer Playlist ordnest du jetzt durch Ziehen. Auch die Warteschlange.": "You can now reorder songs in a playlist by dragging. The queue too.",
@@ -12916,8 +12921,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "{n} album saved.",
     "other": "{n} albums saved."
    },
-   "Wird geladen …": "Loading …",
    "Dieses Album hast du schon.": "You already have this album.",
+   "Geteilte Musik öffnen?": "Open shared music?",
+   "Sie kommt von {0}.": "It comes from {0}.",
+   "Erst wenn du sie öffnest, verbindet sich die App mit diesem Server. Er sieht dann deine IP-Adresse, wie bei jeder Webseite.": "The app only connects to this server once you open it. The server then sees your IP address, as with any website.",
+   "Öffnen": "Open",
+   "Wird geladen …": "Loading …",
    "Du folgst {0} schon.": "You’re already following {0}.",
    "Neue Adresse übernehmen": "Use the new address",
    "Album speichern": "Save album",
@@ -12947,8 +12956,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Kopieren wurde nicht erlaubt.": "Copying wasn’t allowed.",
    "Dieser Link ist unvollständig oder beschädigt.": "This link is incomplete or damaged.",
    "Playlist": "Playlist",
-   "Dieser Browser ist zu alt für diesen Link. Lass dir die Playlist als Datei schicken.": "This browser is too old for this link. Ask for the playlist as a file.",
    "Das lässt sich nicht öffnen": "This can’t be opened",
+   "Dieser Browser ist zu alt für diesen Link. Lass dir die Playlist als Datei schicken.": "This browser is too old for this link. Ask for the playlist as a file.",
    "Alben speichern": "Save albums",
    "Playlist übernehmen": "Save playlist",
    "Album ansehen": "View album",
@@ -13812,11 +13821,12 @@ const byName = (a, b) => (a.title || a.name).localeCompare(b.title || b.name, la
 const blocked = url => Object.assign(new Error(tr`Der Server ist erreichbar, erlaubt Browsern aber nicht, den Feed zu lesen.`), { blocked: url });
 async function getText(url) {
   if (url.startsWith(SAMPLE)) return { url, text: new TextDecoder().decode(Uint8Array.from(atob(pack[url.slice(SAMPLE.length)]), c => c.charCodeAt(0))) };
+  const zeit = AbortSignal.timeout(15000), slow = () => new Error(tr`Der Server antwortet gerade sehr langsam. Versuch es später noch einmal.`);
   let r;
-  try { r = await fetch(url, { signal: AbortSignal.timeout(15000), credentials: 'omit', cache: 'no-cache' }); } catch { /* gesperrt oder nicht erreichbar */ }
+  try { r = await fetch(url, { signal: zeit, credentials: 'omit', cache: 'no-cache' }); } catch { if (zeit.aborted && !api) throw slow(); /* sonst gesperrt oder nicht erreichbar */ }
   if (r?.ok) {
     try { return { url: r.url || url, text: await (await readMax(r, MAX_FEED, tr`Dieser Feed ist zu groß. Die App liest höchstens 15 MB.`)).text() }; }
-    catch (e) { throw e.big ? e : new Error(tr`Die Übertragung wurde unterbrochen.`); }   // die Meldung des Browsers wäre nicht übersetzt
+    catch (e) { throw e.big ? e : zeit.aborted ? slow() : new Error(tr`Die Übertragung wurde unterbrochen.`); }   // die Meldung des Browsers wäre nicht übersetzt
   }
   if (!api) {
     if (r) throw new Error(tr`Der Server meldet Fehler ${r.status}.`);
@@ -14393,6 +14403,8 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.4.1', ['Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach.', 'Ist ein Link kaputt oder antwortet ein Server sehr langsam, sagt die App das jetzt verständlich.',
+    'Album veröffentlichen: Mit „Zugang entfernen“ löschst du gespeicherte Zugangsdaten von diesem Computer.', 'Verbesserungen bei Sicherheit und Stabilität.']],
   ['1.4', ['Zieht eine Band mit ihrer Musik um, findet die App die neue Adresse von selbst. Playlists, Lieblingssongs und Downloads bleiben erhalten.',
     'Album veröffentlichen: Mit „Umziehen“ bringt ihr alle eure Alben auf einmal zu einem neuen Webspace.']],
   ['1.3', ['Die App gibt es jetzt auch auf Englisch. Sie richtet sich nach der Sprache deines Geräts, umstellen kannst du sie unten in der Bibliothek und unter „Feeds“.',
@@ -14638,12 +14650,12 @@ function dropLinks(box) {
   for (const a of box.querySelectorAll('a[href^="#"],[data-to^="#"]')) if (isGone((a.dataset.to || a.getAttribute('href')).slice(1))) a.dataset.e ? a.remove() : a.replaceWith(...a.childNodes);
 }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('abo-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void openAbo(h.slice(4)); }
+  let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { history.replaceState(null, '', '#'); route(); return void (dz.edit || badLink()); }
+  if (h.startsWith('abo-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void askAbo(h.slice(4)); }
   if (h.startsWith('teilen-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void openGift(h.slice(7)); }
   let [, view, id] = /^([a-z]+)(?:-(.+))?$/.exec(h) || [, ''];
   // Ohne Feeds zeigt die Startseite, wie man einen abonniert. Das bleibt auch, wenn „Start“ entfernt ist.
-  if (!dz.edit && (!Object.hasOwn(V, view) || isGone(view))) view = lib.tracks.size ? landing() : 'home';
+  if (!dz.edit && (!Object.hasOwn(V, view) || view === 'vorlage' || isGone(view))) view = lib.tracks.size ? landing() : 'home';
   const typed = $('#feedurl')?.value, msg = $('#addmsg')?.textContent;
   lists = {}; screen = Object.hasOwn(V, view) ? view : 'home';
   const html = V[screen](id);
@@ -14751,6 +14763,16 @@ function checkBackup(text) {
 let aboRun = null, aboUrl = '', aboBand = false;
 const savedText = got => got.some(f => follows(f.publisher)) ? tr`Du folgst ${got[0].artist}. Neues kommt jetzt von selbst.` : got.length === 1 ? tr`„${got[0].title}“ gespeichert.` : plural(got.length, '{n} Album gespeichert.', '{n} Alben gespeichert.');
 dlg.addEventListener('close', () => { aboRun = null; });
+/** Ein Link kann von irgendwem kommen. Deshalb lädt die App erst etwas von fremden Servern, wenn man es antippt. */
+let aboRaw = '';
+function askAbo(raw) {
+  let url; try { url = normal(raw); if (!/^https?:/.test(url)) throw 0; } catch { return badLink(); }
+  const have = Object.values(feeds).find(f => f.url === url || f.was?.includes(url)), a = have && albumsOf(have).find(x => lib.byId.has(x.id));
+  if (a) { dlg.close(); location.hash = 'album-' + a.id; return toast(tr`Dieses Album hast du schon.`); }
+  aboRaw = raw;
+  ask(`<h2>${tr`Geteilte Musik öffnen?`}</h2><p style="overflow-wrap:anywhere">${tr`Sie kommt von ${`<b>${esc(new URL(url).host)}</b>`}.`}</p><p class="soft">${tr`Erst wenn du sie öffnest, verbindet sich die App mit diesem Server. Er sieht dann deine IP-Adresse, wie bei jeder Webseite.`}</p>
+    <button class="btn hot" data-act="aboopen">${tr`Öffnen`}</button><button class="btn line" data-act="close">${tr`Abbrechen`}</button>`);
+}
 async function openAbo(raw) {
   ask(`<h2>${tr`Wird geladen …`}</h2><button class="btn line" data-act="close">${tr`Abbrechen`}</button>`);
   const run = aboRun = {};
@@ -14846,11 +14868,11 @@ async function copyText(text, ok) {
   }
   toast(ok);
 }
-/** Öffnet einen geteilten Link, der eingetippt, eingefügt oder gescannt wurde. */
-function openShare(text) {
+/** Öffnet einen geteilten Link, der eingefügt oder gescannt wurde. Wer ihn selbst einfügt und bestätigt (sure), wird nicht noch einmal gefragt. */
+function openShare(text, sure) {
   const [, kind, rest] = /#(abo|teilen)-(\S+)/.exec(text) || []; if (!kind) return;
   let v = rest; try { v = decodeURIComponent(rest); } catch { /* so nehmen, wie es ist */ }
-  kind === 'abo' ? openAbo(v) : openGift(v);
+  kind === 'abo' ? (sure ? openAbo : askAbo)(v) : openGift(v);
 }
 /** Prüft Geteiltes Feld für Feld, denn es kann von irgendwem stammen. */
 function checkGift(d) {
@@ -14863,17 +14885,20 @@ function checkGift(d) {
   if (d.k === 'a' ? !urls.length : !tracks.length) no();
   return { k: d.k, name: str(d.n).slice(0, 80) || tr`Playlist`, tracks, feeds: urls, about: str(d.t), cover: okCover(d.c) };
 }
+const badLink = text => ask(`<h2>${tr`Das lässt sich nicht öffnen`}</h2><p>${esc(text || tr`Dieser Link ist unvollständig oder beschädigt.`)}</p><button class="btn line" data-act="close">${tr`Schließen`}</button>`);
 async function openGift(raw) {
   try {
     const bytes = unb64(raw.slice(1));
     if (raw[0] === '1' && typeof DecompressionStream === 'undefined') throw Object.assign(new Error(tr`Dieser Browser ist zu alt für diesen Link. Lass dir die Playlist als Datei schicken.`), { old: true });
     showGift(checkGift(JSON.parse(new TextDecoder().decode(raw[0] === '1' ? await through(bytes, new DecompressionStream('deflate'), 5e6) : bytes))));
-  } catch (e) { ask(`<h2>${tr`Das lässt sich nicht öffnen`}</h2><p>${esc(e.old ? e.message : tr`Dieser Link ist unvollständig oder beschädigt.`)}</p><button class="btn line" data-act="close">${tr`Schließen`}</button>`); }
+  } catch (e) { badLink(e.old && e.message); }
 }
+/** Cover, die sich zeigen lassen, ohne einen fremden Server zu fragen: gespeicherte und die aus der eigenen Bibliothek. */
+const nearPic = src => src && (!/^https?:/i.test(media(src)) || [...lib.tracks.values()].some(t => t.image === src)) ? src : '';
 function showGift(g) {
   gift = g; const [t] = g.tracks;
   if (g.k === 's') picked = { t: live(t), from: '', i: 0 };
-  ask(`<div class="row"><div class="go">${art(g.cover || t?.image, g.name)}<span class="t"><b>${esc(g.name)}</b><span>${g.k === 's' ? esc(t.artist) : g.k === 'a' ? plural(g.feeds.length, '{n} Album', '{n} Alben') : tr`Playlist` + ', ' + plural(g.tracks.length, '{n} Song', '{n} Songs')}</span></span></div></div>${g.about ? `<p class="bio">${esc(g.about)}</p>` : ''}
+  ask(`<div class="row"><div class="go">${art(nearPic(g.cover || t?.image), g.name)}<span class="t"><b>${esc(g.name)}</b><span>${g.k === 's' ? esc(t.artist) : g.k === 'a' ? plural(g.feeds.length, '{n} Album', '{n} Alben') : tr`Playlist` + ', ' + plural(g.tracks.length, '{n} Song', '{n} Songs')}</span></span></div></div>${g.about ? `<p class="bio">${esc(g.about)}</p>` : ''}
     ${g.k === 'a' ? `<button class="btn hot" data-act="g-feeds">${ic('plus')}${tr`Alben speichern`}</button>` : `<button class="btn hot" data-act="g-play">${ic('play')}${tr`Abspielen`}</button>`}
     ${g.k === 'p' ? `<button class="btn line" data-act="g-pl">${ic('plus')}${tr`Playlist übernehmen`}</button>` : ''}
     ${g.k === 's' ? `${lib.tracks.has(t.id) ? '' : `<button class="btn line" data-act="m-keep">${ic('plus')}${tr`Song speichern`}</button>`}${liked(t) ? '' : `<button class="btn line" data-act="m-like">${ic('heart')}${tr`Zu Lieblingssongs`}</button>`}<button class="btn line" data-act="m-pl">${ic('plus')}${tr`Zu Playlist`}</button>${g.feeds.length ? `<button class="btn line" data-act="g-album">${ic('album')}${tr`Album ansehen`}</button>` : ''}` : ''}
@@ -15029,7 +15054,7 @@ const A = {
     if (!ok.length) { b.disabled = false; return toast(r[0].reason.message); }
     dlg.close(); location.hash = 'artist-' + key(ok[0].artist); toast(plural(ok.length, '{n} Album gespeichert.', '{n} Alben gespeichert.'));
   },
-  replace: () => { replaceOk = true; dlg.close(); }, abo2: subscribeAbo, abocopy: () => navigator.clipboard.writeText(aboUrl).then(() => toast(tr`Adresse kopiert.`), () => toast(tr`Kopieren wurde nicht erlaubt.`)),
+  replace: () => { replaceOk = true; dlg.close(); }, aboopen: () => openAbo(aboRaw), abo2: subscribeAbo, abocopy: () => navigator.clipboard.writeText(aboUrl).then(() => toast(tr`Adresse kopiert.`), () => toast(tr`Kopieren wurde nicht erlaubt.`)),
   cors: () => navigator.clipboard.writeText(CORS).then(() => toast(tr`Text kopiert.`), () => toast(tr`Kopieren wurde nicht erlaubt.`)),
   backup() {
     const d = new Date();
@@ -15156,7 +15181,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', async e => {
   e.preventDefault();
-  if (e.target.id === 'add' && isShare($('#feedurl').value)) { const v = $('#feedurl').value; $('#feedurl').value = ''; return openShare(v); }
+  if (e.target.id === 'add' && isShare($('#feedurl').value)) { const v = $('#feedurl').value; $('#feedurl').value = ''; return openShare(v, true); }
   if (e.target.id === 'add') {
     const input = $('#feedurl'), btn = e.target.querySelector('button');
     btn.disabled = true; $('#addmsg').textContent = tr`Feed wird geladen …`; $('#help').innerHTML = '';
