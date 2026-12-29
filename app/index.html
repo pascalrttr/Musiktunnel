@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-bD+nuzK2tT8nvrO773UQ571Ygyuzh60wDoEUug3vTMA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-0RVYp4RbfxTGhcgtd5/uXdodoPs7ZG5jSelLYfg/xFs='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13055,6 +13055,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Name": "Name",
    "Beschreibung": "Description",
    "Worum geht es in dieser Playlist?": "What’s this playlist about?",
+   "Cover wählen": "Choose cover",
+   "Anderes Cover wählen": "Choose another cover",
+   "Deine eigene Musik zeigt jetzt auch Cover, die als Bild im Ordner des Albums liegen. Fehlt eins, wählst du es beim Album unter „Angaben ändern“.": "Your own music now also shows covers that sit as images in the album’s folder. If one is missing, choose it on the album under “Edit details”.",
    "Eigenes Bild wählen": "Choose your own image",
    "Dieses Bild lässt sich hier nicht öffnen. Nimm ein JPG oder PNG.": "This image can’t be opened here. Use a JPG or PNG.",
    "Die Songs sind schon in dieser Playlist.": "These songs are already in this playlist.",
@@ -15149,7 +15152,7 @@ async function openLink(l, mayAsk) {
   let h; try { h = l.h || await window.ownHandle(l.key); } catch (e) { throw no(e); }
   if (h.queryPermission) {
     let ok = await h.queryPermission({ mode: 'read' }) === 'granted';
-    if (!ok && mayAsk) ok = await h.requestPermission({ mode: 'read' }).catch(() => '') === 'granted';   // ohne Tippen davor lehnt der Browser ab
+    if (!ok && mayAsk) ok = await h.requestPermission({ mode: 'read' }).catch(() => '') === 'granted', ok && laterPics();   // ohne Tippen davor lehnt der Browser ab
     if (!ok) throw ownFail(LOCKED);
   }
   try {
@@ -15167,7 +15170,7 @@ async function walkHandles(roots) {
   const out = [], walk = async (h, root, at) => {
     if (out.length > 20000) return;
     try {
-      if (h.kind === 'file') return void (AUDIO.test(h.name) && out.push({ file: await h.getFile(), path: (root === h ? [] : [root.name]).concat(at.length ? at : h.name).join('/'), link: root !== h || canLinkFiles() ? linkOf(root, at) : null }));
+      if (h.kind === 'file') return void ((AUDIO.test(h.name) || canExport && PIC.test(h.name) && root !== h) && out.push({ file: await h.getFile(), path: (root === h ? [] : [root.name]).concat(at.length ? at : h.name).join('/'), link: root !== h || canLinkFiles() ? linkOf(root, at) : null }));
       for await (const x of h.values()) if (!x.name.startsWith('.')) await walk(x, root, [...at, x.name]);
     } catch { /* nicht lesbar */ }
   };
@@ -15202,12 +15205,89 @@ function ownFeeds() {
 function dropOwn(ids) {
   const weg = new Set(ids), cur = now();
   for (const id of weg) { delete own[id]; ownBox.drop(id).catch(() => {}); if (ahead.id === id) ahead = {}; }
-  const used = new Set(Object.values(own).map(o => o.image));
-  for (const p of Object.keys(ownPics)) if (!used.has(p)) { delete ownPics[p]; ownBox.drop(p).catch(() => {}); }
+  tidyPics();
   const rest = l => l.filter(t => !weg.has(t.id));
   me.likes = rest(me.likes); for (const p of me.playlists) p.tracks = rest(p.tracks);
   me.queue = me.queue.filter(t => t === cur || !weg.has(t.id)); me.at = me.queue.indexOf(cur);   // was gerade läuft, darf ausspielen
   keepOwn();
+}
+
+/* Cover eigener Musik: zuerst das Bild in der Datei, dann eines aus dem Ordner des Albums, sonst wählt man es unter „Angaben ändern“. Gefragt wird nie im Netz. */
+const PIC = /\.(jpe?g|jfif|png|webp|gif|bmp|heic|heif|avif|tiff?)$/i, PICDIR = /^(covers?|art ?works?|scans?|bilder|images?)$/i, CDDIR = /^(cd|dis[ck])[ _-]*\d+$/i;
+const picType = b => { const is = (w, i) => [...w].every((c, k) => b[i + k] === c.charCodeAt(0)); return b[0] === 255 && b[1] === 216 ? 'image/jpeg' : is('PNG', 1) ? 'image/png' : is('WEBP', 8) ? 'image/webp' : is('GIF8', 0) ? 'image/gif' : ''; };
+/** Macht aus einem Bild eines, das jedes Gerät zeigt. Übliche Arten bleiben, wie sie sind, sehr große und seltene (HEIC, TIFF, wo das Gerät sie kennt) werden JPG. null: nicht lesbar. */
+async function anyPic(file) {
+  if (!file.size || file.size > 80e6) return null;
+  const data = await file.arrayBuffer(), type = picType(new Uint8Array(data, 0, Math.min(16, data.byteLength))), blob = new Blob([data], { type: type || file.type || '' }), url = URL.createObjectURL(blob), img = new Image();
+  try {
+    await new Promise((ok, no) => { const t = setTimeout(no, 15000); img.onload = () => { clearTimeout(t); ok(); }; img.onerror = () => { clearTimeout(t); no(); }; img.src = url; });
+    if (!img.naturalWidth) return null; if (type && blob.size <= 5e6) return blob;
+    const f = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(img.naturalWidth * f)), height: Math.max(1, Math.round(img.naturalHeight * f)) }), g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9));
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
+/** Legt ein Bild ab, dasselbe nur einmal, und liefert seine Adresse. */
+async function keepPic(blob) {
+  const p = OWN + 'c' + hash(blob.size + '|' + new TextDecoder('windows-1252').decode(await blob.slice(0, 2e5).arrayBuffer()));
+  if (!ownPics[p]) { await ownBox.put(p, blob); ownPics[p] = URL.createObjectURL(blob); } return p;
+}
+function tidyPics() { const used = new Set(Object.values(own).map(o => o.image)); for (const p of Object.keys(ownPics)) if (!used.has(p)) { delete ownPics[p]; ownBox.drop(p).catch(() => {}); } }
+/** Welches Bild im Ordner ist das Cover? solo: Im Ordner liegt nur ein Album. Sonst zählt nur ein Bild, das wie das Album heißt. */
+function bestPic(names, album, solo) {
+  const flat = x => x.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), al = flat(album), any = [];
+  let best = '', top = 9;
+  for (const name of names) {
+    if (!PIC.test(name) || name.startsWith('.')) continue;
+    const stem = name.replace(/\.\w+$/, ''), s = flat(stem), mine = al.length > 2 && s.includes(al), words = (mine ? stem.normalize('NFKD').toLowerCase().replace(album.normalize('NFKD').toLowerCase(), '') : stem.toLowerCase()).split(/[^\p{L}\p{N}]+/u);
+    const no = words.some(w => /^(back|backcover|coverback|rückseite|hinten|inlay|inside|innen|booklet|tray|disc\d*|cd\d*|label|band|artist|logo|small|thumb)$/.test(w));
+    const rank = no ? 9 : solo && /^(cover|folder|front|frontcover|coverfront|albumcover|albumart|artwork)$/.test(s) ? 0 : mine ? 1 : solo && /cover|front|folder|albumart/.test(s) ? 2 : 9;
+    if (rank < top) { top = rank; best = name; } if (!no) any.push(name);
+  }
+  return best || (solo && any.length === 1 ? any[0] : '');
+}
+let picRun = null, picAgain = false;
+/** Sucht Cover für eigene Alben, die noch keines haben. list: gerade ausgewählte Dateien, paths: Kennung -> Ordner darin. Ohne list sieht die App bei den Originalen nach, soweit sie das ohne Nachfrage darf. */
+async function findPics(list, paths) {
+  const dirs = new Map(), roots = new Map(), albumsIn = new Map(), empty = { names: [], subs: [], get: null }; let found = 0;
+  if (list) for (const { file, path } of list) { const l = path.split('/'), name = l.pop(), d = l.join('/'); if (!PIC.test(name)) continue; if (!dirs.has(d)) dirs.set(d, { names: [], subs: [], files: {} }); const x = dirs.get(d); x.names.push(name); x.files[name] = file; const up = l.pop(); if (up && PICDIR.test(up)) { const u = l.join('/'); if (!dirs.has(u)) dirs.set(u, { names: [], subs: [], files: {} }); const y = dirs.get(u); if (!y.subs.includes(up)) y.subs.push(up); } }
+  for (const o of Object.values(own)) { const d = o.dir || ''; if (!albumsIn.has(d)) albumsIn.set(d, new Set()); albumsIn.get(d).add(o.album.toLowerCase()); }
+  const open = async l => {                               // Ordner der Auswahl, nur mit Erlaubnis
+    const k = l.key || l.h; if (roots.has(k)) return roots.get(k); let h = null;
+    try { h = l.h || await window.ownHandle(l.key); if (h.kind !== 'directory' || h.queryPermission && await h.queryPermission({ mode: 'read' }) !== 'granted') h = null; } catch { h = null; }
+    roots.set(k, h); return h;
+  };
+  const look = async (root, at) => {
+    if (list) return dirs.get(at.join('/')) || empty;
+    try { let h = root; for (const n of at) h = await h.getDirectoryHandle(n); const x = { names: [], subs: [], get: n => h.getFileHandle(n).then(f => f.getFile()) }; for await (const e of h.values()) (e.kind === 'file' ? x.names : x.subs).push(e.name); return x; } catch { return empty; }
+  };
+  const take = async (d, album, solo) => { const n = bestPic(d.names, album, solo); if (!n) return null; try { return await anyPic(d.files ? d.files[n] : await d.get(n)); } catch { return null; } };
+  for (const a of ownFeeds().albums) {
+    if (a.image || !a.tracks.some(t => own[t.id])) continue;
+    const seen = new Set(), solo = a.tracks.every(t => (albumsIn.get(own[t.id]?.dir || '')?.size || 1) === 1); let pic = null;
+    try {
+      for (const t of a.tracks) {
+        let root = null, at; if (list) { if (!paths.has(t.id)) continue; at = paths.get(t.id); }
+        else { const l = await ownBox.get(t.id); if (!l || l instanceof Blob || l.at.length < (l.key ? 0 : 1)) continue; if (!(root = await open(l))) continue; at = l.at.slice(0, -1); }
+        for (const d of CDDIR.test(at[at.length - 1] || '') ? [at, at.slice(0, -1)] : [at]) {
+          const id = d.join('/'); if (pic || seen.has(id)) continue; seen.add(id);
+          const x = await look(root, d); pic = await take(x, a.title, solo);
+          for (const n of x.subs) if (!pic && PICDIR.test(n)) pic = await take(await look(root, [...d, n]), a.title, solo);
+        }
+        if (pic) break;
+      }
+      // Aufgenommen, bevor die App mehr Arten von Bildern lesen konnte: beim ersten Song einmal nachsehen.
+      const o = own[a.tracks[0].id]; if (!pic && !list && o && !o.cv) { const f = await ownFile(o.id, false).catch(() => null); if (f) { const tag = await readTags(f).catch(() => ({})); pic = tag.pic ? await anyPic(tag.pic) : null; o.cv = 1; found ||= 0.5; } }
+      if (pic) { const p = await keepPic(pic); for (const t of a.tracks) if (own[t.id] && !own[t.id].image) own[t.id].image = p; found++; }
+    } catch (e) { if (isFull(e)) break; }
+    if (!list) await new Promise(ok => window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 2000 }) : setTimeout(ok, 60));     // Abspielen geht vor
+  }
+  if (found) keepOwn(); return Math.floor(found);
+}
+/** Sieht im Hintergrund nach, nie zweimal zugleich. */
+function laterPics(wait = 4000) {
+  if (window.GESTALTEN || !ownReady) return; if (picRun) { picAgain = true; return; }
+  picRun = new Promise(ok => setTimeout(ok, wait)).then(() => task ? 0 : findPics()).then(n => { if (!n) return; index(); if (screen !== 'settings' && !dlg.open && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) route(); }).catch(() => {}).finally(() => { picRun = null; if (picAgain) { picAgain = false; laterPics(); } });
 }
 
 /** Liest die Angaben aus einer Musikdatei: Titel, Künstler, Album, Nummer, Jahr, Genre, Cover. Was fehlt oder kaputt ist, bleibt weg. */
@@ -15222,28 +15302,32 @@ async function readTags(file) {
     else if (k === 'genre') { v = v.replace(/^\(\d+\)/, '').trim().slice(0, 40); if (v && !/^\d+$/.test(v)) o.genre = v; }
     else o[k] = v;
   };
-  const pic = b => { const type = b[0] === 255 && b[1] === 216 ? 'image/jpeg' : is(b, 'PNG', 1) ? 'image/png' : is(b, 'WEBP', 8) ? 'image/webp' : is(b, 'GIF8') ? 'image/gif' : ''; if (type && !o.pic && b.length <= MAX_COVER) o.pic = new Blob([b], { type }); };
+  // Stecken mehrere Bilder darin, gilt die Vorderseite. Unbekannte Arten prüft anyPic().
+  const pic = (b, front) => { if (b.length > 100 && (!o.pic || front && !o.front)) { o.pic = new Blob([b], { type: picType(b) }); o.front = !!front; } };
   const id3 = b => {
     const v = b[3], sync7 = i => b[i] << 21 | b[i + 1] << 14 | b[i + 2] << 7 | b[i + 3], plain = x => { const out = new Uint8Array(x.length); let n = 0; for (let i = 0; i < x.length; i++) { out[n++] = x[i]; if (x[i] === 255 && x[i + 1] === 0) i++; } return out.subarray(0, n); };
     const NAMES = { TIT2: 'title', TT2: 'title', TPE1: 'artist', TP1: 'artist', TPE2: 'band', TP2: 'band', TALB: 'album', TAL: 'album', TRCK: 'no', TRK: 'no', TPOS: 'disc', TPA: 'disc', TYER: 'year', TYE: 'year', TDRC: 'year', TCON: 'genre', TCO: 'genre' };
     const word = (e, x) => e === 0 ? latin(x) : e === 3 ? utf8(x) : new TextDecoder(e === 2 || x[0] === 254 && x[1] === 255 ? 'utf-16be' : 'utf-16le').decode(x);
+    // Manche Programme (altes iTunes) schreiben die Länge in Version 2.4 falsch. Dann gilt die, hinter der es richtig weitergeht.
+    const size4 = (x, i) => { const good = n => { const p = i + 10 + n; return p === x.length || p < x.length && (!x[p] || /^[A-Z][A-Z\d]{3}$/.test(latin(x.subarray(p, p + 4)))); }, n = x[i + 4] << 21 | x[i + 5] << 14 | x[i + 6] << 7 | x[i + 7], m = be(x, i + 4); return n !== m && !good(n) && good(m) ? m : n; };
     const end = Math.min(b.length, 10 + sync7(6)); let body = b.subarray(10, end), i = 0;
     if (b[5] & 128 && v < 4) body = plain(body);
     if (b[5] & 64 && v > 2) i = v === 4 ? body[0] << 21 | body[1] << 14 | body[2] << 7 | body[3] : be(body, 0) + 4;
     const head = v === 2 ? 6 : 10;
     while (i + head < body.length && body[i]) {
-      const name = latin(body.subarray(i, i + (v === 2 ? 3 : 4))), n = v === 2 ? be(body, i + 3, 3) : v === 4 ? body[i + 4] << 21 | body[i + 5] << 14 | body[i + 6] << 7 | body[i + 7] : be(body, i + 4), flag = v === 4 ? body[i + 9] : 0;
+      const name = latin(body.subarray(i, i + (v === 2 ? 3 : 4))), n = v === 2 ? be(body, i + 3, 3) : v === 4 ? size4(body, i) : be(body, i + 4), flag = v === 4 ? body[i + 9] : 0;
       let x = body.subarray(i + head, i + head + n); i += head + n; if (n <= 0) break;
       if (flag & 1) x = x.subarray(4); if (flag & 2) x = plain(x); if (flag & 12) continue;     // gepackt oder verschlüsselt
       if (Object.hasOwn(NAMES, name)) set(NAMES[name], word(x[0], x.subarray(1)));
       else if (name === 'APIC' || name === 'PIC') {
-        let at = name === 'PIC' ? 5 : x.indexOf(0, 1) + 2; const wide = x[0] === 1 || x[0] === 2;
+        let at = name === 'PIC' ? 5 : x.indexOf(0, 1) + 2; const wide = x[0] === 1 || x[0] === 2, front = x[at - 1] === 3;
         while (at < x.length && (x[at] || wide && x[at + 1])) at += wide ? 2 : 1;
-        pic(x.slice(at + (wide ? 2 : 1)));
+        at += wide ? 2 : 1; if (!picType(x.subarray(at, at + 16))) for (let k = 4; k < 400 && k < x.length; k++) if (/jpeg|png/.test(picType(x.subarray(k, k + 16)))) { at = k; break; }     // Beschreibung falsch gekennzeichnet
+        pic(x.slice(at), front);
       }
     }
   };
-  const flacPic = b => { let i = 8 + be(b, 4); i += 4 + be(b, i) + 16; pic(b.slice(i + 4, i + 4 + be(b, i))); };
+  const flacPic = b => { let i = 8 + be(b, 4); i += 4 + be(b, i) + 16; pic(b.slice(i + 4, i + 4 + be(b, i)), be(b, 0) === 3); };
   const vorbis = b => {
     const NAMES = { TITLE: 'title', ARTIST: 'artist', ALBUMARTIST: 'band', 'ALBUM ARTIST': 'band', ALBUM: 'album', TRACKNUMBER: 'no', DISCNUMBER: 'disc', DATE: 'year', YEAR: 'year', GENRE: 'genre' };
     let i = 4 + le(b, 0), n = le(b, i); i += 4;
@@ -15305,6 +15389,7 @@ const badRows = bad => bad.length ? `<ul class="list">${bad.slice(0, 100).map(([
 const isFull = e => e?.name === 'QuotaExceededError' || /quota/i.test(e?.message);
 /** Nimmt Dateien in die Bibliothek auf. list: [{ file, path, link }], path mit Ordnern, falls bekannt. Mit link bleibt die Musik, wo sie ist. */
 async function addOwn(list) {
+  const all = list, paths = new Map();                    // Bilder daneben werden Cover
   list = list.filter(({ file }) => AUDIO.test(file.name) && !file.name.startsWith('.')).sort((a, b) => a.path.localeCompare(b.path, lang, { numeric: true }));
   if (!list.length) return toast(tr`Darin ist keine Musik, die die App abspielen kann.`);
   if (!ownReady) return toast(tr`Dieser Browser lässt die App hier nichts speichern.`);
@@ -15319,19 +15404,18 @@ async function addOwn(list) {
       // Dieselbe Datei bekommt immer dieselbe Kennung, so kommt nichts doppelt hinein.
       const id = 'eigen-' + hash(file.size + '|' + await bit(0, 2e5) + await bit(Math.max(0, file.size - 5e4), file.size)); 
       const keep = async blob => { if (link) try { await ownBox.put(id, link); return true; } catch { /* nicht überall erlaubt, dann als Kopie */ } if (blob) await ownBox.put(id, blob); return false; };
+      paths.set(id, path.split('/').slice(0, -1));
       if (own[id]) { twice++; if (link && await keep()) Object.assign(own[id], { link: true, key: link.key }); continue; }     // neuer Platz gilt, eine frühere Kopie wird frei
       const blob = file.slice(0, file.size, TYPE[/\.(\w+)$/.exec(file.name)[1].toLowerCase()]), seconds = await lengthOf(blob), dirs = ownDir(path);
       let tag = {}; try { tag = await readTags(file); } catch { /* unlesbare Angaben, dann zählt der Dateiname */ }
       const stem = file.name.replace(/\.\w+$/, '').replace(/_/g, ' ').trim(), m = /^(\d{1,3})(?:\s*[.)-]\s*|\s+)(\S.*)$/.exec(stem);
-      const no = tag.no ?? (!tag.title && m ? Number(m[1]) : null), o = { id, title: tag.title || m?.[2] || stem, artist: tag.artist || tag.band || (dirs[dirs.length - 2] || ''), band: tag.band || '', album: tag.album || dirs[dirs.length - 1] || '', no: no == null ? null : (Math.max(1, tag.disc || 1) - 1) * 1000 + no, dir: dirs.join('/').slice(0, 500), year: tag.year || 0, genre: tag.genre || '', seconds, size: file.size, added: Date.now(), image: '' };
+      const no = tag.no ?? (!tag.title && m ? Number(m[1]) : null), o = { id, title: tag.title || m?.[2] || stem, artist: tag.artist || tag.band || (dirs[dirs.length - 2] || ''), band: tag.band || '', album: tag.album || dirs[dirs.length - 1] || '', no: no == null ? null : (Math.max(1, tag.disc || 1) - 1) * 1000 + no, dir: dirs.join('/').slice(0, 500), year: tag.year || 0, genre: tag.genre || '', seconds, size: file.size, added: Date.now(), image: '', cv: 1 };
       if (await keep(blob)) Object.assign(o, { link: true, key: link.key });
-      if (tag.pic) try {
-        const p = OWN + 'c' + hash(tag.pic.size + '|' + new TextDecoder('windows-1252').decode(await tag.pic.slice(0, 2e5).arrayBuffer()));
-        if (!ownPics[p]) { await ownBox.put(p, tag.pic); ownPics[p] = URL.createObjectURL(tag.pic); } o.image = p;
-      } catch { /* ohne Cover */ }
+      if (tag.pic) try { const p = await anyPic(tag.pic); if (p) o.image = await keepPic(p); } catch { /* ohne Cover */ }
       own[id] = o; neu.push(id); if (neu.length % 20 === 0) keepOwn();
     } catch (e) { if (isFull(e)) { stop = tr`Auf dem Gerät ist kein Platz mehr für die App.`; break; } bad.push([file.name, e.name === 'NotReadableError' || e.name === 'NotFoundError' ? tr`Die Datei lässt sich nicht lesen.` : e.message]); }
   }
+  if (!w.signal.aborted && !stop) await findPics(all, paths).catch(() => {});
   const cut = w.signal.aborted; w.end(); keepOwn(); index();
   const text = [neu.length ? plural(neu.length, '{n} Song ist jetzt in deiner Bibliothek.', '{n} Songs sind jetzt in deiner Bibliothek.') : '', twice ? plural(twice, '{n} Song war schon da.', '{n} Songs waren schon da.') : '', stop].filter(Boolean).join(' ');
   const albums = new Set(neu.map(id => lib.tracks.get(id)?.album));
@@ -15341,20 +15425,28 @@ async function addOwn(list) {
 }
 /** Angaben eigener Songs ändern. Bei einem ganzen Album nur Titel und Künstler. */
 let editing = null;
+const ownPicRow = (src, name) => `<div class="plc" id="opics">${src ? `<img class="art" src="${esc(src)}" alt="">` : `<div class="art" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`}<label class="btn line" tabindex="0">${src ? tr`Anderes Cover wählen` : tr`Cover wählen`}<input type="file" id="ownpic" accept="image/*" hidden></label></div>`;
+async function chooseOwnPic(file) {
+  const mine = editing, pic = await anyPic(file).catch(() => null); if (mine !== editing || !$('#opics')) return;
+  if (!pic) return toast(tr`Dieses Bild lässt sich hier nicht öffnen. Nimm ein JPG oder PNG.`);
+  if (mine.url) URL.revokeObjectURL(mine.url); mine.pic = pic; mine.url = URL.createObjectURL(pic); $('#opics').outerHTML = ownPicRow(mine.url, '');
+}
 function editOwn(ids, album) {
   editing = { ids, album }; const o = own[ids[0]], t = lib.tracks.get(ids[0]), a = lib.byId.get(t.album);
   const field = (id, label, value, must) => `<label for="${id}">${label}</label><input type="text" id="${id}" maxlength="200" value="${esc(value)}"${must ? ' required' : ''}>`;
-  ask(`<form id="ownform" class="sec"><h2>${tr`Angaben ändern`}</h2>${album ? '' : field('otitle', tr`Titel`, o.title, true)}${field('oartist', tr`Künstler*in oder Band`, album ? o.band || (a.artist === tr`Verschiedene` ? '' : a.artist) : o.artist)}${field('oalbum', tr`Album`, o.album, album)}
+  ask(`<form id="ownform" class="sec"><h2>${tr`Angaben ändern`}</h2>${ownPicRow(ownPics[album ? a.image : t.image], album ? o.album : o.title)}${album ? '' : field('otitle', tr`Titel`, o.title, true)}${field('oartist', tr`Künstler*in oder Band`, album ? o.band || (a.artist === tr`Verschiedene` ? '' : a.artist) : o.artist)}${field('oalbum', tr`Album`, o.album, album)}
     <p class="soft">${tr`Das gilt nur in dieser App, deine Datei bleibt unverändert.`}</p><div class="btns"><button class="btn hot">${tr`Speichern`}</button><button type="button" class="btn line" data-act="close">${tr`Abbrechen`}</button></div></form>`);
 }
-function saveOwn() {
-  const v = id => $(id)?.value.trim() || '', who = v('#oartist'), album = v('#oalbum');
+async function saveOwn() {
+  const v = id => $(id)?.value.trim() || '', who = v('#oartist'), album = v('#oalbum'), mine = editing, pic = mine.pic ? await keepPic(mine.pic).catch(e => { toast(isFull(e) ? tr`Auf dem Gerät ist kein Platz mehr für die App.` : tr`Das hat nicht geklappt`); }) : '';
+  if (mine.url) URL.revokeObjectURL(mine.url); editing = mine;
   for (const id of editing.ids) {
     const o = own[id]; if (!o) continue;
     if (editing.album) { const old = lib.byId.get(lib.tracks.get(id).album)?.artist; if (!o.artist || o.artist === old || o.artist === o.band) o.artist = who; o.band = who; }
     else { o.title = v('#otitle') || o.title; if (o.album !== album || o.band === o.artist) o.band = ''; o.artist = who; }
-    o.album = album;
+    o.album = album; if (pic) o.image = pic;
   }
+  if (pic) tidyPics();
   const first = editing.ids[0]; keepOwn(); index(); if (screen === 'album') history.replaceState(null, '', '#' + (lib.tracks.get(first)?.album ? 'album-' + lib.tracks.get(first).album : 'songs')); done();
 }
 
@@ -15853,6 +15945,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.13', ['Deine eigene Musik zeigt jetzt auch Cover, die als Bild im Ordner des Albums liegen. Fehlt eins, wählst du es beim Album unter „Angaben ändern“.']],
   ['1.12', ['Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.']],
   ['1.11', ['In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.']],
   ['1.10', ['Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.', 'Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.', 'Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.', 'In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.']],
@@ -16848,6 +16941,7 @@ document.addEventListener('change', async e => {
       toast(tr`„${got[0].title}“ hinzugefügt.`); location.hash = 'album-' + albumsOf(got[0])[0].id;
     } catch (err) { t.value = ''; $('#addmsg').textContent = err.message; }
   }
+  if (t.id === 'ownpic' && t.files[0]) return chooseOwnPic(t.files[0]);
   if ((t.id === 'ownfiles' || t.id === 'owndir') && t.files.length) { const l = [...t.files].map(file => ({ file, path: file.webkitRelativePath || file.name })); t.value = ''; return addOwn(l); }
   if (t.id === 'synfile' && t.files[0]) {
     try { toast(mergeSync(JSON.parse(await t.files[0].text()))); } catch { toast(tr`Das ist keine Abgleich-Datei dieser App.`); }
@@ -16903,6 +16997,7 @@ async function loadOwn() {
     ownReady = true;
     // Das Mac-Programm vergisst damit den Ort von allem, was nicht mehr in der App ist. Erst beim Start, denn was gerade läuft, darf ausspielen.
     if (known) window.ownKeep?.([...new Set(Object.values(own).map(o => o.key).filter(Boolean))])?.catch?.(() => {});
+    if (Object.keys(own).length) laterPics(8000);          // erst, wenn die App in Ruhe steht
   } catch { own = {}; /* ohne Speicher keine eigenen Dateien */ }
 }
 bands = await load('bands') || {};
