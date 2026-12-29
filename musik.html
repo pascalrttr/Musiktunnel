@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-H1v/HjLqYbl0mNFJ9mjSZnUTi5ru5cdwMGIFAcd38T8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-CjHUemrBRcVCm+FZC8ztBXobJa/Mvtes613P/1xY4w0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12944,7 +12944,16 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Einzelne Alben": "Single albums",
    "Nichts gefunden.": "Nothing found.",
    "Alben durchsuchen": "Search albums",
-   "Alben sortieren": "Sort albums",
+   "Sortieren": "Sort",
+   "Nach Name": "By name",
+   "Nach Album": "By album",
+   "Nach Release-Datum": "By release date",
+   "Eigene Reihenfolge": "Your own order",
+   "Wie gespeichert": "As saved",
+   "Neueste Alben zuerst": "Newest albums first",
+   "Für die übrigen Cover braucht die App WLAN.": "The app needs Wi-Fi for the remaining covers.",
+   "Trotzdem laden": "Load anyway",
+   "Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstlern, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.": "You can now sort everywhere: songs, liked songs, offline, albums, artists, feeds and playlists. New options are album, “Recently added” and release date.",
    "Nach Titel": "By title",
    "Nach Artist": "By artist",
    "Nach Farbe": "By colour",
@@ -14160,7 +14169,8 @@ let keepTimer = 0;
 const spot = () => save('stelle', { id: now()?.id, at: me.at, pos: me.pos });
 const keepSoon = () => { spot(); clearTimeout(keepTimer); keepTimer = setTimeout(keep, 3000); };
 let sorter = null;                                     // einmal je Sprache, sonst dauert das Sortieren großer Bibliotheken lange
-const byName = (a, b) => { if (sorter?.lang !== lang) sorter = { lang, cmp: new Intl.Collator(lang, { numeric: true }).compare }; return sorter.cmp(a.title || a.name, b.title || b.name); };
+const abc = () => (sorter?.lang === lang ? sorter : sorter = { lang, cmp: new Intl.Collator(lang, { numeric: true }).compare }).cmp;
+const byName = (a, b) => abc()(a.title || a.name, b.title || b.name);
 
 const blocked = url => Object.assign(new Error(tr`Der Server ist erreichbar, erlaubt Browsern aber nicht, den Feed zu lesen.`), { blocked: url });
 async function getText(url) {
@@ -15888,32 +15898,68 @@ const bylinks = t => isSrv(t) ? [t.artist, ...(t.feat || []).map(g => g.name)].m
 const featLinks = t => t.feat?.length ? `<p${E('t', 'feature', 'Feature Artists')} class="feat">${isSrv(t) ? '' : 'feat. '}${t.feat.map((g, i) => lib.artists.has(key(g.name)) ? `<a href="#artist-${key(g.name)}">${esc(g.name)}</a>` : g.url ? `<button data-act="feat" data-i="${i}">${esc(g.name)}</button>` : esc(g.name)).join(', ')}</p>` : '';
 const skips = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="img" aria-label="${plural(n, '{n}-mal geskippt', '{n}-mal geskippt')}">${n.toLocaleString(lang)}×</span>`;
 const times = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="img" aria-label="${plural(n, '{n} Wiedergabe', '{n} Wiedergaben')}">${n.toLocaleString(lang)}×</span>`;
-/* Sortierung „Meistgespielt“: ein Knopf über der Liste, gemerkt je Seite (me.sort). Er erscheint, sobald es etwas zu sortieren gibt. */
-const sorted = (k, list, n) => me.sort[k] ? [...list].sort((a, b) => n(b) - n(a)) : list;
-const sortBtn = (k, list, n) => list.length > 1 && list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
-const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
-/* ---------- Alben sortieren ----------
-   me.sort.albums: fehlt = Titel, true = Meistgespielt (wie in älteren Fassungen), 'artist' oder 'farbe'. */
-const albSort = () => { const w = me.sort.albums; return w === 'artist' || w === 'farbe' ? w : w ? 'oft' : 'titel'; };
-function albListe() {
-  const l = zeigAlben().sort(byName), w = albSort();
-  if (w === 'oft') return sorted('albums', l, albumPlays);
-  if (w === 'artist') return l.sort((a, b) => !a.artist - !b.artist || byName({ title: a.artist || ' ' }, { title: b.artist || ' ' }));
-  return w === 'farbe' ? l.map(a => [farbe(a), a]).sort((a, b) => a[0] - b[0]).map(x => x[1]) : l;
+/* ---------- Sortieren ----------
+   Welche Seite was anbietet. Das Erste ist voreingestellt: So kommt die Liste schon an, dann wird nichts gerechnet.
+   Gemerkt je Seite in me.sort: fehlt = voreingestellt, true = Meistgespielt (wie in älteren Fassungen), sonst das Kürzel. */
+const SORTEN = { titel: merk`Nach Titel`, name: merk`Nach Name`, artist: merk`Nach Artist`, album: merk`Nach Album`, oft: merk`Meistgespielt`, neu: merk`Zuletzt hinzugefügt`, herz: merk`Zuletzt hinzugefügt`, datum: merk`Nach Release-Datum`, farbe: merk`Nach Farbe`, eigen: merk`Eigene Reihenfolge`, wie: merk`Wie gespeichert`, frisch: merk`Neueste Alben zuerst` };
+const SORT_IN = {
+  albums: ['titel', 'artist', 'oft', 'neu', 'datum', 'farbe'], artists: ['name', 'oft', 'neu', 'datum'], songs: ['titel', 'artist', 'album', 'oft', 'neu', 'datum'],
+  likes: ['herz', 'titel', 'artist', 'album', 'oft', 'datum'], offline: ['wie', 'titel', 'artist', 'album', 'oft', 'neu', 'datum'], feeds: ['titel', 'artist', 'oft', 'neu', 'datum'],
+  playlist: ['eigen', 'titel', 'artist', 'album', 'oft', 'neu', 'datum'], artist: ['frisch', 'titel', 'album', 'oft', 'neu'], album: ['eigen', 'oft'],
+};
+const sortIn = k => SORT_IN[k.split('-')[0]], sortWie = k => { const w = me.sort[k] === true ? 'oft' : me.sort[k], l = sortIn(k); return l.includes(w) ? w : l[0]; };
+/** Sortiert nach Zahlen. zahlen(x) gibt bis zu drei zurück und läuft je Eintrag nur einmal, Gleiches behält seine Reihenfolge. */
+const ordne = (l, zahlen) => l.map(x => [zahlen(x), x]).sort(([a], [b]) => a[0] - b[0] || (a[1] || 0) - (b[1] || 0) || (a[2] || 0) - (b[2] || 0)).map(x => x[1]);
+/** Platz jedes Namens im Alphabet. Verglichen wird jeder Name nur einmal, auch wenn ihn hundert Songs haben. Ohne Namen ans Ende. */
+const plaetze = l => { const m = new Map([...new Set(l)].filter(Boolean).sort(abc()).map((n, i) => [n, i])); return n => m.get(n) ?? 1e9; };
+let zugangStand = {};
+/** Wann ein Album in die Bibliothek kam. */
+const zugaenge = () => { if (zugangStand.lib !== lib) { const da = new Map(srvFeeds().map(f => [f.id, f.since || 0])); zugangStand = { lib, m: new Map(lib.albums.map(a => [a.id, feeds[a.feed]?.added || da.get(a.id) || Math.max(0, ...a.tracks.map(t => own[t.id]?.added || 0))])) }; } return zugangStand.m; };
+const zugang = t => zugaenge().get(t.album) ?? (own[t.id]?.added || (t.at || 0) * 1000 || feeds[t.feed]?.added || 0);
+const hoechst = (l, f) => l.reduce((n, x) => Math.max(n, f(x) || 0), 0);
+const albumTitel = t => t.albumTitle || lib.byId.get(t.album)?.title || '';
+/** list: Songs, mit n = albumPlays Alben oder Künstler. */
+function sorted(k, list, n) {
+  const w = sortWie(k); if (w === sortIn(k)[0]) return list;
+  if (w === 'oft') return ordne(list, x => [-n(x)]);
+  if (w === 'titel' || w === 'name') return [...list].sort(byName);
+  if (n === albumPlays) {
+    if (w === 'farbe') return ordne(list, a => [farbe(a)]);
+    if (w === 'artist') { const p = plaetze(list.map(a => a.artist)); return ordne(list, a => [p(a.artist)]); }
+    if (w === 'album') return [...list].sort(byName);
+    if (w === 'neu') return ordne(list, a => [-(a.songs ? hoechst(a.songs, zugang) : zugaenge().get(a.id) || 0)]);
+    return ordne(list, a => [-(a.songs ? hoechst(a.songs, t => t.date) : a.date || 0)]);
+  }
+  // Songs eines Albums bleiben beieinander, in der Reihenfolge des Albums
+  const alb = plaetze(list.map(albumTitel)), nr = t => t.no ?? 1e9;
+  if (w === 'artist') { const p = plaetze(list.map(t => t.artist)); return ordne(list, t => [p(t.artist), alb(albumTitel(t)), nr(t)]); }
+  if (w === 'album') { const ids = new Map(); for (const t of list) if (!ids.has(t.album)) ids.set(t.album, ids.size); return ordne(list, t => [alb(albumTitel(t)), ids.get(t.album), nr(t)]); }
+  if (w === 'neu') return ordne(list, t => [-zugang(t), alb(albumTitel(t)), nr(t)]);
+  return ordne(list, t => [-Math.floor((t.date || 0) / 864e5), alb(albumTitel(t)), nr(t)]);
 }
-const albWahl = () => listAll.length < 2 ? '' : `<div class="ord wahl" data-w><label><select${E('n', 'sortieren', 'Auswahl „Sortieren“')} class="btn line" id="albsort" aria-label="${tr`Alben sortieren`}">${[['titel', tr`Nach Titel`], ['artist', tr`Nach Artist`], ['oft', tr`Meistgespielt`], ['farbe', tr`Nach Farbe`]].map(([w, n]) => `<option value="${w}"${w === albSort() ? ' selected' : ''}>${n}</option>`).join('')}</select>${ic('down')}</label><p class="soft" id="farbstand">${farbText()}</p></div>`;
+const sortWahl = (k, mehr = '') => `<div class="ord wahl" data-w><label><select${E('n', 'sortieren', 'Auswahl „Sortieren“')} class="btn line" data-sort="${k}" aria-label="${tr`Sortieren`}">${sortIn(k).map(w => `<option value="${w}"${w === sortWie(k) ? ' selected' : ''}>${tr(SORTEN[w])}</option>`).join('')}</select>${ic('down')}</label>${mehr}</div>`;
+/** Die Auswahl über einer Liste. Auf der Albumseite bleibt es beim Knopf „Meistgespielt“, dort zählt die Reihenfolge des Albums. */
+const sortBtn = (k, list, n) => list.length < 2 ? '' : !k.startsWith('album-') ? sortWahl(k) : list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
+/** Zahlen neben den Songs stehen nur da, wenn nach ihnen sortiert ist. */
+const zahlBei = k => sortWie(k) === 'oft' && songPlays;
+const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
+const albListe = () => sorted('albums', zeigAlben().sort(byName), albumPlays);
+const albWahl = () => listAll.length < 2 ? '' : sortWahl('albums', `<p class="soft" id="farbstand">${farbText()}</p>`);
 /* Die Farbe eines Covers bestimmt das Gerät selbst, einmal je Cover, und nur auf der Seite „Alben“, wenn nach Farbe sortiert ist.
    Songs gehen vor: Startet einer, brechen laufende Abfragen ab und warten. farben: Cover -> Zahl zum Sortieren. */
-const OHNE = 9e9, farbNein = new Set(), farbHalt = new Set(); let farben = null, farbLauf = null;
+const OHNE = 9e9, farbNein = new Set(), farbHalt = new Set(); let farben = null, farbLauf = null, farbMobil = false, farbWartet = false;
+/** Unterwegs lädt die App dafür nichts von selbst. Ob mobile Daten laufen, verraten nicht alle Browser. */
+const farbSparen = () => !farbMobil && !!(navigator.connection?.saveData || navigator.connection?.type === 'cellular');
 const farbKey = src => src.length > 300 ? src.length + ':' + src.slice(-80) : src;
 const farbe = a => a.image ? farben?.[farbKey(a.image)] ?? OHNE : OHNE;
-const farbDa = () => screen === 'albums' && albSort() === 'farbe' && !window.GESTALTEN;
+const farbDa = () => screen === 'albums' && sortWie('albums') === 'farbe' && !window.GESTALTEN;
 function farbText() {
   if (!farbDa() || !farben) return '';
   if (farbLauf) return tr`Farben werden bestimmt: ${farbLauf.fertig} von ${farbLauf.alle}`;
+  if (farbWartet) return tr`Für die übrigen Cover braucht die App WLAN.`;
   const n = listAll.filter(a => farbe(a) === OHNE).length; return n ? plural(n, '{n} Album ohne erkennbare Farbe steht am Ende.', '{n} Alben ohne erkennbare Farbe stehen am Ende.') : '';
 }
-const farbZeigen = () => { const e = $('#farbstand'), t = farbText(); if (e && e.textContent !== t) e.textContent = t; };
+const farbZeigen = () => { const e = $('#farbstand'), t = farbText(); if (!e) return; if (e.firstChild?.data !== t) e.textContent = t; if (farbWartet && !e.children.length) e.insertAdjacentHTML('beforeend', ` <button data-act="farbjetzt"><u>${tr`Trotzdem laden`}</u></button>`); };
 /** Rechnet ein Bild in die Zahl zum Sortieren um: erst die Farbgruppe, darin von hell nach dunkel. Gruppe 8 ist Weiß, Grau und Schwarz. */
 function farbZahl(px) {
   const fach = Array(36).fill(0); let bunt = 0, hell = 0, alle = 0; const li = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, hells = Array(36).fill(0);
@@ -15937,7 +15983,7 @@ function farbZahl(px) {
 }
 let farbBild = null;
 async function farbHolen(src, signal) {
-  const u = media(src), o = { credentials: 'omit', signal, ...srvOpt(src) };
+  const u = src.startsWith(SRV) ? media(src).replace(/([?&](?:size|maxWidth)=)600\b/, (_, a) => a + 64) : media(src), o = { credentials: 'omit', signal, ...srvOpt(src) };   // vom eigenen Server reicht ein winziges Bild
   // Hat der Browser das Bild schon ohne Leseerlaubnis im Speicher, fragt der zweite Versuch frisch nach.
   const r = await fetch(u, o).catch(e => { if (signal.aborted || !/^https?:/.test(u)) throw e; return fetch(u, { ...o, cache: 'reload' }); });
   if (!r.ok) return null;
@@ -15956,10 +16002,11 @@ function farbOrdnen() {
   const f = g.contains(document.activeElement) && document.activeElement; g.style.overflowAnchor = 'none'; g.append(...neu); if (f) f.focus({ preventScroll: true });
 }
 async function farbLos() {
-  if (!farbDa() || farbLauf) return;
+  if (!farbDa() || farbLauf) return; farbWartet = false;
   if (!farben) { const alt = await load('farben'); farben ||= { ...alt }; if (!farbDa() || farbLauf) return; farbOrdnen(); }
   const offen = [...new Set(listAll.map(a => a.image))].filter(s => s && hasPic(s) && farben[farbKey(s)] === undefined && !farbNein.has(s) && !srvDown.has(srvId(s)));
   if (!offen.length || !navigator.onLine && !offen.some(s => !/^https?:/.test(media(s)))) return farbZeigen();
+  farbWartet = farbSparen() && offen.some(s => /^https?:/.test(media(s))); if (farbWartet) return farbZeigen();
   const lauf = farbLauf = { fertig: 0, alle: offen.length }; let neu = 0, zuletzt = Date.now(); farbZeigen();
   const gehen = async () => {
     while (offen.length && farbDa()) {
@@ -15980,7 +16027,8 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.17', ['Am Handy zeigt die Suche die Cover der Musikbibliothek jetzt sofort. Es sind kleine Kopien, die auf musiktunnel.de liegen.']],
+  ['1.18', ['Am Handy zeigt die Suche die Cover der Musikbibliothek jetzt sofort. Es sind kleine Kopien, die auf musiktunnel.de liegen.']],
+  ['1.17', ['Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstlern, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.']],
   ['1.16', ['Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.']],
   ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
   ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
@@ -16035,9 +16083,11 @@ const helpFor = url => `<div class="note"><b>${tr`Trotzdem hinzufügen`}</b><p>$
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const canExport = !ios && !/Android/i.test(navigator.userAgent);      // Dateien speichern gibt es nur am Computer
-const allTracks = () => [...lib.tracks.values()].sort(byName);
+let titelStand = {};                                    // nach Titel sortiert wird nur, wenn sich die Bibliothek ändert, nicht bei jedem Öffnen der Seite
+const nachTitel = () => titelStand.lib === lib && titelStand.lang === lang ? titelStand.l : (titelStand = { lib, lang, l: [...lib.tracks.values()].sort(byName) }).l;
+const allTracks = () => [...nachTitel()];
 /* Die Bibliothek, wie sie gerade aussieht, ohne Musik für andere Jahreszeiten. */
-const zeitTracks = () => (lib.zu.size ? [...lib.tracks.values()].filter(zeitSong) : [...lib.tracks.values()]).sort(byName), zeitAlben = () => lib.zu.size ? lib.albums.filter(zeitAlbum) : lib.albums, zeitArtists = () => mainArtists().filter(zeitArtist);
+const zeitTracks = () => lib.zu.size ? nachTitel().filter(zeitSong) : allTracks(), zeitAlben = () => lib.zu.size ? lib.albums.filter(zeitAlbum) : lib.albums, zeitArtists = () => mainArtists().filter(zeitArtist);
 const zeitBtn = (k, id) => !zeitAn() ? '' : `<button${E('n', 'jahreszeit', 'Jahreszeit zuordnen')} class="ic" data-act="zeit" data-kind="${k}" data-id="${id}" aria-label="${tr`Jahreszeit`}" title="${tr`Jahreszeit`}">${ic('zeit')}</button>`;
 const ausBtn = id => `<button${E('n', 'ausblenden', 'Aus der Albumübersicht nehmen')} class="ic" data-act="aus" data-id="${id}" aria-pressed="${isAus(id)}" aria-label="${isAus(id) ? tr`Wieder in der Albumübersicht zeigen` : tr`Aus der Albumübersicht nehmen`}" title="${isAus(id) ? tr`Wieder in der Albumübersicht zeigen` : tr`Aus der Albumübersicht nehmen`}">${ic(isAus(id) ? 'zu' : 'auge')}</button>`;
 const zeigAlben = () => zeitAlben().filter(a => !isAus(a.id));
@@ -16049,8 +16099,7 @@ main.addEventListener('toggle', e => { if (e.target.id === 'auslist') ausOffen =
    Gezeichnet werden immer nur so viele, wie man gleich sieht. Beim Scrollen kommen die nächsten dazu. */
 const NEUE = 24; let neuZahl = NEUE, neuListe = [];
 function neueste() {
-  const da = new Map(srvFeeds().map(f => [f.id, f.since || 0]));
-  const at = new Map(lib.albums.map(a => [a.id, feeds[a.feed]?.added || da.get(a.id) || Math.max(0, ...a.tracks.map(t => own[t.id]?.added || 0))]));
+  const at = zugaenge();
   return [...zeitAlben()].sort((a, b) => at.get(b.id) - at.get(a.id));
 }
 const neuMehr = () => neuZahl < neuListe.length ? '<div id="neumehr" aria-hidden="true"></div>' : '';
@@ -16083,13 +16132,19 @@ const listField = (view, label) => listAll.length ? `<input${E('n', 'suchfeld', 
 /** Inhalt der Liste. leer: was ohne Suche dort steht, wenn es nichts gibt. */
 function listDraw(view, leer) {
   const l = listHits(view), nix = listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer;
-  return view === 'songs' ? (l.length ? rows('songs', l, { limit: songLimit, plays: me.sort.songs && songPlays }) : (lists.songs = [], nix)) : l.map(view === 'albums' ? card : face).join('') || nix;
+  return view === 'songs' ? (l.length ? rows('songs', l, { limit: songLimit, plays: zahlBei('songs') }) : (lists.songs = [], nix)) : l.map(view === 'albums' ? card : face).join('') || nix;
 }
 const zeitHint = (k, n) => n || zeitOffen === k ? `<p class="soft zeithin">${n ? plural(n, '{n} Song passt gerade nicht zur Jahreszeit.', '{n} Songs passen gerade nicht zur Jahreszeit.') : tr`Du siehst auch Songs für andere Jahreszeiten.`} <button data-act="zeitalle" data-id="${n ? k : ''}"><u>${n ? tr`Alle zeigen` : tr`Wieder verstecken`}</u></button></p>` : '';
 
 /* ---------- Liste auf der Seite „Feeds“ ----------
    „Alle“ zeigt jeden Künstler, dem man folgt, nur einmal. Darunter stehen einzeln gespeicherte Alben und Songs. */
 let feedFilter = 'alle', feedText = '';
+/** Sortiert eine Gruppe der Seite „Feeds“. was(x): { artist, seit, songs } */
+function feedOrdnen(l, was) {
+  const w = sortWie('feeds'); if (w === 'titel') return l;
+  if (w === 'artist') { const p = plaetze(l.map(x => was(x).artist)); return ordne(l, x => [p(was(x).artist)]); }
+  return ordne(l, x => { const { seit, songs } = was(x); return [-(w === 'oft' ? sumPlays(songs) : w === 'neu' ? seit : hoechst(songs, t => t.date))]; });
+}
 function feedList() {
   const words = feedText.toLowerCase().split(/\s+/).filter(Boolean), fits = (...t) => { const x = t.join(' ').toLowerCase(); return words.every(w => x.includes(w)); };
   const all = Object.values(feeds).sort(byName), weg = wegList(), of = u => all.filter(f => f.publisher === u);
@@ -16098,12 +16153,12 @@ function feedList() {
   const on = k => feedFilter === k || feedFilter === 'alle' && k !== 'weg';
   const row = (href, img, title, sub, err, btn) => `<li class="row"><${href ? `a class="go" href="#${href}"` : 'div class="go"'}>${img}<span class="t"><b class="cut">${esc(title)}</b><span class="${err ? 'err' : 'cut'}">${esc(err || sub)}</span></span></${href ? 'a' : 'div'}>${btn}</li>`;
   const x = (act, id, label) => `<button class="ic" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(label)}">${ic('x')}</button>`;
-  const artists = !on('artists') ? [] : followed().map(u => ({ u, name: bands[u]?.name || me.follow[u].name || u, own: of(u) })).filter(a => fits(a.name, ...a.own.map(f => f.title))).sort(byName).map(({ u, name, own }) => {
+  const artists = !on('artists') ? [] : feedOrdnen(followed().map(u => ({ u, name: bands[u]?.name || me.follow[u].name || u, own: of(u) })).filter(a => fits(a.name, ...a.own.map(f => f.title))).sort(byName), a => ({ artist: a.name, seit: hoechst(a.own, f => f.added), songs: a.own.flatMap(f => f.tracks) })).map(({ u, name, own }) => {
     const bad = own.filter(f => f.error).length;
     return row(lib.artists.has(key(name)) ? 'artist-' + key(name) : '', art(bands[u]?.image || own[0]?.image, name, 'round'), name, plural(own.length, '{n} Album', '{n} Alben') + ', ' + tr`du folgst`, bad && plural(bad, '{n} Album ist gerade nicht erreichbar.', '{n} Alben sind gerade nicht erreichbar.'), x('follow', u, tr`${name} entfolgen`));
   });
-  const albums = !on('albums') ? [] : all.filter(f => (feedFilter === 'albums' || !follows(f.publisher)) && fits(f.title, f.artist)).map(f => row('album-' + (albumsOf(f).find(a => lib.byId.has(a.id)) || f).id, art(f.image, f.title), f.title, f.artist, f.error, x('unsub', f.id, tr`${f.title} entfernen`)));
-  const songs = !on('songs') ? [] : me.songs.filter(t => fits(t.title, t.artist)).map(t => row('artist-' + key(t.artist), art(t.image, t.title), t.title, t.artist, '', x('delsong', t.id, tr`${t.title} entfernen`)));
+  const albums = !on('albums') ? [] : feedOrdnen(all.filter(f => (feedFilter === 'albums' || !follows(f.publisher)) && fits(f.title, f.artist)), f => ({ artist: f.artist, seit: f.added, songs: f.tracks })).map(f => row('album-' + (albumsOf(f).find(a => lib.byId.has(a.id)) || f).id, art(f.image, f.title), f.title, f.artist, f.error, x('unsub', f.id, tr`${f.title} entfernen`)));
+  const songs = !on('songs') ? [] : feedOrdnen(me.songs.filter(t => fits(t.title, t.artist)), t => ({ artist: t.artist, seit: t.at * 1000, songs: [t] })).map(t => row('artist-' + key(t.artist), art(t.image, t.title), t.title, t.artist, '', x('delsong', t.id, tr`${t.title} entfernen`)));
   const gone = !on('weg') ? [] : weg.filter(w => fits(w.title, w.artist || '')).slice(0, 200).map(w => row('', '', w.title, `${w.k === 's' ? tr`Song` : tr`Album`}${w.artist ? ', ' + w.artist : ''}`, '', `<button class="btn line" data-act="unweg" data-id="${esc(w.id)}" data-k="${w.k}" aria-label="${tr`${esc(w.title)} zurückholen`}">${tr`Zurückholen`}</button>`));
   const part = (title, l) => l.length ? `${feedFilter === 'alle' ? `<h3 class="grp">${title}</h3>` : ''}<ul class="list">${l.join('')}</ul>` : '';
   return `<div class="chips" role="group" aria-label="${tr`Filter`}">${kinds.length > 2 || weg.length ? kinds.map(([k, n, c]) => `<button class="btn line" data-act="ffilter" data-id="${k}" aria-pressed="${feedFilter === k}">${n}${c ? ' ' + c : ''}</button>`).join('') : ''}</div>`
@@ -16218,7 +16273,7 @@ const V = {
       ${dzWide.matches ? `<a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>${tr`Geräte abgleichen`}</span></a>
       <a${E('n', 'stats', 'Eintrag „Statistik“')} href="#stats">${ic('chart')}<span>${tr`Statistik`}</span></a>` : ''}</nav>${dzWide.matches ? '' : neuSec()}${recht()}</div>`;
   },
-  albums: () => (listAll = albListe(), albSort() === 'farbe' && setTimeout(farbLos, 400), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${albWahl()}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
+  albums: () => (listAll = albListe(), sortWie('albums') === 'farbe' && setTimeout(farbLos, 400), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${albWahl()}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
   artists: () => (listAll = sorted('artists', zeitArtists().sort(byName), albumPlays), head(tr`Künstler`, listField('artists', tr`Künstler durchsuchen`))) + `<div class="body" data-w>${sortBtn('artists', listAll, albumPlays)}${!me.wiki && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<p class="soft">${dzWide.matches ? tr`Fehlen Bilder? In den Einstellungen unter „Eigener Server“ kann die App bei Wikipedia danach suchen.` : tr`Fehlen Bilder? Unter Feeds bei „Eigener Server“ kann die App bei Wikipedia danach suchen.`} <a href="#${dzWide.matches ? 'settings' : 'feeds'}"><u>${dzWide.matches ? tr`Einstellungen` : tr`Feeds`}</u></a></p>` : ''}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Künstler')}>${listDraw('artists', empty())}</div></div>`,
   songs() {
     listAll = sorted('songs', zeitTracks(), songPlays); const body = listDraw('songs', empty()), n = lists.songs.length;
@@ -16236,7 +16291,7 @@ const V = {
   },
   likes() {
     const l = sorted('likes', me.likes.map(live), songPlays);
-    return head(tr`Lieblingssongs`, l.length ? playBtns('likes', offBtn('likes') + expBtn('likes', '')) : '') + `<div class="body" data-w>${sortBtn('likes', l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${l.length ? rows('likes', l, { plays: me.sort.likes && songPlays }) : `<p>${tr`Noch leer. Tippe bei einem Song auf die drei Punkte und dann auf „Zu Lieblingssongs“.`}</p>`}</div></div>`;
+    return head(tr`Lieblingssongs`, l.length ? playBtns('likes', offBtn('likes') + expBtn('likes', '')) : '') + `<div class="body" data-w>${sortBtn('likes', l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${l.length ? rows('likes', l, { plays: zahlBei('likes') }) : `<p>${tr`Noch leer. Tippe bei einem Song auf die drei Punkte und dann auf „Zu Lieblingssongs“.`}</p>`}</div></div>`;
   },
   offline() {
     const want = [...wanted().values()], here = want.filter(t => t.id in saved), bad = want.filter(t => failed.has(t.id)), left = want.filter(t => jobs.has(t.id)).length;
@@ -16246,7 +16301,7 @@ const V = {
     return head(tr`Offline`, `<p${E('t', 'angaben', 'Angaben zum Speicher')}>${tr`${plural(here.length, '{n} Song', '{n} Songs')}, ${size(sum)} auf diesem Gerät.`}<span id="free">${window.GESTALTEN ? ' ' + tr`Noch etwa ${size(38e9)} frei.` : ''}</span>${left ? `<br>${navigator.onLine ? plural(left, '{n} Song wird gerade geladen.', '{n} Songs werden gerade geladen.') : plural(left, '{n} Song wird geladen, sobald du online bist.', '{n} Songs werden geladen, sobald du online bist.')}` : ''}</p>${here.length ? playBtns('offline') : ''}`)
       + `<div class="body" data-w>${bad.length ? sec(merk`Nicht gespeichert`, `<ul class="list">${bad.map(t => `<li class="row"><div class="go">${art(t.image, t.title)}<span class="t"><b class="cut">${esc(t.title)}</b><span class="err">${esc(failed.get(t.id).message)}</span></span></div></li>`).join('')}</ul>${block ? `<div class="note"><p>${tr`Streamen geht trotzdem. Zum Speichern legt der Künstler in den Ordner mit seinen Songs eine Datei ${'<code>.htaccess</code>'} mit diesem Inhalt (für Apache-Webspace):`}</p><pre>${esc(CORS)}</pre><button class="btn line" data-act="cors">${tr`Text kopieren`}</button></div>` : ''}`, `<button${E('n', 'nochmal', 'Knopf „Erneut versuchen“', 1)} class="btn line" data-act="retry">${tr`Erneut versuchen`}</button>`, 'fehler') : ''}
       ${colls.length ? sec(merk`Profile, Alben und Playlists`, `<div class="shelf">${colls.join('')}</div>`, '', 'sammlungen') : ''}
-      ${here.length ? sec(merk`Songs`, rows('offline', here), '', 'songs') + `<div class="btns" data-w>${canExport ? `<button${E('n', 'export', 'Knopf „Als Dateien speichern“', 1)} class="btn line" data-act="export" data-kind="saved">${ic('folder')}${tr`Als Dateien speichern`}</button>` : ''}<button${E('n', 'leeren', 'Knopf „Alles entfernen“', 1)} class="btn line" data-act="offclear">${tr`Alles entfernen`}</button></div>` : want.length ? '' : `<p${E('t', 'leer', 'Hinweis ohne Downloads')}>${tr`Noch nichts gespeichert. Öffne ein Album oder eine Playlist und tippe auf „Herunterladen“. Einzelne Songs speicherst du über die drei Punkte.`}</p>`}</div>`;
+      ${here.length ? sec(merk`Songs`, sortBtn('offline', here, songPlays) + rows('offline', sorted('offline', here, songPlays), { plays: zahlBei('offline') }), '', 'songs') + `<div class="btns" data-w>${canExport ? `<button${E('n', 'export', 'Knopf „Als Dateien speichern“', 1)} class="btn line" data-act="export" data-kind="saved">${ic('folder')}${tr`Als Dateien speichern`}</button>` : ''}<button${E('n', 'leeren', 'Knopf „Alles entfernen“', 1)} class="btn line" data-act="offclear">${tr`Alles entfernen`}</button></div>` : want.length ? '' : `<p${E('t', 'leer', 'Hinweis ohne Downloads')}>${tr`Noch nichts gespeichert. Öffne ein Album oder eine Playlist und tippe auf „Herunterladen“. Einzelne Songs speicherst du über die drei Punkte.`}</p>`}</div>`;
   },
   playlists: () => head(tr`Playlists`, `<div class="btns" data-w><button${E('n', 'neu', 'Knopf „Neue Playlist“', 1)} class="btn hot" data-act="newpl">${ic('plus')}${tr`Neue Playlist`}</button><label${E('n', 'laden', 'Knopf „Playlist laden“', 1)} class="btn line" tabindex="0">${tr`Playlist laden`}<input type="file" id="plfile" accept=".json,application/json" hidden></label></div>`) + `<div class="body" data-w><div class="grid"${E('a', 'liste', 'Alle Playlists')}>${me.playlists.map(plCard).join('') || `<p>${tr`Noch keine Playlist.`}</p>`}</div>${sec(merk`Automatische Playlists`, `<div class="grid">${SPANS.map(topCard).join('')}</div>`, '', 'automatisch')}</div>`,
   /** Automatische Playlist: Meistgespieltes eines Zeitraums. */
@@ -16290,7 +16345,7 @@ const V = {
   feeds() {
     const all = Object.values(feeds).sort(byName);
     return head(tr`Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Die App prüft beim Öffnen und danach jede Stunde, ob es Neues gibt.`}</p>`) + `<div class="body" data-w>${addForm()}${dzWide.matches ? '' : srvSec()}${ownSec()}
-      ${all.length || me.songs.length || followed().length || wegList().length ? sec(merk`Deine Musik`, `<input type="search" id="fq" aria-label="${tr`Deine Musik filtern`}" placeholder="${tr`Künstler, Album oder Song`}" autocomplete="off" value="${esc(feedText)}"><div id="flist">${feedList()}</div>`,
+      ${all.length || me.songs.length || followed().length || wegList().length ? sec(merk`Deine Musik`, `<input type="search" id="fq" aria-label="${tr`Deine Musik filtern`}" placeholder="${tr`Künstler, Album oder Song`}" autocomplete="off" value="${esc(feedText)}">${sortWahl('feeds')}<div id="flist">${feedList()}</div>`,
         `<button${E('n', 'pruefen', 'Knopf „Jetzt prüfen“')} class="btn line" data-act="refresh"${busy ? ' disabled' : ''}>${busy ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`, 'abos') : ''}
       ${me.wish.length ? sec(merk`Noch nicht geladen`, `<p class="soft">${tr`Diese Feeds kommen aus einem Abgleich.`}</p><ul class="list">${me.wish.map((w, i) => `<li class="row"><button class="go" data-act="wish" data-i="${i}"><span class="t"><b class="cut">${esc(w.url)}</b><span class="err">${esc(w.error || tr`Wird geladen, sobald du online bist.`)}</span></span></button><button class="ic" data-act="unwish" data-i="${i}" aria-label="${tr`${esc(w.url)} entfernen`}">${ic('x')}</button></li>`).join('')}</ul>`, '', 'wartend') : ''}
       ${dzWide.matches ? sichSec() : ''}
@@ -16317,20 +16372,20 @@ const V = {
     const a = lib.byId.get(id); if (!a) return missing();
     const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = sorted(k, da, songPlays);
     return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${ausBtn(a.id)}${zeitBtn('a', a.id)}${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
-      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: me.sort[k] && songPlays })}</div>${zeitHint(k, a.tracks.length - da.length)}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: zahlBei(k) })}</div>${zeitHint(k, a.tracks.length - da.length)}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return missing();
     const k = 'artist-' + id, da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
     return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${zeitBtn('k', a.id)}${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
-      + `<div class="body" data-w>${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
+      + `<div class="body" data-w>${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: zahlBei(k) }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
     // Nach Wiedergaben sortiert heißt die Liste „plm“: Ziehen und Verschieben gibt es nur in der eigenen Reihenfolge.
     const k = 'playlist-' + id, own = p.tracks.map(live), l = sorted(k, own, songPlays), name = l === own ? 'pl' : 'plm';
     return hero(plCover(p), p.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}</p>${p.about ? `<p${E('t', 'beschreibung', 'Beschreibung')} class="bio">${esc(p.about)}</p>` : ''}${l.length ? playBtns(name, offBtn('playlists', p.id)) : ''}<div class="btns" data-w>${l.length ? expBtn('playlists', p.id) + shareBtn('playlist', p.id) : ''}<button${E('n', 'umbenennen', 'Playlist bearbeiten')} class="ic" data-act="renamepl" data-id="${id}" aria-label="${tr`Playlist bearbeiten`}" title="${tr`Name, Cover und Beschreibung`}">${ic('edit')}</button><button${E('n', 'loeschen', 'Playlist löschen')} class="ic" data-act="delpl" data-id="${id}" aria-label="${tr`Playlist löschen`}">${ic('trash')}</button></div>`)
-      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${l.length ? rows(name, l, { plays: name === 'plm' && songPlays }) : `<p>${tr`Noch leer. Zieh Songs oder Alben auf den Namen dieser Playlist oder tippe bei einem Song auf die drei Punkte und dann auf „Zu Playlist“.`}</p>`}</div></div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${l.length ? rows(name, l, { plays: zahlBei(k) }) : `<p>${tr`Noch leer. Zieh Songs oder Alben auf den Namen dieser Playlist oder tippe bei einem Song auf die drei Punkte und dann auf „Zu Playlist“.`}</p>`}</div></div>`;
   },
   /** Ein Release aus der Musikbibliothek, das man noch nicht gespeichert hat. */
   release(id) {
@@ -16780,7 +16835,7 @@ const A = {
   back: () => { history.length > 1 ? history.back() : location.hash = ''; },
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
   cover: (d, b) => showCover(b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
-  sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
+  farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
     const p = { id: 'p' + Date.now().toString(36), name: spanName(d.id), changed: nowSec(), tracks: topTracks(d.id).slice(0, 100).map(x => copy(x.t)) };
     me.playlists.push(p); keep(); location.hash = 'playlist-' + p.id; sync(); toast(tr`„${p.name}“ ist jetzt bei deinen Playlists.`); },
@@ -17060,7 +17115,10 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const t = e.target;
-  if (t.id === 'albsort') { const w = t.value; if (w === 'titel') delete me.sort.albums; else me.sort.albums = w === 'oft' ? true : w; if (w === 'farbe') farbNein.clear(); keep(); route(); $('#albsort')?.focus({ preventScroll: true }); }
+  if (t.dataset.sort) {
+    const k = t.dataset.sort, w = t.value; if (w === sortIn(k)[0]) delete me.sort[k]; else me.sort[k] = w === 'oft' ? true : w;
+    if (w === 'farbe') farbNein.clear(); songLimit = 200; keep(); route(); main.querySelector('[data-sort]')?.focus({ preventScroll: true });
+  }
   if (t.matches('[data-seek]')) { t.dragging = false; const s = total() * t.value / 1000; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); }
   if (t.id === 'feedfile' && t.files[0]) {
     try {
