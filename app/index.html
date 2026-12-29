@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-htX7fbdcXnPg8T0vaX9BdErN9+gPIrmcN/MucO3CzRA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-KLvvyGKLNp4skHqCkoYqruC3gq+iLJP2T+AWu2LHL3E='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -88,7 +88,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .btns.pair{flex-wrap:nowrap;gap:0}.hero.bn{position:relative;padding-top:0}.hero .banner{width:calc(100% + 2*var(--g));max-width:none;margin:0 calc(var(--g)*-1);height:clamp(calc(var(--top) + 130px),33vw,320px);object-fit:cover;display:block}
 .hero.wb{overflow:hidden}.hero .banner[src*="wikimedia"]:not(.weich){object-position:50% 25%}.hero .banner.weich{filter:blur(26px) saturate(1.15);transform:scale(1.25);transform-origin:50% 100%;clip-path:inset(0)}.hero h1{overflow-wrap:anywhere}.quellen:empty{display:none}.hero.bn .back{position:absolute;top:calc(var(--top) + 10px);left:var(--g);margin:0;border-radius:50%;background:var(--sky)}.hero.bn .in{position:relative;margin-top:-72px}.hero.bn .in>.art{width:min(40vw,190px);box-shadow:0 0 0 5px var(--sky)}
 .row .art.round{border-radius:50%}.btn[hidden]{display:none}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips .btn{min-height:40px;padding:0 16px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}.grp{font-size:16px;margin:18px 0 4px}
-.recht{display:flex;flex-wrap:wrap;gap:0 24px}.recht a,.recht button{padding:12px 0;text-decoration:underline}.about{max-width:65ch}.about h3{margin:16px 0 4px;font-size:1rem}.about ul{margin:0;padding-left:20px}.about li{margin:4px 0}.about summary{cursor:pointer;font-weight:600;padding:8px 0}
+.recht{display:flex;flex-wrap:wrap;gap:0 24px}.recht a,.recht button{padding:12px 0;text-decoration:underline}.about{max-width:65ch}.about h3{margin:16px 0 4px;font-size:1rem}.about ul{margin:0;padding-left:20px}.about li{margin:4px 0}.about summary{cursor:pointer;font-weight:600;padding:8px 0}.cr{margin:0;max-width:65ch}.cr div{display:flex;flex-wrap:wrap;gap:0 16px;padding:6px 0}.cr dt{flex:0 0 11em;opacity:.75}.cr dd{margin:0;flex:1 1 12em;overflow-wrap:anywhere}.cr dd a,.cr dd button{text-decoration:underline;padding:4px 0}
 
 .full{min-height:100%;background:var(--sky);padding:calc(var(--top) + 8px) var(--g) 24px;margin-bottom:calc((var(--tabs) + var(--barh) + var(--bottom) + 32px)*-1);padding-bottom:calc(var(--tabs) + var(--bottom) + 30px)}
 .full .deck{display:grid;gap:20px;max-width:440px;margin:0 auto}.full .deck>.art{border-radius:14px;box-shadow:0 18px 44px #0c223345;font-size:90px;max-width:min(100%,46vh);justify-self:center}
@@ -12615,6 +12615,42 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Player": "Player",
    "Sprache": "Language",
    "Verschiedene": "Various artists",
+   "Produktion": "Production",
+   "Songwriting": "Songwriting",
+   "Komposition": "Composition",
+   "Text¦Aufgabe: hat den Songtext geschrieben": "Lyrics",
+   "Arrangement": "Arrangement",
+   "Gesang": "Vocals",
+   "Hintergrundgesang": "Backing vocals",
+   "Rap": "Rap",
+   "Gitarre": "Guitar",
+   "Bass": "Bass",
+   "Schlagzeug": "Drums",
+   "Percussion": "Percussion",
+   "Keyboard": "Keyboards",
+   "Klavier": "Piano",
+   "Synthesizer": "Synthesizer",
+   "Geige": "Violin",
+   "Cello": "Cello",
+   "Saxofon": "Saxophone",
+   "Trompete": "Trumpet",
+   "Beats und Programmierung": "Beats and programming",
+   "Aufnahme": "Recording",
+   "Mix": "Mixing",
+   "Mastering": "Mastering",
+   "Covergestaltung": "Cover design",
+   "Songs {0}": "songs {0}",
+   "Song {0}": "song {0}",
+   "{n} Alben": {
+    "one": "{n} album",
+    "other": "{n} albums"
+   },
+   "{n} Songs": {
+    "one": "{n} song",
+    "other": "{n} songs"
+   },
+   "Link zur Person": "Link to this person",
+   "Gezeigt werden nur Alben und Songs aus deiner Bibliothek.": "Only albums and songs from your library are shown.",
    "Frühling": "Spring",
    "Sommer": "Summer",
    "Herbst": "Autumn",
@@ -12689,10 +12725,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "„{0}“ lässt sich nicht abspielen.": "“{0}” can’t be played.",
    "Wird geladen …": "Loading …",
    "Musik wird geholt …": "Getting your music …",
-   "{n} Songs": {
-    "one": "{n} song",
-    "other": "{n} songs"
-   },
    "Zugang ändern": "Change login",
    "Server trennen": "Disconnect server",
    "Wikipedia bremst gerade. Weiter geht es um {0} Uhr.": "Wikipedia is limiting requests right now. The search continues at {0}.",
@@ -12830,15 +12862,29 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} plays"
    },
    "Meistgespielt": "Most played",
+   "Weniger zeigen": "Show less",
+   "Alle {0} Songs zeigen": "Show all {0} songs",
+   "Mehr anzeigen": "Show more",
+   "Nach Titel": "By title",
+   "Nach Artist": "By artist",
+   "Nach Farbe": "By colour",
+   "Farben werden bestimmt: {0} von {1}": "Finding colours: {0} of {1}",
+   "{n} Alben ohne erkennbare Farbe stehen am Ende.": {
+    "one": "{n} album without a recognisable colour is at the end.",
+    "other": "{n} albums without a recognisable colour are at the end."
+   },
+   "Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.": "Albums and songs now show who worked on them, for example on guitar or as a producer. Tap a name to see all albums and songs by that person in your library. The artists enter these details themselves.",
+   "Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.": "Artist pages now start with the albums, followed by ten songs you play most, with the bio at the very bottom. A button expands the list to all songs.",
+   "Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.": "Banners no longer use live photos, but portraits and landscape pictures from photo shoots. If there is none, the blurred picture stays.",
+   "Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.": "Albums can now be sorted by title, artist, most played and the colour of their covers.",
+   "Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.": "Albums, artists and songs now have their own search field at the top. As you type, you only see what matches.",
+   "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
    "Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.": "On your phone, the library now shows your albums, most recently added first. Open your stats at the top right, next to the gear.",
    "Geräte abgleichen, Sicherung, Sprache und Version findest du am Handy jetzt in den Einstellungen.": "On your phone, device sync, backup, language and version are now in the settings.",
    "Alben kannst du aus der Albumübersicht nehmen. In deiner Bibliothek bleiben sie.": "You can take albums out of the album overview. They stay in your library.",
    "Die Jahreszeiten sind jetzt ausgeschaltet, bis du sie in den Einstellungen einschaltest. Deine Zuordnungen bleiben gespeichert.": "Seasons are now off until you turn them on in the settings. The seasons you’ve assigned are kept.",
    "Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Assign songs, albums and artists to a season or to Christmas. Outside that time they’re hidden in your library. Search and playlists still show them.",
-   "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
-  "Hier lässt sich gerade nichts abspielen.": "Nothing here can be played right now.",
-  "Du bist offline, und nichts davon ist heruntergeladen.": "You’re offline, and none of this is downloaded.",
-  "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.": "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
+   "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.": "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
    "Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.": "On your phone, “Feeds” is now in the bar at the bottom. This is also where you connect your own server.",
    "Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.": "On your phone, open the settings with the gear at the top right of the library.",
    "Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.": "On your phone, the library no longer slides sideways.",
@@ -12913,6 +12959,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ausgeblendete Alben": "Hidden albums",
    "{0} wieder zeigen": "Show {0} again",
    "Zuletzt hinzugefügt": "Recently added",
+   "Nichts gefunden.": "Nothing found.",
    "{n} Songs passen gerade nicht zur Jahreszeit.": {
     "one": "{n} song doesn’t match the current season.",
     "other": "{n} songs don’t match the current season."
@@ -12925,10 +12972,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Alben": "Albums",
    "Songs": "Songs",
    "Entfernt": "Removed",
-   "{n} Alben": {
-    "one": "{n} album",
-    "other": "{n} albums"
-   },
    "du folgst": "following",
    "{n} Alben sind gerade nicht erreichbar.": {
     "one": "{n} album can’t be reached right now.",
@@ -13019,11 +13062,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Statistik": "Stats",
    "Offline": "Offline",
    "Playlists": "Playlists",
+   "Alben durchsuchen": "Search albums",
    "Du hast alle Alben ausgeblendet.": "You’ve hidden all your albums.",
+   "Künstler durchsuchen": "Search artists",
    "Fehlen Bilder? In den Einstellungen unter „Eigener Server“ kann die App bei Wikipedia danach suchen.": "Missing pictures? In the settings under “Your own server”, the app can look for them on Wikipedia.",
    "Fehlen Bilder? Unter Feeds bei „Eigener Server“ kann die App bei Wikipedia danach suchen.": "Missing pictures? The app can look for them on Wikipedia. You’ll find this under Feeds, in “Your own server”.",
    "Feeds": "Feeds",
-   "Mehr anzeigen": "Show more",
+   "Songs durchsuchen": "Search songs",
    "Die Jahreszeiten sind ausgeschaltet. Einschalten kannst du sie in den {0}Einstellungen{1}.": "Seasons are off. You can turn them on in the {0}settings{1}.",
    "Gerade: {0}": "Right now: {0}",
    "Tippe bei einem Song auf die drei Punkte oder bei einem Album oder Künstler auf die Sonne und wähle eine Jahreszeit. Außerhalb dieser Zeit ist die Musik in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Tap the three dots on a song, or the sun on an album or artist, and choose a season. Outside that time the music is hidden in your library. Search and playlists still show it.",
@@ -13116,8 +13161,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Künstler folgen": "Follow artist",
    "Album zu einer Playlist hinzufügen": "Add album to a playlist",
    "Aus der Bibliothek entfernen": "Remove from library",
+   "Mitwirkende": "Credits",
    "Über dieses Album": "About this album",
    "Webseite des Künstlers": "Artist’s website",
+   "Auch dabei": "Also featured on",
+   "Mitgewirkt: {0}": "Credits: {0}",
    "Über {0}": "About {0}",
    "Text: Wikipedia, CC BY-SA 4.0": "Text: Wikipedia, CC BY-SA 4.0",
    "Foto: {0}, Wikimedia Commons": "Photo: {0}, Wikimedia Commons",
@@ -13125,7 +13173,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Banner: {0}, Wikimedia Commons": "Banner: {0}, Wikimedia Commons",
    "Banner: Wikimedia Commons": "Banner: Wikimedia Commons",
    "Anderes Banner": "Another banner",
-   "Auch dabei": "Also featured on",
    "Playlist bearbeiten": "Edit playlist",
    "Name, Cover und Beschreibung": "Name, cover and description",
    "Playlist löschen": "Delete playlist",
@@ -13322,6 +13369,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Gespeichert. Bis dahin ist es in deiner Bibliothek versteckt.": "Saved. Until then it’s hidden in your library.",
    "Hier ablegen": "Drop here",
    "Neues Cover gespeichert.": "New cover saved.",
+   "Hier lässt sich gerade nichts abspielen.": "Nothing here can be played right now.",
+   "Du bist offline, und nichts davon ist heruntergeladen.": "You’re offline, and none of this is downloaded.",
    "Feed wird geladen …": "Loading feed …",
    "„{0}“ angelegt.": "“{0}” created.",
    "Diese Datei ist zu groß. Die App liest höchstens 15 MB.": "This file is too large. The app reads up to 15 MB.",
@@ -13446,6 +13495,10 @@ const genres = el => [...new Set([...kids(el, 'category').map(c => c.textContent
 const guests = (el, base) => kids(el, 'podcast:person').filter(p => /^(guest|featured?( artist)?)$/i.test((p.getAttribute('role') || '').trim()))
   .map(p => ({ name: p.textContent.replace(/\s+/g, ' ').trim().slice(0, 100), url: link(p.getAttribute('href'), base) })).filter(p => p.name).slice(0, 20);
 
+/** Mitwirkende: <podcast:person role="guitar" href="Link zur Person">Name</podcast:person>, je Aufgabe eine Zeile, beim Song oder fürs ganze Album. Gäste stehen in guests, wer einen Podcast moderiert, zählt nicht. */
+const credits = (el, base) => kids(el, 'podcast:person').map(p => ({ name: p.textContent.replace(/\s+/g, ' ').trim().slice(0, 100), was: (p.getAttribute('role') || '').replace(/\s+/g, ' ').trim().slice(0, 60), url: link(p.getAttribute('href'), base) }))
+  .filter(c => c.name && c.was && !/^(guest|featured?( artist)?|((co|guest)[- ])?host)$/i.test(c.was)).slice(0, 60);
+
 /** Songtext zum Song (podcast:transcript). Zuerst LRC, dann die Untertitel-Formate VTT und SRT, dann reiner Text. Anderes liest die App nicht. */
 const lyricsOf = (el, base) => kids(el, 'podcast:transcript').map(x => {
   const url = link(x.getAttribute('url'), base), art = `${x.getAttribute('type') || ''} ${/\.(\w+)(?:[?#]|$)/.exec(url)?.[1] || ''}`.toLowerCase();
@@ -13501,13 +13554,13 @@ function parseFeed(xml, url, seed = url) {
     banner: link(kids(ch, 'podcast:image').find(i => /\bbanner\b/i.test(i.getAttribute('purpose')))?.getAttribute('href'), url),
     tracks: [],
   };
-  const genre = genres(ch);
+  const genre = genres(ch), alle = credits(ch, url);
 
   for (const it of kids(ch, 'item').slice(0, MAX_TRACKS)) {
     const enc = kids(it, 'enclosure').find(e => /^audio\//i.test(e.getAttribute('type') || '') || AUDIO.test(e.getAttribute('url') || ''));
     const src = link(enc?.getAttribute('url'), url);
     if (!src) continue;
-    const season = kids(it, 'podcast:season', 'itunes:season')[0], own = genres(it), feat = guests(it, url), worte = lyricsOf(it, url);
+    const season = kids(it, 'podcast:season', 'itunes:season')[0], own = genres(it), feat = guests(it, url), worte = lyricsOf(it, url), eigen = credits(it, url), cr = eigen.length ? [...alle, ...eigen] : alle;
     feed.tracks.push({
       id: hash(id + '|' + (text(it, 'guid') || src)),
       feed: id, src,
@@ -13519,7 +13572,7 @@ function parseFeed(xml, url, seed = url) {
       season: season ? number(season.textContent) || 0 : 0,
       seasonName: season?.getAttribute('name') || '',
       date: date(text(it, 'pubDate', 'pubdate')),
-      ...(own.length || genre.length ? { genre: own.length ? own : genre } : {}), ...(feat.length ? { feat } : {}), ...(worte ? { worte } : {}),
+      ...(own.length || genre.length ? { genre: own.length ? own : genre } : {}), ...(feat.length ? { feat } : {}), ...(worte ? { worte } : {}), ...(cr.length ? { cr } : {}),
     });
   }
   return feed;
@@ -14085,7 +14138,7 @@ const hasSong = id => me.songs.some(t => t.id === id);
 function saveSong(t, back) {
   if (!back && lib.tracks.has(t.id)) return;
   setWeg(t.id, 's', false); delete me.weg[t.id].t;
-  me.songs = [{ ...copy(t), at: me.weg[t.id].at + 1 }, ...me.songs.filter(x => x.id !== t.id)]; index(); keep();
+  me.songs = [{ ...copy(t), ...(t.cr ? { cr: t.cr } : {}), at: me.weg[t.id].at + 1 }, ...me.songs.filter(x => x.id !== t.id)]; index(); keep();
 }
 /* Aus der Bibliothek entfernt: me.weg[Kennung] = { k: 's' Song | 'a' Album | 'f' Feed, at, on, title, artist }. on false: zurückgeholt.
    Songs und Teil-Alben werden nur ausgeblendet, ihr Feed bleibt. Bei Feeds zählt me.gone.f, hier stehen nur die Namen. */
@@ -14121,6 +14174,52 @@ function index() {
   // Platzhalter aus einem Abgleich füllen, sobald ihr Feed da ist. So bleibt der Song auch nach einem Abbestellen erhalten.
   me.likes = fill(me.likes);
   for (const p of me.playlists) p.tracks = fill(p.tracks);
+}
+/* ---------- Mitwirkende ----------
+   t.cr = [{ name, was, url }] steht im Feed. was ist eine Aufgabe aus ROLLEN oder ein eigenes Wort.
+   leute() sammelt daraus alle Personen. Das geschieht erst, wenn eine Seite sie braucht, und dann einmal je Stand der Bibliothek. Beim Abspielen wird nichts gerechnet.
+   Gleiche Namen sind eine Person. Nur wenn zu einem Namen verschiedene Links im Feed stehen, bekommt jeder Link eine eigene Seite. */
+const ROLLEN = [['producer', merk`Produktion`], ['songwriter', merk`Songwriting`], ['composer', merk`Komposition`], ['lyricist', merk`Text¦Aufgabe: hat den Songtext geschrieben`], ['arranger', merk`Arrangement`],
+  ['vocals', merk`Gesang`], ['backing vocals', merk`Hintergrundgesang`], ['rap', merk`Rap`], ['guitar', merk`Gitarre`], ['bass', merk`Bass`], ['drums', merk`Schlagzeug`], ['percussion', merk`Percussion`], ['keyboards', merk`Keyboard`], ['piano', merk`Klavier`], ['synthesizer', merk`Synthesizer`], ['violin', merk`Geige`], ['cello', merk`Cello`], ['saxophone', merk`Saxofon`], ['trumpet', merk`Trompete`], ['programming', merk`Beats und Programmierung`],
+  ['recording engineer', merk`Aufnahme`], ['mixing engineer', merk`Mix`], ['mastering engineer', merk`Mastering`], ['cover art designer', merk`Covergestaltung`]];
+const ROLLE_ZU = { 'music production': 'producer', 'co-producer': 'producer', writer: 'songwriter', 'co-writer': 'songwriter', singer: 'vocals', vocalist: 'vocals', guitarist: 'guitar', bassist: 'bass', drummer: 'drums', pianist: 'piano', keyboardist: 'keyboards', violinist: 'violin', 'audio engineer': 'recording engineer', mixing: 'mixing engineer', mastering: 'mastering engineer' };
+const rolleKey = was => { const w = was.toLowerCase(); return ROLLE_ZU[w] || w; };
+const rolleName = was => { const k = rolleKey(was), x = ROLLEN.find(r => r[0] === k); return x ? tr(x[1]) : was; };
+const rolleNr = was => { const k = rolleKey(was), i = ROLLEN.findIndex(r => r[0] === k); return i < 0 ? 99 : i; };
+const crLink = u => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+function leute() {
+  if (lib.leute) return lib.leute;
+  const merken = f => { const m = new Map(); return x => { let y = m.get(x); if (y === undefined) m.set(x, y = f(x)); return y; }; }, kn = merken(key), kr = merken(rolleKey);   // jeder Name und jede Aufgabe nur einmal
+  const links = new Map(), map = new Map(), mit = [...lib.tracks.values()].filter(t => t.cr?.length);
+  for (const t of mit) for (const c of t.cr) if (c.url) { const k = kn(c.name); if (!links.has(k)) links.set(k, new Set()); links.get(k).add(crLink(c.url)); }
+  const eigen = new Map([...links].filter(([, l]) => l.size > 1).map(([k]) => [k, new Set((lib.artists.get(k)?.albums || []).flatMap(b => [b.link, feeds[b.feed]?.url, feeds[b.feed]?.publisher]).filter(Boolean).map(crLink))]));
+  const zu = c => { const k = kn(c.name), l = eigen.get(k); return l && c.url && !l.has(crLink(c.url)) ? key(c.name + ' ' + crLink(c.url)) : k; };
+  for (const t of mit) for (const c of t.cr) {
+    const id = zu(c), p = map.get(id) || map.set(id, { id, name: c.name, url: '', was: new Map() }).get(id), k = kr(c.was);
+    p.url ||= c.url; let w = p.was.get(k); if (!w) p.was.set(k, w = { was: c.was, tracks: new Set() }); w.tracks.add(t);
+  }
+  for (const p of map.values()) p.was = [...p.was.values()].map(w => ({ was: w.was, tracks: [...w.tracks] })).sort((a, b) => rolleNr(a.was) - rolleNr(b.was));
+  return lib.leute = { map, zu };
+}
+/** Wer hat was gemacht: nach Aufgaben geordnet. Waren Leute nur bei einzelnen Songs dabei, stehen deren Nummern dahinter. knopf: im Dialog, der sich beim Antippen schließt. */
+function crListe(tracks, knopf) {
+  const l = new Map(), { map, zu } = leute();
+  tracks.forEach((t, i) => { for (const c of t.cr || []) { const k = rolleKey(c.was), id = zu(c); if (!l.has(k)) l.set(k, { was: c.was, wer: new Map() }); const w = l.get(k).wer; if (!w.has(id)) w.set(id, { name: c.name, nr: new Set() }); w.get(id).nr.add(i + 1); } });
+  if (!l.size) return '';
+  const wer = ([id, p]) => { const n = esc(p.name), da = map.has(id) || lib.artists.has(id); return (!da ? n : knopf ? `<button data-act="m-artist" data-id="${id}">${n}</button>` : `<a href="#artist-${id}">${n}</a>`) + (p.nr.size < tracks.length ? ` <span class="soft">(${p.nr.size > 1 ? tr`Songs ${[...p.nr].join(', ')}` : tr`Song ${[...p.nr][0]}`})</span>` : ''); };
+  return `<dl class="cr">${[...l.values()].sort((a, b) => rolleNr(a.was) - rolleNr(b.was)).map(r => `<div><dt>${esc(rolleName(r.was))}</dt><dd>${[...r.wer].map(wer).join(', ')}</dd></div>`).join('')}</dl>`;
+}
+const crAlben = l => [...new Set(l.map(t => t.album))].map(id => lib.byId.get(id)).filter(Boolean);
+/** Je Aufgabe die Alben und Songs einer Person. */
+const crTeile = (p, titel) => p.was.map((w, i) => { const al = crAlben(w.tracks); return `<section class="sec"><header><h2>${esc(titel(rolleName(w.was)))}</h2></header>${al.length ? `<div class="shelf">${al.map(card).join('')}</div>` : ''}${rows('cr' + i, w.tracks, { limit: 100 })}</section>`; }).join('');
+const crRollen = p => p.was.map(w => rolleName(w.was)).join(', ');
+const crFace = p => `<a class="card face" href="#artist-${p.id}">${art('', p.name, 'round')}<b>${esc(p.name)}</b><span class="cut">${esc(crRollen(p))}</span></a>`;
+/** Seite einer Person, die selbst keine Musik in der Bibliothek hat. */
+function crSeite(id) {
+  const p = leute().map.get(id); if (!p) return missing();
+  const alle = lists.artist = [...new Set(p.was.flatMap(w => w.tracks))], n = crAlben(alle).length;
+  return hero('', p.name, `<p>${esc(crRollen(p))}</p><p>${n ? plural(n, '{n} Album', '{n} Alben') + ', ' : ''}${plural(alle.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist')}`, 'round')
+    + `<div class="body" data-w>${p.url ? `<p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><u>${tr`Link zur Person`}</u></a></p>` : ''}${crTeile(p, x => x)}<p class="soft">${tr`Gezeigt werden nur Alben und Songs aus deiner Bibliothek.`}</p></div>`;
 }
 /* ---------- Jahreszeiten ----------
    me.zeit[Kennung von Song, Album oder Künstler] = { z, at }. z: Buchstaben aus ZEITEN, 'i' das ganze Jahr, '' Zuordnung aufgehoben.
@@ -14882,8 +14981,8 @@ async function srvBio(a) {
 /* Offene Quellen: Hat der eigene Server zu einem Artist kein Bild, keine Biografie oder kein Banner, sucht die App bei Wikipedia, Wikidata und Wikimedia Commons.
    Das geschieht nur, wenn man es einschaltet (me.wiki). Verschickt wird nur der Name. Wikimedia erlaubt Browsern seit März 2026 nur wenige Anfragen. Deshalb fragt die App für die Übersicht
    viele Namen auf einmal ab und braucht für eine Artist-Seite nur zwei bis vier Anfragen. Wer gerade offen ist, kommt zuerst dran.
-   wiki[Name] = { v, at, lang, titel, host, q, img, page, by, file, quer, about, art, banner, bpage, bby, wahl, bv, wunsch }, bleibt auf diesem Gerät. banner fehlt: noch nicht gesucht, leer: nichts gefunden. bv: mit welcher Auswahlregel gesucht, wunsch: selbst ausgesucht. */
-const WIKI_V = 5, BANNER_V = 1;
+   wiki[Name] = { v, at, lang, titel, host, q, img, page, by, file, about, art, banner, bpage, bby, wahl, bv }, bleibt auf diesem Gerät. banner fehlt: noch nicht gesucht, leer: nichts gefunden. bv: mit welcher Auswahlregel gesucht. */
+const WIKI_V = 5, BANNER_V = 2;
 let wiki = {}, wikiPause = 0, wikiFehler = '', wikiKopf = true, wikiLauft = false;
 const wikiReihe = [], wikiBusy = new Set(), wikiKey = a => a.name.toLowerCase(), wikiFor = a => !!me.wiki && !!a.songs?.some(isSrv) && a.name !== tr`Verschiedene` && a.name !== tr`Unbekannt`;
 const wikiOf = a => wikiFor(a) && Object.hasOwn(wiki, wikiKey(a)) ? wiki[wikiKey(a)] : null;
@@ -14920,18 +15019,18 @@ const wikiBild = i => /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(i?.thum
 const MUSIK = /\b(singers?|rappers?|musicians?|djs?|disc jockeys?|record producers?|music producers?|songwriters?|(rock|pop|metal|punk|folk|jazz|dance|hip[- ]hop|electronic|music(al)?|boy|girl|indie|soul|funk|reggae)[\w -]* (band|duo|trio|group|act|project|ensemble|collective)|bands?|vocalists?|guitarists?|drummers?|pianists?|violinists?|composers?|orchestras?|choirs?|supergroup)\b|sänger|rapper|musiker|songwriter|liedermacher|musikprodu|komponist|musikgruppe|(pop|rock|hip-hop|metal|punk|musik)[\w-]*(duo|band|gruppe|projekt)|\bband\b|orchester|discjockey/i;
 const KEINE = /\b(song|single|album|ep|soundtrack|mixtape|remix|tour) (by|von)\b|\b\d{4}\b[^,]*\b(song|single|album|ep|film|mixtape)\b|discography|diskografie|disambiguation|begriffsklärung|topics referred|given name|surname|vorname|familienname|(lied|album|single) (von|der|des)/i;
 const WIKI_ZUSATZ = { en: ['musician', 'singer', 'rapper', 'band', 'DJ', 'group'], de: ['Musiker', 'Sänger', 'Sängerin', 'Rapper', 'Band', 'DJ'] };
-/** Sucht viele Namen auf einmal bei Wikipedia. Liefert Name -> { titel, host, q, img, page, file, quer }. q ist die Nummer bei Wikidata. Bei mehreren möglichen lieber nichts. */
+/** Sucht viele Namen auf einmal bei Wikipedia. Liefert Name -> { titel, host, q, img, page, file }. q ist die Nummer bei Wikidata. Bei mehreren möglichen lieber nichts. */
 async function wikiKennen(names, { l = 'en', zusatz = true, vorn } = {}) {
   const out = new Map(), x = zusatz ? WIKI_ZUSATZ[l] : [], je = Math.max(1, Math.floor(50 / (1 + x.length))), clean = n => n.replace(/[|#<>[\]{}_]/g, ' ').replace(/\s+/g, ' ').trim(); names = names.filter(clean);
   for (let i = 0; i < names.length; i += je) {
     const teil = names.slice(i, i + je), t = teil.map(n => [clean(n), ...x.map(z => `${clean(n)} (${z})`)]);
-    const q = (await wikiAsk(l + '.wikipedia.org', { action: 'query', titles: [...new Set(t.flat())].join('|'), redirects: 1, prop: 'pageimages|description|pageprops', ppprop: 'wikibase_item', piprop: 'thumbnail|name|original', pithumbsize: 500, pilimit: 50, pilicense: 'free' }, vorn)).query || {};
+    const q = (await wikiAsk(l + '.wikipedia.org', { action: 'query', titles: [...new Set(t.flat())].join('|'), redirects: 1, prop: 'pageimages|description|pageprops', ppprop: 'wikibase_item', piprop: 'thumbnail|name', pithumbsize: 500, pilimit: 50, pilicense: 'free' }, vorn)).query || {};
     const weiter = new Map([...(q.normalized || []), ...(q.redirects || [])].map(y => [y.from, y.to])), seiten = new Map((q.pages || []).filter(y => !y.missing && !y.invalid).map(y => [y.title, y]));
     const seite = n => { for (let k = 0; k < 4 && weiter.has(n); k++) n = weiter.get(n); const y = seiten.get(n), d = y?.description || ''; return y && MUSIK.test(d) && !KEINE.test(d) ? y : null; };
     teil.forEach((n, k) => {
       const l1 = seite(t[k][0]), andere = [...new Set(t[k].slice(1).map(seite).filter(Boolean))], y = l1 || (andere.length === 1 ? andere[0] : null); if (!y) return;
-      const e = { titel: y.title, host: l, q: y.pageprops?.wikibase_item || '' }, bild = y.thumbnail?.source || '', o = y.original || {};
-      if (/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(bild) && /\.(jpe?g|png|webp|tiff?)$/i.test(y.pageimage || '') && !/logo|wordmark/i.test(y.pageimage)) Object.assign(e, { img: bild, file: y.pageimage.replace(/_/g, ' '), page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(y.pageimage.replace(/ /g, '_')), quer: o.width >= 1000 && o.width / o.height >= 1.3 });
+      const e = { titel: y.title, host: l, q: y.pageprops?.wikibase_item || '' }, bild = y.thumbnail?.source || '';
+      if (/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(bild) && /\.(jpe?g|png|webp|tiff?)$/i.test(y.pageimage || '') && !/logo|wordmark/i.test(y.pageimage)) Object.assign(e, { img: bild, file: y.pageimage.replace(/_/g, ' '), page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(y.pageimage.replace(/ /g, '_')) });
       out.set(n.toLowerCase(), e);
     });
   }
@@ -14942,35 +15041,31 @@ async function wikiSuche(names, vorn) {
   const a = await wikiKennen(names, { vorn }), rest = names.filter(n => !a.has(n.toLowerCase())); if (rest.length) for (const [k, v] of await wikiKennen(rest, { l: 'de', vorn })) a.set(k, v); return a;
 }
 const wikiMerke = (names, da) => { for (const n of names) { const k = n.toLowerCase(), alt = wiki[k]?.v === WIKI_V ? wiki[k] : {}; wiki[k] = { ...alt, v: WIKI_V, at: Date.now(), ...(da.get(k) || {}) }; } save('leutewiki', wiki); };
-/* Live-Fotos kommen erst dran, wenn es nichts anderes gibt. Ob eines live ist, verraten Titel, Kategorien und Beschreibung. */
+/* Live-Fotos gibt es als Banner nicht. Ob eines live ist, verraten Titel, Kategorien und Beschreibung. Ist es unklar, bleibt das Foto weg. */
 const LIVE = /\b(live|concerts?|konzerte?n?|concierto|concerto|koncert|gigs?|festivals?|fest|tour(nee)?|on stage|onstage|perform(s|ing|ed|ance|ances)?|auftritte?|sing(s|ing|t)|singend|playing|plays|spielt|djing|dj set|headlin\w*|soundcheck|open ?airs?|arenas?|stadiums?|stadion|amphithea\w*|madison square garden|red rocks|rock (am|im|in|en|werchter)|lollapalooza|coachella|glastonbury|tomorrowland|roskilde|wacken|hurricane|southside|sziget|pinkpop|primavera|bonnaroo|parookaville|frauenfeld|splash|melt|lowlands|creamfields|ultra music|electric daisy|edc|austin city limits|acl|osheaga|way out west|jingle ball|super bowl|halftime|eurovision|proms|microphones?|mikrofon|halls?|cent(er|re)|ballroom|theat(er|re)|(night)?club|forum|palladium|wembley|bowl|stage|mischpult|dj ing|glasto\w*|splendour|bumbershoot|superbloom|amnesia|ibiza|party|parties)\b/;
-const PORTRAIT = /\b(portraits?|portraet|portrat|press|presse(foto|bild)?|promo(tional)?|interview(s|ed)?|photo ?shoots?|headshots?|photocalls?|red carpet|roter teppich|premieres?|premiere|press conference|pressekonferenz|backstage|studio|vogue|gq|magazine|film festival|filmfestspiele|berlinale|cannes|tiff|sundance|panel|comic con|podcast|radio|visits?|signing|awards?|gala)\b/, POSE = /\b(portraits?|portraet|portrat|press|pressefoto|promo(tional)?|interview(s|ed)?|photo ?shoots?|headshots?|photocalls?|red carpet|premieres?|premiere|press conference|pressekonferenz|backstage|studio|film festival|berlinale|cannes)\b/;
-/** 0 Porträt, Pressefoto oder Interview, 1 unklar, 1.5 unklar, aber aus einer Reihe wie von einem Konzert, 2 live. Was im Titel steht, zählt am meisten. */
-const wikiArt = (titel, rest) => POSE.test(titel) && !/\b(live|concerts?|konzert|perform\w*)\b/.test(titel) ? 0 : LIVE.test(titel) || LIVE.test(rest.replace(/\b(film|movie) festivals?\b/g, '')) ? 2 : PORTRAIT.test(titel) || PORTRAIT.test(rest) ? 0 : 1;
-/** Fotos fürs Banner, mit zwei bis vier Anfragen. Wikidata nennt die Kategorie dieser Person bei Commons. Es zählen nur Fotos aus ihr oder einer Unterkategorie wie „Calvin Harris in 2012“, deren Titel mit dem Namen beginnt
-    oder ihn am Ende in Klammern nennt. Andere Personen, Publikum, Logos und Gedenkorte fallen weg. Zuerst kommen Bilder, die nicht live sind, im Querformat, dann große Hochformate als Ausschnitt, danach Live-Fotos. Liefert bis zu acht zur Auswahl. */
+const POSE = /\b(portraits?|portraet|portrat|press|presse(foto|bild)|promo(tional)?|interview(s|ed)?|photo ?shoots?|fotoshootings?|fotosession|photo sessions?|headshots?|photocalls?|red carpet|roter teppich|premieres?|press conference|pressekonferenz|backstage|studio|vogue|met gala|film festival|filmfestspiele|berlinale|cannes|tiff|sundance)\b/;
+/** Ist das Foto sicher nicht live, sondern ein Porträt, aus einem Fotoshooting oder von einem Pressetermin? */
+const wikiPose = (titel, rest) => { const x = `${titel} | ${rest}`.replace(/\b(film|movie) festivals?\b/g, 'premiere'); return POSE.test(x) && !LIVE.test(x); };
+/** Fotos fürs Banner, mit zwei bis vier Anfragen. Nur Querformat, denn Hochformate werden als Banner schlecht beschnitten. Wikidata nennt die Kategorie dieser Person bei Commons. Es zählen nur Fotos aus ihr oder einer Unterkategorie wie „Calvin Harris in 2012“, deren Titel mit dem Namen beginnt
+    oder ihn am Ende in Klammern nennt. Andere Personen, Publikum, Logos und Gedenkorte fallen weg. Live-Fotos und Unklares fallen auch weg. Bleibt nichts übrig, zeigt die Seite das unscharfe Bild. Liefert bis zu acht zur Auswahl. */
 async function wikiBanner(name, w) {
   const low = x => x.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), kurz = w.titel.replace(/\s*\(.*\)$/, ''), form = i => i.width / i.height, da = new Set();
   const kat = w.q ? (await wikiAsk('www.wikidata.org', { action: 'wbgetclaims', entity: w.q, property: 'P373' }, true)).claims?.P373?.[0]?.mainsnak?.datavalue?.value || '' : '', k0 = kat ? low(kat) : kurz.includes(' ') || w.titel !== kurz ? low(w.titel) : ''; if (!k0) return { banner: '' };
   const namen = [...new Set([name, kurz].flatMap(x => { const n = low(x), k = n.replace(/ /g, ''); return /^(\S )+\S$/.test(n) && k.length > 2 ? [n, k] : [n]; }).filter(Boolean))].sort((a, b) => b.length - a.length);
-  const ask = async more => ((await wikiAsk('commons.wikimedia.org', { action: 'query', ...more, prop: 'imageinfo|categories', cllimit: 'max', clshow: '!hidden', iiprop: 'url|size|mime|extmetadata', iiurlwidth: 1920, iiextmetadatafilter: 'Artist|LicenseShortName|ImageDescription' }, true)).query?.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0)).map(p => {
+  const ask = async more => ((await wikiAsk('commons.wikimedia.org', { action: 'query', ...more, prop: 'imageinfo|categories', cllimit: 'max', clshow: '!hidden', iiprop: 'url|size|mime|extmetadata', iiurlwidth: Math.min(innerWidth, innerHeight) < 600 ? 1280 : 1920, iiextmetadatafilter: 'Artist|LicenseShortName|ImageDescription' }, true)).query?.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0)).map(p => {
     const f = String(p.title || '').replace(/^File:/, ''), roh = f.replace(/\.\w+$/, ''), n = ` ${low(roh).replace(/^((the|\d+) )+(?=\S)/, m => namen.some(x => low(roh).startsWith(x)) ? m : '')} `, ich = namen.find(x => n.startsWith(` ${x} `) || low((/\(([^)]*)\)\s*$/.exec(roh) || [])[1] || '') === x), cats = (p.categories || []).map(c => low(String(c.title || '').replace(/^[^:]*:/, ''))), ohne = x => namen.reduce((y, m) => y.replaceAll(` ${m} `, ' '), ` ${x} `);
-    return { i: p.imageinfo?.[0], f, roh, rest: ich ? n.replace(` ${ich} `, ' ') : null, sein: cats.some(c => c === k0 || c.startsWith(k0 + ' ')), cats: cats.join(' | '), reihe: n.replace(/\d+/g, '').replace(/ +/g, ' '), art: /@/.test(roh) ? 2 : wikiArt(ohne(n), cats.map(ohne).join('|') + '|' + ohne(low(klartext(p.imageinfo?.[0]?.extmetadata?.ImageDescription?.value).slice(0, 400)))) };
+    return { i: p.imageinfo?.[0], f, roh, rest: ich ? n.replace(` ${ich} `, ' ') : null, sein: cats.some(c => c === k0 || c.startsWith(k0 + ' ')), cats: cats.join(' | '), pose: !/@/.test(roh) && wikiPose(ohne(n), cats.map(ohne).join('|') + '|' + ohne(low(klartext(p.imageinfo?.[0]?.extmetadata?.ImageDescription?.value).slice(0, 400)))) };
   }).filter(x => !da.has(x.f) && x.i?.mime === 'image/jpeg' && wikiBild(x.i) && x.sein && x.rest !== null && !/[&+]/.test(x.roh)
     && !/\b(logos?|signature|autographs?|album|cover|poster|flyer|tickets?|crowd|audience|fans?|wax|madame tussauds|statue|star|walk of fame|grave|building|house|map|setlist|publikum|stage|bus|truck|mural|graffiti|sign|box office|meets?|with|and|mit|und|y|e|et|og|och|con|feat|featuring|ft|vs|tribute|memorial|impersonator|lookalike|museum|exhibition|ausstellung|experience|pop up)\b/.test(x.rest) && !/\b(logos|signatures|autographs|album covers|posters|audiences|wax|graves|tour buses|impersonators|cosplay|tributes?|memorials?)\b/.test(x.cats) && da.add(x.f));
-  // Bei passendem Format gilt die Reihenfolge von Commons, sehr breite und fast quadratische Bilder kommen danach.
-  const quer = l => { const q = l.filter(x => x.i.width >= 1000 && form(x.i) >= 1.3 && form(x.i) <= 4.5), gut = x => form(x.i) >= 1.4 && form(x.i) <= 2.4 && x.i.width >= 1200; return [...q.filter(gut), ...q.filter(x => !gut(x))]; };
-  const such = `intitle:"${kurz.replace(/["\\]/g, ' ')}"${low(kat || w.titel) === low(kurz) ? '' : ` "${(kat || w.titel).replace(/["\\]/g, ' ')}"`} filetype:bitmap`, ruhig = x => x.art < 1.5;
-  // Viele Fotos mit demselben Titel und laufender Nummer stammen meist von einem Auftritt.
-  const reihen = l => { for (const x of l) if (x.art === 1 && l.filter(y => y.reihe === x.reihe).length > 2) x.art = 1.5; return l; };
-  let l = reihen(await ask({ generator: 'search', gsrsearch: such, gsrnamespace: 6, gsrlimit: 50 }));
-  // Nur Live-Fotos dabei? Dann noch einmal ohne Konzerte, und fehlt dann noch etwas, die Kategorie selbst.
-  if (l.length && !quer(l).some(ruhig)) l = reihen([...l, ...await ask({ generator: 'search', gsrsearch: such + ' -concert -concerts -festival -live -tour -performing', gsrnamespace: 6, gsrlimit: 50 })]);
-  if (!quer(l).some(ruhig)) l = reihen([...l, ...await ask({ generator: 'categorymembers', gcmtitle: 'Category:' + (kat || w.titel), gcmtype: 'file', gcmlimit: 50 })]);
-  const eigen = x => x.f === w.file, ich = l.find(eigen)?.i, mehr = ich ? { by: wikiBy(ich) } : {}, q = quer(l), hoch = l.filter(x => x.i.width >= 1200 && form(x.i) >= .6 && form(x.i) < 1.3).sort((a, b) => form(b.i) - form(a.i)), nur = (l, ...a) => l.filter(x => !eigen(x) && a.includes(x.art));
-  const wahl = [...nur(q, 0), ...nur(q, 1), ...nur(hoch, 0), ...nur(hoch, 1), ...nur(q, 1.5), ...nur(q, 2), ...q.filter(eigen), ...nur(hoch, 2)].slice(0, 8).map(x => ({ banner: x.i.thumburl, bpage: x.i.descriptionurl, bby: wikiBy(x.i) }));
-  if (!wahl.length && w.quer && w.img) wahl.push({ banner: w.img.replace(/\/\d+px-/, '/1280px-'), bpage: w.page, bby: mehr.by || '' });
-  return { ...mehr, ...(wahl[0] || { banner: '' }), ...(wahl.length > 1 ? { wahl } : {}) };
+  // Am besten passt, was von sich aus breit ist. Bei ähnlichem Format gilt die Reihenfolge von Commons.
+  const passt = l => { const q = l.filter(x => x.pose && x.i.width >= 1200 && form(x.i) >= 1.3 && form(x.i) <= 4), gut = x => form(x.i) >= 1.4 && form(x.i) <= 2.6; return [...q.filter(gut), ...q.filter(x => !gut(x))]; };
+  const such = `intitle:"${kurz.replace(/["\\]/g, ' ')}"${low(kat || w.titel) === low(kurz) ? '' : ` "${(kat || w.titel).replace(/["\\]/g, ' ')}"`} filetype:bitmap`;
+  let l = await ask({ generator: 'search', gsrsearch: such, gsrnamespace: 6, gsrlimit: 50 });
+  // Nichts dabei? Dann noch einmal ohne Konzerte, und fehlt dann noch etwas, die Kategorie selbst.
+  if (l.length && !passt(l).length) l = [...l, ...await ask({ generator: 'search', gsrsearch: such + ' -concert -concerts -festival -live -tour -performing', gsrnamespace: 6, gsrlimit: 50 })];
+  if (!passt(l).length) l = [...l, ...await ask({ generator: 'categorymembers', gcmtitle: 'Category:' + (kat || w.titel), gcmtype: 'file', gcmlimit: 50 })];
+  const eigen = x => x.f === w.file, ich = l.find(eigen)?.i, q = passt(l), wahl = [...q.filter(x => !eigen(x)), ...q.filter(eigen)].slice(0, 8).map(x => ({ banner: x.i.thumburl, bpage: x.i.descriptionurl, bby: wikiBy(x.i) }));
+  return { ...(ich ? { by: wikiBy(ich) } : {}), ...(wahl[0] || { banner: '' }), ...(wahl.length > 1 ? { wahl } : {}) };
 }
 /* Das Banner wechselt nie vor den Augen. Es lädt im Hintergrund und kommt, sobald es nicht zu sehen ist: beim nächsten Öffnen der Seite oder nach dem Herunterscrollen. Liegt es schon bereit, ist es sofort da.
    bnFest ist das Banner, das die offene Artist-Seite gerade zeigt, bnDa sind die fertig geladenen Fotos. */
@@ -14982,14 +15077,14 @@ function bnLaden(src) {
   const go = (async () => {
     for (let i = 0; i < 60 && songKommt(); i++) await new Promise(ok => setTimeout(ok, 300));
     const i = new Image(); i.fetchPriority = 'low'; i.src = src; await i.decode();
-    bnDa.set(src, i); if (bnDa.size > 12) bnDa.delete(bnDa.keys().next().value); bnHolt.delete(src); bnTausch();
+    bnDa.set(src, i); if (bnDa.size > 4) bnDa.delete(bnDa.keys().next().value); bnHolt.delete(src); bnTausch();
   })().catch(() => { setTimeout(() => bnHolt.delete(src), 60e3); });
   bnHolt.set(src, go); return go;
 }
 /** Was als Banner da sein sollte: das eigene, ein Foto von Commons oder das unscharfe Bild. */
 function bnSoll(a, scharf = true) {
   if (a.banner) return { id: a.id, src: srvNone.has(a.banner) ? '' : a.banner };
-  const w = wikiOf(a), pic = facePic(a); if (scharf && w?.banner) return { id: a.id, src: w.banner, foto: true, page: w.bpage, by: w.bby };
+  const w = wikiOf(a), pic = facePic(a); if (scharf && w?.banner && w.bv === BANNER_V) return { id: a.id, src: w.banner, foto: true, page: w.bpage, by: w.bby };
   return pic && a.songs.some(isSrv) ? { id: a.id, src: pic, weich: true } : { id: a.id, src: '' };
 }
 /** Das Banner für die Artist-Seite. Ist sie schon offen und das Banner zu sehen, bleibt es, wie es ist. */
@@ -15045,7 +15140,7 @@ async function wikiLeeren() {
 async function wikiLook(a, el) {
   a = lib.artists.get(a.id) || a; const k = wikiKey(a), page = () => location.hash === '#artist-' + a.id; if (!wikiFor(a) || !navigator.onLine || window.GESTALTEN) return;
   if (el) { if (wikiOld(a) && !(a.image && !srvNone.has(a.image))) wikiSammeln(a, el); return; }
-  const ohneBn = (now, w) => !now.banner && (w.banner === undefined || w.bv !== BANNER_V && !w.wunsch);
+  const ohneBn = (now, w) => !now.banner && (w.banner === undefined || w.bv !== BANNER_V);
   const fehlt = () => { const w = wikiOf(a), now = lib.artists.get(a.id) || a; return wikiOld(a) || w.titel && (ohneBn(now, w) || !now.about && w.lang !== lang); };
   if (!page() || !fehlt()) return;
   const spaeter = () => setTimeout(() => { if (page()) wikiLook(a); }, Math.max(1500, wikiPause - Date.now() + 1000));
@@ -15138,7 +15233,7 @@ const srvList = () => { const l = Object.values(servers); return l.length ? `<ul
 const srvPaint = () => { const el = $('#srvlist'); if (el) { el.innerHTML = srvList(); dzLayout(main, screen, ic); } };
 /** Was die Suche bisher gebracht hat. */
 function wikiStand() {
-  if (!me.wiki) return ''; const l = [...lib.artists.values()].map(a => ({ a, w: wikiOf(a) })).filter(x => x.w), bild = l.filter(x => x.w.img), ban = l.filter(x => x.w.banner !== undefined), ohne = l.filter(x => !x.w.img && (!x.a.image || srvNone.has(x.a.image))).map(x => x.a.name).sort((a, b) => a.localeCompare(b, lang)), ob = ban.filter(x => !x.w.banner).map(x => x.a.name).sort((a, b) => a.localeCompare(b, lang));
+  if (!me.wiki) return ''; const l = [...lib.artists.values()].map(a => ({ a, w: wikiOf(a) })).filter(x => x.w), bild = l.filter(x => x.w.img), ban = l.filter(x => x.w.bv === BANNER_V), ohne = l.filter(x => !x.w.img && (!x.a.image || srvNone.has(x.a.image))).map(x => x.a.name).sort((a, b) => a.localeCompare(b, lang)), ob = ban.filter(x => !x.w.banner).map(x => x.a.name).sort((a, b) => a.localeCompare(b, lang));
   const warten = Date.now() < wikiPause, not = wikiFehler ? `<p>${warten ? tr`Wikipedia bremst gerade. Weiter geht es um ${new Date(wikiPause).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })} Uhr.` : tr`Die letzte Anfrage hat nicht geklappt.`} (${esc(wikiFehler)})</p>` : '';
   if (!l.length) return not; const mehr = x => esc(x.slice(0, 40).join(', ')) + (x.length > 40 ? ' …' : '');
   return `<details class="about"><summary>${tr`Was die Suche gefunden hat`}</summary><p>${tr`Foto: ${bild.length} von ${l.length} gesuchten Artists`}<br>${tr`Banner: ${ban.length - ob.length} von ${ban.length} geöffneten Artist-Seiten`}</p>${not}${ohne.length ? `<p>${tr`Ohne Foto: ${mehr(ohne)}`}</p>` : ''}${ob.length ? `<p>${tr`Ohne Banner: ${mehr(ob)}`}</p>` : ''}</details>`;
@@ -15644,7 +15739,7 @@ function playList(list, i = 0, shuffle = me.shuffle) {
 let fillUp = null;                                      // füllt die Warteschlange einer langen Liste
 function line(list, chosen, i, shuffle) {
   list = list.filter(t => usable(live(t))); if (chosen) i = list.indexOf(chosen);
-  const items = list.map((t, n) => ({ ...t, order: n }));
+  const items = list.map(({ cr, ...t }, n) => ({ ...t, order: n }));
   if (shuffle) { const first = i >= 0 ? items.splice(i, 1) : []; me.queue = [...first, ...mix(items)]; me.at = 0; }
   else { me.queue = items; me.at = Math.max(0, i); }
 }
@@ -15917,6 +16012,11 @@ const zugaenge = () => { if (zugangStand.lib !== lib) { const da = new Map(srvFe
 const zugang = t => zugaenge().get(t.album) ?? (own[t.id]?.added || (t.at || 0) * 1000 || feeds[t.feed]?.added || 0);
 const hoechst = (l, f) => l.reduce((n, x) => Math.max(n, f(x) || 0), 0);
 const albumTitel = t => t.albumTitle || lib.byId.get(t.album)?.title || '';
+/* Artist-Seite: erst zehn Songs, die meistgehörten und danach die zuletzt hinzugefügten. alleSongs: die Seite, die aufgeklappt ist, artLimit: so viele Zeilen stehen dann da. Sehr lange Listen kommen in Teilen, damit das Handy wenig zu rechnen hat.
+   Die Liste zum Abspielen enthält immer alle, nach den zehn geht es also mit den übrigen weiter. */
+const ZEHN = 10; let alleSongs = '', artLimit = 100;
+const zehnZuerst = l => ordne(l, t => [-plays(t.id), -zugang(t)]);
+const alleBtn = (k, n) => n > ZEHN ? `<button${E('n', 'alle-songs', 'Knopf „Alle Songs zeigen“', 1)} class="btn line" data-act="allesongs" data-id="${k}" aria-expanded="${alleSongs === k}">${alleSongs === k ? tr`Weniger zeigen` : tr`Alle ${n.toLocaleString(lang)} Songs zeigen`}</button>${alleSongs === k && n > artLimit ? ` <button${E('n', 'mehr-songs', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="mehrsongs">${tr`Mehr anzeigen`}</button>` : ''}` : '';
 /** list: Songs, mit n = albumPlays Alben oder Künstler. */
 function sorted(k, list, n) {
   const w = sortWie(k); if (w === sortIn(k)[0]) return list;
@@ -16026,6 +16126,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.18', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.', 'Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.']],
   ['1.17', ['Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstlern, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.']],
   ['1.16', ['Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.']],
   ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
@@ -16367,13 +16468,13 @@ const V = {
     const a = lib.byId.get(id); if (!a) return missing();
     const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = sorted(k, da, songPlays);
     return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${ausBtn(a.id)}${zeitBtn('a', a.id)}${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
-      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: zahlBei(k) })}</div>${zeitHint(k, a.tracks.length - da.length)}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: zahlBei(k) })}</div>${zeitHint(k, a.tracks.length - da.length)}${a.tracks.some(t => t.cr) ? `<details${E('a', 'mitwirkende', 'Mitwirkende')} class="about" open><summary>${tr`Mitwirkende`}</summary>${crListe(a.tracks)}</details>` : ''}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
-    const a = lib.artists.get(id); if (!a) return missing();
-    const k = 'artist-' + id, da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
+    const a = lib.artists.get(id); if (!a) return crSeite(id);
+    const k = 'artist-' + id, cr = leute().map.get(id), da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
     return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${zeitBtn('k', a.id)}${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
-      + `<div class="body" data-w>${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: zahlBei(k) }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', sortWie(k) === 'frisch' ? zehnZuerst(da) : l, { limit: ZEHN, plays: zahlBei(k) }) : rows('artist', l, { limit: artLimit, plays: zahlBei(k) })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
@@ -16413,8 +16514,8 @@ function hits() {
   const q = searchText.trim().toLowerCase(); lists = {};
   if (!q) return bibOn() ? bibView() : `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
-  const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
-  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
+  const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), cr = [...leute().map.values()].filter(p => !lib.artists.has(p.id) && has(p.name)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
+  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
 }
 
 /* ---------- Zeichnen ---------- */
@@ -16481,7 +16582,7 @@ function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('s
 
 /* ---------- Dialoge ---------- */
 const ask = html => { dlg.innerHTML = `<div class="in">${html}</div>`; if (!dlg.open) dlg.showModal(); };
-const copy = t => { const { order, at, ...rest } = t; return { ...rest, at: nowSec() }; };
+const copy = t => { const { order, at, cr, ...rest } = t; return { ...rest, at: nowSec() }; };
 let picked = null;
 function songMenu(t, from, i) {
   picked = { t, from, i };
@@ -16492,7 +16593,7 @@ function songMenu(t, from, i) {
     ${item('m-like', 'heart', liked(t) ? tr`Aus Lieblingssongs entfernen` : tr`Zu Lieblingssongs`)}${item('m-pl', 'plus', tr`Zu Playlist`)}${zeitAn() && lib.tracks.has(t.id) ? item('m-zeit', 'zeit', tr`Jahreszeit`) : ''}
     ${me.offline.songs.some(x => x.id === t.id) ? item('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : item('m-save', 'save', tr`Herunterladen`)}
     ${pl ? (own && i > 0 ? item('m-up', 'up', tr`Nach oben`) : '') + (own && i < last ? item('m-down', 'down', tr`Nach unten`) : '') + item('m-rm', 'x', tr`Aus Playlist entfernen`) : ''}
-    ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${isSrv(live(t)) && live(t).feat?.length ? [live(t).artist, ...live(t).feat.map(g => g.name)].filter(n => lib.artists.has(key(n))).slice(0, 6).map(n => `<button data-act="m-artist" data-id="${key(n)}">${ic('artist')}${tr`Zu ${esc(n)}`}</button>`).join('') : lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zum Künstler`) : ''}${t.src && !isSrv(t) && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src && !isSrv(live(t)) ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
+    ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${isSrv(live(t)) && live(t).feat?.length ? [live(t).artist, ...live(t).feat.map(g => g.name)].filter(n => lib.artists.has(key(n))).slice(0, 6).map(n => `<button data-act="m-artist" data-id="${key(n)}">${ic('artist')}${tr`Zu ${esc(n)}`}</button>`).join('') : lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zum Künstler`) : ''}${live(t).cr ? item('m-cr', 'artist', tr`Mitwirkende`) : ''}${t.src && !isSrv(t) && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src && !isSrv(live(t)) ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
   if (!me.noSound) loadSound(live(t)).then(() => { if (picked?.t === t && $('#mklang')) $('#mklang').textContent = soundText(soundKnown(live(t))); });
 }
 /** Jahreszeiten für einen Song (s), ein Album (a) oder einen Künstler (k). Gezeigt wird, was gilt, auch wenn es vom Album oder Künstler kommt. */
@@ -16577,7 +16678,7 @@ function checkBackup(text) {
   const d = JSON.parse(text);
   if (d?.art !== 'musik-sicherung' || typeof d.feeds !== 'object' || !Array.isArray(d.playlists) || !Array.isArray(d.likes)) throw new Error();
   const id = v => /^[\w-]{1,40}$/.test(v) ? v : hash(String(v)), str = v => String(v ?? ''), num = v => Number(v) || 0, web = v => /^https?:\/\//i.test(v) ? String(v) : '';
-  const track = t => ({ id: id(t.id), feed: id(t.feed), src: web(t.src), title: str(t.title), artist: str(t.artist), image: web(t.image), seconds: num(t.seconds), no: t.no == null ? null : num(t.no), season: num(t.season), seasonName: str(t.seasonName), date: num(t.date), ...(Array.isArray(t.genre) ? { genre: t.genre.slice(0, 5).map(g => str(g).slice(0, 40)) } : {}), ...(Array.isArray(t.feat) ? { feat: t.feat.slice(0, 20).map(g => ({ name: str(g?.name).slice(0, 100), url: web(g?.url) })) } : {}), ...(t.album ? { album: id(t.album), albumTitle: str(t.albumTitle) } : {}) });
+  const track = t => ({ id: id(t.id), feed: id(t.feed), src: web(t.src), title: str(t.title), artist: str(t.artist), image: web(t.image), seconds: num(t.seconds), no: t.no == null ? null : num(t.no), season: num(t.season), seasonName: str(t.seasonName), date: num(t.date), ...(Array.isArray(t.genre) ? { genre: t.genre.slice(0, 5).map(g => str(g).slice(0, 40)) } : {}), ...(Array.isArray(t.feat) ? { feat: t.feat.slice(0, 20).map(g => ({ name: str(g?.name).slice(0, 100), url: web(g?.url) })) } : {}), ...(Array.isArray(t.cr) ? { cr: t.cr.slice(0, 120).map(c => ({ name: str(c?.name).slice(0, 100), was: str(c?.was).slice(0, 60), url: web(c?.url) })).filter(c => c.name && c.was) } : {}), ...(t.album ? { album: id(t.album), albumTitle: str(t.albumTitle) } : {}) });
   const out = {};
   for (const f of Object.values(d.feeds)) if (f.tracks?.length && web(f.url)) out[id(f.id)] = { id: id(f.id), url: web(f.url), medium: str(f.medium), title: str(f.title), artist: str(f.artist), image: web(f.image), about: str(f.about), link: web(f.link), publisher: web(f.publisher), remotes: [], tracks: f.tracks.map(track), manual: !!f.manual, added: num(f.added), checked: num(f.checked), error: '', ...(Array.isArray(f.was) ? { was: f.was.map(web).filter(Boolean).slice(-10) } : {}) };
   const zeit = d.zeit && typeof d.zeit === 'object' ? Object.fromEntries(Object.entries(d.zeit).filter(([i, e]) => /^[\w-]{1,40}$/.test(i) && e).map(([i, e]) => [i, { z: okZeit(e.z), at: num(e.at) }])) : null;   // fehlt vor 1.12
@@ -16829,6 +16930,8 @@ const A = {
   open: () => { location.hash === '#playing' ? history.back() : location.hash = 'playing'; },
   back: () => { history.length > 1 ? history.back() : location.hash = ''; },
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
+  allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; artLimit = 100; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
+  mehrsongs: () => { artLimit += 300; route(); (main.querySelector('[data-act=mehrsongs]') || main.querySelector('[data-act=allesongs]'))?.focus({ preventScroll: true }); },
   cover: (d, b) => showCover(b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
   farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
@@ -16842,7 +16945,7 @@ const A = {
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
   setzeit: () => { me.zeitAn = !me.zeitAn; zeitRechnen(); keep(); route(); },
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
-  setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length], { wunsch: true }); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
+  setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
   text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings'; },
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
@@ -16956,6 +17059,7 @@ const A = {
   topl: d => { const p = me.playlists.find(x => x.id === d.id); addTo(p, picked.all || [picked.t]); done(); },
   'topl-new': () => nameForm(tr`Neue Playlist`, '', 'new'),
   'm-up': () => move(-1), 'm-down': () => move(1), 'm-rm': () => { const p = curPl(), i = p.tracks.findIndex(t => t.id === picked.t.id); if (i < 0) return done(); const [t] = p.tracks.splice(i, 1); (p.gone ??= {})[t.id] = after(t.at); p.changed = after(p.changed); done(); },
+  'm-cr': () => { const t = live(picked.t); ask(`<div><h2>${tr`Mitwirkende`}</h2><p class="soft">${esc(t.title)}</p></div>${crListe([t], true)}<div class="btns"><button class="btn line" data-act="close">${tr`Schließen`}</button></div>`); },
   'm-album': () => { dlg.close(); location.hash = 'album-' + picked.t.album; }, 'm-artist': d => { dlg.close(); location.hash = 'artist-' + (d.id || key(picked.t.artist)); },
 };
 const move = n => { const p = curPl(), l = p.tracks, [t] = l.splice(picked.i, 1); l.splice(picked.i + n, 0, t); p.changed = after(p.changed); done(); };
