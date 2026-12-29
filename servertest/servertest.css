@@ -1,0 +1,28 @@
+@font-face { font-family: Outfit; src: url(../fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fff; color: #181718; font: 400 18px/1.5 Outfit, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 20px 64px; }
+a { color: inherit; text-underline-offset: .15em; }
+.marke a { font-weight: 700; text-decoration: none; }
+h1 { font-size: 44px; line-height: 1.1; margin: 24px 0 12px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 36px 0 12px; overflow-wrap: anywhere; }
+form { background: #bfe3ff; border-radius: 16px; padding: 20px; margin-top: 24px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #181718; border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+.klein { font-size: 16px; margin: 0 0 16px; }
+button { font: 600 18px/1.2 Outfit, sans-serif; color: #1c0700; background: #ff4a1c; border: 0; border-radius: 99px; padding: 14px 24px; cursor: pointer; }
+button.hell { background: #bfe3ff; color: #181718; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #181718; outline-offset: 2px; }
+#status { white-space: pre-line; }
+#status.fehler { border-left: 5px solid #ff4a1c; padding-left: 14px; }
+ul { list-style: none; margin: 12px 0 0; padding: 0; }
+li { border-bottom: 1px solid #d8d8d8; }
+li button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px 0; background: none; color: inherit; border-radius: 0; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+li img, li .leer { flex: none; width: 64px; height: 64px; border-radius: 8px; background: #bfe3ff; object-fit: cover; }
+li b { display: block; font-weight: 600; }
+#spieler { position: sticky; bottom: 0; background: #fff; border-top: 2px solid #181718; padding: 12px 0; margin-top: 24px; }
+#laeuft { margin: 0 0 8px; overflow-wrap: anywhere; }
+audio { width: 100%; display: block; }
+pre { background: #f3f3f3; border-radius: 10px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.5 ui-monospace, monospace; }

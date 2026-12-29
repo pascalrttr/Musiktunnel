@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-u5moHpARxesfNlyBmkqbyOLZGZGNu/UOsKvLYVI357w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-Y7rR24ekxFPxXgXAZqe3RVvslqbX/nwogcFpZCVQOvU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12740,8 +12740,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.": "The app loads the next song in advance, so the music keeps playing without a signal. You choose how many songs in the settings.",
    "Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.": "Add music that’s already on your device: under “Feeds”, or on a computer just drag it into the window.",
    "Am Computer speicherst du Alben, Playlists, Profile oder deine ganze Bibliothek als normale Musikdateien, fertig in Ordner sortiert.": "On a computer you can save albums, playlists, profiles or your whole library as regular music files, already sorted into folders.",
-   "Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach.": "The app now asks before a shared link loads anything from the internet.",
-   "Ist ein Link kaputt oder antwortet ein Server sehr langsam, sagt die App das jetzt verständlich.": "If a link is broken or a server is very slow, the app now tells you clearly.",
+   "Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach. Ist ein Link kaputt oder ein Server sehr langsam, sagt sie das jetzt verständlich.": "The app now asks before a shared link loads anything from the internet. If a link is broken or a server is very slow, it now tells you clearly.",
    "Album veröffentlichen: Mit „Zugang entfernen“ löschst du gespeicherte Zugangsdaten von diesem Computer.": "Publish an album: “Remove access” deletes saved login details from this computer.",
    "Verbesserungen bei Sicherheit und Stabilität.": "Security and stability improvements.",
    "Zieht eine Band mit ihrer Musik um, findet die App die neue Adresse von selbst. Playlists, Lieblingssongs und Downloads bleiben erhalten.": "When a band moves its music, the app finds the new address by itself. Playlists, favourite songs and downloads stay intact.",
@@ -13155,6 +13154,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dort antwortet ein Server, aber kein Navidrome oder Jellyfin. Prüfe bitte die Adresse.": "A server answers there, but it isn’t Navidrome or Jellyfin. Please check the address.",
    "Zu viele Versuche. Warte eine Minute und probiere es dann noch einmal.": "Too many attempts. Wait a minute, then try again.",
    "Der Server zeigt gerade keine Musik. Deine Bibliothek bleibt, wie sie war.": "The server isn’t showing any music right now. Your library stays as it was.",
+   "Von deinem Server sind nur die Songs dabei, die du heruntergeladen hast.": "From your server, only the songs you have downloaded are included.",
    "Verbinde deinen Server wieder, um diesen Song zu hören.": "Reconnect your server to play this song.",
    "Musik wird geholt …": "Getting your music …",
    "Zugang ändern": "Change login",
@@ -14862,7 +14862,7 @@ function places() {
 const soloPlace = (t, free = (id, d, n) => n) => { const band = safe(t.artist), dir = [band, t.albumTitle ? free(t.album || 'solo', [band], safe(t.albumTitle)) : safe(tr`Einzelne Songs`)]; return { dir, name: free(t.id, dir, safe(t.title)) }; };
 /** Was exportiert wird: Songs mit ihrem Platz. Playlists bekommen einen eigenen Ordner in ihrer Reihenfolge. */
 function exportPlan(kind, id) {
-  const list = kind === 'all' ? allTracks() : kind === 'saved' ? [...wanted().values()].filter(t => t.id in saved) : tracksOf(kind, id).map(live), have = [...new Map(list.map(t => [t.id, t])).values()].filter(usable);
+  const list = kind === 'all' ? allTracks().filter(t => !isSrv(t) || t.id in saved) : kind === 'saved' ? [...wanted().values()].filter(t => t.id in saved) : tracksOf(kind, id).map(live), have = [...new Map(list.map(t => [t.id, t])).values()].filter(usable);
   const name = kind === 'likes' ? tr`Lieblingssongs` : kind === 'playlists' ? me.playlists.find(p => p.id === id).name : '';
   if (name) return have.map((t, i) => ({ t, dir: ['Playlists', safe(name)], name: `${String(i + 1).padStart(have.length > 99 ? 3 : 2, '0')} ${safe(t.artist, 40)} - ${safe(t.title)}` }));
   const at = places(); return have.map(t => ({ t, cover: true, ...(at.get(t.id) || soloPlace(t)) }));
@@ -14873,7 +14873,7 @@ function askExport(kind, id) {
   const load = plan.filter(({ t }) => !(t.id in saved) && !isOwn(t) && !t.src.startsWith(SAMPLE)).length;
   ask(`<h2>${tr`Als Dateien speichern`}</h2><p>${canFolder() ? plural(plan.length, '{n} Song. Du wählst, wohin. Die App legt dort den Ordner „Musiktunnel“ an und sortiert alles hinein.', '{n} Songs. Du wählst, wohin. Die App legt dort den Ordner „Musiktunnel“ an und sortiert alles hinein.') : plural(plan.length, '{n} Song. Du bekommst eine ZIP-Datei. Mit einem Doppelklick wird daraus der Ordner „Musiktunnel“.', '{n} Songs. Du bekommst eine ZIP-Datei. Mit einem Doppelklick wird daraus der Ordner „Musiktunnel“.')}</p>
     ${load ? `<p class="soft">${plural(load, '{n} Song ist noch nicht heruntergeladen. Die App holt ihn dafür aus dem Netz.', '{n} Songs sind noch nicht heruntergeladen. Die App holt sie dafür aus dem Netz.')}</p>` : ''}${canFolder() ? `<p class="soft">${tr`Dateien, die dort schon liegen, bleiben unverändert.`}</p>` : ''}
-    <div class="btns"><button class="btn hot" data-act="exportgo">${canFolder() ? tr`Ordner wählen` : tr`ZIP-Datei speichern`}</button><button class="btn line" data-act="close">${tr`Abbrechen`}</button></div>`);
+    ${kind === 'all' && srvFeeds().length ? `<p class="soft">${tr`Von deinem Server sind nur die Songs dabei, die du heruntergeladen hast.`}</p>` : ''}<div class="btns"><button class="btn hot" data-act="exportgo">${canFolder() ? tr`Ordner wählen` : tr`ZIP-Datei speichern`}</button><button class="btn line" data-act="close">${tr`Abbrechen`}</button></div>`);
 }
 /** Ziel „Ordner“: legt Unterordner an und kennt, was schon da ist. */
 function folderSink(top) {
@@ -15153,8 +15153,8 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 const NEWS = [
   ['1.6', ['Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.']],
   ['1.5', ['Lade ein ganzes Profil auf einmal herunter. Neue Songs kommen von selbst dazu.', 'Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.',
-    'Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.', 'Am Computer speicherst du Alben, Playlists, Profile oder deine ganze Bibliothek als normale Musikdateien, fertig in Ordner sortiert.']],
-  ['1.4.1', ['Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach.', 'Ist ein Link kaputt oder antwortet ein Server sehr langsam, sagt die App das jetzt verständlich.',
+    'Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.', 'Am Computer speicherst du Alben, Playlists, Profile oder deine ganze Bibliothek als normale Musikdateien, fertig in Ordner sortiert.',
+    'Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach. Ist ein Link kaputt oder ein Server sehr langsam, sagt sie das jetzt verständlich.',
     'Album veröffentlichen: Mit „Zugang entfernen“ löschst du gespeicherte Zugangsdaten von diesem Computer.', 'Verbesserungen bei Sicherheit und Stabilität.']],
   ['1.4', ['Zieht eine Band mit ihrer Musik um, findet die App die neue Adresse von selbst. Playlists, Lieblingssongs und Downloads bleiben erhalten.',
     'Album veröffentlichen: Mit „Umziehen“ bringt ihr alle eure Alben auf einmal zu einem neuen Webspace.']],
