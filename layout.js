@@ -10775,7 +10775,7 @@ window.LAYOUT = {
     }
    ],
    "mobile": {
-    "height": 3265,
+    "height": 3363,
     "items": [
      {
       "id": "bi1",
@@ -10876,7 +10876,7 @@ window.LAYOUT = {
       "x": 24,
       "y": 450,
       "w": 432,
-      "h": 1365,
+      "h": 1463,
       "size": 20,
       "cols": 2
      },
@@ -10888,7 +10888,7 @@ window.LAYOUT = {
       "opacity": 1,
       "locked": true,
       "x": 0,
-      "y": 1915,
+      "y": 2013,
       "w": 480,
       "h": 600,
       "fill": "#fdead6"
@@ -10908,7 +10908,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Die Musik bleibt bei den Bands",
       "x": 24,
-      "y": 1965,
+      "y": 2063,
       "w": 432,
       "h": 79,
       "size": 36
@@ -10928,7 +10928,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Hier stehen nur Links. Abgespielt wird direkt von den Servern der Bands. Die Liste ist offen: Jede*r darf sie kopieren und eine eigene Bibliothek aufmachen. {name} läuft auch ganz ohne sie.",
       "x": 24,
-      "y": 2060,
+      "y": 2158,
       "w": 432,
       "h": 154,
       "size": 22
@@ -10938,7 +10938,7 @@ window.LAYOUT = {
       "type": "button",
       "text": "Alle Feeds auf einmal mitnehmen",
       "x": 24,
-      "y": 2270,
+      "y": 2368,
       "w": 432,
       "h": 68,
       "size": 24,
@@ -10968,7 +10968,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Die Datei lädst du in der App unter Feeds bei „Feed-Listen tauschen“.",
       "x": 24,
-      "y": 2358,
+      "y": 2456,
       "w": 432,
       "h": 56,
       "size": 20
@@ -10988,7 +10988,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Offene Liste mit Genre und Ort (JSON)",
       "x": 24,
-      "y": 2433,
+      "y": 2531,
       "w": 432,
       "h": 28,
       "size": 20
@@ -11001,7 +11001,7 @@ window.LAYOUT = {
       "opacity": 1,
       "locked": true,
       "x": 0,
-      "y": 2515,
+      "y": 2613,
       "w": 480,
       "h": 440,
       "fill": "#181718"
@@ -11021,7 +11021,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Du machst Musik?",
       "x": 24,
-      "y": 2565,
+      "y": 2663,
       "w": 432,
       "h": 44,
       "size": 40
@@ -11041,7 +11041,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Reich dein Release ein. Du brauchst nur den Link dazu, den Rest fragt das Formular. Wir hören rein und nehmen es dann auf.",
       "x": 24,
-      "y": 2625,
+      "y": 2723,
       "w": 432,
       "h": 92,
       "size": 22
@@ -11051,7 +11051,7 @@ window.LAYOUT = {
       "type": "button",
       "text": "Release einreichen",
       "x": 24,
-      "y": 2765,
+      "y": 2863,
       "w": 432,
       "h": 68,
       "size": 24,
@@ -11080,7 +11080,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Noch keinen Link? So veröffentlichst du deine Musik",
       "x": 24,
-      "y": 2855,
+      "y": 2953,
       "w": 432,
       "h": 56,
       "size": 20
@@ -11100,7 +11100,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Cover und Musik kommen direkt von den Servern der Bands und ihrer Anbieter. Sie werden erst geladen, wenn du etwas abspielst oder auf „Cover zeigen“ tippst. Der Server erfährt dann deine IP-Adresse.",
       "x": 24,
-      "y": 2995,
+      "y": 3093,
       "w": 432,
       "h": 104,
       "size": 18
@@ -11120,7 +11120,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Impressum",
       "x": 24,
-      "y": 3185,
+      "y": 3283,
       "w": 130,
       "h": 29,
       "size": 20
@@ -11140,7 +11140,7 @@ window.LAYOUT = {
       "newTab": false,
       "text": "Datenschutz",
       "x": 174,
-      "y": 3185,
+      "y": 3283,
       "w": 160,
       "h": 29,
       "size": 20
@@ -11588,7 +11588,9 @@ window.LAYOUT = {
       250
      ]
     ],
-    "g": [],
+    "g": [
+     "Jazz"
+    ],
     "o": "Leipzig",
     "c": "DE",
     "d": "2026-12-29"
@@ -11606,7 +11608,9 @@ window.LAYOUT = {
       280
      ]
     ],
-    "g": [],
+    "g": [
+     "Jazz"
+    ],
     "o": "Leipzig",
     "c": "DE",
     "d": "2026-12-29"
@@ -11629,7 +11633,9 @@ window.LAYOUT = {
       530
      ]
     ],
-    "g": [],
+    "g": [
+     "Jazz"
+    ],
     "o": "Leipzig",
     "c": "DE",
     "d": "2026-12-29"
@@ -11652,7 +11658,9 @@ window.LAYOUT = {
       142
      ]
     ],
-    "g": [],
+    "g": [
+     "Pop"
+    ],
     "o": "Hannover",
     "c": "DE",
     "d": "2026-12-29"
@@ -11675,7 +11683,9 @@ window.LAYOUT = {
       165
      ]
     ],
-    "g": [],
+    "g": [
+     "Pop"
+    ],
     "o": "Hannover",
     "c": "DE",
     "d": "2026-12-29"
@@ -11713,7 +11723,9 @@ window.LAYOUT = {
       176
      ]
     ],
-    "g": [],
+    "g": [
+     "Punk"
+    ],
     "o": "Hannover",
     "c": "DE",
     "d": "2026-12-29"
