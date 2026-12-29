@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-2JeNYdmVH/jJpjiTSFTLtL5oOXTCKphkbQzuJKDwY48='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-j/WQJ/3xER3yeaD7FbwHHYVp43l92BTjlvsE8iN/blU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12864,6 +12864,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Meistgespielt": "Most played",
    "Weniger zeigen": "Show less",
    "Alle {0} Songs zeigen": "Show all {0} songs",
+   "Mehr anzeigen": "Show more",
    "Alben sortieren": "Sort albums",
    "Nach Titel": "By title",
    "Nach Artist": "By artist",
@@ -13044,7 +13045,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Fehlen Bilder? Unter Feeds bei „Eigener Server“ kann die App bei Wikipedia danach suchen.": "Missing pictures? The app can look for them on Wikipedia. You’ll find this under Feeds, in “Your own server”.",
    "Feeds": "Feeds",
    "Songs durchsuchen": "Search songs",
-   "Mehr anzeigen": "Show more",
    "Die Jahreszeiten sind ausgeschaltet. Einschalten kannst du sie in den {0}Einstellungen{1}.": "Seasons are off. You can turn them on in the {0}settings{1}.",
    "Gerade: {0}": "Right now: {0}",
    "Tippe bei einem Song auf die drei Punkte oder bei einem Album oder Künstler auf die Sonne und wähle eine Jahreszeit. Außerhalb dieser Zeit ist die Musik in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Tap the three dots on a song, or the sun on an album or artist, and choose a season. Outside that time the music is hidden in your library. Search and playlists still show it.",
@@ -14165,13 +14165,14 @@ const rolleNr = was => { const k = rolleKey(was), i = ROLLEN.findIndex(r => r[0]
 const crLink = u => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
 function leute() {
   if (lib.leute) return lib.leute;
+  const merken = f => { const m = new Map(); return x => { let y = m.get(x); if (y === undefined) m.set(x, y = f(x)); return y; }; }, kn = merken(key), kr = merken(rolleKey);   // jeder Name und jede Aufgabe nur einmal
   const links = new Map(), map = new Map(), mit = [...lib.tracks.values()].filter(t => t.cr?.length);
-  for (const t of mit) for (const c of t.cr) if (c.url) { const k = key(c.name); if (!links.has(k)) links.set(k, new Set()); links.get(k).add(crLink(c.url)); }
+  for (const t of mit) for (const c of t.cr) if (c.url) { const k = kn(c.name); if (!links.has(k)) links.set(k, new Set()); links.get(k).add(crLink(c.url)); }
   const eigen = new Map([...links].filter(([, l]) => l.size > 1).map(([k]) => [k, new Set((lib.artists.get(k)?.albums || []).flatMap(b => [b.link, feeds[b.feed]?.url, feeds[b.feed]?.publisher]).filter(Boolean).map(crLink))]));
-  const zu = c => { const k = key(c.name), l = eigen.get(k); return l && c.url && !l.has(crLink(c.url)) ? key(c.name + ' ' + crLink(c.url)) : k; };
+  const zu = c => { const k = kn(c.name), l = eigen.get(k); return l && c.url && !l.has(crLink(c.url)) ? key(c.name + ' ' + crLink(c.url)) : k; };
   for (const t of mit) for (const c of t.cr) {
-    const id = zu(c), p = map.get(id) || map.set(id, { id, name: c.name, url: '', was: new Map() }).get(id), k = rolleKey(c.was);
-    p.url ||= c.url; if (!p.was.has(k)) p.was.set(k, { was: c.was, tracks: new Set() }); p.was.get(k).tracks.add(t);
+    const id = zu(c), p = map.get(id) || map.set(id, { id, name: c.name, url: '', was: new Map() }).get(id), k = kr(c.was);
+    p.url ||= c.url; let w = p.was.get(k); if (!w) p.was.set(k, w = { was: c.was, tracks: new Set() }); w.tracks.add(t);
   }
   for (const p of map.values()) p.was = [...p.was.values()].map(w => ({ was: w.was, tracks: [...w.tracks] })).sort((a, b) => rolleNr(a.was) - rolleNr(b.was));
   return lib.leute = { map, zu };
@@ -15973,14 +15974,14 @@ const times = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="im
 /* Sortierung „Meistgespielt“: ein Knopf über der Liste, gemerkt je Seite (me.sort). Er erscheint, sobald es etwas zu sortieren gibt. */
 const sorted = (k, list, n) => me.sort[k] ? [...list].sort((a, b) => n(b) - n(a)) : list;
 const sortBtn = (k, list, n) => list.length > 1 && list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
-/* Artist-Seite: erst zehn Songs, die meistgehörten und danach die zuletzt hinzugefügten. alleSongs: die Seite, auf der alle ausgeklappt sind.
+/* Artist-Seite: erst zehn Songs, die meistgehörten und danach die zuletzt hinzugefügten. alleSongs: die Seite, die aufgeklappt ist, artLimit: so viele Zeilen stehen dann da. Sehr lange Listen kommen in Teilen, damit das Handy wenig zu rechnen hat.
    Die Liste zum Abspielen enthält immer alle, nach den zehn geht es also mit den übrigen weiter. */
-const ZEHN = 10; let alleSongs = '';
+const ZEHN = 10; let alleSongs = '', artLimit = 100;
 function zehnZuerst(l) {
   const srv = new Map(srvFeeds().map(f => [f.id, f.since || 0])), einzeln = new Map(me.songs.map(t => [t.id, t.at])), dazu = new Map(l.map(t => [t.id, feeds[t.feed]?.added || srv.get(t.feed) || own[t.id]?.added || einzeln.get(t.id) || 0]));
   return [...l].sort((a, b) => plays(b.id) - plays(a.id) || dazu.get(b.id) - dazu.get(a.id));
 }
-const alleBtn = (k, n) => n > ZEHN ? `<button${E('n', 'alle-songs', 'Knopf „Alle Songs zeigen“', 1)} class="btn line" data-act="allesongs" data-id="${k}" aria-expanded="${alleSongs === k}">${alleSongs === k ? tr`Weniger zeigen` : tr`Alle ${n.toLocaleString(lang)} Songs zeigen`}</button>` : '';
+const alleBtn = (k, n) => n > ZEHN ? `<button${E('n', 'alle-songs', 'Knopf „Alle Songs zeigen“', 1)} class="btn line" data-act="allesongs" data-id="${k}" aria-expanded="${alleSongs === k}">${alleSongs === k ? tr`Weniger zeigen` : tr`Alle ${n.toLocaleString(lang)} Songs zeigen`}</button>${alleSongs === k && n > artLimit ? ` <button${E('n', 'mehr-songs', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="mehrsongs">${tr`Mehr anzeigen`}</button>` : ''}` : '';
 const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
 /* ---------- Alben sortieren ----------
    me.sort.albums: fehlt = Titel, true = Meistgespielt (wie in älteren Fassungen), 'artist' oder 'farbe'. */
@@ -16410,7 +16411,7 @@ const V = {
     const a = lib.artists.get(id); if (!a) return crSeite(id);
     const k = 'artist-' + id, cr = leute().map.get(id), da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
     return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${zeitBtn('k', a.id)}${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
-      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', zehnZuerst(da), { limit: ZEHN, plays: me.sort[k] && songPlays }) : rows('artist', l, { plays: me.sort[k] && songPlays })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', zehnZuerst(da), { limit: ZEHN, plays: me.sort[k] && songPlays }) : rows('artist', l, { limit: artLimit, plays: me.sort[k] && songPlays })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
@@ -16866,7 +16867,8 @@ const A = {
   open: () => { location.hash === '#playing' ? history.back() : location.hash = 'playing'; },
   back: () => { history.length > 1 ? history.back() : location.hash = ''; },
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
-  allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
+  allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; artLimit = 100; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
+  mehrsongs: () => { artLimit += 300; route(); (main.querySelector('[data-act=mehrsongs]') || main.querySelector('[data-act=allesongs]'))?.focus({ preventScroll: true }); },
   cover: (d, b) => showCover(b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
   sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
