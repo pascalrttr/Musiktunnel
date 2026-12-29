@@ -52,6 +52,8 @@ code{overflow-wrap:anywhere}progress{width:100%;height:10px;accent-color:var(--h
 .teilen{display:grid;gap:24px;align-items:start}@media(min-width:680px){.teilen{grid-template-columns:minmax(0,1fr) 220px}}
 #qr{width:220px;height:220px;image-rendering:pixelated;border-radius:10px;display:block}
 details summary{cursor:pointer;font-weight:600;padding:6px 0}a{color:var(--link)}
+#mw{max-width:760px;padding:24px;max-height:calc(100vh - 24px);overflow:auto}#mw .stack{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}#mwliste{list-style:none;margin:0;padding:0;display:grid;gap:12px}#mwliste:empty{display:none}#mwliste li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center}#mwliste input{min-height:42px;font-weight:400;font-size:16px}#mwfehler:empty{display:none}
+@media(max-width:620px){#mwliste li{grid-template-columns:minmax(0,1fr) auto;padding-bottom:12px;border-bottom:1px solid var(--line)}#mwliste input{grid-column:1}#mwliste .ic{grid-column:2;grid-row:1}}
 #songs .lt{grid-column:2/-1;justify-self:start;margin-left:11px;min-height:36px;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 dialog{width:min(720px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#000a}
 dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{width:100%}
@@ -72,6 +74,7 @@ dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{widt
 <p class="soft">MP3 und M4A bleiben, wie sie sind. WAV, AIFF, FLAC und OGG werden zu MP3 mit 256 kbit/s, damit sie überall laufen.</p></div>
 <p class="err" id="abgelehnt" role="status" hidden></p>
 <ol id="songs"></ol>
+<div id="mitz" hidden><button type="button" class="btn" id="mitalbum">+ Mitwirkende am ganzen Album</button></div>
 <details id="alt"><summary>Album ist schon online: Songs ergänzen oder etwas ändern</summary><form id="oeffnen" class="stack" style="margin-top:10px"><label class="f">Adresse des Albums<input id="altadr" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://www.eureband.de/album/"></label><div class="btns"><button class="btn">Album öffnen</button><label class="btn">feed.xml auswählen<input type="file" id="altdatei" accept=".xml,text/xml"></label></div><p id="altmsg" class="err" role="status"></p></form></details>
 </section>
 
@@ -94,6 +97,14 @@ dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{widt
 <h2 style="margin-top:24px">Prüfen, ob es klappt</h2><p>Der Packer schaut nach, ob alles richtig auf dem Server angekommen ist.</p><div><button class="btn" id="pruefen">Album prüfen</button></div><div id="probe" class="stack" role="status"></div>
 <h2 style="margin-top:24px">Mit den Fans teilen</h2><div class="teilen"><div class="stack"><p>Unter dieser Adresse können alle dein Album gleich hören und mit einem Tipp in Musiktunnel abonnieren.</p><p><a class="adr" id="link" target="_blank" rel="noopener"></a></p><div class="btns"><button class="btn hot" id="kopie">Adresse kopieren</button><button class="btn" id="qrsave">QR-Code speichern</button></div></div><canvas id="qr" role="img" aria-label="QR-Code mit der Adresse des Albums"></canvas></div></section>
 </main>
+<dialog id="mw" aria-labelledby="mwtitel"><div class="stack">
+<h2 id="mwtitel"></h2><p class="soft" id="mwhilfe"></p>
+<ul id="mwliste"></ul><datalist id="mwrollen"></datalist><datalist id="mwnamen"></datalist>
+<div><button type="button" class="btn" id="mwplus">+ Person oder Aufgabe</button></div>
+<p class="soft">Die Namen stehen öffentlich im Feed. Trag nur Leute ein, die damit einverstanden sind. Hat jemand mehrere Aufgaben, nimm für jede eine eigene Zeile. Der Link ist freiwillig und hilft, wenn zwei Leute gleich heißen. Die Musiktunnel-App zeigt Mitwirkende ab Version 1.18 an.</p>
+<p class="err" id="mwfehler" role="alert"></p>
+<div><button type="button" class="btn hot" id="mwzu">Fertig</button></div>
+</div></dialog>
 <dialog id="lt" aria-labelledby="lttitel"><div class="stack">
 <h2 id="lttitel"></h2>
 <div id="ltschreiben" class="stack"><label class="f">Songtext <span class="soft">Jede gesungene Zeile in eine eigene Zeile. Leere Zeilen stören nicht.</span><textarea id="lttext" spellcheck="false"></textarea></label>
@@ -2718,12 +2729,13 @@ function farbton(bild) {
 const infotext = t => t.fehler || (t.guid ? 'Schon online' + (t.sek ? ', ' + zeit(t.sek) : '') : !t.blob ? (t.stand ? `Wird zu MP3, ${Math.round(t.stand * 100)} %` : 'Wartet auf die Umwandlung zu MP3') : `${t.sek ? zeit(t.sek) + ', ' : ''}${mb(t.blob.size)}${t.mp3 ? ', in MP3 umgewandelt' : ''}`);
 function info(t) { const p = $(`#songs [data-key="${t.key}"] .info`); if (p) { p.textContent = infotext(t); p.classList.toggle('err', !!t.fehler); } }
 function zeichnen() {
-  $('#songs').innerHTML = songs.map((t, i) => `<li data-key="${t.key}"><span class="n" draggable="true" title="Ziehen zum Sortieren">${i + 1}</span><input class="tt" value="${esc(t.titel)}" aria-label="Titel von Song ${i + 1}"><span><button class="ic" data-tu="hoch" aria-label="Nach oben"${i ? '' : ' disabled'}>↑</button><button class="ic" data-tu="runter" aria-label="Nach unten"${i < songs.length - 1 ? '' : ' disabled'}>↓</button><button class="ic" data-tu="weg" aria-label="Entfernen">×</button></span>${t.von ? `<input class="von" value="${esc(t.von)}" aria-label="Künstler von Song ${i + 1}">` : ''}<span class="info${t.fehler ? ' err' : ''}">${esc(infotext(t))}</span><button type="button" class="lt" data-lt>${ltknopf(t)}</button></li>`).join('');
+  $('#songs').innerHTML = songs.map((t, i) => `<li data-key="${t.key}"><span class="n" draggable="true" title="Ziehen zum Sortieren">${i + 1}</span><input class="tt" value="${esc(t.titel)}" aria-label="Titel von Song ${i + 1}"><span><button class="ic" data-tu="hoch" aria-label="Nach oben"${i ? '' : ' disabled'}>↑</button><button class="ic" data-tu="runter" aria-label="Nach unten"${i < songs.length - 1 ? '' : ' disabled'}>↓</button><button class="ic" data-tu="weg" aria-label="Entfernen">×</button></span>${t.von ? `<input class="von" value="${esc(t.von)}" aria-label="Künstler von Song ${i + 1}">` : ''}<span class="info${t.fehler ? ' err' : ''}">${esc(infotext(t))}</span><button type="button" class="lt" data-lt>${ltknopf(t)}</button><button type="button" class="lt" data-mit>${mitKnopf(t.mit)}</button></li>`).join('');
 }
 const songVon = el => songs.find(t => t.key === Number(el.closest('li')?.dataset.key));
 $('#songs').addEventListener('input', e => { const t = songVon(e.target); t[e.target.className === 'von' ? 'von' : 'titel'] = e.target.value; });
 $('#songs').addEventListener('click', e => {
   if (e.target.closest('[data-lt]')) return ltAuf(songVon(e.target));
+  if (e.target.closest('[data-mit]')) return mwAuf(songVon(e.target));
   const b = e.target.closest('[data-tu]'); if (!b) return;
   const t = songVon(b), i = songs.indexOf(t), tu = b.dataset.tu; songs.splice(i, 1);
   if (tu !== 'weg') songs.splice(i + (tu === 'hoch' ? -1 : 1), 0, t);
@@ -2739,6 +2751,43 @@ $('#songs').addEventListener('dragover', e => {
   $('#songs').insertBefore($(`#songs [data-key="${zieh.key}"]`), nach > von ? e.target.closest('li').nextSibling : e.target.closest('li')); geaendert();
 });
 $('#songs').addEventListener('dragend', () => { zieh = null; zeichnen(); });
+
+/* ---------- Mitwirkende ----------
+   mitAlbum gilt fürs ganze Album, t.mit für einen Song: [{ name, was, url }], je Aufgabe ein Eintrag. was ist das Wort im Feld.
+   Im Feed steht dafür <podcast:person role="guitar">. Eigene Wörter bleiben, wie sie sind. Die App kennt dieselben Aufgaben (ROLLEN in app/index.html). */
+const rollen = () => [['producer', 'Produktion'], ['songwriter', 'Songwriting'], ['composer', 'Komposition'], ['lyricist', 'Text'], ['arranger', 'Arrangement'], ['vocals', 'Gesang'], ['backing vocals', 'Hintergrundgesang'], ['rap', 'Rap'], ['guitar', 'Gitarre'], ['bass', 'Bass'], ['drums', 'Schlagzeug'], ['percussion', 'Percussion'], ['keyboards', 'Keyboard'], ['piano', 'Klavier'], ['synthesizer', 'Synthesizer'], ['violin', 'Geige'], ['cello', 'Cello'], ['saxophone', 'Saxofon'], ['trumpet', 'Trompete'], ['programming', 'Beats und Programmierung'], ['recording engineer', 'Aufnahme'], ['mixing engineer', 'Mix'], ['mastering engineer', 'Mastering'], ['cover art designer', 'Covergestaltung']];
+let mitAlbum = [], mitNeu = false, mw = null;
+const mwDialog = $('#mw'), glatt = x => String(x || '').replace(/\s+/g, ' ').trim();
+const mitVon = el => [...el.children].filter(c => c.nodeName.toLowerCase() === 'podcast:person' && glatt(c.getAttribute('role')) && !/^guest$/i.test(c.getAttribute('role').trim())).map(c => { const w = glatt(c.getAttribute('role')); return { name: glatt(c.textContent), was: rollen().find(r => r[0] === w.toLowerCase())?.[1] || w, url: c.getAttribute('href') || '' }; });
+const mitLink = x => { x = glatt(x); if (!x) return ''; try { const u = new URL(/^https?:\/\//i.test(x) ? x : 'https://' + x); return u.hostname.includes('.') && !u.username ? u.href : null; } catch { return null; } };
+const mitLeer = m => !glatt(m.name) && !glatt(m.was) && !glatt(m.url);
+/** Was an der Liste nicht stimmt: [Eintrag, Feld, Text] oder nichts. */
+function mitFehler(l) {
+  for (const m of l) if (!mitLeer(m)) { if (!glatt(m.name)) return [m, 'name', 'Bei den Mitwirkenden fehlt ein Name.']; if (!glatt(m.was)) return [m, 'was', `Trag ein, was ${glatt(m.name)} gemacht hat.`]; if (/^(guest|host)$/i.test(glatt(m.was))) return [m, 'was', 'Nimm für diese Aufgabe ein anderes Wort.']; if (mitLink(m.url) === null) return [m, 'url', `Der Link zu ${glatt(m.name)} stimmt nicht. Prüfe ihn oder lass das Feld leer.`]; }
+}
+const mitZeilen = (l, ein) => [...new Set((l || []).filter(m => !mitLeer(m)).map(m => { const w = glatt(m.was), k = rollen().find(r => r[1].toLowerCase() === w.toLowerCase())?.[0] || w, u = mitLink(m.url); return `${ein}<podcast:person group="music" role="${esc(k)}"${u ? ` href="${esc(u)}"` : ''}>${esc(glatt(m.name))}</podcast:person>\n`; }))].join('');
+const mitZahl = l => new Set((l || []).map(m => glatt(m.name).toLowerCase()).filter(Boolean)).size;
+const mitKnopf = l => mitZahl(l) ? `Mitwirkende: ${mitZahl(l)}` : '+ Mitwirkende';
+const mitAlbumKnopf = () => { $('#mitalbum').textContent = mitZahl(mitAlbum) ? `Mitwirkende am ganzen Album: ${mitZahl(mitAlbum)}` : '+ Mitwirkende am ganzen Album'; };
+function mwMalen() {
+  $('#mwliste').innerHTML = mw.l.map((m, i) => `<li data-i="${i}"><input data-f="name" list="mwnamen" maxlength="100" value="${esc(m.name)}" placeholder="${'Name'}" aria-label="${`Name von Person ${i + 1}`}" autocomplete="off"><input data-f="was" list="mwrollen" maxlength="60" value="${esc(m.was)}" placeholder="${'Aufgabe, zum Beispiel Gitarre'}" aria-label="${`Aufgabe von Person ${i + 1}`}" autocomplete="off"><input data-f="url" value="${esc(m.url)}" placeholder="${'Link zur Person (freiwillig)'}" aria-label="${`Link zu Person ${i + 1}`}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"><button type="button" class="ic" aria-label="${`Person ${i + 1} entfernen`}">×</button></li>`).join('');
+}
+const mwFeld = (i, f) => $(`#mwliste [data-i="${i}"] [data-f=${f}]`);
+/** t: ein Song, ohne t das ganze Album. */
+function mwAuf(t) {
+  const l = t ? t.mit ||= [] : mitAlbum; if (!l.length) l.push({ name: '', was: '', url: '' }); mw = { t, l }; const lied = t?.titel.trim() || 'Song';
+  $('#mwtitel').textContent = t ? `Mitwirkende bei „${lied}“` : 'Mitwirkende am ganzen Album';
+  $('#mwhilfe').textContent = t ? 'Wer nur bei diesem Song dabei war. Wer beim ganzen Album mitgemacht hat, gehört in die Liste fürs Album.' : 'Wer bei allen Songs dabei war. Alle anderen trägst du beim einzelnen Song ein.';
+  $('#mwrollen').innerHTML = rollen().map(r => `<option value="${esc(r[1])}">`).join('');
+  $('#mwnamen').innerHTML = [...new Set([$('#band').value, ...[mitAlbum, ...songs.map(x => x.mit || [])].flat().map(m => m.name)].map(glatt).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('');
+  $('#mwfehler').textContent = ''; mwMalen(); mwDialog.showModal(); mwFeld(0, 'name').focus();
+}
+$('#mitalbum').onclick = () => mwAuf();
+$('#mwplus').onclick = () => { mw.l.push({ name: '', was: '', url: '' }); mwMalen(); mwFeld(mw.l.length - 1, 'name').focus(); };
+$('#mwliste').oninput = e => { const f = e.target.dataset.f; if (!f) return; mw.l[e.target.closest('li').dataset.i][f] = e.target.value; mitNeu = true; e.target.removeAttribute('aria-invalid'); geaendert(); };
+$('#mwliste').onclick = e => { const b = e.target.closest('button'); if (!b) return; mw.l.splice(+b.closest('li').dataset.i, 1); mitNeu = true; geaendert(); mwMalen(); $('#mwplus').focus(); };
+$('#mwzu').onclick = () => { const x = mitFehler(mw.l); if (!x) return mwDialog.close(); $('#mwfehler').textContent = x[2]; const z = mwFeld(mw.l.indexOf(x[0]), x[1]); z.setAttribute('aria-invalid', 'true'); z.focus(); };
+mwDialog.addEventListener('close', () => { const { t, l } = mw; for (let i = l.length; i--;) if (mitLeer(l[i])) l.splice(i, 1); mw = null; zeichnen(); (t ? $(`#songs [data-key="${t.key}"] [data-mit]`) : $('#mitalbum'))?.focus(); });
 
 /* ---------- Songtexte ----------
    t.text ist der Text, t.marken = { n, zeiten } sind die Sekunden zu jeder nicht leeren Zeile. Sie gelten nur, solange die Zahl der Zeilen stimmt.
@@ -2901,9 +2950,9 @@ function feedText(a) {
   <generator>${GEN}</generator>
 ${a.bild ? `  <itunes:image href="${esc(a.basis + a.bild)}"/>\n  <image><url>${esc(a.basis + a.bild)}</url><title>${esc(a.titel)}</title><link>${esc(a.basis)}</link></image>\n` : ''}  <podcast:guid>${esc(a.guid)}</podcast:guid>
   <podcast:medium>music</podcast:medium>
-${a.songs.map((t, i) => `  <item>
+${mitZeilen(a.mit, '  ')}${a.songs.map((t, i) => `  <item>
     <title>${esc(t.titel)}</title>
-${t.von ? `    <itunes:author>${esc(t.von)}</itunes:author>\n` : ''}    <guid isPermaLink="false">${esc(t.guid)}</guid>
+${t.von ? `    <itunes:author>${esc(t.von)}</itunes:author>\n` : ''}${(t.gaeste || []).map(g => `    <podcast:person group="cast" role="guest"${g.url ? ` href="${esc(g.url)}"` : ''}>${esc(g.name)}</podcast:person>\n`).join('')}${mitZeilen(t.mit, '    ')}    <guid isPermaLink="false">${esc(t.guid)}</guid>
     <pubDate>${esc(t.datum)}</pubDate>
     <itunes:duration>${Math.round(t.sek)}</itunes:duration>
     <itunes:episode>${i + 1}</itunes:episode>
@@ -2944,12 +2993,14 @@ async function zip(dateien, stand) {
 function sichern(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 120000); }
 
 /* ---------- Packen ---------- */
-function geaendert() { if (fertig) $('#veraltet').hidden = false; }
+function geaendert() { mitAlbumKnopf(); $('#mitz').hidden = !songs.length; if (fertig) $('#veraltet').hidden = false; }
 function fehlt() {
   $$('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
   const feld = (el, text) => { el.setAttribute('aria-invalid', 'true'); el.focus(); return text; };
   if (!songs.length) { $('#dateien').focus(); return 'Füge oben zuerst deine Songs hinzu.'; }
   if (songs.some(t => t.fehler)) return 'Ein Song lässt sich nicht lesen. Entferne ihn oder nimm eine andere Datei.';
+  const mitX = mitFehler(mitAlbum); if (mitX) return feld($('#mitalbum'), mitX[2]);
+  for (const t of songs) { const x = mitFehler(t.mit || []); if (x) return feld($(`#songs [data-key="${t.key}"] [data-mit]`), x[2]); }
   const leer = songs.find(t => !t.titel.trim()); if (leer) return feld($(`#songs [data-key="${leer.key}"] .tt`), 'Einem Song fehlt der Titel.');
   if (!$('#titel').value.trim()) return feld($('#titel'), 'Der Titel des Albums fehlt.');
   if (!$('#band').value.trim()) return feld($('#band'), 'Der Name der Band fehlt.');
@@ -2980,7 +3031,7 @@ $('#packen').onclick = async () => {
     });
     if (cover) dateien.push({ name: cover.name, blob: cover.blob });
     texteBeilegen(a, dateien);
-    a.xml = feedText(a);
+    a.mit = mitAlbum; a.xml = feedText(a);
     dateien.unshift({ name: 'index.html', blob: new Blob([seitenText(a)]) }, { name: 'feed.xml', blob: new Blob([a.xml]) }, { name: '.htaccess', blob: new Blob([HTACCESS]) });
     a.gross = dateien.filter(d => d.blob.size > (a.art === 'desk' ? 100 : 25) * 1024 * 1024).map(d => d.name);
     const ord = decodeURIComponent(new URL(a.basis).pathname.split('/').filter(Boolean).pop() || 'album');
@@ -3058,7 +3109,7 @@ async function altesAlbum(xml, basisAdr) {
   const rel = u => u && u.startsWith(b) ? decodeURIComponent(u.slice(b.length)) : '';
   const bild = rel(kind(ch, 'itunes:image')?.getAttribute('href')), titel = txt(ch, 'title'), band = txt(ch, 'itunes:author'), text = txt(ch, 'description');
   alt = { basis: b, guid: txt(ch, 'podcast:guid'), bild, farbe: '', art: /\.github\.io$/.test(new URL(b).hostname) ? 'git' : merk.get('art') === 'desk' ? 'desk' : 'web' }; cover = null;
-  songs = [...ch.children].filter(c => c.nodeName === 'item').map(it => { const e = kind(it, 'enclosure'); return { key: ++nr, titel: txt(it, 'title'), von: txt(it, 'itunes:author'), guid: txt(it, 'guid'), datum: txt(it, 'pubdate'), sek: Number(txt(it, 'itunes:duration')) || 0, name: rel(e?.getAttribute('url')), len: Number(e?.getAttribute('length')) || 0, typ: e?.getAttribute('type') || 'audio/mpeg', lrc: rel(kind(it, 'podcast:transcript')?.getAttribute('url')) }; });
+  songs = [...ch.children].filter(c => c.nodeName === 'item').map(it => { const e = kind(it, 'enclosure'); return { key: ++nr, titel: txt(it, 'title'), von: txt(it, 'itunes:author'), guid: txt(it, 'guid'), datum: txt(it, 'pubdate'), sek: Number(txt(it, 'itunes:duration')) || 0, name: rel(e?.getAttribute('url')), len: Number(e?.getAttribute('length')) || 0, typ: e?.getAttribute('type') || 'audio/mpeg', lrc: rel(kind(it, 'podcast:transcript')?.getAttribute('url')), mit: mitVon(it), gaeste: [...it.children].filter(c => c.nodeName.toLowerCase() === 'podcast:person' && /^guest$/i.test(c.getAttribute('role'))).map(c => ({ name: glatt(c.textContent), url: c.getAttribute('href') || '' })) }; }); mitAlbum = mitVon(ch); mitNeu = false; mitAlbumKnopf(); $('#mitz').hidden = !songs.length;
   $('#titel').value = titel; $('#band').value = band; $('#text').value = text === `${titel} von ${band}` ? '' : text;
   $('#datumf').hidden = $('#ort').hidden = true; $('#alt').open = false; zeigeCover(bild ? b + bild : '', bild ? 'Zum Austauschen anklicken.' : 'Am besten quadratisch, ab 1000 Pixel.');
   fertig = { basis: b, songs, bild, xml: '', art: alt.art, git: alt.art === 'git', ordner: b.split('/').filter(Boolean).pop() };
@@ -3092,7 +3143,7 @@ document.addEventListener('input', e => {
   if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); $('#fehlt').textContent = ''; }
   if (e.target.id !== 'altadr') { ort(); geaendert(); }
 });
-addEventListener('beforeunload', e => { if (songs.some(t => t.file || t.textNeu) && (!fertig?.xml || !$('#veraltet').hidden)) e.preventDefault(); });
+addEventListener('beforeunload', e => { if ((mitNeu || songs.some(t => t.file || t.textNeu)) && (!fertig?.xml || !$('#veraltet').hidden)) e.preventDefault(); });
 $('#datum').value = new Date().toISOString().slice(0, 10); $('#band').value = merk.get('band'); $('#seite').value = merk.get('seite'); $('#gitname').value = merk.get('gitname'); $('#gitrepo').value = merk.get('gitrepo') || 'musik'; $('#app').value = merk.get('app') || 'https://musiktunnel.de/app/';
 if (['git', 'desk'].includes(merk.get('art'))) $(`[value=${merk.get('art')}]`).checked = true;
 ort();
