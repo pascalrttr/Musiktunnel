@@ -691,7 +691,7 @@ async function connect() {
   try {
     if (savedHandle && !dir) {
       const perm = await savedHandle.requestPermission({ mode: 'readwrite' });
-      if (perm === 'granted') return useDir(savedHandle);
+      if (perm === 'granted' && await savedHandle.getFileHandle('layout.js').then(() => true, () => false)) return useDir(savedHandle);
     }
     const h = await window.showDirectoryPicker({ id: 'website-repo', mode: 'readwrite' });
     await useDir(h);
