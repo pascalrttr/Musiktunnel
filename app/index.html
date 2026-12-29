@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-Y7rR24ekxFPxXgXAZqe3RVvslqbX/nwogcFpZCVQOvU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+hIF2e6KKqcx2eJHcm6RR1CkUaSbU1aSp204+8ZZxzI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -68,7 +68,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--g)*-1);padding:2px var(--g) 6px;scroll-padding:var(--g);scrollbar-width:none}
 .shelf::-webkit-scrollbar{display:none}.shelf>*{flex:0 0 min(42vw,180px);scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,42vw),1fr));gap:22px 14px}
-.card{display:block}.card b{display:block;font-weight:600;margin-top:8px;line-height:1.25}.card span{font-size:14.5px;color:var(--soft);display:block}
+.card{display:block;min-width:0}.card b{display:block;overflow-wrap:anywhere;font-weight:600;margin-top:8px;line-height:1.25}.card span{font-size:14.5px;color:var(--soft);display:block}
 .links{display:grid}.links a{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
 .links a span:nth-of-type(2){margin-left:auto;font-size:15px;font-weight:400;color:var(--soft)}
 
@@ -84,7 +84,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .hero .back{margin-left:-10px;width:44px!important}.hero .in{display:grid;gap:18px}.hero .in>.art{width:min(64vw,300px);justify-self:center;box-shadow:0 14px 34px #0c223340;font-size:64px}
 .hero .tx{display:grid;gap:8px}.hero .by{font-size:18px;font-weight:600}
 .btns.pair{flex-wrap:nowrap;gap:0}.hero.bn{position:relative;padding-top:0}.hero .banner{width:calc(100% + 2*var(--g));max-width:none;margin:0 calc(var(--g)*-1);height:clamp(calc(var(--top) + 130px),33vw,320px);object-fit:cover;display:block}
-.hero.bn .back{position:absolute;top:calc(var(--top) + 10px);left:var(--g);margin:0;border-radius:50%;background:var(--sky)}.hero.bn .in{position:relative;margin-top:-72px}.hero.bn .in>.art{width:min(40vw,190px);box-shadow:0 0 0 5px var(--sky)}
+.hero.wb{overflow:hidden}.hero .banner.weich{filter:blur(26px) saturate(1.15);transform:scale(1.25);transform-origin:50% 100%;clip-path:inset(0)}.hero h1{overflow-wrap:anywhere}.hero.bn .back{position:absolute;top:calc(var(--top) + 10px);left:var(--g);margin:0;border-radius:50%;background:var(--sky)}.hero.bn .in{position:relative;margin-top:-72px}.hero.bn .in>.art{width:min(40vw,190px);box-shadow:0 0 0 5px var(--sky)}
 .row .art.round{border-radius:50%}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips .btn{min-height:40px;padding:0 16px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}.grp{font-size:16px;margin:18px 0 4px}
 .recht{display:flex;flex-wrap:wrap;gap:0 24px}.recht a,.recht button{padding:12px 0;text-decoration:underline}.about{max-width:65ch}.about h3{margin:16px 0 4px;font-size:1rem}.about ul{margin:0;padding-left:20px}.about li{margin:4px 0}.about summary{cursor:pointer;font-weight:600;padding:8px 0}
 
@@ -13186,6 +13186,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Neu in deiner Bibliothek": "New in your library",
    "Musik von deinem Server lässt sich nicht teilen.": "Music from your server can’t be shared.",
    "Musik von deinem Server ist nicht dabei.": "Music from your server isn’t included.",
+   "Songs vom eigenen Server können mehrere Artists haben. Jede Person hat eine eigene Seite, und Compilations bleiben ein Album.": "Songs from your own server can have several artists. Everyone has their own page, and compilations stay one album.",
+   "Bilder und Biografien der Artists kommen von deinem Server, wenn er welche hat.": "Artist pictures and biographies come from your server if it has any.",
    "Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.": "Listen to music from your own Navidrome or Jellyfin server. It sits in your library alongside everything else. You can connect it in the settings.",
    "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing."
   }
@@ -13382,7 +13384,7 @@ function albumsOf(feed) {
     const id = many ? hash(feed.id + '#' + season) : feed.id;
     const name = list.find(t => t.seasonName)?.seasonName;
     return {
-      id, feed: feed.id, artist: feed.artist, about: feed.about, link: feed.link, medium: feed.medium,
+      id, feed: feed.id, artist: feed.artist, ...(feed.mit ? { mit: feed.mit } : {}), about: feed.about, link: feed.link, medium: feed.medium,
       title: many ? name || (season ? tr`${feed.title}, Teil ${season}` : feed.title) : feed.title,
       image: many && new Set(list.map(t => t.image)).size === 1 ? list[0].image : feed.image || list[0].image,
       date: Math.max(...list.map(t => t.date)),
@@ -13931,7 +13933,7 @@ function index() {
   const artists = new Map(), tracks = new Map();
   const artist = name => artists.get(key(name)) || artists.set(key(name), { id: key(name), name, albums: [], tracks: [] }).get(key(name));
   for (const a of albums) {
-    artist(a.artist).albums.push(a);
+    artist(a.artist).albums.push(a); for (const n of a.mit || []) artist(n).albums.push(a);
     for (const t of a.tracks) { tracks.set(t.id, t); artist(t.artist).tracks.push(t); }
   }
   // Einzeln gespeicherte Songs. Ist ihr Album auch da, zählt das Album.
@@ -13939,8 +13941,15 @@ function index() {
   me.songs = fill(me.songs);
   for (const t of me.songs) if (t.src && !tracks.has(t.id)) { tracks.set(t.id, t); artist(t.artist).tracks.push(t); }
   for (const t of mine.solo) { tracks.set(t.id, t); artist(t.artist).tracks.push(t); }
+  // Vom eigenen Server bekommt jede Person eine Seite, auch wer nur als Gast dabei ist.
+  for (const t of tracks.values()) if (isSrv(t)) for (const g of t.feat || []) artist(g.name);
   for (const t of tracks.values()) for (const g of t.feat || []) { const a = artists.get(key(g.name)); if (a && a.id !== key(t.artist)) (a.guest ??= []).push(t); }
   for (const f of Object.values(feeds)) { const b = bands[f.publisher]; if (b && key(b.name) === key(f.artist) && artists.has(key(f.artist))) Object.assign(artist(f.artist), { image: b.image, banner: b.banner, about: b.about, feed: f.publisher }); }
+  for (const a of artists.values()) {
+    if (!a.tracks.length) { if (a.albums.length) a.tracks = a.albums.flatMap(b => b.tracks); else { a.tracks = a.guest || []; delete a.guest; a.gast = true; } }
+    a.neben = !a.albums.length && a.tracks.every(isSrv);          // steht nicht in der Übersicht, nur beim Song und in der Suche
+    srvFace(a);
+  }
   lib = { albums, byId: new Map(albums.map(a => [a.id, a])), artists, tracks };
   // Platzhalter aus einem Abgleich füllen, sobald ihr Feed da ist. So bleibt der Song auch nach einem Abbestellen erhalten.
   me.likes = fill(me.likes);
@@ -14168,6 +14177,7 @@ const playable = t => usable(t) && (navigator.onLine && !(isSrv(t) && srvDown.ha
 const size = b => b >= 1e9 ? (b / 1e9).toLocaleString(lang, { maximumFractionDigits: 1 }) + ' GB' : Math.max(b ? 1 : 0, Math.round(b / 1e6)).toLocaleString(lang) + ' MB';
 
 /** Alles aus einem Profil: eigene Songs und die ganzen Alben, auch wenn dort Gäste singen. */
+const mainArtists = () => [...lib.artists.values()].filter(a => !a.neben);
 const artistTracks = id => { const a = lib.artists.get(id); return a && [...new Set([...a.albums.flatMap(b => b.tracks), ...a.tracks])]; };
 const isOff = (kind, id) => kind === 'likes' ? me.offline.likes : me.offline[kind].includes(id);
 const tracksOf = (kind, id) => (kind === 'likes' ? me.likes : kind === 'albums' ? lib.byId.get(id)?.tracks : kind === 'artists' ? artistTracks(id) : kind === 'playlists' ? me.playlists.find(p => p.id === id)?.tracks : me.offline.songs.filter(t => t.id === id)) || [];
@@ -14416,13 +14426,13 @@ const canPlay = end => !!audio.canPlayType({ ogg: 'audio/ogg; codecs="vorbis"', 
 const subUrl = (s, what, more = {}) => `${s.url}/rest/${what}?${new URLSearchParams({ u: s.user, t: s.token, s: s.salt, v: '1.16.1', c: 'Musiktunnel', f: 'json', ...more })}`;
 const jellyAuth = s => `MediaBrowser Client="Musiktunnel", Device="Musiktunnel", DeviceId="${s.salt}", Version="${VERSION}"${s.token ? `, Token="${s.token}"` : ''}`;
 function srvUrl(src) {
-  const [, sid, kind, raw, end = ''] = /^server:([\w-]+)\/([sb])\/([^./]*)(?:\.(\w+))?$/.exec(src) || [], s = servers[sid]; if (!s) return '';
+  const [, sid, kind, raw, end = ''] = /^server:([\w-]+)\/([sbpz])\/([^./]*)(?:\.(\w+))?$/.exec(src) || [], s = servers[sid]; if (!s) return '';
   const id = decodeURIComponent(raw), mp3 = kind === 's' && (srvMp3.has(src) || !canPlay(end));
   if (s.art === 'jellyfin') {
-    const at = `${s.url}/${kind === 'b' ? 'Items' : 'Audio'}/${encodeURIComponent(id)}`;
-    return kind === 'b' ? `${at}/Images/Primary?maxWidth=600` : `${at}/stream${mp3 ? '.mp3' : ''}?${new URLSearchParams({ ...(mp3 ? { audioCodec: 'mp3', audioBitRate: 320000 } : { static: true }), ApiKey: s.token, api_key: s.token })}`;
+    const at = `${s.url}/${kind === 's' ? 'Audio' : 'Items'}/${encodeURIComponent(id)}`;
+    return kind === 'z' ? `${at}/Images/Backdrop?maxWidth=1600` : kind !== 's' ? `${at}/Images/Primary?maxWidth=600` : `${at}/stream${mp3 ? '.mp3' : ''}?${new URLSearchParams({ ...(mp3 ? { audioCodec: 'mp3', audioBitRate: 320000 } : { static: true }), ApiKey: s.token, api_key: s.token })}`;
   }
-  return kind === 'b' ? subUrl(s, 'getCoverArt', { id, size: 600 }) : subUrl(s, 'stream', { id, ...(mp3 ? { format: 'mp3', maxBitRate: 320 } : {}) });
+  return kind !== 's' ? subUrl(s, 'getCoverArt', { id, size: 600 }) : subUrl(s, 'stream', { id, ...(mp3 ? { format: 'mp3', maxBitRate: 320 } : {}) });
 }
 const srvFail = (text, o) => Object.assign(new Error(text), { klar: true }, o);
 const srvWrong = () => srvFail(tr`Name oder Passwort stimmen nicht.`, { login: true });
@@ -14486,35 +14496,102 @@ async function srvAll(page, n = 500) { const out = new Map(); for (let at = 0; a
 const srvYear = y => y > 0 ? Date.UTC(y, 0, 2) : 0;
 /** Alle Alben und Songs, bei beiden Arten von Servern in derselben Form. null: seit dem letzten Mal unverändert. */
 async function srvRead(s, force) {
+  const names = l => Array.isArray(l) && l.length ? l.map(a => a.name || a.Name) : null;
   if (s.art === 'jellyfin') {
     await jellyAsk(s, 'System/Info', {}, 15000).catch(e => { if (e.login || !e.klar) throw e; });
-    if (!force && Date.now() - s.checked < 3600e3) return null;
+    if (!force && s.v === SRV_V && Date.now() - s.checked < 3600e3) return null;
     const all = (type, make) => srvAll(async (startIndex, limit) => ((await jellyAsk(s, 'Items', { includeItemTypes: type, recursive: true, sortBy: 'SortName', fields: 'Genres,DateCreated,MediaSources', enableUserData: false, startIndex, limit })).Items || []).map(make));
-    const albums = await all('MusicAlbum', a => ({ id: a.Id, title: a.Name, artist: a.AlbumArtist || a.Artists?.[0], pic: a.ImageTags?.Primary ? a.Id : '', since: date(a.DateCreated), year: a.ProductionYear }));
-    const songs = await all('Audio', t => ({ id: t.Id, album: t.AlbumId, title: t.Name, artist: t.Artists?.join(', ') || t.AlbumArtist, albumTitle: t.Album, band: t.AlbumArtist, seconds: t.RunTimeTicks / 1e7, disc: t.ParentIndexNumber, no: t.IndexNumber, year: t.ProductionYear, genres: t.Genres, end: t.MediaSources?.[0]?.MediaStreams?.some(m => m.Codec === 'alac') ? 'alac' : t.MediaSources?.[0]?.Container || t.Container, pic: t.AlbumPrimaryImageTag ? t.AlbumId : t.ImageTags?.Primary ? t.Id : '' }));
-    return { albums, songs, stand: '' };
+    const albums = await all('MusicAlbum', a => ({ id: a.Id, title: a.Name, artist: a.AlbumArtist || a.Artists?.[0], who: names(a.AlbumArtists), pic: a.ImageTags?.Primary ? a.Id : '', since: date(a.DateCreated), year: a.ProductionYear }));
+    const songs = await all('Audio', t => ({ id: t.Id, album: t.AlbumId, title: t.Name, artist: t.Artists?.join(', ') || t.AlbumArtist, who: names(t.ArtistItems) || t.Artists, albumTitle: t.Album, band: t.AlbumArtist, seconds: t.RunTimeTicks / 1e7, disc: t.ParentIndexNumber, no: t.IndexNumber, year: t.ProductionYear, genres: t.Genres, end: t.MediaSources?.[0]?.MediaStreams?.some(m => m.Codec === 'alac') ? 'alac' : t.MediaSources?.[0]?.Container || t.Container, pic: t.AlbumPrimaryImageTag ? t.AlbumId : t.ImageTags?.Primary ? t.Id : '' }));
+    const people = await srvAll(async (startIndex, limit) => ((await jellyAsk(s, 'Artists', { sortBy: 'SortName', enableUserData: false, startIndex, limit })).Items || []).map(a => ({ id: a.Id, name: a.Name, pic: a.ImageTags?.Primary ? a.Id : '', banner: a.BackdropImageTags?.length ? a.Id : '' }))).catch(() => []);
+    return { albums, songs, people, stand: '' };
   }
   const scan = (await subAsk(s, 'getScanStatus', {}, 15000).catch(e => { if (e.login || !e.klar) throw e; }))?.scanStatus, stand = scan?.lastScan ? scan.lastScan + '|' + scan.count : '';
-  if (!force && (stand ? stand === s.stand : Date.now() - s.checked < 3600e3)) return null;
-  const albums = await srvAll(async (offset, size) => ((await subAsk(s, 'getAlbumList2', { type: 'alphabeticalByName', size, offset }))?.albumList2?.album || []).map(a => ({ id: a.id, title: a.name, artist: a.displayArtist || a.artist, pic: a.coverArt, since: date(a.created), year: a.year })));
-  const song = t => ({ id: t.id, album: t.albumId, title: t.title, artist: t.displayArtist || t.artist, albumTitle: t.album, band: t.displayAlbumArtist, seconds: t.duration, disc: t.discNumber, no: t.track, year: t.year, genres: t.genres?.map(g => g.name) || (t.genre ? [t.genre] : []), end: t.suffix, pic: t.coverArt });
+  if (!force && s.v === SRV_V && (stand ? stand === s.stand : Date.now() - s.checked < 3600e3)) return null;
+  const albums = await srvAll(async (offset, size) => ((await subAsk(s, 'getAlbumList2', { type: 'alphabeticalByName', size, offset }))?.albumList2?.album || []).map(a => ({ id: a.id, title: a.name, artist: a.displayArtist || a.artist, who: names(a.artists), mix: !!a.isCompilation, pic: a.coverArt, since: date(a.created), year: a.year })));
+  const song = t => ({ id: t.id, album: t.albumId, title: t.title, artist: t.displayArtist || t.artist, who: names(t.artists), albumTitle: t.album, band: t.displayAlbumArtist, seconds: t.duration, disc: t.discNumber, no: t.track, year: t.year, genres: t.genres?.map(g => g.name) || (t.genre ? [t.genre] : []), end: t.suffix, pic: t.coverArt });
   let songs = await srvAll(async (songOffset, songCount) => ((await subAsk(s, 'search3', { query: '', artistCount: 0, albumCount: 0, songCount, songOffset }))?.searchResult3?.song || []).map(song));
   if (!songs.length) for (let i = 0; i < albums.length; i += 6) songs.push(...(await Promise.all(albums.slice(i, i + 6).map(a => subAsk(s, 'getAlbum', { id: a.id })))).flatMap(d => (d?.album?.song || []).map(song)));   // andere Subsonic-Server kennen die leere Suche nicht
-  return { albums, songs, stand };
+  const people = await srvAll(async (artistOffset, artistCount) => ((await subAsk(s, 'search3', { query: '', songCount: 0, albumCount: 0, artistCount, artistOffset }))?.searchResult3?.artist || []).map(a => ({ id: a.id, name: a.name, pic: a.coverArt || '' }))).catch(() => []);
+  return { albums, songs, people, stand };
+}
+/** Trennt „A/B feat. C“ in einzelne Namen. Schrägstriche trennt der Server nicht. Das geschieht nur, wenn einer der Teile auch allein vorkommt, damit AC/DC ganz bleibt. */
+const VIELE = /^(various([ -]artists?)?|v\.? ?\/?a\.?|verschiedene( .*)?|diverse( .*)?)$/i;
+function srvNames({ albums, songs }) {
+  const low = x => x.toLowerCase(), clean = l => (Array.isArray(l) ? l : [l]).map(x => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, 300)).filter(Boolean);
+  // Ohne Einzelnamen vom Server (ältere Programme) trennt die App bei eindeutigen Zeichen selbst.
+  const list = x => x.who?.length ? clean(x.who) : clean(x.artist).flatMap(n => n.split(/\s+\(?(?:feat\.?|ft\.?|featuring)\s+|\s*;\s*|\s+\/\s+/i)).map(n => n.trim()).filter(Boolean);
+  const known = new Set(), bands = new Set(), memo = new Map();
+  for (const x of songs) for (const n of list(x)) if (!n.includes('/')) known.add(low(n));
+  for (const a of albums) for (const n of list(a)) (n.includes('/') ? bands : known).add(low(n));
+  for (const n of bands) if (n.split('/').some(x => known.has(x.trim()))) bands.delete(n);      // „Calvin Harris/Frank Ocean“ ist keine Band
+  const cut = n => {
+    if (!n.includes('/')) return [n]; if (memo.has(n)) return memo.get(n);
+    const l = n.split('/').map(x => x.trim()), out = []; let hit = false;
+    for (let i = 0; i < l.length;) { let j = l.length; while (j > i + 1 && !bands.has(low(l.slice(i, j).join('/')))) j--; const x = l.slice(i, j).join('/'); if (known.has(low(x)) || j > i + 1) hit = true; if (x) out.push(x); i = j; }
+    const x = hit && out.length ? out : [n]; memo.set(n, x); return x;
+  };
+  return x => { const seen = new Set(); return list(x).flatMap(cut).filter(n => !seen.has(low(n)) && seen.add(low(n))); };
+}
+/** Fehlt bei einer Compilation der Album-Artist, macht der Server für jede Person ein eigenes Album daraus. Hier wird es wieder eines. */
+function srvMerge(albums, songs, who) {
+  const by = new Map(), at = new Map(), out = new Map();
+  for (const a of albums) { const k = String(a.title || '').trim().toLowerCase(); if (k && !/^(\W*(unknown|unbekannt).*|(the )?best of|(the )?greatest hits|hits|live|ep|singles?|demos?|untitled)$/.test(k)) by.set(k, [...(by.get(k) || []), a]); }
+  for (const l of by.values()) if (l.length > 2) for (const a of l) at.set(a.id, []);
+  for (const t of songs) at.get(t.album)?.push(t);
+  for (const [k, l] of by) {
+    if (l.length < 3 || new Set(l.map(a => who(a).join('/').toLowerCase())).size < l.length) continue;
+    const all = l.flatMap(a => at.get(a.id)), nr = all.map(t => `${t.disc || 1}|${t.no}`), einzeln = all.every(t => t.no > 0) && new Set(nr).size === nr.length;
+    if (!einzeln && all.length > l.length * 2) continue;          // gleicher Titel, aber ganze Alben
+    const one = { ...l[0], id: 'mix-' + k, mix: true, who: null, artist: '', since: Math.max(...l.map(a => Number(a.since) || 0)) };
+    for (const a of l) out.set(a.id, one);
+    if (!einzeln) all.forEach((t, i) => { t.disc = 1; t.no = i + 1; });
+  }
+  return out;
 }
 /** Macht daraus Alben, gebaut wie Feeds. Mehrere CDs bleiben ein Album. */
 function srvBuild(s, { albums, songs }) {
   const str = v => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 500), num = v => Number.isFinite(Number(v)) ? Number(v) : 0, pic = p => p ? `${SRV}${s.id}/b/${srvSafe(p)}` : '';
-  const by = new Map(albums.map(a => [a.id, a])), out = new Map();
+  const who = srvNames({ albums, songs }), by = new Map([...albums.map(a => [a.id, a]), ...srvMerge(albums, songs, who)]), out = new Map();
   for (const t of songs) {
-    const a = by.get(t.album) || { id: t.album || 'ohne-' + t.id, title: t.albumTitle || t.title, artist: t.band || t.artist, pic: t.pic, since: 0, year: t.year }, id = 'srv-' + hash(`${s.id}|a|${a.id}`), end = String(t.end || '').split(',').map(x => x.trim().toLowerCase()).map(x => ({ mp4: 'm4a' }[x] || x)).find((x, i, l) => !l.includes('m4a') || x === 'm4a')?.replace(/\W/g, '') || '';
-    if (!out.has(id)) out.set(id, { id, medium: 'music', title: str(a.title) || tr`Ohne Titel`, artist: str(a.artist) || tr`Unbekannt`, image: pic(a.pic || t.pic), about: '', link: '', since: num(a.since), tracks: [] });
-    const genre = (Array.isArray(t.genres) ? t.genres : []).map(str).filter(Boolean).slice(0, 5), f = out.get(id);
-    f.tracks.push({ id: 'srv-' + hash(`${s.id}|${t.id}`), feed: id, src: `${SRV}${s.id}/s/${srvSafe(t.id)}${end ? '.' + end : ''}`, title: str(t.title) || tr`Ohne Titel`, artist: str(t.artist) || f.artist, image: f.image || pic(t.pic), seconds: Math.round(num(t.seconds)), no: num(t.no) ? Math.max(0, num(t.disc) - 1) * 1000 + num(t.no) : null, season: 0, seasonName: '', date: srvYear(num(t.year) || num(a.year)), ...(genre.length ? { genre } : {}) });
+    const a = by.get(t.album) || { id: t.album || 'ohne-' + t.id, title: t.albumTitle || t.title, artist: t.band || t.artist, pic: t.pic, since: 0, year: t.year }, band = who(t), id = 'srv-' + hash(`${s.id}|a|${a.id}`), end = String(t.end || '').split(',').map(x => x.trim().toLowerCase()).map(x => ({ mp4: 'm4a' }[x] || x)).find((x, i, l) => !l.includes('m4a') || x === 'm4a')?.replace(/\W/g, '') || '';
+    if (!out.has(id)) out.set(id, { id, medium: 'music', title: str(a.title) || tr`Ohne Titel`, artist: srvLead(a, who), ...srvMit(a, who), image: pic(a.pic || t.pic), about: '', link: '', since: num(a.since), tracks: [] });
+    const genre = (Array.isArray(t.genres) ? t.genres : []).map(str).filter(Boolean).slice(0, 5), f = out.get(id), main = band.find(n => n.toLowerCase() === f.artist.toLowerCase()) || band[0] || f.artist, feat = band.filter(n => n !== main).slice(0, 20).map(name => ({ name }));
+    f.tracks.push({ id: 'srv-' + hash(`${s.id}|${t.id}`), feed: id, src: `${SRV}${s.id}/s/${srvSafe(t.id)}${end ? '.' + end : ''}`, title: str(t.title) || tr`Ohne Titel`, artist: main, image: f.image || pic(t.pic), seconds: Math.round(num(t.seconds)), no: num(t.no) ? Math.max(0, num(t.disc) - 1) * 1000 + num(t.no) : null, season: 0, seasonName: '', date: srvYear(num(t.year) || num(a.year)), ...(genre.length ? { genre } : {}), ...(feat.length ? { feat } : {}) });
   }
   // Fehlt irgendwo die Nummer, bleiben die nummerierten Songs vorn.
   for (const f of out.values()) if (f.tracks.some(t => t.no === null)) { f.tracks.sort((a, b) => (a.no ?? 1e9) - (b.no ?? 1e9) || byName(a, b)); f.tracks.forEach((t, i) => { t.no = i + 1; }); }
   return [...out.values()];
+}
+const srvLead = (a, who) => { const l = who(a); return a.mix && !l.length || l.some(n => VIELE.test(n)) ? tr`Verschiedene` : l[0] || tr`Unbekannt`; };
+/** Weitere Album-Artists: Das Album steht auch auf ihren Seiten. */
+const srvMit = (a, who) => { const l = who(a); return l.length > 1 && !l.some(n => VIELE.test(n)) ? { mit: l.slice(1, 6) } : {}; };
+/* Bild und Biografie der Artists. Die App fragt nur den eigenen Server, er sucht je nach Einstellung selbst bei Diensten wie Deezer.
+   srvFaces[Server][Name] = { id, pic, banner, about }. Bilder von Artists haben Adressen mit /p/, Banner mit /z/. */
+const SRV_V = 2, srvNone = new Set(), srvLeer = {}, srvAbout = new Set();
+let srvFaces = {};
+function srvKeepFaces(s, people = []) {
+  const old = srvFaces[s.id] || {}, used = new Set(srvMusic[s.id].flatMap(f => [f.artist, ...f.tracks.flatMap(t => [t.artist, ...(t.feat || []).map(g => g.name)])]).map(n => n.toLowerCase())), out = {};
+  for (const a of people) { const k = String(a.name || '').toLowerCase(); if (a.id && used.has(k)) out[k] = { id: String(a.id), pic: String(a.pic || ''), banner: String(a.banner || ''), ...(old[k]?.about ? { about: old[k].about } : {}) }; }
+  srvFaces[s.id] = out; save('serverleute', srvFaces); for (const x of srvNone) if (srvId(x) === s.id) srvNone.delete(x); for (const x of srvAbout) if (x.startsWith(s.id + '|')) srvAbout.delete(x);
+}
+function srvFace(a) {
+  for (const sid of Object.keys(servers)) {
+    const k = a.name.toLowerCase(), p = Object.hasOwn(srvFaces[sid] || {}, k) && srvFaces[sid][k]; if (!p) continue;
+    a.srv ||= sid; if (!a.about && p.about) a.about = p.about;
+    if (!a.image && p.pic) a.image = `${SRV}${sid}/p/${srvSafe(p.pic)}`;
+    if (!a.banner && p.banner) a.banner = `${SRV}${sid}/z/${srvSafe(p.banner)}`;
+  }
+}
+/** Holt die Biografie, wenn jemand die Seite öffnet. */
+async function srvBio(a) {
+  const s = servers[a.srv], k = a.name.toLowerCase(), p = srvFaces[a.srv]?.[k]; if (!s || !p || a.about || !navigator.onLine || srvAbout.has(s.id + '|' + k)) return; srvAbout.add(s.id + '|' + k);
+  try {
+    const raw = s.art === 'jellyfin' ? (await jellyAsk(s, 'Items/' + encodeURIComponent(p.id), {}, 30000)).Overview : (await subAsk(s, 'getArtistInfo2', { id: p.id, count: 0 }, 30000))?.artistInfo2?.biography;
+    const d = new DOMParser().parseFromString(String(raw || '').replace(/<br\s*\/?>|<\/p>/gi, '\n'), 'text/html'); d.querySelectorAll('a[href*="last.fm"],script,style').forEach(x => x.remove());
+    const text = d.body.textContent.replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*/g, '\n\n').trim().slice(0, 6000); if (!text || srvFaces[s.id]?.[k] !== p) return;
+    p.about = text; save('serverleute', srvFaces); const now = lib.artists.get(a.id); if (now && !now.about) { now.about = text; if (location.hash === '#artist-' + a.id && !dlg.open) route(); }
+  } catch { srvAbout.delete(s.id + '|' + k); }
 }
 const keepServers = () => save('server', servers);
 /** Merkt sich, ob ein Server erreichbar ist, und zeigt es bei seinen Songs. */
@@ -14528,7 +14605,7 @@ async function srvLoad(s, force) {
     const d = await srvRead(s, force), neu = d && srvBuild(s, d); if (servers[s.id] !== s) return;
     if (neu && !neu.length && srvMusic[s.id]?.length) throw srvFail(tr`Der Server zeigt gerade keine Musik. Deine Bibliothek bleibt, wie sie war.`);
     s.error = ''; s.checked = d ? Date.now() : s.checked;
-    if (neu) { s.stand = d.stand; srvMusic[s.id] = neu; await save('servermusik', srvMusic); index(); if (screen !== 'settings') route(); }
+    if (neu) { s.stand = d.stand; s.v = SRV_V; srvMusic[s.id] = neu; srvKeepFaces(s, d.people); await save('servermusik', srvMusic); index(); if (screen !== 'settings') route(); }
     srvState(s, true); if (neu) sync();
   } catch (e) {
     if (servers[s.id] !== s) return;
@@ -14554,17 +14631,32 @@ async function fromServer(t) {
 }
 /* Cover von solchen Servern: Das Bild kommt erst, wenn es ins Blickfeld rückt. */
 const NIX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const srvWait = src => !!srvOf(src)?.space && !srvPics.has(src) && !Object.hasOwn(covers, src);
+const srvPerson = src => /^server:[\w-]+\/[pz]\//.test(src || '');
+const srvWait = src => !!srvOf(src) && (!!srvOf(src).space || srvPerson(src)) && !srvPics.has(src) && !Object.hasOwn(covers, src);
 const srvEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { srvEye.unobserve(e.target); srvPic(e.target); } }, { rootMargin: '300px' });
+/** Hat Navidrome kein Bild, schickt es ein graues Ersatzbild. Hier ist es, zum Vergleichen. */
+const srvBytes = async p => new Uint8Array(await p.arrayBuffer()).join();
+const srvBlank = sid => srvLeer[sid] ??= servers[sid].art === 'jellyfin' ? Promise.resolve(null) : picOf(`${SRV}${sid}/p/ar-`, AbortSignal.timeout(30000)).then(async p => p && { size: p.size, b: await srvBytes(p) }).catch(() => { delete srvLeer[sid]; return null; });
+// Höchstens drei auf einmal: Der Server sucht vielleicht erst im Netz, und die Musik soll nicht darauf warten.
+let srvLanes = 0; const srvLine = [];
+const srvTurn = async go => { if (srvLanes >= 3) await new Promise(ok => srvLine.push(ok)); else srvLanes++; try { return await go(); } finally { srvLine.length ? srvLine.shift()() : srvLanes--; } };
+async function srvPerson1(src) {
+  const no = await srvBlank(srvId(src)), p = await picOf(src, AbortSignal.timeout(30000));
+  if (!p || no && no.size === p.size && no.b === await srvBytes(p)) { srvNone.add(src); return null; }
+  return p;
+}
 async function srvPic(img) {
   const src = img.dataset.srv;
   try {
     if (!srvPics.has(src)) {
-      const p = await picOf(src, AbortSignal.timeout(30000)); if (!p) throw 0; const url = URL.createObjectURL(p); srvPics.has(src) ? URL.revokeObjectURL(url) : srvPics.set(src, url);
+      const p = await (srvPerson(src) ? srvTurn(() => srvPics.has(src) || srvNone.has(src) || !img.isConnected ? null : srvPerson1(src)) : picOf(src, AbortSignal.timeout(30000))); if (!img.isConnected && !p) return; if (!p && !srvPics.has(src)) throw 0; if (!p) return void (img.src = srvPics.get(src)); const url = URL.createObjectURL(p); srvPics.has(src) ? URL.revokeObjectURL(url) : srvPics.set(src, url);
       if (srvPics.size > 600) { const [[old, u]] = srvPics; srvPics.delete(old); URL.revokeObjectURL(u); }
     }
     img.src = srvPics.get(src);
-  } catch { img.src = 'data:,'; }                       // zeigt den Anfangsbuchstaben
+  } catch {
+    const statt = img.dataset.statt; delete img.dataset.statt;           // kein Bild von der Person: das Cover
+    if (!statt || !hasPic(statt)) img.src = 'data:,'; else if (srvWait(statt)) { img.dataset.srv = statt; srvPic(img); } else img.src = media(statt);
+  }                                                     // ohne Cover: der Anfangsbuchstabe
 }
 new MutationObserver(() => { for (const i of document.querySelectorAll('img[data-srv]:not([data-da])')) { i.dataset.da = ''; srvEye.observe(i); } }).observe(document.body, { childList: true, subtree: true });
 
@@ -14600,9 +14692,9 @@ async function srvSubmit(form) {
 /** Trennt einen Server. In Playlists bleiben seine Songs stehen und spielen wieder, sobald er neu verbunden ist. */
 function srvDrop(id) {
   const cur = now(), weg = t => srvId(t?.src) === id; if (weg(cur)) { audio.pause(); audio.removeAttribute('src'); current = {}; turn++; }
-  delete servers[id]; delete srvMusic[id]; srvDown.delete(id); for (const [k, u] of srvPics) if (srvId(k) === id) { srvPics.delete(k); URL.revokeObjectURL(u); }
+  delete servers[id]; delete srvMusic[id]; delete srvFaces[id]; delete srvLeer[id]; srvDown.delete(id); for (const [k, u] of srvPics) if (srvId(k) === id) { srvPics.delete(k); URL.revokeObjectURL(u); }
   me.queue = me.queue.filter(t => !weg(t)); me.at = weg(cur) ? -1 : me.queue.indexOf(cur);
-  keepServers(); save('servermusik', srvMusic); index(); done(); toast(tr`Server getrennt.`);
+  keepServers(); save('servermusik', srvMusic); save('serverleute', srvFaces); index(); done(); toast(tr`Server getrennt.`);
 }
 
 /* ---------- Eigene Dateien ----------
@@ -15135,7 +15227,9 @@ if ('mediaSession' in navigator) {
 const E = (k, e, n, fixed) => ` data-e="${e}" data-k="${k}" data-n="${n}"${fixed ? ' data-t' : ''}`;
 const T = (k, p, n) => ` data-p="${p}" data-k="${k}" data-n="${n}"`;
 const hasPic = src => !!src && (src.startsWith(OWN) ? !!ownPics[src] : !src.startsWith(SRV) || !!srvOf(src) || Object.hasOwn(covers, src));
-const art = (src, name, cls = '', tag = '') => hasPic(src) ? `<img${tag} class="art ${cls}" src="${srvWait(src) ? `${NIX}" data-srv="${esc(src)}` : esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
+/** Bild einer Person, sonst das Cover ihrer Musik. */
+const faceCover = a => (a.albums[0] || a.tracks[0])?.image || '', facePic = a => a.image && !srvNone.has(a.image) ? a.image : faceCover(a);
+const art = (src, name, cls = '', tag = '', statt = '') => hasPic(src) ? `<img${tag} class="art ${cls}" src="${srvWait(src) ? `${NIX}" data-srv="${esc(src)}${statt && statt !== src ? `" data-statt="${esc(statt)}` : ''}` : esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
 /** Macht ein Cover antippbar, es öffnet sich dann groß. */
 const zoom = (src, name) => hasPic(src) ? ` data-act="cover" data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
@@ -15151,6 +15245,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.7', ['Songs vom eigenen Server können mehrere Artists haben. Jede Person hat eine eigene Seite, und Compilations bleiben ein Album.', 'Bilder und Biografien der Artists kommen von deinem Server, wenn er welche hat.']],
   ['1.6', ['Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.']],
   ['1.5', ['Lade ein ganzes Profil auf einmal herunter. Neue Songs kommen von selbst dazu.', 'Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.',
     'Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.', 'Am Computer speicherst du Alben, Playlists, Profile oder deine ganze Bibliothek als normale Musikdateien, fertig in Ordner sortiert.',
@@ -15170,7 +15265,7 @@ const NEWS = [
 ];
 const VERSION = NEWS[0][0];
 const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${esc(a.artist)}</span></a>`;
-const face = a => `<a class="card face" href="#artist-${a.id}">${art(a.image || (a.albums[0] || a.tracks[0]).image, a.name, 'round', T('p', 'bild', 'Bild'))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</span></a>`;
+const face = a => `<a class="card face" href="#artist-${a.id}">${art(facePic(a), a.name, 'round', T('p', 'bild', 'Bild'), faceCover(a))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</span></a>`;
 let lists = {};                                         // Songlisten der aktuellen Ansicht, für Abspielen und Menüs
 const rows = (name, list, o = {}) => {
   lists[name] = list;
@@ -15250,14 +15345,14 @@ const V = {
       <a${E('n', 'offline', 'Eintrag „Offline“')} href="#offline">${ic('saved')}<span>${tr`Offline`}</span><span>${Object.keys(saved).length}</span></a>
       <a${E('n', 'playlists', 'Eintrag „Playlists“')} href="#playlists">${ic('list')}<span>${tr`Playlists`}</span><span>${me.playlists.length}</span></a>
       <a${E('n', 'albums', 'Eintrag „Alben“')} href="#albums">${ic('album')}<span>${tr`Alben`}</span><span>${lib.albums.length}</span></a>
-      <a${E('n', 'artists', 'Eintrag „Künstler“')} href="#artists">${ic('artist')}<span>${tr`Künstler`}</span><span>${lib.artists.size}</span></a>
+      <a${E('n', 'artists', 'Eintrag „Künstler“')} href="#artists">${ic('artist')}<span>${tr`Künstler`}</span><span>${mainArtists().length}</span></a>
       <a${E('n', 'songs', 'Eintrag „Songs“')} href="#songs">${ic('song')}<span>${tr`Songs`}</span><span>${lib.tracks.size}</span></a>
       <a${E('n', 'feeds', 'Eintrag „Feeds“')} href="#feeds">${ic('feed')}<span>${tr`Feeds`}</span><span>${Object.keys(feeds).length}</span></a>
       <a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>${tr`Geräte abgleichen`}</span></a>
       <a${E('n', 'stats', 'Eintrag „Statistik“')} href="#stats">${ic('chart')}<span>${tr`Statistik`}</span></a></nav>${recht()}</div>`;
   },
   albums: () => head(tr`Alben`) + `<div class="body" data-w>${sortBtn('albums', lib.albums, albumPlays)}<div class="grid"${E('a', 'liste', 'Alle Alben')}>${sorted('albums', [...lib.albums].sort(byName), albumPlays).map(card).join('') || empty()}</div>${recht()}</div>`,
-  artists: () => head(tr`Künstler`) + `<div class="body" data-w>${sortBtn('artists', [...lib.artists.values()], albumPlays)}<div class="grid"${E('a', 'liste', 'Alle Künstler')}>${sorted('artists', [...lib.artists.values()].sort(byName), albumPlays).map(face).join('') || empty()}</div></div>`,
+  artists: () => head(tr`Künstler`) + `<div class="body" data-w>${sortBtn('artists', mainArtists(), albumPlays)}<div class="grid"${E('a', 'liste', 'Alle Künstler')}>${sorted('artists', mainArtists().sort(byName), albumPlays).map(face).join('') || empty()}</div></div>`,
   songs() {
     const all = sorted('songs', allTracks(), songPlays);
     return head(tr`Songs`, all.length ? playBtns('songs') : '') + `<div class="body" data-w>${sortBtn('songs', all, songPlays)}<div${E('a', 'liste', 'Songliste')}>${all.length ? rows('songs', all, { limit: songLimit, plays: me.sort.songs && songPlays }) : empty()}</div>${all.length > songLimit ? `<button${E('n', 'mehr', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="more">${tr`Mehr anzeigen`}</button>` : ''}</div>`;
@@ -15290,7 +15385,7 @@ const V = {
     return head(tr`Statistik`, `<div${E('a', 'zeitraum', 'Zeitraum')}><div class="chips" role="group" aria-label="${tr`Zeitraum`}">${[['monat', tr`Dieser Monat`], ['jahr', tr`Dieses Jahr`], ['immer', tr`Alle Zeiten`]].map(([p, name]) => `<button class="btn line" data-act="span" data-id="${p}" aria-pressed="${span === p}">${name}</button>`).join('')}</div></div><p${E('t', 'angaben', 'Anzahl Wiedergaben')}>${plural(sum, '{n} Wiedergabe', '{n} Wiedergaben')}, ${plural(top.length, '{n} Song', '{n} Songs')}</p>`)
       + `<div class="body" data-w>${top.length ? sec(merk`Songs`, rows('stats', ten(top).map(x => x.t), { rank: true, plays: t => n.get(t.id) }), `<a${E('t', 'songs-mehr', 'Link „Alle anzeigen“', 1)} href="#top-${span}">${tr`Alle anzeigen`}</a>`, 'songs')
         + (albums.length ? sec(merk`Alben`, `<ol class="list">${ten(albums).map((a, i) => rankRow(i, lib.byId.has(a.id) ? '#album-' + a.id : '', art(lib.byId.get(a.id)?.image || a.t.image, a.name), a.name, a.t.artist, a.n)).join('')}</ol>`, '', 'alben') : '')
-        + sec(merk`Künstler`, `<ol class="list">${ten(artists).map((a, i) => rankRow(i, lib.artists.has(a.id) ? '#artist-' + a.id : '', art(lib.artists.get(a.id)?.image || a.t.image, a.name, 'round'), a.name, '', a.n)).join('')}</ol>`, '', 'kuenstler')
+        + sec(merk`Künstler`, `<ol class="list">${ten(artists).map((a, i) => rankRow(i, lib.artists.has(a.id) ? '#artist-' + a.id : '', art(lib.artists.has(a.id) ? facePic(lib.artists.get(a.id)) : a.t.image, a.name, 'round', '', a.t.image), a.name, '', a.n)).join('')}</ol>`, '', 'kuenstler')
         + (kinds.length ? sec(merk`Genres`, `<ol class="list">${ten(kinds).map((g, i) => rankRow(i, '', '', g.name, '', g.n)).join('')}</ol>`, '', 'genres') : '')
         : `<p${E('t', 'leer', 'Hinweis ohne Wiedergaben')}>${me.noCount ? tr`Das Zählen ist ausgeschaltet.` : tr`Noch nichts gezählt.`}</p>`}
       <p${E('t', 'hinweis', 'Hinweis zum Zählen')} class="soft">${countRule()} ${tr`Gezählt wird nur auf diesem Gerät, niemand sonst sieht es. Ausschalten oder löschen kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.`}</p>${recht()}</div>`;
@@ -15331,13 +15426,13 @@ const V = {
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing();
     const secs = a.tracks.reduce((s, t) => s + t.seconds, 0), k = 'album-' + id, l = sorted(k, a.tracks, songPlays);
-    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a><p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
+    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
       + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: me.sort[k] && songPlays })}</div>${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return missing();
-    const k = 'artist-' + id, l = sorted(k, a.tracks, songPlays);
-    return hero(a.image || (a.albums[0] || a.tracks[0]).image, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`, 'round', a.banner)
+    const k = 'artist-' + id, l = sorted(k, a.tracks, songPlays), pic = facePic(a), weich = !a.banner && srvPerson(pic); if (a.srv && !a.about) srvBio(a);
+    return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', a.banner && !srvNone.has(a.banner) ? a.banner : weich ? pic : '', faceCover(a), weich)
       + `<div class="body" data-w>${a.about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(a.about)}</p></details>` : ''}${sortBtn(k, l, songPlays)}${a.albums.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, a.albums, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
   },
   playlist(id) {
@@ -15360,7 +15455,7 @@ const shareBtn = (kind, id) => `<button${E('n', 'teilen', 'Teilen')} class="ic" 
 const missing = () => head(tr`Nicht gefunden`) + `<div class="body"><p>${tr`Das gibt es in deiner Bibliothek nicht mehr.`} <a href="#"><u>${tr`Zum Anfang`}</u></a></p></div>`;
 const plCover = p => p.cover || (p.tracks[0] && live(p.tracks[0]).image);
 const plCard = p => `<a class="card" href="#playlist-${p.id}">${art(plCover(p), p.name, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(p.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(p.tracks.length, '{n} Song', '{n} Songs')}</span></a>`;
-const hero = (img, title, info, cls = '', banner = '') => `<header class="hero${banner ? ' bn' : ''}" data-w>${flaeche}${banner ? `<img${E('p', 'banner', 'Banner')} class="banner" src="${esc(media(banner))}" alt="">` : ''}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><div class="in" data-w>${art(img, title, cls, E('p', 'cover', 'Cover') + zoom(img, title))}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
+const hero = (img, title, info, cls = '', banner = '', statt = '', weich = false) => `<header class="hero${banner ? ' bn' : ''}${weich ? ' wb' : ''}" data-w>${flaeche}${banner ? `<img${E('p', 'banner', 'Banner')} class="banner${weich ? ' weich' : ''}" src="${srvWait(banner) ? `${NIX}" data-srv="${esc(banner)}` : esc(media(banner))}" alt="">` : ''}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><div class="in" data-w>${art(img, title, cls, E('p', 'cover', 'Cover') + zoom(img, title), statt)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
 const hint = () => ios && location.protocol === 'https:' && !installed && me.hint ? `<section${E('a', 'hinweis', 'Hinweis fürs iPhone')} class="note"><b>${tr`Als App aufs iPhone`}</b><p>${tr`Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.`}</p><button class="btn line" data-act="nohint">${tr`Verstanden`}</button></section>` : '';
 const liked = t => me.likes.some(l => l.id === t.id);
 const repBtn = tag => `<button${tag} class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="${{ off: tr`Wiederholen: aus`, all: tr`Wiederholen: alle`, one: tr`Wiederholen: diesen Song` }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
@@ -16061,7 +16156,7 @@ async function loadOwn() {
 }
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
