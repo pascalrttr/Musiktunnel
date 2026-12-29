@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-cKkwkHJMHHlPcDBBRhMMNEtB95HV6EuYFiKX6IxQ/Ko='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-eZ3EYucr7QSxATLS6j8rOXGcEhd1/rR8a+sJZWtO+Tw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13716,7 +13716,7 @@ function dzLayout(box, s, icon) {
     free = free.flatMap(([c, d]) => b <= c || a >= d ? [[c, d]] : [[c, Math.min(d, a)], [Math.max(c, b), d]].filter(q => q[1] > q[0]));
   }
   free.sort((a, b) => a[0] - b[0]);
-  const joined = []; for (const b of free) { const l = joined.at(-1); if (l && b[0] <= l[1]) l[1] = Math.max(l[1], b[1]); else joined.push([...b]); }
+  const joined = []; for (const b of free) { const l = joined[joined.length - 1]; if (l && b[0] <= l[1]) l[1] = Math.max(l[1], b[1]); else joined.push([...b]); }
   const cut = y => joined.reduce((s, [a, b]) => s + Math.max(0, Math.min(y, b) - a), 0);
   for (const r of recs) { r.y1 = r.y - cut(r.y); r.b1 = r.k === 'b' ? r.y + r.h - cut(r.y + r.h) : r.y1 + Math.min(r.h, r.now); r.more = Math.max(0, r.now - r.h); }
   // 2. Nach unten schieben, was unter längeren Elementen steht. Farbflächen wachsen mit ihrem Inhalt.
@@ -14354,7 +14354,7 @@ const ownPics = {};                                     // Adresse des Covers ->
 const isOwn = t => !!t?.src?.startsWith(OWN);
 const keepOwn = () => save('eigene', own);
 /** Ordner für die CDs eines Albums zählen nicht, dort gilt der Ordner darüber. */
-const ownDir = path => { const l = path.split('/').slice(0, -1); if (l.length > 1 && /^(cd|dis[ck])[ _-]*\d+$/i.test(l.at(-1))) l.pop(); return l; };
+const ownDir = path => { const l = path.split('/').slice(0, -1); if (l.length > 1 && /^(cd|dis[ck])[ _-]*\d+$/i.test(l[l.length - 1])) l.pop(); return l; };
 /** Macht aus den eigenen Songs Alben, gebaut wie Feeds. Ein Album ist: gleicher Titel und gleiche Band, ohne Angabe zur Band gleicher Ordner. */
 function ownFeeds() {
   const groups = new Map(), solo = [];
@@ -14494,7 +14494,7 @@ async function addOwn(list) {
       const blob = file.slice(0, file.size, TYPE[/\.(\w+)$/.exec(file.name)[1].toLowerCase()]), seconds = await lengthOf(blob), dirs = ownDir(path);
       let tag = {}; try { tag = await readTags(file); } catch { /* unlesbare Angaben, dann zählt der Dateiname */ }
       const stem = file.name.replace(/\.\w+$/, '').replace(/_/g, ' ').trim(), m = /^(\d{1,3})(?:\s*[.)-]\s*|\s+)(\S.*)$/.exec(stem);
-      const no = tag.no ?? (!tag.title && m ? Number(m[1]) : null), o = { id, title: tag.title || m?.[2] || stem, artist: tag.artist || tag.band || (dirs.length > 1 ? dirs.at(-2) : ''), band: tag.band || '', album: tag.album || dirs.at(-1) || '', no: no == null ? null : (Math.max(1, tag.disc || 1) - 1) * 1000 + no, dir: dirs.join('/').slice(0, 500), year: tag.year || 0, genre: tag.genre || '', seconds, size: file.size, added: Date.now(), image: '' };
+      const no = tag.no ?? (!tag.title && m ? Number(m[1]) : null), o = { id, title: tag.title || m?.[2] || stem, artist: tag.artist || tag.band || (dirs[dirs.length - 2] || ''), band: tag.band || '', album: tag.album || dirs[dirs.length - 1] || '', no: no == null ? null : (Math.max(1, tag.disc || 1) - 1) * 1000 + no, dir: dirs.join('/').slice(0, 500), year: tag.year || 0, genre: tag.genre || '', seconds, size: file.size, added: Date.now(), image: '' };
       await ownBox.put(id, blob);
       if (tag.pic) try {
         const p = OWN + 'c' + hash(tag.pic.size + '|' + new TextDecoder('windows-1252').decode(await tag.pic.slice(0, 2e5).arrayBuffer()));
@@ -14579,7 +14579,9 @@ function folderSink(top) {
     },
     async put(path, name, blob) {
       const { d, names } = await open(path); let w;
-      try { w = await (await d.getFileHandle(name, { create: true })).createWritable(); await w.write(blob); await w.close(); names.set(name.toLowerCase(), name); }
+      // Noch einmal nachsehen, direkt vor dem Schreiben: Was inzwischen dort liegt, bleibt unangetastet.
+      const old = await d.getFileHandle(name).catch(() => null); if (old && (await old.getFile()).size) return false;
+      try { w = await (await d.getFileHandle(name, { create: true })).createWritable(); await w.write(blob); await w.close(); names.set(name.toLowerCase(), name); return true; }
       catch (e) { await w?.abort?.().catch(() => {}); if (!names.has(name.toLowerCase())) await d.removeEntry?.(name).catch(() => {}); if (/^Type/.test(e.name)) throw new Error(tr`Dieser Name geht als Datei nicht.`); throw Object.assign(new Error(isFull(e) ? tr`Im gewählten Ordner ist kein Platz mehr.` : tr`In den Ordner lässt sich nichts speichern. Nimm einen anderen.`), { fatal: true }); }
     },
     finish() {},
@@ -14626,7 +14628,7 @@ async function runExport() {
       if (await sink.has(dir, name)) da++;
       else {
         const f = await fileOf(t) || await fetchSong(t, w.signal); if (w.signal.aborted) return w.end();
-        await sink.put(dir, `${name}.${await endingOf(f, t.src)}`, f); neu++;
+        await sink.put(dir, `${name}.${await endingOf(f, t.src)}`, f) === false ? da++ : neu++;
       }
       const k = dir.join('/'); if (cover && t.image && !covered.has(k)) {
         covered.add(k);
