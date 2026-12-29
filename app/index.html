@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+hIF2e6KKqcx2eJHcm6RR1CkUaSbU1aSp204+8ZZxzI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-7x/88EcMcdlAhXyaWt0vvzA2vdml9dLuQhmQxCw1cds='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13186,8 +13186,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Neu in deiner Bibliothek": "New in your library",
    "Musik von deinem Server lässt sich nicht teilen.": "Music from your server can’t be shared.",
    "Musik von deinem Server ist nicht dabei.": "Music from your server isn’t included.",
-   "Songs vom eigenen Server können mehrere Artists haben. Jede Person hat eine eigene Seite, und Compilations bleiben ein Album.": "Songs from your own server can have several artists. Everyone has their own page, and compilations stay one album.",
-   "Bilder und Biografien der Artists kommen von deinem Server, wenn er welche hat.": "Artist pictures and biographies come from your server if it has any.",
+   "Songs vom eigenen Server können mehrere Artists haben und liegen dann bei allen. Compilations bleiben ein Album.": "Songs from your own server can have several artists and appear with each of them. Compilations stay one album.",
+   "Bilder und Biografien der Artists kommen von deinem Server. Fehlt dort etwas, sucht die App auf Wunsch bei Wikipedia. Das schaltest du in den Einstellungen ein.": "Artist pictures and biographies come from your server. If something is missing there, the app can look on Wikipedia. You turn this on in the settings.",
+   "Text: Wikipedia, CC BY-SA 4.0": "Text: Wikipedia, CC BY-SA 4.0",
+   "Foto: {0}, Wikimedia Commons": "Photo: {0}, Wikimedia Commons",
+   "Bilder und Biografien aus Wikipedia": "Pictures and biographies from Wikipedia",
+   "Hat dein Server zu einem Artist nichts, sucht die App bei Wikipedia, Wikidata und Wikimedia Commons. Dafür schickt sie den Namen des Artists dorthin. Wie bei jeder Internetseite sehen diese Dienste auch deine IP-Adresse.": "If your server has nothing about an artist, the app looks on Wikipedia, Wikidata and Wikimedia Commons. To do this it sends them the artist’s name. As with any website, these services also see your IP address.",
    "Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.": "Listen to music from your own Navidrome or Jellyfin server. It sits in your library alongside everything else. You can connect it in the settings.",
    "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing."
   }
@@ -13946,8 +13950,11 @@ function index() {
   for (const t of tracks.values()) for (const g of t.feat || []) { const a = artists.get(key(g.name)); if (a && a.id !== key(t.artist)) (a.guest ??= []).push(t); }
   for (const f of Object.values(feeds)) { const b = bands[f.publisher]; if (b && key(b.name) === key(f.artist) && artists.has(key(f.artist))) Object.assign(artist(f.artist), { image: b.image, banner: b.banner, about: b.about, feed: f.publisher }); }
   for (const a of artists.values()) {
-    if (!a.tracks.length) { if (a.albums.length) a.tracks = a.albums.flatMap(b => b.tracks); else { a.tracks = a.guest || []; delete a.guest; a.gast = true; } }
-    a.neben = !a.albums.length && a.tracks.every(isSrv);          // steht nicht in der Übersicht, nur beim Song und in der Suche
+    if (!a.tracks.length) { if (a.albums.length) { const l = a.albums.flatMap(b => b.tracks); if (l.every(isSrv)) a.tracks = l; } else { a.tracks = a.guest || []; delete a.guest; a.gast = true; } }
+    // Songs vom eigenen Server liegen bei allen, die mitmachen. In der Übersicht fehlen nur reine Gäste und „Verschiedene“, sie findet man über den Song und die Suche.
+    const mit = (a.guest || []).filter(isSrv); a.songs = mit.length ? [...new Set([...a.tracks, ...mit])] : a.tracks;
+    if (mit.length) { a.guest = a.guest.filter(t => !isSrv(t)); if (!a.guest.length) delete a.guest; }
+    a.neben = (a.gast || a.name === tr`Verschiedene`) && !!a.tracks.length && a.tracks.every(isSrv);
     srvFace(a);
   }
   lib = { albums, byId: new Map(albums.map(a => [a.id, a])), artists, tracks };
@@ -14178,7 +14185,7 @@ const size = b => b >= 1e9 ? (b / 1e9).toLocaleString(lang, { maximumFractionDig
 
 /** Alles aus einem Profil: eigene Songs und die ganzen Alben, auch wenn dort Gäste singen. */
 const mainArtists = () => [...lib.artists.values()].filter(a => !a.neben);
-const artistTracks = id => { const a = lib.artists.get(id); return a && [...new Set([...a.albums.flatMap(b => b.tracks), ...a.tracks])]; };
+const artistTracks = id => { const a = lib.artists.get(id); return a && [...new Set([...a.albums.flatMap(b => b.tracks), ...a.songs])]; };
 const isOff = (kind, id) => kind === 'likes' ? me.offline.likes : me.offline[kind].includes(id);
 const tracksOf = (kind, id) => (kind === 'likes' ? me.likes : kind === 'albums' ? lib.byId.get(id)?.tracks : kind === 'artists' ? artistTracks(id) : kind === 'playlists' ? me.playlists.find(p => p.id === id)?.tracks : me.offline.songs.filter(t => t.id === id)) || [];
 function wanted() {
@@ -14568,12 +14575,12 @@ const srvLead = (a, who) => { const l = who(a); return a.mix && !l.length || l.s
 const srvMit = (a, who) => { const l = who(a); return l.length > 1 && !l.some(n => VIELE.test(n)) ? { mit: l.slice(1, 6) } : {}; };
 /* Bild und Biografie der Artists. Die App fragt nur den eigenen Server, er sucht je nach Einstellung selbst bei Diensten wie Deezer.
    srvFaces[Server][Name] = { id, pic, banner, about }. Bilder von Artists haben Adressen mit /p/, Banner mit /z/. */
-const SRV_V = 2, srvNone = new Set(), srvLeer = {}, srvAbout = new Set();
+const SRV_V = 2, srvNone = new Set(), srvLeer = {}, srvAbout = new Map();
 let srvFaces = {};
 function srvKeepFaces(s, people = []) {
   const old = srvFaces[s.id] || {}, used = new Set(srvMusic[s.id].flatMap(f => [f.artist, ...f.tracks.flatMap(t => [t.artist, ...(t.feat || []).map(g => g.name)])]).map(n => n.toLowerCase())), out = {};
   for (const a of people) { const k = String(a.name || '').toLowerCase(); if (a.id && used.has(k)) out[k] = { id: String(a.id), pic: String(a.pic || ''), banner: String(a.banner || ''), ...(old[k]?.about ? { about: old[k].about } : {}) }; }
-  srvFaces[s.id] = out; save('serverleute', srvFaces); for (const x of srvNone) if (srvId(x) === s.id) srvNone.delete(x); for (const x of srvAbout) if (x.startsWith(s.id + '|')) srvAbout.delete(x);
+  srvFaces[s.id] = out; save('serverleute', srvFaces); for (const x of srvNone) if (srvId(x) === s.id) srvNone.delete(x); for (const x of srvAbout.keys()) if (x.startsWith(s.id + '|')) srvAbout.delete(x);
 }
 function srvFace(a) {
   for (const sid of Object.keys(servers)) {
@@ -14585,14 +14592,66 @@ function srvFace(a) {
 }
 /** Holt die Biografie, wenn jemand die Seite öffnet. */
 async function srvBio(a) {
-  const s = servers[a.srv], k = a.name.toLowerCase(), p = srvFaces[a.srv]?.[k]; if (!s || !p || a.about || !navigator.onLine || srvAbout.has(s.id + '|' + k)) return; srvAbout.add(s.id + '|' + k);
-  try {
+  const s = servers[a.srv], k = a.name.toLowerCase(), p = srvFaces[a.srv]?.[k]; if (!s || !p || a.about || !navigator.onLine ) return; const name = s.id + '|' + k; if (srvAbout.has(name)) return srvAbout.get(name);
+  const go = async () => { try {
     const raw = s.art === 'jellyfin' ? (await jellyAsk(s, 'Items/' + encodeURIComponent(p.id), {}, 30000)).Overview : (await subAsk(s, 'getArtistInfo2', { id: p.id, count: 0 }, 30000))?.artistInfo2?.biography;
     const d = new DOMParser().parseFromString(String(raw || '').replace(/<br\s*\/?>|<\/p>/gi, '\n'), 'text/html'); d.querySelectorAll('a[href*="last.fm"],script,style').forEach(x => x.remove());
     const text = d.body.textContent.replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*/g, '\n\n').trim().slice(0, 6000); if (!text || srvFaces[s.id]?.[k] !== p) return;
     p.about = text; save('serverleute', srvFaces); const now = lib.artists.get(a.id); if (now && !now.about) { now.about = text; if (location.hash === '#artist-' + a.id && !dlg.open) route(); }
-  } catch { srvAbout.delete(s.id + '|' + k); }
+  } catch { srvAbout.delete(name); } };
+  const p1 = go(); srvAbout.set(name, p1); return p1;
 }
+/* Offene Quellen: Hat der eigene Server zu einem Artist kein Bild oder keine Biografie, sucht die App bei Wikidata, Wikimedia Commons und Wikipedia.
+   Das geschieht nur, wenn man es einschaltet (me.wiki). Verschickt wird nur der Name. Gesucht wird einer nach dem anderen und nur, was gerade zu sehen ist.
+   Bei Namen, die mehrere Artists tragen, nimmt die App lieber nichts. wiki[Name] = { at, lang, img, by, page, about, art }, bleibt auf diesem Gerät. */
+let wiki = {}, wikiPause = 0, wikiLast = Promise.resolve();
+const wikiBusy = new Set(), wikiKey = a => a.name.toLowerCase(), wikiFor = a => !!me.wiki && !!a.songs?.some(isSrv) && a.name !== tr`Verschiedene` && a.name !== tr`Unbekannt`;
+const wikiOf = a => wikiFor(a) && Object.hasOwn(wiki, wikiKey(a)) ? wiki[wikiKey(a)] : null;
+const wikiOld = a => { const w = wikiOf(a); return !w || w.lang !== lang || Date.now() - w.at > (w.img || w.about ? 180 : 30) * 864e5; };
+const wikiNeed = a => wikiFor(a) && wikiOld(a) && (!a.image || srvPerson(a.image));
+function wikiAsk(host, more) {
+  const go = async () => {
+    if (Date.now() < wikiPause) throw 0; await new Promise(ok => setTimeout(ok, 400));
+    const r = await fetch(`https://${host}/w/api.php?${new URLSearchParams({ format: 'json', formatversion: 2, origin: '*', maxlag: 5, ...more })}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
+    if (!r.ok) { wikiPause = Date.now() + Math.max(60, Number(r.headers.get('retry-after')) || 0) * 1000; throw 0; }
+    const d = await r.json(); if (d.error) { if (d.error.code === 'maxlag' || d.error.code === 'ratelimited') wikiPause = Date.now() + 60e3; throw 0; } return d;
+  };
+  const p = wikiLast.then(go); wikiLast = p.catch(() => {}); return p;
+}
+const klartext = html => new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+async function wikiFind(name) {
+  const same = x => String(x || '').normalize('NFKC').toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim(), me1 = same(name), out = { at: Date.now(), lang };
+  // P434 ist die Kennung bei MusicBrainz. Wer sie hat, macht Musik.
+  const hits = (await wikiAsk('www.wikidata.org', { action: 'query', list: 'search', srsearch: `haswbstatement:P434 "${name.replace(/"/g, ' ')}"`, srlimit: 10, srprop: '' })).query?.search || []; if (!hits.length) return out;
+  const all = Object.values((await wikiAsk('www.wikidata.org', { action: 'wbgetentities', ids: hits.map(h => h.title).join('|'), props: 'labels|aliases|claims|sitelinks/urls', languages: 'de|en|mul', sitefilter: [...new Set([lang, 'en'])].map(l => l + 'wiki').join('|') })).entities || {});
+  const label = all.filter(e => Object.values(e.labels || {}).some(l => same(l.value) === me1)), alias = all.filter(e => Object.values(e.aliases || {}).flat().some(l => same(l.value) === me1)), e = label.length === 1 ? label[0] : !label.length && alias.length === 1 ? alias[0] : null; if (!e) return out;
+  const file = e.claims?.P18?.find(c => c.rank === 'preferred')?.mainsnak?.datavalue?.value || e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+  if (file) {
+    const i = (await wikiAsk('commons.wikimedia.org', { action: 'query', titles: 'File:' + file, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 500, iiextmetadatafilter: 'Artist|LicenseShortName' })).query?.pages?.[0]?.imageinfo?.[0];
+    if (/^https:\/\/upload\.wikimedia\.org\//.test(i?.thumburl) && /^https:\/\/commons\.wikimedia\.org\//.test(i.descriptionurl)) Object.assign(out, { img: i.thumburl, page: i.descriptionurl, by: [klartext(i.extmetadata?.Artist?.value).slice(0, 80) || '?', klartext(i.extmetadata?.LicenseShortName?.value).slice(0, 40)].filter(Boolean).join(', ') });
+  }
+  const l = e.sitelinks?.[lang + 'wiki'] ? lang : 'en', link = e.sitelinks?.[l + 'wiki'];
+  if (link) {
+    const text = (await wikiAsk(l + '.wikipedia.org', { action: 'query', titles: link.title, prop: 'extracts', exintro: 1, explaintext: 1, redirects: 1 })).query?.pages?.[0]?.extract;
+    if (text?.trim()) Object.assign(out, { about: text.trim().slice(0, 4000), art: `https://${l}.wikipedia.org/wiki/${encodeURIComponent(link.title.replace(/ /g, '_'))}` });
+  }
+  return out;
+}
+/** Sucht, wenn etwas fehlt, und zeigt das Ergebnis dort, wo der Artist gerade zu sehen ist. */
+async function wikiLook(a, el) {
+  const k = wikiKey(a), here = () => el ? el.isConnected : location.hash === '#artist-' + a.id;
+  if (!wikiFor(a) || !wikiOld(a) || wikiBusy.has(k) || !navigator.onLine || Date.now() < wikiPause || window.GESTALTEN) return;
+  a = lib.artists.get(a.id) || a; if (!el && a.about && a.image && !srvNone.has(a.image)) return;      // der Server hat beides
+  if (el && a.image && !srvNone.has(a.image)) return;             // hat ein Bild vom Server, oder es wird noch geladen
+  wikiBusy.add(k);
+  try {
+    await wikiLast; if (!here()) return;
+    const w = await wikiFind(a.name); wiki[k] = w; save('leutewiki', wiki); const now = lib.artists.get(a.id); if (!now) return;
+    if (location.hash === '#artist-' + a.id) { if (!dlg.open && (w.img || w.about)) route(); }
+    else if (w.img) for (const f of document.querySelectorAll(`.face[href="#artist-${a.id}"] .art`)) f.outerHTML = art(facePic(now), now.name, 'round', T('p', 'bild', 'Bild'), faceCover(now));
+  } catch { /* nicht erreichbar oder gerade gebremst: später noch einmal */ } finally { wikiBusy.delete(k); }
+}
+const wikiEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { wikiEye.unobserve(e.target); const a = lib.artists.get(e.target.dataset.leute); if (a) wikiLook(a, e.target); } }, { rootMargin: '100px' });
 const keepServers = () => save('server', servers);
 /** Merkt sich, ob ein Server erreichbar ist, und zeigt es bei seinen Songs. */
 function srvState(s, up) {
@@ -14656,14 +14715,15 @@ async function srvPic(img) {
   } catch {
     const statt = img.dataset.statt; delete img.dataset.statt;           // kein Bild von der Person: das Cover
     if (!statt || !hasPic(statt)) img.src = 'data:,'; else if (srvWait(statt)) { img.dataset.srv = statt; srvPic(img); } else img.src = media(statt);
+    const f = img.closest('.face[data-leute]'), a = f && srvNone.has(src) && lib.artists.get(f.dataset.leute); if (a) wikiLook(a, f);
   }                                                     // ohne Cover: der Anfangsbuchstabe
 }
-new MutationObserver(() => { for (const i of document.querySelectorAll('img[data-srv]:not([data-da])')) { i.dataset.da = ''; srvEye.observe(i); } }).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(() => { for (const i of document.querySelectorAll('img[data-srv]:not([data-da])')) { i.dataset.da = ''; srvEye.observe(i); } for (const f of document.querySelectorAll('.face[data-leute]:not([data-da])')) { f.dataset.da = ''; wikiEye.observe(f); } }).observe(document.body, { childList: true, subtree: true });
 
 /** Abschnitt „Eigener Server“ in den Einstellungen. */
 const srvList = () => { const l = Object.values(servers); return l.length ? `<ul class="list">${l.map(s => { const n = (srvMusic[s.id] || []).reduce((x, f) => x + f.tracks.length, 0); return `<li class="row"><div class="go"><span class="t"><b class="cut">${esc(srvName(s))}</b><span class="${s.error && !srvBusy.has(s.id) ? 'err' : 'cut'}">${srvBusy.has(s.id) ? tr`Musik wird geholt …` : esc(s.error || `${s.name}, ${plural(n, '{n} Song', '{n} Songs')}`)}</span></span></div><button class="ic" data-act="srvedit" data-id="${s.id}" aria-label="${tr`Zugang ändern`}" title="${tr`Zugang ändern`}">${ic('edit')}</button><button class="ic" data-act="srvweg" data-id="${s.id}" aria-label="${tr`Server trennen`}" title="${tr`Server trennen`}">${ic('x')}</button></li>`; }).join('')}</ul>` : ''; };
 const srvPaint = () => { const el = $('#srvlist'); if (el) { el.innerHTML = srvList(); dzLayout(main, screen, ic); } };
-const srvSec = () => sec(merk`Eigener Server`, `<p${E('t', 'server-text', 'Text zum eigenen Server', 1)} class="soft">${tr`Du hast Navidrome oder Jellyfin? Dann steht die Musik von dort in deiner Bibliothek, zusammen mit allem anderen. Der Zugang bleibt auf diesem Gerät.`}</p><div${E('a', 'server-liste', 'Verbundene Server')} id="srvlist">${srvList()}</div><div class="btns" data-w><button${E('n', 'server-neu', 'Knopf „Server verbinden“', 1)} class="btn line" data-act="srvneu">${ic('plus')}${tr`Server verbinden`}</button>${Object.keys(servers).length ? `<button${E('n', 'server-pruefen', 'Knopf „Neue Musik suchen“', 1)} class="btn line" data-act="srvload">${tr`Neue Musik suchen`}</button>` : ''}</div>`, '', 'server', true);
+const srvSec = () => sec(merk`Eigener Server`, `<p${E('t', 'server-text', 'Text zum eigenen Server', 1)} class="soft">${tr`Du hast Navidrome oder Jellyfin? Dann steht die Musik von dort in deiner Bibliothek, zusammen mit allem anderen. Der Zugang bleibt auf diesem Gerät.`}</p><div${E('a', 'server-liste', 'Verbundene Server')} id="srvlist">${srvList()}</div><div class="btns" data-w><button${E('n', 'server-neu', 'Knopf „Server verbinden“', 1)} class="btn line" data-act="srvneu">${ic('plus')}${tr`Server verbinden`}</button>${Object.keys(servers).length ? `<button${E('n', 'server-pruefen', 'Knopf „Neue Musik suchen“', 1)} class="btn line" data-act="srvload">${tr`Neue Musik suchen`}</button>` : ''}</div>${Object.keys(servers).length ? schalter('setwiki', !!me.wiki, tr`Bilder und Biografien aus Wikipedia`, 'wiki-schalter') + `<p${E('t', 'wiki-text', 'Text zu Wikipedia', 1)} class="soft">${tr`Hat dein Server zu einem Artist nichts, sucht die App bei Wikipedia, Wikidata und Wikimedia Commons. Dafür schickt sie den Namen des Artists dorthin. Wie bei jeder Internetseite sehen diese Dienste auch deine IP-Adresse.`}</p>` : ''}`, '', 'server', true);
 function srvForm(s) {
   ask(`<form id="srvform" class="sec" data-id="${s?.id || ''}" novalidate autocomplete="off"><h2>${s ? tr`Zugang ändern` : tr`Server verbinden`}</h2>
     <label for="srvurl">${tr`Adresse des Servers`}</label><input type="url" id="srvurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.10:4533" value="${esc(s?.url || '')}">
@@ -15228,8 +15288,8 @@ const E = (k, e, n, fixed) => ` data-e="${e}" data-k="${k}" data-n="${n}"${fixed
 const T = (k, p, n) => ` data-p="${p}" data-k="${k}" data-n="${n}"`;
 const hasPic = src => !!src && (src.startsWith(OWN) ? !!ownPics[src] : !src.startsWith(SRV) || !!srvOf(src) || Object.hasOwn(covers, src));
 /** Bild einer Person, sonst das Cover ihrer Musik. */
-const faceCover = a => (a.albums[0] || a.tracks[0])?.image || '', facePic = a => a.image && !srvNone.has(a.image) ? a.image : faceCover(a);
-const art = (src, name, cls = '', tag = '', statt = '') => hasPic(src) ? `<img${tag} class="art ${cls}" src="${srvWait(src) ? `${NIX}" data-srv="${esc(src)}${statt && statt !== src ? `" data-statt="${esc(statt)}` : ''}` : esc(media(src))}" alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
+const faceCover = a => (a.albums[0] || a.tracks[0])?.image || '', facePic = a => a.image && !srvNone.has(a.image) ? a.image : wikiOf(a)?.img || faceCover(a);
+const art = (src, name, cls = '', tag = '', statt = '') => hasPic(src) ? `<img${tag} class="art ${cls}" src="${srvWait(src) ? `${NIX}" data-srv="${esc(src)}` : esc(media(src))}"${statt && statt !== src ? ` data-statt="${esc(statt)}"` : ''} alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
 /** Macht ein Cover antippbar, es öffnet sich dann groß. */
 const zoom = (src, name) => hasPic(src) ? ` data-act="cover" data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
@@ -15245,7 +15305,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.7', ['Songs vom eigenen Server können mehrere Artists haben. Jede Person hat eine eigene Seite, und Compilations bleiben ein Album.', 'Bilder und Biografien der Artists kommen von deinem Server, wenn er welche hat.']],
+  ['1.7', ['Songs vom eigenen Server können mehrere Artists haben und liegen dann bei allen. Compilations bleiben ein Album.', 'Bilder und Biografien der Artists kommen von deinem Server. Fehlt dort etwas, sucht die App auf Wunsch bei Wikipedia. Das schaltest du in den Einstellungen ein.']],
   ['1.6', ['Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.']],
   ['1.5', ['Lade ein ganzes Profil auf einmal herunter. Neue Songs kommen von selbst dazu.', 'Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.',
     'Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.', 'Am Computer speicherst du Alben, Playlists, Profile oder deine ganze Bibliothek als normale Musikdateien, fertig in Ordner sortiert.',
@@ -15265,7 +15325,7 @@ const NEWS = [
 ];
 const VERSION = NEWS[0][0];
 const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${esc(a.artist)}</span></a>`;
-const face = a => `<a class="card face" href="#artist-${a.id}">${art(facePic(a), a.name, 'round', T('p', 'bild', 'Bild'), faceCover(a))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</span></a>`;
+const face = a => `<a class="card face"${wikiNeed(a) ? ` data-leute="${a.id}"` : ''} href="#artist-${a.id}">${art(facePic(a), a.name, 'round', T('p', 'bild', 'Bild'), faceCover(a))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(a.songs.length, '{n} Song', '{n} Songs')}</span></a>`;
 let lists = {};                                         // Songlisten der aktuellen Ansicht, für Abspielen und Menüs
 const rows = (name, list, o = {}) => {
   lists[name] = list;
@@ -15426,14 +15486,14 @@ const V = {
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing();
     const secs = a.tracks.reduce((s, t) => s + t.seconds, 0), k = 'album-' + id, l = sorted(k, a.tracks, songPlays);
-    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
+    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(a.tracks.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', offBtn('albums', a.id) + followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${expBtn('albums', a.id)}${feeds[a.feed] ? shareBtn('album', a.id) : a.id.startsWith('srv-') ? '' : `<button${E('n', 'angaben-aendern', 'Angaben ändern')} class="ic" data-act="ownalbum" data-id="${a.id}" aria-label="${tr`Angaben ändern`}">${ic('edit')}</button>`}<button${E('n', 'loeschen', 'Album entfernen')} class="ic" data-act="delalbum" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button></div>`)}`)
       + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${rows('album', l, { numbers: true, artist: a.artist, plays: me.sort[k] && songPlays })}</div>${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return missing();
-    const k = 'artist-' + id, l = sorted(k, a.tracks, songPlays), pic = facePic(a), weich = !a.banner && srvPerson(pic); if (a.srv && !a.about) srvBio(a);
-    return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', a.banner && !srvNone.has(a.banner) ? a.banner : weich ? pic : '', faceCover(a), weich)
-      + `<div class="body" data-w>${a.about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(a.about)}</p></details>` : ''}${sortBtn(k, l, songPlays)}${a.albums.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, a.albums, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
+    const k = 'artist-' + id, l = sorted(k, a.songs, songPlays), pic = facePic(a), weich = !a.banner && !!pic && pic !== faceCover(a) && a.songs.some(isSrv), w = wikiOf(a), about = a.about || w?.about || ''; srvBio(a).then(() => wikiLook(a));
+    return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.songs.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', a.banner && !srvNone.has(a.banner) ? a.banner : weich ? pic : '', faceCover(a), weich)
+      + `<div class="body" data-w>${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w && (w.about && !a.about || w.img && pic === w.img) ? `<p class="soft">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${tr`Foto: ${esc(w.by)}, Wikimedia Commons`}</u></a>` : ''].filter(Boolean).join('<br>')}</p>` : ''}${sortBtn(k, l, songPlays)}${a.albums.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, a.albums, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
@@ -15865,7 +15925,7 @@ const A = {
   ownalbum: d => editOwn(lib.byId.get(d.id).tracks.map(t => t.id), true), 'm-own': () => editOwn([picked.t.id], false),
   ownclear: () => confirmDo(tr`Alle eigenen Dateien entfernen?`, tr`Die Songs verschwinden aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'ownclear2', ''),
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
-  setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); },
+  setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); },
   statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
   statclear2: () => { stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
   srvneu: () => srvForm(), srvedit: d => srvForm(servers[d.id]), srvload: () => loadServers(true),
@@ -16124,6 +16184,7 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('error', e => {                // Cover nicht erreichbar: Anfangsbuchstabe zeigen
   const i = e.target; if (i.matches?.('img.banner')) { i.closest('.hero').classList.remove('bn'); return i.remove(); } if (!i.matches?.('img.art')) return;
+  if (i.dataset.statt && !i.dataset.srv) { const s = i.dataset.statt; delete i.dataset.statt; if (hasPic(s)) { if (srvWait(s)) { i.dataset.srv = s; srvPic(i); } else i.src = media(s); return; } }
   const d = document.createElement('div'); d.className = i.className; d.textContent = i.dataset.l; d.style.cssText = i.style.cssText; for (const n of ['e', 'k', 'n', 'p']) if (i.dataset[n]) d.dataset[n] = i.dataset[n]; i.replaceWith(d);
 }, true);
 document.addEventListener('keydown', e => {
@@ -16156,7 +16217,7 @@ async function loadOwn() {
 }
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
