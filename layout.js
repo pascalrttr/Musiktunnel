@@ -11745,6 +11745,6 @@ window.LAYOUT = {
     "d": "2026-12-29"
    }
   ],
-  "annahme": ""
+  "annahme": "https://haubirecords.4lima.de/einreichen.php"
  }
 };
