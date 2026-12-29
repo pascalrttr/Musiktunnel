@@ -20,9 +20,10 @@ function base(raw) {
 }
 const loop = h => /^(localhost|127\.[\d.]+|\[::1\])$/i.test(h);
 const literal = h => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)[\d.]+$/.test(h) || /\.local$/i.test(h);
+const tail = h => /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.[\d.]+$/.test(h) || /\.ts\.net$/i.test(h);   // Tailscale
 function kind(url) {                                    // Art der Adresse, ohne sie zu verraten
   const h = new URL(url).hostname;
-  return loop(h) ? 'dieses Gerät' : literal(h) ? 'Heimnetz' : /^\d+(\.\d+){3}$/.test(h) || h.startsWith('[') ? 'andere IP-Adresse' : h.includes('.') ? 'Name mit Punkt' : 'kurzer Name';
+  return loop(h) ? 'dieses Gerät' : literal(h) ? 'Heimnetz' : tail(h) ? 'Tailscale' : /^\d+(\.\d+){3}$/.test(h) || h.startsWith('[') ? 'andere IP-Adresse' : h.includes('.') ? 'Name mit Punkt' : 'kurzer Name';
 }
 
 async function erlaubnis() {                            // nur Browser wie Chrome kennen diese Erlaubnis
@@ -165,7 +166,7 @@ $('form').addEventListener('submit', async e => {
       const darf = await erlaubnis();
       note('Verbindung', 'klappt nicht'); note('Heimnetz-Erlaubnis', { granted: 'ja', denied: 'nein', prompt: 'noch nicht gefragt' }[darf] || 'kennt dieser Browser nicht');
       const mixed = location.protocol === 'https:' && root.startsWith('http:');
-      say(darf === 'denied' ? 'Dieser Browser darf hier nicht auf dein Heimnetz zugreifen. Tippe auf das Symbol links neben der Internetadresse, erlaube den Zugriff auf das lokale Netzwerk und verbinde dich noch einmal.' : `Keine Verbindung.${mixed && darf !== 'granted' ? ' Wahrscheinlich blockiert der Browser sie, weil die Adresse mit http:// anfängt.' : ''}\nÖffne den Server zum Vergleich in einem neuen Tab. Erscheint er dort, ist er erreichbar und der Browser sperrt nur diese Seite aus. Erscheint er nicht, stimmt die Adresse nicht oder das Gerät ist nicht im selben WLAN.`, true);
+      say(darf === 'denied' ? 'Dieser Browser darf hier nicht auf dein Heimnetz zugreifen. Tippe auf das Symbol links neben der Internetadresse, erlaube den Zugriff auf das lokale Netzwerk und verbinde dich noch einmal.' : `Keine Verbindung.${mixed && darf !== 'granted' ? ' Wahrscheinlich blockiert der Browser sie, weil die Adresse mit http:// anfängt.' : ''}\nÖffne den Server zum Vergleich in einem neuen Tab. Erscheint er dort, ist er erreichbar und der Browser sperrt nur diese Seite aus. Erscheint er nicht, stimmt die Adresse nicht oder das Gerät ist nicht im selben WLAN. Läuft dein Server über Tailscale, muss Tailscale auch auf diesem Gerät eingeschaltet sein.`, true);
       $('oeffnen').href = root + '/'; $('pruefen').hidden = false;
     }
   } finally { if (my === lauf) $('los').disabled = false; }
