@@ -52,16 +52,23 @@ code{overflow-wrap:anywhere}progress{width:100%;height:10px;accent-color:var(--h
 .teilen{display:grid;gap:24px;align-items:start}@media(min-width:680px){.teilen{grid-template-columns:minmax(0,1fr) 220px}}
 #qr{width:220px;height:220px;image-rendering:pixelated;border-radius:10px;display:block}
 details summary{cursor:pointer;font-weight:600;padding:6px 0}a{color:var(--link)}
+#songs .lt{grid-column:2/-1;justify-self:start;margin-left:11px;min-height:36px;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+dialog{width:min(720px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#000a}
+dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{width:100%}
+#ltzeilen{list-style:none;height:min(42dvh,380px);overflow:auto;padding:0 6px;position:relative;border-block:1.5px solid var(--line)}#ltzeilen::before,#ltzeilen::after{content:"";display:block;height:35%}
+#ltzeilen button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;min-height:44px;padding:7px 8px;border-radius:10px;text-align:left;font-size:19px;line-height:1.35;align-items:baseline;overflow-wrap:anywhere;color:var(--soft)}
+#ltzeilen button[disabled]{cursor:default}#ltzeilen small{font-size:14px;font-variant-numeric:tabular-nums}#ltzeilen .an{background:var(--sky);color:var(--ink);font-weight:600}
+#ltjetzt{width:100%;min-height:84px;border-radius:20px;touch-action:manipulation}
 </style>
 </head>
 <body>
 <header><div class="w"><h1>Album-Packer</h1>
 <p>Macht aus deinen Songs einen fertigen Ordner für deinen Webspace. Wer die Adresse kennt, kann dein Album hören und abonnieren.</p>
-<p class="soft" style="color:inherit">Alles passiert in diesem Browser. Deine Musik wird nirgendwohin geschickt.</p></div></header>
+<p class="soft" style="color:inherit">Alles passiert in diesem Browser. Deine Musik und deine Texte werden nirgendwohin geschickt.</p></div></header>
 <main class="w">
 
 <section id="s1"><h2>Deine Songs</h2>
-<div class="drop" id="drop"><b>Songs und Cover hierher ziehen</b><label class="btn hot">Dateien auswählen<input type="file" id="dateien" multiple accept="audio/*,image/*,.mp3,.m4a,.aac,.wav,.aif,.aiff,.flac,.ogg,.opus"></label>
+<div class="drop" id="drop"><b>Songs und Cover hierher ziehen</b><label class="btn hot">Dateien auswählen<input type="file" id="dateien" multiple accept="audio/*,image/*,.mp3,.m4a,.aac,.wav,.aif,.aiff,.flac,.ogg,.opus,.lrc,.txt"></label>
 <p class="soft">MP3 und M4A bleiben, wie sie sind. WAV, AIFF, FLAC und OGG werden zu MP3 mit 256 kbit/s, damit sie überall laufen.</p></div>
 <p class="err" id="abgelehnt" role="status" hidden></p>
 <ol id="songs"></ol>
@@ -80,13 +87,24 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}a{color:var(--link)
 <details><summary>Adresse der App ändern</summary><label class="f" style="margin-top:8px">Diese Kopie von Musiktunnel öffnet der Knopf „Abonnieren“<input id="app" inputmode="url" autocapitalize="off" spellcheck="false"></label></details>
 </section>
 
-<section id="s4"><p class="soft">Packt nur Musik ein, an der ihr die Rechte habt. Seid ihr bei einem Label, einem Vertrieb oder der GEMA, klärt vorher mit ihnen, ob ihr sie selbst ins Netz stellen dürft.</p>
+<section id="s4"><p class="soft">Packt nur Musik und Songtexte ein, an denen ihr die Rechte habt. Seid ihr bei einem Label, einem Vertrieb oder der GEMA, klärt vorher mit ihnen, ob ihr beides selbst ins Netz stellen dürft.</p>
 <div><button class="btn hot big" id="packen">Ordner herunterladen</button></div><p class="err" id="fehlt" role="status"></p><div id="lauf" class="stack" role="status" hidden><span id="lauftext"></span><progress id="balken" max="1" value="0"></progress></div></section>
 
 <section id="s5" hidden tabindex="-1"><h2 id="fertigtitel">Jetzt hochladen</h2><p id="veraltet" class="err" hidden>Du hast seitdem etwas geändert. Lade den Ordner noch einmal herunter.</p><div class="kasten" id="hochladen"></div>
 <h2 style="margin-top:24px">Prüfen, ob es klappt</h2><p>Der Packer schaut nach, ob alles richtig auf dem Server angekommen ist.</p><div><button class="btn" id="pruefen">Album prüfen</button></div><div id="probe" class="stack" role="status"></div>
 <h2 style="margin-top:24px">Mit den Fans teilen</h2><div class="teilen"><div class="stack"><p>Unter dieser Adresse können alle dein Album gleich hören und mit einem Tipp in Musiktunnel abonnieren.</p><p><a class="adr" id="link" target="_blank" rel="noopener"></a></p><div class="btns"><button class="btn hot" id="kopie">Adresse kopieren</button><button class="btn" id="qrsave">QR-Code speichern</button></div></div><canvas id="qr" role="img" aria-label="QR-Code mit der Adresse des Albums"></canvas></div></section>
 </main>
+<dialog id="lt" aria-labelledby="lttitel"><div class="stack">
+<h2 id="lttitel"></h2>
+<div id="ltschreiben" class="stack"><label class="f">Songtext <span class="soft">Jede gesungene Zeile in eine eigene Zeile. Leere Zeilen stören nicht.</span><textarea id="lttext" spellcheck="false"></textarea></label>
+<p id="ltstand" class="soft" role="status"></p>
+<div class="btns"><button type="button" class="btn hot" id="ltstart">Zeiten setzen</button><button type="button" class="btn" id="ltprobe">Probe hören</button><label class="btn">Textdatei laden<input type="file" id="ltdatei" accept=".lrc,.txt,text/plain"></label><button type="button" class="btn" id="ltzu">Fertig</button></div>
+<p class="soft">Mit Zeiten kann der Text beim Hören mitlaufen, ohne geht es auch. Hast du schon eine LRC-Datei, bringt sie die Zeiten mit. Die Musiktunnel-App zeigt Songtexte noch nicht an, das kommt mit einem späteren Update.</p></div>
+<div id="ltspielen" class="stack" hidden><p id="lthilfe" role="status"></p>
+<ol id="ltzeilen"></ol><audio id="ltton" controls preload="auto"></audio>
+<button type="button" class="btn hot big" id="ltjetzt"></button>
+<div class="btns"><button type="button" class="btn" id="ltzurueck">Eine Zeile zurück</button><button type="button" class="btn" id="ltvorn">Von vorn</button><button type="button" class="btn" id="ltab">Ab dieser Zeile neu setzen</button><button type="button" class="btn" id="ltraus"></button></div></div>
+</div></dialog>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2489,6 +2507,8 @@ const HTACCESS = `# Erlaubt Musik-Apps im Browser, dieses Album zu laden.
   AddType application/rss+xml .xml
   AddType audio/mpeg .mp3
   AddType audio/mp4 .m4a
+  AddType application/x-lrc .lrc
+  AddCharset utf-8 .lrc .txt
 </IfModule>
 `;
 
@@ -2628,11 +2648,12 @@ const spieldauer = file => new Promise((ok, no) => {
 
 /* ---------- Dateien annehmen ---------- */
 const TYP = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac' }, endung = n => (/\.([a-z0-9]+)$/i.exec(n) || [, ''])[1].toLowerCase();
-const TON = /\.(mp3|m4a|aac|wav|aiff?|flac|ogg|oga|opus)$/i, BILD = /\.(jpe?g|png|webp|gif|heic|avif)$/i;
+const TON = /\.(mp3|m4a|aac|wav|aiff?|flac|ogg|oga|opus)$/i, BILD = /\.(jpe?g|png|webp|gif|heic|avif)$/i, WORT = /\.(lrc|txt)$/i;
 async function annehmen(files) {
   files = [...files].filter(f => !f.name.startsWith('.'));
-  const ton = files.filter(f => TON.test(f.name)), bilder = files.filter(f => BILD.test(f.name)), rest = files.filter(f => !TON.test(f.name) && !BILD.test(f.name));
-  $('#abgelehnt').hidden = !rest.length; $('#abgelehnt').textContent = rest.length ? `Nicht übernommen: ${rest.map(f => f.name).join(', ')}` : '';
+  const ton = files.filter(f => TON.test(f.name)), bilder = files.filter(f => BILD.test(f.name)), worte = files.filter(f => WORT.test(f.name)), rest = files.filter(f => ![TON, BILD, WORT].some(x => x.test(f.name)));
+  const ablehnen = () => { $('#abgelehnt').hidden = !rest.length; $('#abgelehnt').textContent = rest.length ? `Nicht übernommen: ${rest.map(f => f.name).join(', ')}` : ''; };
+  ablehnen();
   const neu = await Promise.all(ton.map(async file => {
     const e = endung(file.name); let m = {};
     try { m = e === 'mp3' ? await id3(file) : e === 'm4a' ? await mp4(file) : e === 'flac' ? await flac(file) : {}; } catch { /* ohne Angaben weiter */ }
@@ -2655,7 +2676,13 @@ async function annehmen(files) {
     if (t.mp3) t.job = umwandeln(t);
     else { t.blob = t.file; t.job = spieldauer(t.file).then(s => { t.sek = s; }, () => { t.fehler = 'Diese Datei kann der Browser nicht abspielen. Speichere sie als MP3 und füge sie neu hinzu.'; }).then(() => info(t)); }
   }
-  zeichnen(); geaendert();
+  // Textdateien gehören zu dem Song, der genauso heißt.
+  const stamm = n => n.replace(/\.[^.]+$/, '').toLowerCase();
+  for (const f of worte) {
+    const t = songs.find(t => stamm(t.file?.name || t.name || '') === stamm(f.name)) || (worte.length === 1 && songs.length === 1 ? songs[0] : null);
+    try { if (!t) throw 0; textSetzen(t, await textLesen(f)); } catch { rest.push(f); }
+  }
+  ablehnen(); zeichnen(); geaendert();
   const bild = bilder.find(f => /cover|front|folder/i.test(f.name)) || bilder[0];
   if (bild) await setzeCover(bild); else if (!cover && !alt?.bild) { const b = neu.find(t => t.m.bild)?.m.bild; if (b) await setzeCover(b, true); }
   for (const t of neu) delete t.m;
@@ -2691,11 +2718,12 @@ function farbton(bild) {
 const infotext = t => t.fehler || (t.guid ? 'Schon online' + (t.sek ? ', ' + zeit(t.sek) : '') : !t.blob ? (t.stand ? `Wird zu MP3, ${Math.round(t.stand * 100)} %` : 'Wartet auf die Umwandlung zu MP3') : `${t.sek ? zeit(t.sek) + ', ' : ''}${mb(t.blob.size)}${t.mp3 ? ', in MP3 umgewandelt' : ''}`);
 function info(t) { const p = $(`#songs [data-key="${t.key}"] .info`); if (p) { p.textContent = infotext(t); p.classList.toggle('err', !!t.fehler); } }
 function zeichnen() {
-  $('#songs').innerHTML = songs.map((t, i) => `<li data-key="${t.key}"><span class="n" draggable="true" title="Ziehen zum Sortieren">${i + 1}</span><input class="tt" value="${esc(t.titel)}" aria-label="Titel von Song ${i + 1}"><span><button class="ic" data-tu="hoch" aria-label="Nach oben"${i ? '' : ' disabled'}>↑</button><button class="ic" data-tu="runter" aria-label="Nach unten"${i < songs.length - 1 ? '' : ' disabled'}>↓</button><button class="ic" data-tu="weg" aria-label="Entfernen">×</button></span>${t.von ? `<input class="von" value="${esc(t.von)}" aria-label="Künstler von Song ${i + 1}">` : ''}<span class="info${t.fehler ? ' err' : ''}">${esc(infotext(t))}</span></li>`).join('');
+  $('#songs').innerHTML = songs.map((t, i) => `<li data-key="${t.key}"><span class="n" draggable="true" title="Ziehen zum Sortieren">${i + 1}</span><input class="tt" value="${esc(t.titel)}" aria-label="Titel von Song ${i + 1}"><span><button class="ic" data-tu="hoch" aria-label="Nach oben"${i ? '' : ' disabled'}>↑</button><button class="ic" data-tu="runter" aria-label="Nach unten"${i < songs.length - 1 ? '' : ' disabled'}>↓</button><button class="ic" data-tu="weg" aria-label="Entfernen">×</button></span>${t.von ? `<input class="von" value="${esc(t.von)}" aria-label="Künstler von Song ${i + 1}">` : ''}<span class="info${t.fehler ? ' err' : ''}">${esc(infotext(t))}</span><button type="button" class="lt" data-lt>${ltknopf(t)}</button></li>`).join('');
 }
 const songVon = el => songs.find(t => t.key === Number(el.closest('li')?.dataset.key));
 $('#songs').addEventListener('input', e => { const t = songVon(e.target); t[e.target.className === 'von' ? 'von' : 'titel'] = e.target.value; });
 $('#songs').addEventListener('click', e => {
+  if (e.target.closest('[data-lt]')) return ltAuf(songVon(e.target));
   const b = e.target.closest('[data-tu]'); if (!b) return;
   const t = songVon(b), i = songs.indexOf(t), tu = b.dataset.tu; songs.splice(i, 1);
   if (tu !== 'weg') songs.splice(i + (tu === 'hoch' ? -1 : 1), 0, t);
@@ -2711,6 +2739,127 @@ $('#songs').addEventListener('dragover', e => {
   $('#songs').insertBefore($(`#songs [data-key="${zieh.key}"]`), nach > von ? e.target.closest('li').nextSibling : e.target.closest('li')); geaendert();
 });
 $('#songs').addEventListener('dragend', () => { zieh = null; zeichnen(); });
+
+/* ---------- Songtexte ----------
+   t.text ist der Text, t.marken = { n, zeiten } sind die Sekunden zu jeder nicht leeren Zeile. Sie gelten nur, solange die Zahl der Zeilen stimmt.
+   t.lrc ist die Textdatei, die schon online liegt, t.textNeu heißt: hier geändert. Mit Zeiten wird daraus eine LRC-Datei, ohne Zeiten eine TXT-Datei. */
+const zeilenVon = s => String(s || '').split(/\r\n?|\n/).map(x => x.trim()).filter(Boolean);
+const zeitenVon = t => { const n = zeilenVon(t.text).length; return n && t.marken?.n === n ? t.marken.zeiten : null; };
+const ltknopf = t => zeilenVon(t.text).length ? (zeitenVon(t) ? 'Songtext mit Zeiten' : 'Songtext ohne Zeiten') : t.lrc && !t.textNeu ? 'Songtext ist online' : 'Songtext hinzufügen';
+/** Liest einen Text. Steht vor jeder Zeile eine Zeit wie [01:23.45], ist es LRC. Sonst bleibt alles, wie es ist. */
+function lrcLesen(roh) {
+  const marke = /^\s*\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/, liste = []; let versatz = 0;
+  for (let z of roh.split(/\r\n?|\n/)) {
+    const kopf = /^\s*\[([a-z#]+):(.*)\]\s*$/i.exec(z); if (kopf) { if (/^offset$/i.test(kopf[1])) versatz = (parseInt(kopf[2]) || 0) / 1000; continue; }
+    const zeiten = []; for (let m; (m = marke.exec(z)); z = z.slice(m[0].length)) zeiten.push(m[1] * 60 + +m[2] + (m[3] ? +('0.' + m[3]) : 0));
+    const text = z.replace(/<\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?>/g, '').replace(/\s+/g, ' ').trim(); if (!text) continue;
+    if (!zeiten.length) return { text: roh, zeiten: null };
+    for (const s of zeiten) liste.push({ s, text });
+  }
+  if (!liste.length) return { text: roh, zeiten: null };
+  liste.sort((a, b) => a.s - b.s);
+  return { text: liste.map(x => x.text).join('\n'), zeiten: liste.map(x => Math.max(0, x.s - versatz)) };
+}
+const lrcZeit = s => { const h = Math.round(s * 100); return `[${String(Math.floor(h / 6000)).padStart(2, '0')}:${String(Math.floor(h / 100) % 60).padStart(2, '0')}.${String(h % 100).padStart(2, '0')}]`; };
+const lrcText = (t, a) => { const z = zeitenVon(t), eins = s => s.replace(/[\r\n\[\]]+/g, ' ').trim(); return `[ti:${eins(t.titel)}]\n[ar:${eins(t.von || a.band)}]\n[al:${eins(a.titel)}]\n${zeilenVon(t.text).map((x, i) => lrcZeit(z[i]) + x).join('\n')}\n`; };
+async function textLesen(f) {
+  if (f.size > 300000) throw new Error('zu groß');
+  const b = await lies(f, 0, f.size); if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return latin(b); }
+}
+function textSetzen(t, roh) {
+  const { text, zeiten } = lrcLesen(roh); t.text = text; t.textNeu = true; if (zeiten) t.marken = { n: zeiten.length, zeiten };
+}
+/** Legt Texte neben die Songs und trägt ein, worauf der Feed verweist. */
+function texteBeilegen(a, dateien) {
+  const namen = new Set(a.songs.filter(t => t.lrc).map(t => t.lrc));
+  for (const t of a.songs) {
+    if (!t.textNeu) continue;
+    const alteDatei = t.lrc; t.lrc = ''; if (!zeilenVon(t.text).length) continue;
+    const mit = !!zeitenVon(t), e = mit ? 'lrc' : 'txt', grund = t.name.replace(/\.[^.]+$/, ''); let name = `${grund}.${e}`;
+    for (let k = 2; name !== alteDatei && namen.has(name); k++) name = `${grund}-${k}.${e}`;
+    namen.add(name); t.lrc = name;
+    dateien.push({ name, blob: new Blob([mit ? lrcText(t, a) : t.text.replace(/\r\n?/g, '\n').trim() + '\n'], { type: 'text/plain' }) });
+  }
+}
+
+let lt = null, ltQuelle = '';                            // lt: { t, art: 'setzen' | 'probe', zeilen, zeiten, i, wahl }
+const ltDialog = $('#lt'), ltTon = $('#ltton');
+function ltStand(text) {
+  const t = lt.t, n = zeilenVon(t.text).length, z = zeitenVon(t);
+  $('#ltstand').textContent = text || (!n ? '' : `${n} ${n === 1 ? 'Zeile' : 'Zeilen'}, ${z ? 'Zeiten sind gesetzt.' : t.marken ? 'die Zeiten passen nicht mehr, weil Zeilen dazugekommen oder weggefallen sind.' : 'noch ohne Zeiten.'}`);
+  $('#ltstart').disabled = !n; $('#ltprobe').hidden = !z; $('#ltstart').textContent = z ? 'Zeiten neu setzen' : 'Zeiten setzen';
+}
+function ltSchreiben() {
+  ltTon.pause(); lt.art = ''; $('#ltspielen').hidden = true; $('#ltschreiben').hidden = false; $('#lttext').value = lt.t.text || ''; ltStand();
+}
+async function ltAuf(t) {
+  lt = { t, art: '' }; $('#lttitel').textContent = t.titel.trim() || 'Songtext'; ltSchreiben(); ltDialog.showModal(); $('#lttext').focus();
+  if (!t.lrc || t.textNeu || t.text) return;
+  ltStand('Der Text wird geladen …'); const feld = $('#lttext'); feld.disabled = true;
+  try {
+    const r = await hol(alt.basis + t.lrc.split('/').map(encodeURIComponent).join('/')); if (!r.ok) throw 0; const { text, zeiten } = lrcLesen(await r.text());
+    t.text = text; if (zeiten) t.marken = { n: zeiten.length, zeiten }; if (lt?.t === t) { feld.value = text; ltStand(); }
+  } catch { if (lt?.t === t) ltStand('Der Text ist online, lässt sich hier aber nicht laden. Er bleibt, wie er ist, solange du nichts einträgst.'); } finally { feld.disabled = false; }
+}
+/** Der Song zum Mithören: bei neuen Songs die Datei, die auch ins Album kommt, sonst die Fassung im Netz. */
+async function ltLaden(t) {
+  if (t.job && !t.blob && !t.fehler) { ltStand('Der Song wird noch umgewandelt. Gleich geht es los.'); $('#ltstart').disabled = true; await t.job; if (lt?.t !== t || lt.art) return false; ltStand(); }
+  if (t.fehler) { ltStand('Diesen Song kann der Browser nicht abspielen.'); return false; }
+  if (ltQuelle) URL.revokeObjectURL(ltQuelle); ltQuelle = t.blob ? URL.createObjectURL(t.blob) : '';
+  ltTon.src = ltQuelle || alt.basis + t.name.split('/').map(encodeURIComponent).join('/'); return true;
+}
+function ltListe() {
+  const setzen = lt.art === 'setzen';
+  $('#ltzeilen').innerHTML = lt.zeilen.map((x, i) => `<li><button type="button" data-i="${i}"${setzen ? ' disabled' : ''}><small></small><span>${esc(x)}</span></button></li>`).join('');
+  $('#ltjetzt').hidden = $('#ltzurueck').hidden = $('#ltvorn').hidden = !setzen; $('#ltab').hidden = setzen; $('#ltraus').textContent = setzen ? 'Abbrechen' : 'Fertig';
+  $('#ltschreiben').hidden = true; $('#ltspielen').hidden = false; ltMalen();
+}
+function ltMalen() {
+  const setzen = lt.art === 'setzen', an = setzen ? Math.min(lt.i, lt.zeilen.length - 1) : lt.wahl;
+  $$('#ltzeilen button').forEach((b, i) => { const z = lt.zeiten[i]; b.classList.toggle('an', i === an); b.firstChild.textContent = z == null || setzen && i >= lt.i ? '' : zeit(Math.floor(z)); });
+  const b = $$('#ltzeilen button')[Math.max(0, an)], l = $('#ltzeilen'); l.scrollTo({ top: b.offsetTop - l.clientHeight / 2 + b.offsetHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  $('#ltab').disabled = lt.wahl < 0;
+  if (!setzen) return;
+  $('#ltjetzt').textContent = ltTon.paused ? 'Song abspielen' : 'Jetzt beginnt diese Zeile'; $('#ltzurueck').disabled = !lt.i;
+  $('#lthilfe').textContent = ltTon.ended ? 'Der Song ist zu Ende, es fehlen aber noch Zeilen. Geh eine Zeile zurück oder fang von vorn an.' : ltTon.paused ? 'Spiel den Song ab, mit der Leertaste oder dem Knopf.' : 'Drück die Leertaste oder den Knopf genau dann, wenn die markierte Zeile beginnt.';
+}
+const ltSpiel = () => ltTon.play().catch(() => { if (lt?.art) $('#lthilfe').textContent = 'Der Song lässt sich gerade nicht abspielen.'; });
+function ltSetzen(ab = 0) {
+  lt = { ...lt, art: 'setzen', zeilen: zeilenVon(lt.t.text), zeiten: (zeitenVon(lt.t) || []).slice(0, ab), i: ab, wahl: -1 };
+  ltTon.pause(); ltListe(); ltHin(); $('#ltjetzt').focus();
+}
+/** Springt kurz vor die Zeile, die als Nächstes dran ist. */
+function ltHin() { const i = lt.i; ltTon.currentTime = i ? Math.max(lt.zeiten[i - 1], (lt.vorher ?? lt.zeiten[i - 1]) - 3) : 0; lt.vorher = null; }
+function ltProbe() {
+  lt = { ...lt, art: 'probe', zeilen: zeilenVon(lt.t.text), zeiten: zeitenVon(lt.t), wahl: -1 }; ltTon.pause(); ltTon.currentTime = 0; ltListe();
+  $('#lthilfe').textContent = 'So läuft dein Text mit. Klick auf eine Zeile, um dorthin zu springen. Passt eine Stelle nicht, setz ab dort neu.'; ltSpiel();
+}
+function ltJetzt() {
+  if (ltTon.paused) { if (!ltTon.ended) ltSpiel(); return; }
+  const s = Math.max(ltTon.currentTime, lt.i ? lt.zeiten[lt.i - 1] + .01 : 0); lt.zeiten[lt.i++] = s;
+  if (lt.i < lt.zeilen.length) return ltMalen();
+  Object.assign(lt.t, { marken: { n: lt.zeilen.length, zeiten: lt.zeiten }, textNeu: true }); geaendert(); ltProbe();
+}
+$('#lttext').oninput = e => { const t = lt.t, roh = e.target.value; if (/^\s*\[\d{1,3}:\d{1,2}/m.test(roh) && lrcLesen(roh).zeiten) { textSetzen(t, roh); e.target.value = t.text; } else { t.text = roh; t.textNeu = true; } ltStand(); };
+$('#ltdatei').onchange = async e => { const f = e.target.files[0], t = lt.t; e.target.value = ''; if (!f) return; try { textSetzen(t, await textLesen(f)); geaendert(); if (lt?.t === t) { $('#lttext').value = t.text; ltStand(); } } catch { ltStand('Diese Datei lässt sich nicht als Text lesen.'); } };
+$('#ltstart').onclick = async () => { if (await ltLaden(lt.t)) ltSetzen(); };
+$('#ltprobe').onclick = async () => { if (await ltLaden(lt.t)) ltProbe(); };
+$('#ltjetzt').onclick = ltJetzt;
+$('#ltzurueck').onclick = () => { if (!lt.i) return; lt.vorher = lt.zeiten[--lt.i]; lt.zeiten.length = lt.i; ltHin(); ltSpiel(); ltMalen(); };
+$('#ltvorn').onclick = () => { lt.i = 0; lt.zeiten = []; ltHin(); ltSpiel(); ltMalen(); };
+$('#ltab').onclick = () => { lt.vorher = lt.zeiten[lt.wahl]; ltSetzen(lt.wahl); };
+$('#ltraus').onclick = ltSchreiben; $('#ltzu').onclick = () => ltDialog.close();
+$('#ltzeilen').onclick = e => { const b = e.target.closest('button'); if (!b || lt.art !== 'probe') return; ltTon.currentTime = lt.zeiten[b.dataset.i]; lt.wahl = +b.dataset.i; ltMalen(); ltSpiel(); };
+ltTon.ontimeupdate = () => { if (lt?.art !== 'probe') return; const i = lt.zeiten.findLastIndex(z => z <= ltTon.currentTime + .05); if (i !== lt.wahl) { lt.wahl = i; ltMalen(); } };
+// Wer den Song selbst zurückspult, nimmt damit die Zeilen danach wieder zurück.
+ltTon.onseeked = () => { if (lt?.art !== 'setzen') return; while (lt.i && lt.zeiten[lt.i - 1] > ltTon.currentTime + .3) lt.zeiten.length = --lt.i; ltMalen(); };
+ltTon.onplay = ltTon.onpause = ltTon.onended = () => { if (lt?.art === 'setzen') ltMalen(); };
+ltTon.onerror = () => { if (lt?.art) $('#lthilfe').textContent = 'Der Song lässt sich gerade nicht abspielen.'; };
+// Die Leertaste gehört beim Setzen immer der nächsten Zeile, egal welcher Knopf gerade markiert ist.
+for (const art of ['keydown', 'keyup']) ltDialog.addEventListener(art, e => { if (e.key !== ' ' || lt?.art !== 'setzen') return; e.preventDefault(); e.stopPropagation(); if (art === 'keydown' && !e.repeat) ltJetzt(); }, true);
+ltDialog.addEventListener('cancel', e => { if (lt?.art) { e.preventDefault(); ltSchreiben(); } });
+ltDialog.addEventListener('close', () => { const t = lt.t; ltTon.pause(); ltTon.removeAttribute('src'); ltTon.load(); if (ltQuelle) URL.revokeObjectURL(ltQuelle); ltQuelle = ''; lt = null; zeichnen(); $(`#songs [data-key="${t.key}"] [data-lt]`)?.focus(); });
 
 /* ---------- Adresse ---------- */
 const sauber = s => s.trim().replace(/^[a-z]+:\/\//i, '').replace(/[?#].*$/, '').replace(/\/(index\.\w+|feed\.xml)$/i, '').replace(/\/+$/, '').replace(/\s+/g, '');
@@ -2760,7 +2909,7 @@ ${t.von ? `    <itunes:author>${esc(t.von)}</itunes:author>\n` : ''}    <guid is
     <itunes:episode>${i + 1}</itunes:episode>
     <podcast:episode>${i + 1}</podcast:episode>
     <enclosure url="${esc(a.basis + t.name)}" length="${t.len}" type="${esc(t.typ)}"/>
-  </item>`).join('\n')}
+${t.lrc ? `    <podcast:transcript url="${esc(a.basis + t.lrc)}" type="${/\.lrc$/i.test(t.lrc) ? 'application/x-lrc" rel="captions' : 'text/plain'}"/>\n` : ''}  </item>`).join('\n')}
 </channel>
 </rss>
 `;
@@ -2830,6 +2979,7 @@ $('#packen').onclick = async () => {
       return { ...s, name, len: blob.size, guid: `${a.guid}/${name}`, datum: new Date(start + i * 60000).toUTCString() };
     });
     if (cover) dateien.push({ name: cover.name, blob: cover.blob });
+    texteBeilegen(a, dateien);
     a.xml = feedText(a);
     dateien.unshift({ name: 'index.html', blob: new Blob([seitenText(a)]) }, { name: 'feed.xml', blob: new Blob([a.xml]) }, { name: '.htaccess', blob: new Blob([HTACCESS]) });
     a.gross = dateien.filter(d => d.blob.size > (a.art === 'desk' ? 100 : 25) * 1024 * 1024).map(d => d.name);
@@ -2887,7 +3037,7 @@ $('#pruefen').onclick = async () => {
         if (!x.ok) { schlecht++; zeig(`${esc(name)} fehlt.`, 'x'); } else if (len && l && l !== len) { schlecht++; zeig(`${esc(name)} ist nicht vollständig hochgeladen.`, 'x'); }
       } catch { schlecht++; if (await daIst(a.basis + name)) { gesperrt = true; zeig(`${esc(name)} ist nicht freigegeben.`, 'x'); } else zeig(`${esc(name)} ist nicht erreichbar.`, 'x'); }
     };
-    for (const t of a.songs) await pruef(t.name, t.len);
+    for (const t of a.songs) { await pruef(t.name, t.len); if (t.lrc) await pruef(t.lrc); }
     if (a.bild) await pruef(a.bild);
     await pruef('index.html');
     if (gesperrt) hilfe = sperre;
@@ -2908,7 +3058,7 @@ async function altesAlbum(xml, basisAdr) {
   const rel = u => u && u.startsWith(b) ? decodeURIComponent(u.slice(b.length)) : '';
   const bild = rel(kind(ch, 'itunes:image')?.getAttribute('href')), titel = txt(ch, 'title'), band = txt(ch, 'itunes:author'), text = txt(ch, 'description');
   alt = { basis: b, guid: txt(ch, 'podcast:guid'), bild, farbe: '', art: /\.github\.io$/.test(new URL(b).hostname) ? 'git' : merk.get('art') === 'desk' ? 'desk' : 'web' }; cover = null;
-  songs = [...ch.children].filter(c => c.nodeName === 'item').map(it => { const e = kind(it, 'enclosure'); return { key: ++nr, titel: txt(it, 'title'), von: txt(it, 'itunes:author'), guid: txt(it, 'guid'), datum: txt(it, 'pubdate'), sek: Number(txt(it, 'itunes:duration')) || 0, name: rel(e?.getAttribute('url')), len: Number(e?.getAttribute('length')) || 0, typ: e?.getAttribute('type') || 'audio/mpeg' }; });
+  songs = [...ch.children].filter(c => c.nodeName === 'item').map(it => { const e = kind(it, 'enclosure'); return { key: ++nr, titel: txt(it, 'title'), von: txt(it, 'itunes:author'), guid: txt(it, 'guid'), datum: txt(it, 'pubdate'), sek: Number(txt(it, 'itunes:duration')) || 0, name: rel(e?.getAttribute('url')), len: Number(e?.getAttribute('length')) || 0, typ: e?.getAttribute('type') || 'audio/mpeg', lrc: rel(kind(it, 'podcast:transcript')?.getAttribute('url')) }; });
   $('#titel').value = titel; $('#band').value = band; $('#text').value = text === `${titel} von ${band}` ? '' : text;
   $('#datumf').hidden = $('#ort').hidden = true; $('#alt').open = false; zeigeCover(bild ? b + bild : '', bild ? 'Zum Austauschen anklicken.' : 'Am besten quadratisch, ab 1000 Pixel.');
   fertig = { basis: b, songs, bild, xml: '', art: alt.art, git: alt.art === 'git', ordner: b.split('/').filter(Boolean).pop() };
@@ -2942,7 +3092,7 @@ document.addEventListener('input', e => {
   if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); $('#fehlt').textContent = ''; }
   if (e.target.id !== 'altadr') { ort(); geaendert(); }
 });
-addEventListener('beforeunload', e => { if (songs.some(t => t.file) && (!fertig?.xml || !$('#veraltet').hidden)) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (songs.some(t => t.file || t.textNeu) && (!fertig?.xml || !$('#veraltet').hidden)) e.preventDefault(); });
 $('#datum').value = new Date().toISOString().slice(0, 10); $('#band').value = merk.get('band'); $('#seite').value = merk.get('seite'); $('#gitname').value = merk.get('gitname'); $('#gitrepo').value = merk.get('gitrepo') || 'musik'; $('#app').value = merk.get('app') || 'https://musiktunnel.de/app/';
 if (['git', 'desk'].includes(merk.get('art'))) $(`[value=${merk.get('art')}]`).checked = true;
 ort();
