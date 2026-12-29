@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-QjmXBjAuJxpS67eXsFdAZoNUUzhqb5Z6SfdneNx1dmk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-VapkkKnEPEYMBiiE/x0/NILL/i+BkfgakD0RaC4+MYc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12653,9 +12653,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Meistgespielt im {0}": "Most played in {0}",
    "Meistgespielt {0}": "Most played in {0}",
    "Meistgespielt aller Zeiten": "Most played of all time",
+   "Dein Mac erlaubt Musiktunnel nicht, diese Datei zu lesen. Das änderst du in den Systemeinstellungen unter „Datenschutz & Sicherheit“.": "Your Mac doesn’t allow Musiktunnel to read this file. You can change that in System Settings under “Privacy & Security”.",
+   "Die Datei lässt sich nicht lesen.": "The file can’t be read.",
    "Die App darf deine Musikdateien gerade nicht lesen.": "The app isn’t allowed to read your music files right now.",
    "Die Datei liegt nicht mehr dort, wo du sie ausgewählt hast.": "The file is no longer where you chose it.",
-   "Die Datei lässt sich nicht lesen.": "The file can’t be read.",
    "Unbekannt": "Unknown",
    "Verschiedene": "Various artists",
    "Dieses Format kann das Gerät nicht abspielen.": "This device can’t play this format.",
@@ -14366,11 +14367,14 @@ const keepOwn = () => save('eigene', own);
 const canLink = () => canExport && ownReady && typeof window.showOpenFilePicker === 'function' && typeof window.showDirectoryPicker === 'function';
 /** Im Browser fragt jede einzelne Datei nach jedem Start neu um Erlaubnis, ein Ordner nur einmal für alles darin. Einzelne Dateien bleiben deshalb nur in den Programmen am Platz. */
 const canLinkFiles = () => canLink() && location.protocol === 'musiktunnel:';
-const LOCKED = 'gesperrt', GONE = 'weg';                // warum ein Original gerade nicht lesbar ist
-const ownFail = why => Object.assign(new Error(why === LOCKED ? tr`Die App darf deine Musikdateien gerade nicht lesen.` : tr`Die Datei liegt nicht mehr dort, wo du sie ausgewählt hast.`), { why });
+const LOCKED = 'gesperrt', DENIED = 'verboten', GONE = 'weg';                // warum ein Original gerade nicht lesbar ist
+/** Am Mac hilft kein Tippen auf Play, dort entscheidet das System. */
+const deniedText = () => typeof window.ownHandle === 'function' ? tr`Dein Mac erlaubt Musiktunnel nicht, diese Datei zu lesen. Das änderst du in den Systemeinstellungen unter „Datenschutz & Sicherheit“.` : tr`Die Datei lässt sich nicht lesen.`;
+const ownFail = why => Object.assign(new Error(why === DENIED ? deniedText() : why === LOCKED ? tr`Die App darf deine Musikdateien gerade nicht lesen.` : tr`Die Datei liegt nicht mehr dort, wo du sie ausgewählt hast.`), { why });
 /** Öffnet ein Original, immer nur zum Lesen. mayAsk: Der Browser darf nach der Erlaubnis fragen. */
 async function openLink(l, mayAsk) {
-  let h; try { h = l.h || await window.ownHandle(l.key); } catch { throw ownFail(GONE); }
+  const no = e => ownFail(e.name === 'NotReadableError' ? DENIED : e.name !== 'NotAllowedError' ? GONE : l.key ? DENIED : LOCKED);
+  let h; try { h = l.h || await window.ownHandle(l.key); } catch (e) { throw no(e); }
   if (h.queryPermission) {
     let ok = await h.queryPermission({ mode: 'read' }) === 'granted';
     if (!ok && mayAsk) ok = await h.requestPermission({ mode: 'read' }).catch(() => '') === 'granted';   // ohne Tippen davor lehnt der Browser ab
@@ -14379,7 +14383,7 @@ async function openLink(l, mayAsk) {
   try {
     l.at.forEach((n, i) => { h = Promise.resolve(h).then(d => i < l.at.length - 1 ? d.getDirectoryHandle(n) : d.getFileHandle(n)); });
     const f = await (await h).getFile(); await f.slice(0, 1).arrayBuffer(); return f;
-  } catch (e) { throw ownFail(e.name === 'NotAllowedError' ? LOCKED : GONE); }
+  } catch (e) { throw no(e); }
 }
 async function ownFile(id, mayAsk) {
   const x = await ownBox.get(id); if (!x || x instanceof Blob) return x;
@@ -14486,8 +14490,8 @@ async function readTags(file) {
     if (h[0] & 128) break; at += 4 + n;
   } else if (is(b, 'OggS')) {
     // Die Angaben stehen im zweiten Paket, es kann über mehrere Seiten gehen.
-    const x = await get(0, 24e6), parts = []; let at = 0, packet = 0;
-    while (packet < 2 && is(x, 'OggS', at)) { const n = x[at + 26]; let p = at + 27 + n; for (let k = 0; k < n && packet < 2; k++) { const len = x[at + 27 + k]; if (packet === 1) parts.push(x.subarray(p, p + len)); p += len; if (len < 255) packet++; } at = p; }
+    let parts, packet = 0;
+    for (const max of [1e6, 24e6]) { if (packet > 1) break; const x = await get(0, max); let at = 0; parts = []; packet = 0; while (packet < 2 && is(x, 'OggS', at)) { const n = x[at + 26]; let p = at + 27 + n; for (let k = 0; k < n && packet < 2; k++) { const len = x[at + 27 + k]; if (packet === 1) parts.push(x.subarray(p, p + len)); p += len; if (len < 255) packet++; } at = p; if (at > x.length) { packet = Math.min(packet, 1); break; } } }
     const y = new Uint8Array(await new Blob(parts).arrayBuffer()); vorbis(y.subarray(is(y, 'OpusTags') ? 8 : 7));
   } else if (is(b, 'WAVE', 8)) for (let at = 12, k = 0; k < 100 && at + 8 < file.size; k++) {
     const h = await get(at, 12), n = le(h, 4);
@@ -14543,12 +14547,12 @@ async function addOwn(list) {
       // Dieselbe Datei bekommt immer dieselbe Kennung, so kommt nichts doppelt hinein.
       const id = 'eigen-' + hash(file.size + '|' + await bit(0, 2e5) + await bit(Math.max(0, file.size - 5e4), file.size)); 
       const keep = async blob => { if (link) try { await ownBox.put(id, link); return true; } catch { /* nicht überall erlaubt, dann als Kopie */ } if (blob) await ownBox.put(id, blob); return false; };
-      if (own[id]) { twice++; if (link && await keep()) own[id].link = true; continue; }     // neuer Platz gilt, eine frühere Kopie wird frei
+      if (own[id]) { twice++; if (link && await keep()) Object.assign(own[id], { link: true, key: link.key }); continue; }     // neuer Platz gilt, eine frühere Kopie wird frei
       const blob = file.slice(0, file.size, TYPE[/\.(\w+)$/.exec(file.name)[1].toLowerCase()]), seconds = await lengthOf(blob), dirs = ownDir(path);
       let tag = {}; try { tag = await readTags(file); } catch { /* unlesbare Angaben, dann zählt der Dateiname */ }
       const stem = file.name.replace(/\.\w+$/, '').replace(/_/g, ' ').trim(), m = /^(\d{1,3})(?:\s*[.)-]\s*|\s+)(\S.*)$/.exec(stem);
       const no = tag.no ?? (!tag.title && m ? Number(m[1]) : null), o = { id, title: tag.title || m?.[2] || stem, artist: tag.artist || tag.band || (dirs[dirs.length - 2] || ''), band: tag.band || '', album: tag.album || dirs[dirs.length - 1] || '', no: no == null ? null : (Math.max(1, tag.disc || 1) - 1) * 1000 + no, dir: dirs.join('/').slice(0, 500), year: tag.year || 0, genre: tag.genre || '', seconds, size: file.size, added: Date.now(), image: '' };
-      if (await keep(blob)) o.link = true;
+      if (await keep(blob)) Object.assign(o, { link: true, key: link.key });
       if (tag.pic) try {
         const p = OWN + 'c' + hash(tag.pic.size + '|' + new TextDecoder('windows-1252').decode(await tag.pic.slice(0, 2e5).arrayBuffer()));
         if (!ownPics[p]) { await ownBox.put(p, tag.pic); ownPics[p] = URL.createObjectURL(tag.pic); } o.image = p;
@@ -14653,6 +14657,7 @@ function zipSink() {
   return {
     async has() { return false; },
     async put(path, name, blob) {
+      if (!(blob instanceof Blob)) blob = new Blob([await blob.arrayBuffer()]);     // Original im Mac-Programm
       const file = ['Musiktunnel', ...path, name].join('/'), text = new TextEncoder().encode(file); if (names.has(file.toLowerCase())) return; names.add(file.toLowerCase());
       if (at + blob.size > ZIP_MAX || dir.length > 60000) throw Object.assign(new Error(tr`Für eine ZIP-Datei ist das zu viel. Speichere Alben oder Playlists einzeln.`), { fatal: true });
       const crc = await crc32(blob), info = [[2, 20], [2, 2048], [2, 0], [2, time], [2, day], [4, crc], [4, blob.size], [4, blob.size], [2, text.length], [2, 0]];
@@ -14799,8 +14804,8 @@ function start(at = 0) {
 }
 /** Das Original eines eigenen Songs ist nicht lesbar. Fehlt es, geht es mit dem nächsten weiter. */
 function noOriginal(why) {
-  toast(why === LOCKED ? tr`Erlaube der App, deine Musikdateien zu lesen. Tippe dafür auf Play.` : tr`„${now()?.title}“ liegt nicht mehr dort, wo du die Datei ausgewählt hast. Ist die Festplatte angeschlossen? Sonst wähle sie unter „Feeds“ noch einmal aus.`);
-  drawBar(); if (why !== LOCKED && ++fails < 4 && me.at < me.queue.length - 1) skipTimer = setTimeout(() => next(), 4000);
+  toast(why === DENIED ? deniedText() : why === LOCKED ? tr`Erlaube der App, deine Musikdateien zu lesen. Tippe dafür auf Play.` : tr`„${now()?.title}“ liegt nicht mehr dort, wo du die Datei ausgewählt hast. Ist die Festplatte angeschlossen? Sonst wähle sie unter „Feeds“ noch einmal aus.`);
+  drawBar(); if (why === GONE && ++fails < 4 && me.at < me.queue.length - 1) skipTimer = setTimeout(() => next(), 4000);
 }
 function toggle() {
   if (!now()) return;
@@ -15781,13 +15786,15 @@ addEventListener('pagehide', keep);
 /** Liest die eigenen Dateien. Räumt auf, was der Browser gelöscht hat oder was beim Aufnehmen liegen blieb. */
 async function loadOwn() {
   if (window.GESTALTEN) return;
-  own = await load('eigene') || {};
+  const known = await load('eigene'); own = known || {};
   try {
     const keys = new Set(await ownBox.keys());
     for (const id of Object.keys(own)) if (!keys.has(id)) delete own[id];
     const used = new Set(Object.values(own).flatMap(o => [o.id, o.image]));
-    for (const k of keys) if (!used.has(k)) ownBox.drop(k).catch(() => {}); else if (k.startsWith(OWN)) ownPics[k] = URL.createObjectURL(await ownBox.get(k));
+    for (const k of keys) if (!used.has(k)) { if (known) ownBox.drop(k).catch(() => {}); } else if (k.startsWith(OWN)) ownPics[k] = URL.createObjectURL(await ownBox.get(k));
     ownReady = true;
+    // Das Mac-Programm vergisst damit den Ort von allem, was nicht mehr in der App ist. Erst beim Start, denn was gerade läuft, darf ausspielen.
+    if (known) window.ownKeep?.([...new Set(Object.values(own).map(o => o.key).filter(Boolean))])?.catch?.(() => {});
   } catch { own = {}; /* ohne Speicher keine eigenen Dateien */ }
 }
 bands = await load('bands') || {};
