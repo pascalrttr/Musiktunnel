@@ -1,5 +1,6 @@
 // Songlisten und Alben auf der Website. Wird nur auf Seiten geladen, die welche haben.
 // Cover und Musik liegen bei den Künstler*innen. Geladen wird dort erst, wenn jemand etwas abspielt oder die Cover zeigt.
+// Ausnahme: In der Musikbibliothek stehen kleine Kopien der Cover von der eigenen Website gleich im HTML (editor-bibliothek.js).
 (() => {
   // Übersetzte Seiten bringen ihre Beschriftungen in <script id="worte"> mit. Auf der deutschen Seite steht der Text hier.
   const worte = JSON.parse(document.getElementById('worte')?.textContent || '{}'), wort = w => worte[w] || w;

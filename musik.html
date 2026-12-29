@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-A2viFQHXdQdStnCzkQDhqpiiLB/5ZVHv/AXz8bRR1ZY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-r9I3xQGr/jmNXbchyQ6GwPJ3AIJABWilh/JgfxsGvhQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12952,6 +12952,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die Musikbibliothek ist gerade nicht erreichbar.": "The music library can’t be reached right now.",
    "Erneut versuchen": "Try again",
    "Musikbibliothek wird geladen …": "Loading the music library …",
+   "Am Handy zeigt die Suche die Cover der Musikbibliothek jetzt sofort. Es sind kleine Kopien, die auf musiktunnel.de liegen.": "On your phone, Search now shows the covers from the music library right away. They are small copies stored on musiktunnel.de.",
    "Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.": "Covers come straight from the artists’ servers. Those servers will see your IP address.",
    "Cover zeigen": "Show covers",
    "Neu in der Musikbibliothek": "New in the music library",
@@ -15885,6 +15886,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.18', ['Am Handy zeigt die Suche die Cover der Musikbibliothek jetzt sofort. Es sind kleine Kopien, die auf musiktunnel.de liegen.']],
   ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
   ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
   ['1.13', ['Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.', 'Geräte abgleichen, Sicherung, Sprache und Version findest du am Handy jetzt in den Einstellungen.', 'Alben kannst du aus der Albumübersicht nehmen. In deiner Bibliothek bleiben sie.', 'Die Jahreszeiten sind jetzt ausgeschaltet, bis du sie in den Einstellungen einschaltest. Deine Zuordnungen bleiben gespeichert.']],
@@ -16016,15 +16018,18 @@ function feedList() {
 /* ---------- Musikbibliothek in der Suche (am Handy) ----------
    Eine Liste von Releases, die auf der Website gepflegt wird (bibliothek/liste.json). Jede Person kann eine andere Liste eintragen
    oder die Bibliothek ausschalten. Geladen wird erst, wenn die Suche offen ist, der letzte Stand bleibt auf dem Gerät.
+   Cover zeigt sie sofort, wenn neben der Liste kleine Kopien liegen (Feld „cover“).
    Mit den Servern der Künstler verbindet sich die App erst, wenn man ein Release öffnet oder „Cover zeigen“ wählt. */
 const BIB = 'https://musiktunnel.de/bibliothek/liste.json', bibHost = () => me.bibUrl || BIB, bibOn = () => !me.noBib && !dzWide.matches && !window.GESTALTEN;
 let bib = null, bibRun = null, bibError = '';          // bib: { url, at, list, feeds: { Adresse: { at, f } } }
 const bibGet = new Map(), bibBad = new Map(), bibFind = id => bib?.list.find(r => r.id === id);
 const bibKeep = () => save('bibliothek', bib);
-function bibRead(d) {
+function bibRead(d, url) {
   const s = (v, n = 200) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '', seen = new Set();
+  // Kleine Kopie des Covers. Sie zählt nur, wenn sie dort liegt, wo auch die Liste herkommt, sonst erführe ein weiterer Server die IP-Adresse.
+  const pic = v => { try { const u = v && new URL(v, url); return u && u.origin === new URL(url).origin ? u.href : ''; } catch { return ''; } };
   if (!Array.isArray(d?.releases)) throw new Error(tr`Unter dieser Adresse liegt keine Musikbibliothek.`);
-  return d.releases.slice(0, 1000).map(r => ({ id: hash(s(r?.feed, 1000)), title: s(r?.titel), artist: s(r?.band), feed: s(r?.feed, 1000), genre: (Array.isArray(r?.genre) ? r.genre : []).map(g => s(g, 40)).filter(Boolean).slice(0, 3), since: s(r?.seit, 10) }))
+  return d.releases.slice(0, 1000).map(r => ({ id: hash(s(r?.feed, 1000)), title: s(r?.titel), artist: s(r?.band), feed: s(r?.feed, 1000), genre: (Array.isArray(r?.genre) ? r.genre : []).map(g => s(g, 40)).filter(Boolean).slice(0, 3), since: s(r?.seit, 10), pic: pic(s(r?.cover, 1000)) }))
     .filter(r => /^https?:\/\//i.test(r.feed) && r.title && !seen.has(r.id) && seen.add(r.id));
 }
 /** Holt die Liste, höchstens einmal in der Stunde. Bis sie da ist, steht dort der letzte Stand. */
@@ -16035,7 +16040,7 @@ function bibLoad() {
       if (!bib) { const old = await load('bibliothek'); if (Array.isArray(old?.list)) { bib = old; bib.feeds ||= {}; } }
       if (bib && bib.url !== url) bib = null; else if (bib) bibPaint();
       if (bib && Date.now() - bib.at < 36e5) return;
-      const list = bibRead(JSON.parse((await getText(url)).text)); if (url !== bibHost()) return;
+      const list = bibRead(JSON.parse((await getText(url)).text), url); if (url !== bibHost()) return;
       const feeds = {}; for (const r of list) if (bib?.feeds[r.feed]) feeds[r.feed] = bib.feeds[r.feed];
       bib = { url, at: Date.now(), list, feeds }; bibError = ''; bibKeep();
     } catch (e) { bibError = e instanceof SyntaxError ? tr`Unter dieser Adresse liegt keine Musikbibliothek.` : e.message; }
@@ -16050,7 +16055,7 @@ function bibFeed(r) {
   return bibGet.get(r.feed);
 }
 const bibMine = r => { const f = Object.values(feeds).find(x => x.url === r.feed || x.was?.includes(r.feed)); return f && albumsOf(f).find(a => lib.byId.has(a.id)); };
-const bibCard = r => { const mine = bibMine(r), pic = mine?.image || me.bibCover && bib.feeds[r.feed]?.f.image || ''; return `<a class="card bib f${parseInt(r.id.slice(-2), 36) % 4}"${pic || !me.bibCover ? '' : ` data-bib="${r.id}"`} href="#${mine ? 'album-' + mine.id : 'release-' + r.id}">${art(pic, r.title)}<b>${esc(r.title)}</b><span class="cut">${esc(r.artist)}</span></a>`; };
+const bibCard = r => { const mine = bibMine(r), pic = mine?.image || r.pic || me.bibCover && bib.feeds[r.feed]?.f.image || ''; return `<a class="card bib f${parseInt(r.id.slice(-2), 36) % 4}"${pic || !me.bibCover ? '' : ` data-bib="${r.id}"`} href="#${mine ? 'album-' + mine.id : 'release-' + r.id}">${art(pic, r.title)}<b>${esc(r.title)}</b><span class="cut">${esc(r.artist)}</span></a>`; };
 let bibBusy = 0; const bibWait = [];
 const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWait.shift(), r = el.isConnected && bibFind(el.dataset.bib); if (!r || bibBad.has(r.id)) continue; bibBusy++; bibFeed(r).then(f => { for (const c of document.querySelectorAll(`[data-bib="${r.id}"]`)) { c.removeAttribute('data-bib'); if (f.image) c.querySelector('.art').outerHTML = art(f.image, r.title); } }, e => { bibBad.set(r.id, e.message); }).finally(() => { bibBusy--; bibNext(); }); } };
 const bibEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { bibEye.unobserve(e.target); bibWait.push(e.target); } bibNext(); }, { rootMargin: '200px' });
@@ -16059,11 +16064,11 @@ function bibView() {
   if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Die Musikbibliothek ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musikbibliothek wird geladen …`}</p>`;
   const by = new Map(), shelf = l => `<div class="shelf">${l.map(bibCard).join('')}</div>`, neu = bib.list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => b.since.localeCompare(a.since) || j - i).map(([r]) => r);
   for (const r of neu) for (const g of r.genre) by.set(g, [...by.get(g) || [], r]);
-  return (me.bibCover ? '' : `<div class="note"><p>${tr`Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.`}</p><button class="btn line" data-act="bibcover">${tr`Cover zeigen`}</button></div>`)
+  return (me.bibCover || bib.list.every(r => r.pic) ? '' : `<div class="note"><p>${tr`Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.`}</p><button class="btn line" data-act="bibcover">${tr`Cover zeigen`}</button></div>`)
     + sec(merk`Neu in der Musikbibliothek`, shelf(neu.slice(0, 15)))
     + [...by].sort(([a], [b]) => a.localeCompare(b, lang)).map(([g, l]) => `<section class="sec"><header><h2>${esc(g)}</h2></header>${shelf(l)}</section>`).join('');
 }
-const bibSec = () => sec(merk`Musikbibliothek`, schalter('setbib', !me.noBib, tr`Musikbibliothek in der Suche zeigen`, 'bib-schalter') + (me.noBib ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
+const bibSec = () => sec(merk`Musikbibliothek`, schalter('setbib', !me.noBib, tr`Musikbibliothek in der Suche zeigen`, 'bib-schalter') + (me.noBib || !me.bibUrl && !bib?.list.some(r => !r.pic) ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
 function bibSave(raw) {
   let url = ''; try { if (raw.trim()) url = normal(raw); if (url && !/^https?:/.test(url)) throw 0; } catch { return toast(tr`Das ist keine gültige Adresse.`); }
   me.bibUrl = url === BIB ? '' : url; bib = null; bibError = ''; keep(); route(); toast(tr`Gespeichert.`);
