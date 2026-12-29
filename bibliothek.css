@@ -1,0 +1,40 @@
+/* Musikbibliothek der Website. Baut auf musik-liste.css auf, alles in --k (Schriftgröße in Einheiten). */
+.bib-filter { display: flex; flex-wrap: wrap; gap: .9em; margin-bottom: 1.1em; }
+.bib-filter label { flex: 1 1 12em; min-width: 0; }
+.bib-filter .bib-suche { flex-grow: 1.6; }
+.bib-filter label > span { display: block; margin-bottom: .3em; font-size: .85em; }
+.bib-filter :is(select, input) { width: 100%; height: 2.7em; box-sizing: border-box; padding: 0 .8em; border: .08em solid currentColor; border-radius: .6em; background: #fff; color: #181718; font: inherit; }
+.bibliothek .ml-top { flex-wrap: wrap; align-items: center; height: auto; margin-bottom: 1.6em; }
+.bibliothek .ml-top > .haupt { color: #181718; }
+.mobil .bibliothek .ml-top { font-size: .9em; }
+.bibliothek .ml-top > .bib-zahl { padding: 0 .4em; box-shadow: none; cursor: default; font-weight: 400; }
+.bibliothek .ml-raster { gap: 2em 1.3em; }
+.bibliothek .ml-album[hidden], .bib-leer[hidden] { display: none; }
+.bibliothek .ml-album > span:nth-of-type(n+2) { display: block; height: 1.42em; line-height: 1.42em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85em; font-weight: 400; opacity: 1; }
+.bib-leer { margin: 0; padding: 1.5em 0; }
+/* Ohne Cover bekommt jede Karte eine Farbe der Website */
+.bib-f0 { --ac: #ff4a1c; --aufac: #181718; } .bib-f1 { --ac: #fca6af; --aufac: #181718; } .bib-f2 { --ac: #bfe3ff; --aufac: #181718; } .bib-f3 { --ac: #fdead6; --aufac: #181718; }
+.seite .bibliothek :is(select, input):focus-visible { outline: 3px solid #ff4a1c; outline-offset: 2px; }
+.bib-mehr { display: block; margin: 2em auto 0; padding: .8em 1.6em; border: .08em solid currentColor; border-radius: 99em; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Fenster „Release einreichen“, nur auf der fertigen Seite */
+.bib-form { width: min(560px, calc(100vw - 24px)); }
+.bib-form form { display: grid; gap: 14px; }
+.bib-form label, .bib-form legend { display: block; padding: 0; font-weight: 600; }
+.bib-form :is(input:not([type=checkbox]), select, textarea) { display: block; width: 100%; height: 46px; box-sizing: border-box; margin-top: 5px; padding: 0 12px; border: 1px solid #767676; border-radius: 10px; background: #fff; color: #181718; font: 400 17px Outfit, sans-serif; }
+.bib-form textarea { height: 190px; padding: 10px 12px; font-size: 15px; line-height: 1.4; }
+.bib-form p.klein { margin: 5px 0 0; font-weight: 400; font-size: 15px; }
+.bib-form .paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.bib-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.bib-form .wolke { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.bib-form .wolke label { position: relative; padding: 7px 13px; border: 1px solid #767676; border-radius: 99px; font-weight: 400; font-size: 16px; cursor: pointer; }
+.bib-form .wolke input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bib-form .wolke label:has(:checked) { background: #181718; border-color: #181718; color: #fff; }
+.bib-form .wolke label:has(:focus-visible) { outline: 3px solid #ff4a1c; outline-offset: 2px; }
+.bib-form .haken { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.bib-form .haken input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #181718; }
+.bib-form .fehler { margin: 0; color: #b3200a; font-weight: 600; }
+.bib-form .fehler:empty { display: none; }
+.bib-form .ml-top { margin: 0; }
+.bib-form { --ac: #ff4a1c; --aufac: #181718; }
+.bibliothek .ml-album > span.bib-wo:nth-of-type(n+2) { height: 2.84em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

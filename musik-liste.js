@@ -57,9 +57,10 @@
   function album(b) {
     const a = JSON.parse(b.dataset.a), farbe = getComputedStyle(b);
     for (const f of ['--ac', '--aufac']) { fenster.style.setProperty(f, farbe.getPropertyValue(f)); }
+    const kopie = a.f && el('button', { type: 'button', textContent: wort('Feed-Link kopieren'), onclick: () => navigator.clipboard.writeText(a.f).then(() => { kopie.textContent = wort('Kopiert'); }, () => {}) });   // nur in der Bibliothek
     const auf = el('ol', { className: 'ml-liste' }, ...a.s.map(([t, u, d]) => zeile({ t, u, d, k: a.k, b: a.b }))); auf.style.gridTemplateRows = `repeat(${a.s.length},auto)`;
-    const top = el('div', { className: 'ml-top' }, el('button', { type: 'button', className: 'haupt', innerHTML: bild(Z.play) + wort('Abspielen'), onclick: () => { spiel(0, songs(fenster)); fenster.close(); } }), el('a', { href: a.l, textContent: wort('In Musiktunnel öffnen') }), el('button', { type: 'button', textContent: wort('Schließen'), onclick: () => fenster.close() }));
-    fenster.replaceChildren(el('h2', { textContent: a.t }), el('p', { textContent: a.k }), top, auf); fenster.showModal(); zeig();
+    const top = el('div', { className: 'ml-top' }, el('button', { type: 'button', className: 'haupt', innerHTML: bild(Z.play) + wort('Abspielen'), onclick: () => { spiel(0, songs(fenster)); fenster.close(); } }), el('a', { href: a.l, textContent: wort('In Musiktunnel öffnen') }), ...(kopie ? [kopie] : []), el('button', { type: 'button', textContent: wort('Schließen'), onclick: () => fenster.close() }));
+    fenster.replaceChildren(el('h2', { textContent: a.t }), el('p', { textContent: a.i ? `${a.k} · ${a.i}` : a.k }), top, auf); fenster.showModal(); zeig();
   }
   document.addEventListener('click', e => {
     if (e.target === fenster) return fenster.close();
