@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-RPAEmqXFMmB24245C4Km1NvPaK/FQdxoZibpmJzIndY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-KY5L2YOiX10EMNtwzLC/alX4Fs7POOcgIP/AQRRvYwk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -162,7 +162,7 @@ img.art[data-act]{cursor:zoom-in}
 #bild button{position:fixed;z-index:1;top:calc(var(--top) + 12px);right:12px;background:#000a}
 .klang{font-size:14px;color:var(--soft)}.klang:empty{display:none}#bar .klang{display:none;color:inherit;opacity:.75;white-space:nowrap}
 .mal{font-size:14.5px;color:var(--soft);font-variant-numeric:tabular-nums;flex:none}.row .platz{width:20px;text-align:center;color:var(--soft);flex:none;font-variant-numeric:tabular-nums}
-.ord{display:flex;margin-bottom:10px}.ord .btn{min-height:40px;padding:0 16px}.ord [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ord{display:flex;margin-bottom:10px}.ord .btn{min-height:40px;padding:0 16px}.ord [aria-pressed=true]{background:var(--ink);color:var(--bg)}.ord.wahl{flex-wrap:wrap;align-items:center;gap:8px 14px}.ord label{position:relative;display:inline-flex;align-items:center}.ord select.btn{appearance:none;-webkit-appearance:none;border:0;max-width:100%;padding-right:42px;cursor:pointer;font-size:16px}.ord option{background:var(--bg);color:var(--ink);font-weight:400}.ord label svg{position:absolute;right:14px;width:18px;height:18px;pointer-events:none}.ord p{margin:0}
 .schalter{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;font-weight:600}.schalter i{flex:none;width:50px;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px currentColor;position:relative}
 .schalter i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:currentColor;left:6px;top:6px;transition:translate .15s}.schalter[aria-checked=true] i{background:var(--ink);color:var(--bg);box-shadow:none}.schalter[aria-checked=true] i::after{translate:20px 0}
 .feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go .t a:hover,div.go .t a:focus-visible{text-decoration:underline}@media(hover:none){div.go .t a{pointer-events:none}}
@@ -12862,8 +12862,18 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} plays"
    },
    "Meistgespielt": "Most played",
+   "Alben sortieren": "Sort albums",
+   "Nach Titel": "By title",
+   "Nach Artist": "By artist",
+   "Nach Farbe": "By colour",
+   "Farben werden bestimmt: {0} von {1}": "Finding colours: {0} of {1}",
+   "{n} Alben ohne erkennbare Farbe stehen am Ende.": {
+    "one": "{n} album without a recognisable colour is at the end.",
+    "other": "{n} albums without a recognisable colour are at the end."
+   },
    "Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.": "Albums and songs now show who worked on them, for example on guitar or as a producer. Tap a name to see all albums and songs by that person in your library. The artists enter these details themselves.",
    "Auf den Seiten der Artists steht die Bio jetzt ganz unten.": "On artist pages, the bio is now at the very bottom.",
+   "Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.": "Albums can now be sorted by title, artist, most played and the colour of their covers.",
    "Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.": "Albums, artists and songs now have their own search field at the top. As you type, you only see what matches.",
    "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
    "Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.": "On your phone, the library now shows your albums, most recently added first. Open your stats at the top right, next to the gear.",
@@ -15962,11 +15972,96 @@ const times = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="im
 const sorted = (k, list, n) => me.sort[k] ? [...list].sort((a, b) => n(b) - n(a)) : list;
 const sortBtn = (k, list, n) => list.length > 1 && list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
 const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
+/* ---------- Alben sortieren ----------
+   me.sort.albums: fehlt = Titel, true = Meistgespielt (wie in älteren Fassungen), 'artist' oder 'farbe'. */
+const albSort = () => { const w = me.sort.albums; return w === 'artist' || w === 'farbe' ? w : w ? 'oft' : 'titel'; };
+function albListe() {
+  const l = zeigAlben().sort(byName), w = albSort();
+  if (w === 'oft') return sorted('albums', l, albumPlays);
+  if (w === 'artist') return l.sort((a, b) => !a.artist - !b.artist || byName({ title: a.artist || ' ' }, { title: b.artist || ' ' }));
+  return w === 'farbe' ? l.map(a => [farbe(a), a]).sort((a, b) => a[0] - b[0]).map(x => x[1]) : l;
+}
+const albWahl = () => listAll.length < 2 ? '' : `<div class="ord wahl" data-w><label><select${E('n', 'sortieren', 'Auswahl „Sortieren“')} class="btn line" id="albsort" aria-label="${tr`Alben sortieren`}">${[['titel', tr`Nach Titel`], ['artist', tr`Nach Artist`], ['oft', tr`Meistgespielt`], ['farbe', tr`Nach Farbe`]].map(([w, n]) => `<option value="${w}"${w === albSort() ? ' selected' : ''}>${n}</option>`).join('')}</select>${ic('down')}</label><p class="soft" id="farbstand">${farbText()}</p></div>`;
+/* Die Farbe eines Covers bestimmt das Gerät selbst, einmal je Cover, und nur auf der Seite „Alben“, wenn nach Farbe sortiert ist.
+   Songs gehen vor: Startet einer, brechen laufende Abfragen ab und warten. farben: Cover -> Zahl zum Sortieren. */
+const OHNE = 9e9, farbNein = new Set(), farbHalt = new Set(); let farben = null, farbLauf = null;
+const farbKey = src => src.length > 300 ? src.length + ':' + src.slice(-80) : src;
+const farbe = a => a.image ? farben?.[farbKey(a.image)] ?? OHNE : OHNE;
+const farbDa = () => screen === 'albums' && albSort() === 'farbe' && !window.GESTALTEN;
+function farbText() {
+  if (!farbDa() || !farben) return '';
+  if (farbLauf) return tr`Farben werden bestimmt: ${farbLauf.fertig} von ${farbLauf.alle}`;
+  const n = listAll.filter(a => farbe(a) === OHNE).length; return n ? plural(n, '{n} Album ohne erkennbare Farbe steht am Ende.', '{n} Alben ohne erkennbare Farbe stehen am Ende.') : '';
+}
+const farbZeigen = () => { const e = $('#farbstand'), t = farbText(); if (e && e.textContent !== t) e.textContent = t; };
+/** Rechnet ein Bild in die Zahl zum Sortieren um: erst die Farbgruppe, darin von hell nach dunkel. Gruppe 8 ist Weiß, Grau und Schwarz. */
+function farbZahl(px) {
+  const fach = Array(36).fill(0); let bunt = 0, hell = 0, alle = 0; const li = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, hells = Array(36).fill(0);
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 128) continue;
+    const r = li(px[i]), g = li(px[i + 1]), b = li(px[i + 2]);        // OKLab: Abstände wie für das Auge
+    const l = Math.cbrt(.4122 * r + .5363 * g + .0515 * b), m = Math.cbrt(.2119 * r + .6807 * g + .1074 * b), s = Math.cbrt(.0883 * r + .2817 * g + .63 * b);
+    const L = .2105 * l + .7936 * m - .0041 * s, A = 1.978 * l - 2.4286 * m + .4506 * s, B = .0259 * l + .7828 * m - .8087 * s, c = Math.hypot(A, B);
+    alle++; hell += L; if (c < .04) continue;
+    const h = Math.floor((Math.atan2(B, A) * 180 / Math.PI + 360) % 360 / 10), w = Math.min(c, .15); bunt++; fach[h] += w; hells[h] += w * L;
+  }
+  if (!alle) return null;
+  const zahl = (g, L) => g * 1000 + Math.round(999 * (1 - Math.max(0, Math.min(1, L))));
+  if (bunt < alle * .15) return zahl(8, hell / alle);
+  const um = (a, i) => a[(i + 35) % 36] + a[i] + a[(i + 1) % 36]; let top = 0; for (let i = 1; i < 36; i++) if (um(fach, i) > um(fach, top)) top = i;
+  let x = 0, y = 0; for (let d = -1; d < 2; d++) { const i = (top + d + 36) % 36, w = (i * 10 + 5) * Math.PI / 180; x += fach[i] * Math.cos(w); y += fach[i] * Math.sin(w); }
+  const h = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  // Rot, Orange und Braun, Gelb, Grün, Türkis, Blau, Lila, Pink
+  const g = h < 12 || h >= 340 ? 7 : [42, 85, 118, 170, 225, 285, 340].findIndex(e => h < e);
+  return zahl(g, um(hells, top) / um(fach, top));
+}
+let farbBild = null;
+async function farbHolen(src, signal) {
+  const u = media(src), o = { credentials: 'omit', signal, ...srvOpt(src) };
+  // Hat der Browser das Bild schon ohne Leseerlaubnis im Speicher, fragt der zweite Versuch frisch nach.
+  const r = await fetch(u, o).catch(e => { if (signal.aborted || !/^https?:/.test(u)) throw e; return fetch(u, { ...o, cache: 'reload' }); });
+  if (!r.ok) return null;
+  const bild = await createImageBitmap(await readMax(r, MAX_COVER, ''), { resizeWidth: 24, resizeHeight: 24, resizeQuality: 'medium' });
+  if (!farbBild) { const c = document.createElement('canvas'); c.width = c.height = 24; farbBild = c.getContext('2d', { willReadFrequently: true }); }
+  farbBild.clearRect(0, 0, 24, 24); farbBild.drawImage(bild, 0, 0, 24, 24); bild.close(); return farbZahl(farbBild.getImageData(0, 0, 24, 24).data);
+}
+const farbStopp = () => { for (const h of farbHalt) h.abort(); };
+audio.addEventListener('loadstart', farbStopp);
+addEventListener('hashchange', () => { if (location.hash !== '#albums') farbStopp(); });
+/** Rückt die Alben an ihren Platz. Die Bilder bleiben dabei stehen und laden nicht neu. */
+function farbOrdnen() {
+  if (!farbDa()) return;
+  listAll = albListe(); const g = $('#lhits'), da = new Map([...g.children].map(e => [e.getAttribute('href'), e])), neu = listHits('albums').map(a => da.get('#album-' + a.id)).filter(Boolean);
+  if (neu.every((e, i) => e === g.children[i])) return;
+  const f = g.contains(document.activeElement) && document.activeElement; g.style.overflowAnchor = 'none'; g.append(...neu); if (f) f.focus({ preventScroll: true });
+}
+async function farbLos() {
+  if (!farbDa() || farbLauf) return;
+  if (!farben) { const alt = await load('farben'); farben ||= { ...alt }; if (!farbDa() || farbLauf) return; farbOrdnen(); }
+  const offen = [...new Set(listAll.map(a => a.image))].filter(s => s && hasPic(s) && farben[farbKey(s)] === undefined && !farbNein.has(s) && !srvDown.has(srvId(s)));
+  if (!offen.length || !navigator.onLine && !offen.some(s => !/^https?:/.test(media(s)))) return farbZeigen();
+  const lauf = farbLauf = { fertig: 0, alle: offen.length }; let neu = 0, zuletzt = Date.now(); farbZeigen();
+  const gehen = async () => {
+    while (offen.length && farbDa()) {
+      if (songKommt()) { await new Promise(ok => setTimeout(ok, 300)); continue; }
+      const src = offen.shift(), halt = new AbortController(); let spaet = false; const uhr = setTimeout(() => { spaet = true; halt.abort(); }, 20000); farbHalt.add(halt);
+      try { const z = await farbHolen(src, halt.signal); if (z === null) farbNein.add(src); else { farben[farbKey(src)] = z; neu++; } }
+      catch { if (halt.signal.aborted && !spaet) { offen.push(src); continue; } if (navigator.onLine) farbNein.add(src); }
+      finally { clearTimeout(uhr); farbHalt.delete(halt); }
+      lauf.fertig++; farbZeigen();
+      if (Date.now() - zuletzt > 2500) { zuletzt = Date.now(); if (neu) save('farben', farben); if (scrollY < 200 && !drag) farbOrdnen(); }
+    }
+  };
+  await Promise.all([gehen(), gehen(), gehen()]); farbLauf = null;
+  if (neu) { const keys = Object.keys(farben); if (keys.length > 2 * lib.albums.length + 500) { const da = new Set(lib.albums.map(a => farbKey(a.image || ''))); for (const k of keys) if (!da.has(k)) delete farben[k]; } save('farben', farben); }
+  farbOrdnen(); farbZeigen(); if (offen.length || neu) farbLos();                  // wieder da oder inzwischen neu dazugekommen?
+}
 const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label}“`)} class="schalter" role="switch" aria-checked="${on}" data-act="${act}"><i></i><span>${label}</span></button>`;
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.16', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists steht die Bio jetzt ganz unten.']],
+  ['1.17', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists steht die Bio jetzt ganz unten.']],
+  ['1.16', ['Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.']],
   ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
   ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
   ['1.13', ['Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.', 'Geräte abgleichen, Sicherung, Sprache und Version findest du am Handy jetzt in den Einstellungen.', 'Alben kannst du aus der Albumübersicht nehmen. In deiner Bibliothek bleiben sie.', 'Die Jahreszeiten sind jetzt ausgeschaltet, bis du sie in den Einstellungen einschaltest. Deine Zuordnungen bleiben gespeichert.']],
@@ -16200,7 +16295,7 @@ const V = {
       ${dzWide.matches ? `<a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>${tr`Geräte abgleichen`}</span></a>
       <a${E('n', 'stats', 'Eintrag „Statistik“')} href="#stats">${ic('chart')}<span>${tr`Statistik`}</span></a>` : ''}</nav>${dzWide.matches ? '' : neuSec()}${recht()}</div>`;
   },
-  albums: () => (listAll = sorted('albums', zeigAlben().sort(byName), albumPlays), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${sortBtn('albums', listAll, albumPlays)}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
+  albums: () => (listAll = albListe(), albSort() === 'farbe' && setTimeout(farbLos, 400), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${albWahl()}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
   artists: () => (listAll = sorted('artists', zeitArtists().sort(byName), albumPlays), head(tr`Künstler`, listField('artists', tr`Künstler durchsuchen`))) + `<div class="body" data-w>${sortBtn('artists', listAll, albumPlays)}${!me.wiki && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<p class="soft">${dzWide.matches ? tr`Fehlen Bilder? In den Einstellungen unter „Eigener Server“ kann die App bei Wikipedia danach suchen.` : tr`Fehlen Bilder? Unter Feeds bei „Eigener Server“ kann die App bei Wikipedia danach suchen.`} <a href="#${dzWide.matches ? 'settings' : 'feeds'}"><u>${dzWide.matches ? tr`Einstellungen` : tr`Feeds`}</u></a></p>` : ''}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Künstler')}>${listDraw('artists', empty())}</div></div>`,
   songs() {
     listAll = sorted('songs', zeitTracks(), songPlays); const body = listDraw('songs', empty()), n = lists.songs.length;
@@ -17043,6 +17138,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const t = e.target;
+  if (t.id === 'albsort') { const w = t.value; if (w === 'titel') delete me.sort.albums; else me.sort.albums = w === 'oft' ? true : w; if (w === 'farbe') farbNein.clear(); keep(); route(); $('#albsort')?.focus({ preventScroll: true }); }
   if (t.matches('[data-seek]')) { t.dragging = false; const s = total() * t.value / 1000; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); }
   if (t.id === 'feedfile' && t.files[0]) {
     try {
@@ -17112,7 +17208,7 @@ async function loadOwn() {
 }
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
