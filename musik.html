@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-L2z+z0hLDBqLxmk/+xMCROzOHbM3MBUHSynI7smdWbQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-R3jRym28MNy1308tz2RBlWXHpXKgiG+pgu3wNB/W9BE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13202,6 +13202,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Banner: {0} von {1} geöffneten Artist-Seiten": "Banner: {0} of {1} artist pages opened",
    "Ohne Foto: {0}": "No photo: {0}",
    "Ohne Banner: {0}": "No banner: {0}",
+   "Foto: Wikimedia Commons": "Photo: Wikimedia Commons",
+   "Banner: Wikimedia Commons": "Banner: Wikimedia Commons",
+   "Wikipedia bremst gerade. Weiter geht es um {0} Uhr.": "Wikipedia is limiting requests right now. The search continues at {0}.",
+   "Die letzte Anfrage hat nicht geklappt.": "The last request didn’t work.",
+   "Anderes Banner": "Another banner",
    "Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.": "Listen to music from your own Navidrome or Jellyfin server. It sits in your library alongside everything else. You can connect it in the settings.",
    "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing."
   }
@@ -14554,7 +14559,7 @@ function srvNames({ albums, songs }) {
 }
 /* „David Guetta & Afrojack“ sind zwei Artists, „Simon & Garfunkel“ ist einer. Eindeutig sind nur „feat.“, „vs.“ und das Semikolon. Bei „&“, „und“, Komma, „x“ und „mit“ trennt die App,
    wenn mindestens die Hälfte der Namen auch einzeln in der Bibliothek vorkommt oder mit wechselnden Partner*innen. „… & The Wailers“ und Ähnliches bleibt ganz, ebenso ein Name mit mehreren eigenen Alben.
-   Ist me.wiki an, entscheidet Wikidata mit: srvBund[Name] = { v, at }, v 0: ein Artist, 1: mehrere, 2: unbekannt. Die gespeicherte Musik behält die Namen des Servers. */
+   Ist me.wiki an, entscheidet Wikipedia mit: srvBund[Name] = { v, at }, v 0: ein Artist, 1: mehrere, 2: unbekannt. Die gespeicherte Musik behält die Namen des Servers. */
 const FEST = /\s+\(?(?:feat\.?|ft\.?|featuring|vs\.?|versus|pres\.?|presents)\s+|\s*;\s*/i, LOSE = /(\s*,\s+|\s+(?:&|\+|und|and|x|×|mit|with)\s+)/i;
 const ANHANG = /^(the|his|her|their|die|das|der|sein|seine|ihre|los|las|les|sons?|daughters|friends|freunde|band|orchest(er|ra)|family|familie|company|co\.?|crew|jr\.?|sr\.?)(\s|$)/i;
 let srvBund = {}, srvTeilAlt = null, srvOffen = [];
@@ -14591,20 +14596,17 @@ function srvTeilen(feeds) {
   });
   srvOffen = [...offen]; srvTeilAlt = { in: feeds, out, bund: srvBund }; return out;
 }
-/** Fragt bei Wikidata nach, ob „A & B“ ein Artist ist. Läuft nebenher, einer nach dem anderen, und merkt sich die Antwort. */
+/** Fragt bei Wikipedia nach, ob „A & B“ ein Artist ist, viele Namen in einer Anfrage. Merkt sich die Antwort. */
 let srvFragt = false;
 async function srvFrage() {
-  if (srvFragt || !me.wiki || window.GESTALTEN || !navigator.onLine) return; srvFragt = true; const neu = {};
-  const fertig = () => { if (!Object.keys(neu).length) return; const vorher = srvTeilAlt?.out; srvBund = { ...srvBund, ...neu }; for (const k in neu) delete neu[k]; save('leutebund', srvBund); index(); if (srvTeilAlt?.out !== vorher && !dlg.open && !drag && ['artists', 'artist', 'album', 'albums', 'songs', 'playing'].includes(screen)) route(); };
+  if (srvFragt || !me.wiki || window.GESTALTEN || !navigator.onLine || Date.now() < wikiPause) return; srvFragt = true;
   try {
-    for (const [k, { n, l, fehlt }] of [...srvOffen]) {
-      const b = srvBund[k]; if (b && (b.v < 2 || Date.now() - b.at < 30 * 864e5)) continue; if (!me.wiki) break;
-      while (wikiBusy.size) await new Promise(ok => setTimeout(ok, 500));      // Bilder, die gerade zu sehen sind, gehen vor
-      let v = (await wikiWho(n)).length ? 0 : 2;
-      if (v && fehlt.length) { v = 1; for (const x of fehlt) if (!(await wikiWho(x)).length) { v = 2; break; } }
-      neu[k] = { v, at: Date.now() }; if (Object.keys(neu).length >= 25) fertig();
-    }
-  } catch { /* gebremst oder ohne Netz: beim nächsten Laden weiter */ } finally { srvFragt = false; fertig(); }
+    const l = srvOffen.filter(([k]) => { const b = srvBund[k]; return !b || b.v > 1 && Date.now() - b.at > 30 * 864e5; }).slice(0, 400); if (!l.length) return;
+    const ganz = await wikiKennen(l.map(([, x]) => x.n), { zusatz: false }), offen = l.filter(([k]) => !ganz.has(k)), teile = [...new Map(offen.flatMap(([, x]) => x.fehlt).map(n => [n.toLowerCase(), n])).values()].slice(0, 140), da = teile.length ? await wikiSuche(teile) : new Map(), neu = {};
+    for (const [k, x] of l) neu[k] = { v: ganz.has(k) ? 0 : x.fehlt.length && x.fehlt.every(n => da.has(n.toLowerCase())) ? 1 : 2, at: Date.now() };
+    const vorher = srvTeilAlt?.out; srvBund = { ...srvBund, ...neu }; save('leutebund', srvBund); index();
+    if (srvTeilAlt?.out !== vorher && !dlg.open && !drag && ['artists', 'artist', 'album', 'albums', 'songs', 'playing'].includes(screen)) route();
+  } catch { /* gebremst oder ohne Netz: beim nächsten Laden weiter */ } finally { srvFragt = false; }
 }
 /** Fehlt bei einer Compilation der Album-Artist, macht der Server für jede Person ein eigenes Album daraus. Hier wird es wieder eines. */
 function srvMerge(albums, songs, who) {
@@ -14667,102 +14669,125 @@ async function srvBio(a) {
   } catch { srvAbout.delete(name); } };
   const p1 = go(); srvAbout.set(name, p1); return p1;
 }
-/* Offene Quellen: Hat der eigene Server zu einem Artist kein Bild oder keine Biografie, sucht die App bei Wikidata, Wikimedia Commons und Wikipedia.
-   Das geschieht nur, wenn man es einschaltet (me.wiki). Verschickt wird nur der Name. Gesucht wird einer nach dem anderen und nur, was gerade zu sehen ist.
-   Bei Namen, die mehrere Artists tragen, nimmt die App lieber nichts. wiki[Name] = { at, lang, img, by, page, about, art }, bleibt auf diesem Gerät. */
-let wiki = {}, wikiPause = 0, wikiLast = Promise.resolve();
-const wikiBusy = new Set(), wikiKey = a => a.name.toLowerCase(), wikiFor = a => !!me.wiki && !!a.songs?.some(isSrv) && a.name !== tr`Verschiedene` && a.name !== tr`Unbekannt`;
+/* Offene Quellen: Hat der eigene Server zu einem Artist kein Bild, keine Biografie oder kein Banner, sucht die App bei Wikipedia, Wikidata und Wikimedia Commons.
+   Das geschieht nur, wenn man es einschaltet (me.wiki). Verschickt wird nur der Name. Wikimedia erlaubt Browsern seit März 2026 nur wenige Anfragen. Deshalb fragt die App für die Übersicht
+   viele Namen auf einmal ab und braucht für eine Artist-Seite nur zwei bis vier Anfragen. Wer gerade offen ist, kommt zuerst dran.
+   wiki[Name] = { v, at, lang, titel, host, q, img, page, by, file, quer, about, art, banner, bpage, bby, wahl }, bleibt auf diesem Gerät. banner fehlt: noch nicht gesucht, leer: nichts gefunden. */
+const WIKI_V = 5;
+let wiki = {}, wikiPause = 0, wikiFehler = '', wikiKopf = true, wikiLauft = false;
+const wikiReihe = [], wikiBusy = new Set(), wikiKey = a => a.name.toLowerCase(), wikiFor = a => !!me.wiki && !!a.songs?.some(isSrv) && a.name !== tr`Verschiedene` && a.name !== tr`Unbekannt`;
 const wikiOf = a => wikiFor(a) && Object.hasOwn(wiki, wikiKey(a)) ? wiki[wikiKey(a)] : null;
-const wikiOld = a => { const w = wikiOf(a); return !w || w.v !== 4 || w.lang !== lang || Date.now() - w.at > (w.img || w.about ? 180 : 30) * 864e5; };
+const wikiOld = a => { const w = wikiOf(a); return !w || w.v !== WIKI_V || Date.now() - w.at > (w.img ? 180 : 30) * 864e5; };
 const wikiNeed = a => wikiFor(a) && wikiOld(a) && (!a.image || srvPerson(a.image));
-function wikiAsk(host, more) {
-  const go = async () => {
-    if (Date.now() < wikiPause) throw 0; await new Promise(ok => setTimeout(ok, 300));
-    const r = await fetch(`https://${host}/w/api.php?${new URLSearchParams({ format: 'json', formatversion: 2, origin: '*', ...more })}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
-    if (!r.ok) { wikiPause = Date.now() + Math.max(60, Number(r.headers.get('retry-after')) || 0) * 1000; throw 0; }
-    const d = await r.json(); if (d.error) { if (d.error.code === 'maxlag' || d.error.code === 'ratelimited') wikiPause = Date.now() + 60e3; throw 0; } return d;
-  };
-  const p = wikiLast.then(go); wikiLast = p.catch(() => {}); return p;
+/** Eine Anfrage nach der anderen, mit etwas Abstand. vorn: für die Seite, die gerade offen ist. */
+function wikiAsk(host, more, vorn) {
+  return new Promise((ok, nein) => { wikiReihe[vorn ? 'unshift' : 'push']({ host, more, ok, nein }); wikiPumpe(); });
+}
+async function wikiPumpe() {
+  if (wikiLauft) return; wikiLauft = true;
+  while (wikiReihe.length) {
+    const { host, more, ok, nein } = wikiReihe.shift(); if (Date.now() < wikiPause || !navigator.onLine || !me.wiki) { nein(0); continue; }
+    try {
+      const url = `https://${host}/w/api.php?${new URLSearchParams({ format: 'json', formatversion: 2, origin: '*', ...more })}`, opt = () => ({ credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
+      // Wikimedia bittet Programme, sich vorzustellen. Klappt das in einem Browser nicht, geht es ohne.
+      let r; if (wikiKopf) try { r = await fetch(url, { ...opt(), headers: { 'Api-User-Agent': `Musiktunnel/${VERSION} (https://musiktunnel.de)` } }); } catch { r = null; }
+      if (!r) { r = await fetch(url, opt()); wikiKopf = false; }
+      if (!r.ok) { wikiPause = Date.now() + Math.min(3600, Math.max(60, Number(r.headers.get('retry-after')) || 0)) * 1000; throw new Error(`${host}: ${r.status}`); }
+      const d = await r.json(); if (d.error) { if (/maxlag|ratelimited/.test(d.error.code)) wikiPause = Date.now() + 60e3; throw new Error(`${host}: ${d.error.code}`); }
+      wikiFehler = ''; ok(d);
+    } catch (e) { wikiFehler = /^[\w.]+: /.test(e?.message) ? e.message : `${host}: ${e?.name || '?'}`; nein(e); }
+    await new Promise(ok => setTimeout(ok, 700));
+  }
+  wikiLauft = false;
 }
 const klartext = html => new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
 const wikiBy = i => [klartext(i.extmetadata?.Artist?.value).slice(0, 80) || '?', klartext(i.extmetadata?.LicenseShortName?.value).slice(0, 40)].filter(Boolean).join(', ');
-/** Artists bei Wikidata, die genau so heißen, erst nach Namen, dann nach Zweitnamen. */
-async function wikiWho(name) {
-  const same = x => String(x || '').normalize('NFKC').toLowerCase().replace(/[’`´]/g, "'").replace(/\s+(?:&|\+|and|und)\s+/g, ' & ').replace(/\s+/g, ' ').trim(), grob = x => same(x).normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ''), q = name.replace(/["\\]/g, ' ');
-  const find = async f => (await wikiAsk('www.wikidata.org', { action: 'query', list: 'search', srsearch: `${f} "${q}"`, srlimit: 10, srprop: '' })).query?.search || [];
-  // P434 ist die Kennung bei MusicBrainz. Wer sie hat, macht Musik. Sonst zählt, ob dort Gesang, Musik, DJ, Rap oder Band steht.
-  let hits = await find('haswbstatement:P434'); if (!hits.length) hits = await find('haswbstatement:P106=Q177220|P106=Q639669|P106=Q130857|P106=Q2252262|P106=Q488205|P106=Q183945|P31=Q215380'); if (!hits.length) return [];
-  const all = Object.values((await wikiAsk('www.wikidata.org', { action: 'wbgetentities', ids: hits.map(h => h.title).join('|'), props: 'labels|aliases|claims|sitelinks/urls', languages: 'de|en|mul' })).entities || {});
-  for (const f of [same, grob]) { const me1 = f(name); if (!me1) continue; for (const l of [all.filter(e => Object.values(e.labels || {}).some(x => f(x.value) === me1)), all.filter(e => Object.values(e.aliases || {}).flat().some(x => f(x.value) === me1))]) if (l.length) return l; }
-  return [];
-}
-/** Tragen mehrere denselben Namen, zählt nur, wer mit großem Abstand bekannter ist. */
-const wikiBest = l => { const n = e => Object.keys(e.sitelinks || {}).filter(k => /wiki$/.test(k) && k !== 'commonswiki').length, s = [...l].sort((a, b) => n(b) - n(a)); return s.length < 2 || n(s[0]) >= 8 && n(s[0]) >= 4 * n(s[1]) ? s[0] : null; };
-const wikiBild = i => /^https:\/\/upload\.wikimedia\.org\//.test(i?.thumburl) && /^https:\/\/commons\.wikimedia\.org\//.test(i.descriptionurl);
-/** Fotos bei Commons, die zu dieser Person gehören: im Titel ihr Name und einsortiert in ihrer Kategorie, dort als „zeigt“ eingetragen oder direkt in ihrer Kategorie.
-    Liefert { i, f, name }: name heißt, der Titel nennt sie. Andere Personen, Logos, Publikum und Ähnliches fallen heraus. */
-async function* wikiPics(name, w, breit) {
-  const low = x => x.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), kat = low(w.cat || ''), da = new Set();
-  const namen = [...new Set([name, w.label || '', (w.cat || '').replace(/\s*\(.*\)$/, '')].flatMap(x => { const n = low(x), k = n.replace(/ /g, ''); return /^(\S )+\S$/.test(n) && k.length > 2 ? [n, k] : [n]; }).filter(Boolean))].sort((a, b) => b.length - a.length);
-  const ask = async (more, art) => ((await wikiAsk('commons.wikimedia.org', { action: 'query', ...more, prop: 'imageinfo|categories', cllimit: 'max', clshow: '!hidden', iiprop: 'url|size|mime|extmetadata', iiurlwidth: breit, iiextmetadatafilter: 'Artist|LicenseShortName' })).query?.pages || [])
-    .map(p => {
-      const f = String(p.title || '').replace(/^File:/, ''), n = ` ${low(f.replace(/\.\w+$/, ''))} `, ich = namen.find(x => n.includes(` ${x} `)), cats = (p.categories || []).map(c => low(String(c.title || '').replace(/^[^:]*:/, '')));
-      return { i: p.imageinfo?.[0], f, name: !!ich, rest: ich ? n.replace(` ${ich} `, ' ') : n, sein: !!kat && cats.some(c => c === kat || c.startsWith(kat + ' ')), cats: cats.map(c => c.replace(kat, '')).join(' | ') };
-    })
-    .filter(x => !da.has(x.f) && x.i && x.i.mime === 'image/jpeg' && wikiBild(x.i) && (x.name || art !== 'titel') && (art !== 'titel' || x.sein || !kat && namen[0].includes(' '))
-      && !/\b(logos?|signature|autographs?|album|cover|poster|flyer|tickets?|crowd|audience|fans?|wax|madame tussauds|statue|star|walk of fame|grave|building|house|map|setlist|publikum|stage setup|bus|truck|mural|graffiti|sign|meets?|with|and|mit|und|y|et|feat|vs)\b/.test(x.rest) && !/\b(logos|signatures|autographs|album covers|posters|audiences|fans|wax|graves|tour buses|impersonators|cosplay)\b/.test(x.cats) && da.add(x.f));
-  const suche = q => ({ generator: 'search', gsrsearch: q, gsrnamespace: 6, gsrlimit: 50 });
-  yield await ask(suche(`intitle:"${(w.cat ? w.cat.replace(/\s*\(.*\)$/, '') : name).replace(/["\\]/g, ' ')}" filetype:bitmap`), 'titel');
-  yield await ask(suche(`haswbstatement:P180=${w.q}`), 'zeigt');
-  if (w.cat) yield await ask({ generator: 'categorymembers', gcmtitle: 'Category:' + w.cat, gcmtype: 'file', gcmlimit: 50 }, 'kategorie');
-}
-async function wikiFind(name) {
-  const out = { v: 4, at: Date.now(), lang }, e = wikiBest(await wikiWho(name)); if (!e) return out;
-  const val = p => e.claims?.[p]?.[0]?.mainsnak?.datavalue?.value; out.q = e.id; out.label = e.labels?.en?.value || e.labels?.mul?.value || ''; if (typeof val('P373') === 'string') out.cat = val('P373'); if (typeof val('P948') === 'string') out.p948 = val('P948');
-  const file = e.claims?.P18?.find(c => c.rank === 'preferred')?.mainsnak?.datavalue?.value || e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-  if (file) {
-    out.file = file;
-    const i = await wikiDatei(file, 500);
-    if (i) Object.assign(out, { img: i.thumburl, page: i.descriptionurl, by: wikiBy(i) });
-  }
-  // Ohne Hauptbild: ein anderes Foto der Person, möglichst hochkant oder quadratisch.
-  if (!out.img) for await (const l of wikiPics(name, out, 500)) { const x = l.filter(({ i, name }) => name && i.width >= 400 && i.width / i.height <= 1.9).sort((a, b) => Math.abs(a.i.width / a.i.height - .9) - Math.abs(b.i.width / b.i.height - .9))[0]; if (x) { Object.assign(out, { file: x.f, img: x.i.thumburl, page: x.i.descriptionurl, by: wikiBy(x.i) }); break; } }
-  const l = e.sitelinks?.[lang + 'wiki'] ? lang : 'en', link = e.sitelinks?.[l + 'wiki'];
-  if (link) {
-    const seite = (await wikiAsk(l + '.wikipedia.org', { action: 'query', titles: link.title, prop: 'extracts|pageimages', piprop: 'name', pilicense: 'free', exintro: 1, explaintext: 1, redirects: 1 })).query?.pages?.[0], text = seite?.extract;
-    if (text?.trim()) Object.assign(out, { about: text.trim().slice(0, 4000), art: `https://${l}.wikipedia.org/wiki/${encodeURIComponent(link.title.replace(/ /g, '_'))}` });
-    // Das Titelbild des Wikipedia-Artikels, wenn es ein Foto ist und bei Commons liegt.
-    if (!out.img && /\.jpe?g$/i.test(seite?.pageimage || '')) { const i = await wikiDatei(seite.pageimage, 500); if (i) Object.assign(out, { file: seite.pageimage.replace(/_/g, ' '), img: i.thumburl, page: i.descriptionurl, by: wikiBy(i) }); }
+const wikiBild = i => /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(i?.thumburl) && /^https:\/\/commons\.wikimedia\.org\//.test(i.descriptionurl);
+/* Ist der Artikel über jemanden, der Musik macht? Das verrät die Kurzbeschreibung, etwa „Scottish DJ“ oder „deutsche Rapperin“. */
+const MUSIK = /\b(singers?|rappers?|musicians?|djs?|disc jockeys?|record producers?|music producers?|songwriters?|(rock|pop|metal|punk|folk|jazz|dance|hip[- ]hop|electronic|music(al)?|boy|girl|indie|soul|funk|reggae)[\w -]* (band|duo|trio|group|act|project|ensemble|collective)|bands?|vocalists?|guitarists?|drummers?|pianists?|violinists?|composers?|orchestras?|choirs?|supergroup)\b|sänger|rapper|musiker|songwriter|liedermacher|musikprodu|komponist|musikgruppe|(pop|rock|hip-hop|metal|punk|musik)[\w-]*(duo|band|gruppe|projekt)|\bband\b|orchester|discjockey/i;
+const KEINE = /\b(song|single|album|ep|soundtrack|mixtape|remix|tour) (by|von)\b|\b\d{4}\b[^,]*\b(song|single|album|ep|film|mixtape)\b|discography|diskografie|disambiguation|begriffsklärung|topics referred|given name|surname|vorname|familienname|(lied|album|single) (von|der|des)/i;
+const WIKI_ZUSATZ = { en: ['musician', 'singer', 'rapper', 'band', 'DJ', 'group'], de: ['Musiker', 'Sänger', 'Sängerin', 'Rapper', 'Band', 'DJ'] };
+/** Sucht viele Namen auf einmal bei Wikipedia. Liefert Name -> { titel, host, q, img, page, file, quer }. q ist die Nummer bei Wikidata. Bei mehreren möglichen lieber nichts. */
+async function wikiKennen(names, { l = 'en', zusatz = true, vorn } = {}) {
+  const out = new Map(), x = zusatz ? WIKI_ZUSATZ[l] : [], je = Math.max(1, Math.floor(50 / (1 + x.length))), clean = n => n.replace(/[|#<>[\]{}_]/g, ' ').replace(/\s+/g, ' ').trim(); names = names.filter(clean);
+  for (let i = 0; i < names.length; i += je) {
+    const teil = names.slice(i, i + je), t = teil.map(n => [clean(n), ...x.map(z => `${clean(n)} (${z})`)]);
+    const q = (await wikiAsk(l + '.wikipedia.org', { action: 'query', titles: [...new Set(t.flat())].join('|'), redirects: 1, prop: 'pageimages|description|pageprops', ppprop: 'wikibase_item', piprop: 'thumbnail|name|original', pithumbsize: 500, pilimit: 50, pilicense: 'free' }, vorn)).query || {};
+    const weiter = new Map([...(q.normalized || []), ...(q.redirects || [])].map(y => [y.from, y.to])), seiten = new Map((q.pages || []).filter(y => !y.missing && !y.invalid).map(y => [y.title, y]));
+    const seite = n => { for (let k = 0; k < 4 && weiter.has(n); k++) n = weiter.get(n); const y = seiten.get(n), d = y?.description || ''; return y && MUSIK.test(d) && !KEINE.test(d) ? y : null; };
+    teil.forEach((n, k) => {
+      const l1 = seite(t[k][0]), andere = [...new Set(t[k].slice(1).map(seite).filter(Boolean))], y = l1 || (andere.length === 1 ? andere[0] : null); if (!y) return;
+      const e = { titel: y.title, host: l, q: y.pageprops?.wikibase_item || '' }, bild = y.thumbnail?.source || '', o = y.original || {};
+      if (/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(bild) && /\.(jpe?g|png|webp|tiff?)$/i.test(y.pageimage || '') && !/logo|wordmark/i.test(y.pageimage)) Object.assign(e, { img: bild, file: y.pageimage.replace(/_/g, ' '), page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(y.pageimage.replace(/ /g, '_')), quer: o.width >= 1000 && o.width / o.height >= 1.3 });
+      out.set(n.toLowerCase(), e);
+    });
   }
   return out;
 }
-const wikiDatei = async (file, breit) => { const i = (await wikiAsk('commons.wikimedia.org', { action: 'query', titles: 'File:' + file, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: breit, iiextmetadatafilter: 'Artist|LicenseShortName' })).query?.pages?.[0]?.imageinfo?.[0]; return wikiBild(i) ? i : null; };
-/** Ein Foto fürs Banner. Reihenfolge: das Banner aus Wikidata, ein zweites Foto im Querformat, das Hauptbild, wenn es quer ist, zuletzt ein Ausschnitt aus einem großen Hochformat. */
-async function wikiBanner(name, w) {
-  const form = i => i.width / i.height, quer = i => i.width >= 1000 && form(i) >= 1.3 && form(i) <= 4.5, best = l => l.sort((a, b) => b.name - a.name || Math.abs(form(a.i) - 1.8) - Math.abs(form(b.i) - 1.8))[0]?.i, hoch = []; let i = null;
-  if (w.p948) { i = await wikiDatei(w.p948, 1920); if (i && !(form(i) >= 1.3)) i = null; }
-  if (!i) for await (const l of wikiPics(name, w, 1920)) { const neu = l.filter(x => x.f !== w.file); if (i = best(neu.filter(x => quer(x.i)))) break; hoch.push(...neu.filter(x => x.name && x.i.width >= 1200 && form(x.i) >= .6 && form(x.i) < 1.3)); }
-  if (!i && w.file) { i = await wikiDatei(w.file, 1920); if (i && !quer(i)) i = null; }
-  i ||= hoch.sort((a, b) => form(b.i) - form(a.i))[0]?.i;
-  return i ? { banner: i.thumburl, bpage: i.descriptionurl, bby: wikiBy(i) } : { banner: '' };
+/** Erst die englische Wikipedia, sie kennt die meisten Artists, für den Rest die deutsche. */
+async function wikiSuche(names, vorn) {
+  const a = await wikiKennen(names, { vorn }), rest = names.filter(n => !a.has(n.toLowerCase())); if (rest.length) for (const [k, v] of await wikiKennen(rest, { l: 'de', vorn })) a.set(k, v); return a;
 }
-/** Sucht, wenn etwas fehlt, und zeigt das Ergebnis dort, wo der Artist gerade zu sehen ist. */
-async function wikiLook(a, el) {
-  const k = wikiKey(a), here = () => el ? el.isConnected : location.hash === '#artist-' + a.id;
-  const mehr = !el && !a.banner && wikiOf(a)?.q && wikiOf(a).banner === undefined;                       // auf der Seite fehlt nur noch das Banner
-  if (!wikiFor(a) || !wikiOld(a) && !mehr || wikiBusy.has(k) || !navigator.onLine || Date.now() < wikiPause || window.GESTALTEN) return;
-  a = lib.artists.get(a.id) || a; if (!el && a.banner && a.about && a.image && !srvNone.has(a.image)) return;      // der Server hat alles
-  if (el && a.image && !srvNone.has(a.image)) return;             // hat ein Bild vom Server, oder es wird noch geladen
-  wikiBusy.add(k);
+const wikiMerke = (names, da) => { for (const n of names) { const k = n.toLowerCase(), alt = wiki[k]?.v === WIKI_V ? wiki[k] : {}; wiki[k] = { ...alt, v: WIKI_V, at: Date.now(), ...(da.get(k) || {}) }; } save('leutewiki', wiki); };
+/** Fotos fürs Banner, mit zwei oder drei Anfragen. Wikidata nennt die Kategorie dieser Person bei Commons. Es zählen nur Fotos aus ihr oder einer Unterkategorie wie „Calvin Harris in 2012“, deren Titel mit dem Namen beginnt
+    oder ihn am Ende in Klammern nennt. Andere Personen, Publikum, Logos und Gedenkorte fallen weg. Erst Querformat, dann große Hochformate als Ausschnitt. Liefert bis zu acht zur Auswahl. */
+async function wikiBanner(name, w) {
+  const low = x => x.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), kurz = w.titel.replace(/\s*\(.*\)$/, ''), form = i => i.width / i.height, da = new Set();
+  const kat = w.q ? (await wikiAsk('www.wikidata.org', { action: 'wbgetclaims', entity: w.q, property: 'P373' }, true)).claims?.P373?.[0]?.mainsnak?.datavalue?.value || '' : '', k0 = kat ? low(kat) : kurz.includes(' ') || w.titel !== kurz ? low(w.titel) : ''; if (!k0) return { banner: '' };
+  const namen = [...new Set([name, kurz].flatMap(x => { const n = low(x), k = n.replace(/ /g, ''); return /^(\S )+\S$/.test(n) && k.length > 2 ? [n, k] : [n]; }).filter(Boolean))].sort((a, b) => b.length - a.length);
+  const ask = async more => ((await wikiAsk('commons.wikimedia.org', { action: 'query', ...more, prop: 'imageinfo|categories', cllimit: 'max', clshow: '!hidden', iiprop: 'url|size|mime|extmetadata', iiurlwidth: 1920, iiextmetadatafilter: 'Artist|LicenseShortName' }, true)).query?.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0)).map(p => {
+    const f = String(p.title || '').replace(/^File:/, ''), roh = f.replace(/\.\w+$/, ''), n = ` ${low(roh).replace(/^((the|\d+) )+(?=\S)/, m => namen.some(x => low(roh).startsWith(x)) ? m : '')} `, ich = namen.find(x => n.startsWith(` ${x} `) || low((/\(([^)]*)\)\s*$/.exec(roh) || [])[1] || '') === x), cats = (p.categories || []).map(c => low(String(c.title || '').replace(/^[^:]*:/, '')));
+    return { i: p.imageinfo?.[0], f, roh, rest: ich ? n.replace(` ${ich} `, ' ') : null, sein: cats.some(c => c === k0 || c.startsWith(k0 + ' ')), cats: cats.join(' | ') };
+  }).filter(x => !da.has(x.f) && x.i?.mime === 'image/jpeg' && wikiBild(x.i) && x.sein && x.rest !== null && !/[&+]/.test(x.roh)
+    && !/\b(logos?|signature|autographs?|album|cover|poster|flyer|tickets?|crowd|audience|fans?|wax|madame tussauds|statue|star|walk of fame|grave|building|house|map|setlist|publikum|stage|bus|truck|mural|graffiti|sign|box office|meets?|with|and|mit|und|y|e|et|og|och|con|feat|ft|vs|tribute|memorial|impersonator|lookalike|museum)\b/.test(x.rest) && !/\b(logos|signatures|autographs|album covers|posters|audiences|wax|graves|tour buses|impersonators|cosplay|tributes?|memorials?)\b/.test(x.cats) && da.add(x.f));
+  // Bei passendem Format gilt die Reihenfolge von Commons, sehr breite und fast quadratische Bilder kommen danach.
+  const quer = l => { const q = l.filter(x => x.i.width >= 1000 && form(x.i) >= 1.3 && form(x.i) <= 4.5), gut = x => form(x.i) >= 1.4 && form(x.i) <= 2.4 && x.i.width >= 1200; return [...q.filter(gut), ...q.filter(x => !gut(x))]; };
+  let l = await ask({ generator: 'search', gsrsearch: `intitle:"${kurz.replace(/["\\]/g, ' ')}"${low(kat || w.titel) === low(kurz) ? '' : ` "${(kat || w.titel).replace(/["\\]/g, ' ')}"`} filetype:bitmap`, gsrnamespace: 6, gsrlimit: 50 }), q = quer(l);
+  if (!q.length) { l = [...l, ...await ask({ generator: 'categorymembers', gcmtitle: 'Category:' + (kat || w.titel), gcmtype: 'file', gcmlimit: 50 })]; q = quer(l); }
+  const ich = l.find(x => x.f === w.file)?.i, mehr = ich ? { by: wikiBy(ich) } : {}, hoch = l.filter(x => x.i.width >= 1200 && form(x.i) >= .6 && form(x.i) < 1.3).sort((a, b) => form(b.i) - form(a.i)), eigen = x => x.f === w.file;
+  const wahl = [...q.filter(x => !eigen(x)), ...q.filter(eigen), ...hoch.filter(x => !eigen(x))].slice(0, 8).map(x => ({ banner: x.i.thumburl, bpage: x.i.descriptionurl, bby: wikiBy(x.i) }));
+  if (!wahl.length && w.quer && w.img) wahl.push({ banner: w.img.replace(/\/\d+px-/, '/1280px-'), bpage: w.page, bby: mehr.by || '' });
+  return { ...mehr, ...(wahl[0] || { banner: '' }), ...(wahl.length > 1 ? { wahl } : {}) };
+}
+/** Der Anfang des Wikipedia-Artikels, in der eigenen Sprache, sonst dort, wo der Artist gefunden wurde. */
+async function wikiText(name, w) {
+  for (const h of [...new Set([lang, w.host])]) {
+    let t = w.titel; if (h !== w.host) { const x = (await wikiKennen([name], { l: h in WIKI_ZUSATZ ? h : 'en', vorn: true })).get(name.toLowerCase()); if (!x) continue; t = x.titel; }
+    const y = (await wikiAsk(h + '.wikipedia.org', { action: 'query', titles: t, prop: 'extracts', exintro: 1, explaintext: 1, redirects: 1 }, true)).query?.pages?.[0];
+    if (y?.extract?.trim()) return { lang, about: y.extract.trim().slice(0, 4000), art: `https://${h}.wikipedia.org/wiki/${encodeURIComponent(y.title.replace(/ /g, '_'))}` };
+  }
+  return { lang, about: '' };
+}
+/** Bilder für die Übersicht: sammelt kurz, wer zu sehen ist, und fragt alle zusammen ab. */
+const wikiWarten = new Map(); let wikiUhr = 0;
+function wikiSammeln(a, el) { wikiWarten.set(wikiKey(a), { a, el }); clearTimeout(wikiUhr); wikiUhr = setTimeout(wikiLeeren, 500); }
+async function wikiLeeren() {
+  const l = [...wikiWarten].filter(([k, { a, el }]) => el.isConnected && wikiOld(a) && !wikiBusy.has(k)).slice(0, 14).map(([k, x]) => [k, x.a]); for (const [k] of l) wikiWarten.delete(k); if (!l.length) return wikiWarten.clear();
+  for (const [k] of l) wikiBusy.add(k);
   try {
-    await wikiLast; if (!here()) return;
-    const page = () => location.hash === '#artist-' + a.id, alt = wikiOf(a), w = wikiOld(a) ? await wikiFind(a.name) : alt; wiki[k] = w; save('leutewiki', wiki); const now = lib.artists.get(a.id); if (!now) return;
-    if (page()) {
-      if (w !== alt && !dlg.open && (w.img || w.about)) route();
-      if (w.q && !now.banner && w.banner === undefined) { Object.assign(w, await wikiBanner(a.name, w)); save('leutewiki', wiki); if (w.banner && page() && !dlg.open) route(); }
-    }
-    else if (w.img) for (const f of document.querySelectorAll(`.face[href="#artist-${a.id}"] .art`)) f.outerHTML = art(facePic(now), now.name, 'round', T('p', 'bild', 'Bild'), faceCover(now));
-  } catch { /* nicht erreichbar oder gerade gebremst: Auf der Artist-Seite versucht es die App nach der Pause noch einmal. */ if (!el && navigator.onLine) setTimeout(() => { if (here()) wikiLook(a); }, Math.max(5000, wikiPause - Date.now() + 1000)); } finally { wikiBusy.delete(k); }
+    const namen = l.map(([, a]) => a.name); wikiMerke(namen, await wikiSuche(namen));
+    for (const [, a] of l) { const now = lib.artists.get(a.id); if (now && wikiOf(now)?.img) for (const f of document.querySelectorAll(`.face[href="#artist-${a.id}"] .art`)) f.outerHTML = art(facePic(now), now.name, 'round', T('p', 'bild', 'Bild'), faceCover(now)); }
+  } catch { for (const [k, a] of l) { const el = document.querySelector(`.face[href="#artist-${a.id}"]`); if (el) wikiWarten.set(k, { a, el }); } }
+  finally { for (const [k] of l) wikiBusy.delete(k); }
+  if (wikiWarten.size) { clearTimeout(wikiUhr); wikiUhr = setTimeout(wikiLeeren, Math.max(300, wikiPause - Date.now() + 1000)); }
+}
+/** Sucht, was fehlt. Mit el für ein Bild in der Übersicht, sonst für die offene Artist-Seite: erst Bild und Banner, dann der Text. */
+async function wikiLook(a, el) {
+  a = lib.artists.get(a.id) || a; const k = wikiKey(a), page = () => location.hash === '#artist-' + a.id; if (!wikiFor(a) || !navigator.onLine || window.GESTALTEN) return;
+  if (el) { if (wikiOld(a) && !(a.image && !srvNone.has(a.image))) wikiSammeln(a, el); return; }
+  const fehlt = () => { const w = wikiOf(a), now = lib.artists.get(a.id) || a; return wikiOld(a) || w.titel && (!now.banner && w.banner === undefined || !now.about && w.lang !== lang); };
+  if (!page() || !fehlt()) return;
+  const spaeter = () => setTimeout(() => { if (page()) wikiLook(a); }, Math.max(1500, wikiPause - Date.now() + 1000));
+  if (wikiBusy.has(k) || Date.now() < wikiPause) return spaeter();
+  wikiBusy.add(k); const zeig = () => { save('leutewiki', wiki); if (page() && !dlg.open) route(); }; let gut = false;
+  try {
+    if (wikiOld(a)) { wikiMerke([a.name], await wikiSuche([a.name], true)); if (wikiOf(a)?.img) zeig(); }
+    const w = wikiOf(a), now = lib.artists.get(a.id); if (!w?.titel || !now) { gut = true; return; }
+    if (page() && !now.banner && w.banner === undefined) { Object.assign(w, await wikiBanner(a.name, w)); zeig(); }
+    await srvBio(now);                                               // hat der Server doch einen Text, braucht es keinen aus Wikipedia
+    if (page() && !lib.artists.get(a.id)?.about && w.lang !== lang) { Object.assign(w, await wikiText(a.name, w)); if (w.about) zeig(); }
+    gut = true;
+  } catch { /* nicht erreichbar oder gerade gebremst: nach der Pause noch einmal */ } finally { wikiBusy.delete(k); if (!gut && navigator.onLine) spaeter(); }
 }
 const wikiEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { wikiEye.unobserve(e.target); const a = lib.artists.get(e.target.dataset.leute); if (a) wikiLook(a, e.target); } }, { rootMargin: '100px' });
 const keepServers = () => save('server', servers);
@@ -14842,8 +14867,9 @@ const srvPaint = () => { const el = $('#srvlist'); if (el) { el.innerHTML = srvL
 /** Was die Suche bisher gebracht hat. */
 function wikiStand() {
   if (!me.wiki) return ''; const l = [...lib.artists.values()].map(a => ({ a, w: wikiOf(a) })).filter(x => x.w), bild = l.filter(x => x.w.img), ban = l.filter(x => x.w.banner !== undefined), ohne = l.filter(x => !x.w.img && (!x.a.image || srvNone.has(x.a.image))).map(x => x.a.name).sort((a, b) => a.localeCompare(b, lang)), ob = ban.filter(x => !x.w.banner).map(x => x.a.name).sort((a, b) => a.localeCompare(b, lang));
-  if (!l.length) return ''; const mehr = x => esc(x.slice(0, 40).join(', ')) + (x.length > 40 ? ' …' : '');
-  return `<details class="about"><summary>${tr`Was die Suche gefunden hat`}</summary><p>${tr`Foto: ${bild.length} von ${l.length} gesuchten Artists`}<br>${tr`Banner: ${ban.length - ob.length} von ${ban.length} geöffneten Artist-Seiten`}</p>${ohne.length ? `<p>${tr`Ohne Foto: ${mehr(ohne)}`}</p>` : ''}${ob.length ? `<p>${tr`Ohne Banner: ${mehr(ob)}`}</p>` : ''}</details>`;
+  const warten = Date.now() < wikiPause, not = wikiFehler ? `<p>${warten ? tr`Wikipedia bremst gerade. Weiter geht es um ${new Date(wikiPause).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })} Uhr.` : tr`Die letzte Anfrage hat nicht geklappt.`} (${esc(wikiFehler)})</p>` : '';
+  if (!l.length) return not; const mehr = x => esc(x.slice(0, 40).join(', ')) + (x.length > 40 ? ' …' : '');
+  return `<details class="about"><summary>${tr`Was die Suche gefunden hat`}</summary><p>${tr`Foto: ${bild.length} von ${l.length} gesuchten Artists`}<br>${tr`Banner: ${ban.length - ob.length} von ${ban.length} geöffneten Artist-Seiten`}</p>${not}${ohne.length ? `<p>${tr`Ohne Foto: ${mehr(ohne)}`}</p>` : ''}${ob.length ? `<p>${tr`Ohne Banner: ${mehr(ob)}`}</p>` : ''}</details>`;
 }
 const srvSec = () => sec(merk`Eigener Server`, `<p${E('t', 'server-text', 'Text zum eigenen Server', 1)} class="soft">${tr`Du hast Navidrome oder Jellyfin? Dann steht die Musik von dort in deiner Bibliothek, zusammen mit allem anderen. Der Zugang bleibt auf diesem Gerät.`}</p><div${E('a', 'server-liste', 'Verbundene Server')} id="srvlist">${srvList()}</div><div class="btns" data-w><button${E('n', 'server-neu', 'Knopf „Server verbinden“', 1)} class="btn line" data-act="srvneu">${ic('plus')}${tr`Server verbinden`}</button>${Object.keys(servers).length ? `<button${E('n', 'server-pruefen', 'Knopf „Neue Musik suchen“', 1)} class="btn line" data-act="srvload">${tr`Neue Musik suchen`}</button>` : ''}</div>${Object.keys(servers).length ? schalter('setwiki', !!me.wiki, tr`Bilder und Biografien aus Wikipedia`, 'wiki-schalter') + `<p${E('t', 'wiki-text', 'Text zu Wikipedia', 1)} class="soft">${tr`Fehlt auf deinem Server zu einem Artist ein Bild, eine Biografie oder ein Banner, sucht die App bei Wikipedia, Wikidata und Wikimedia Commons. Dort fragt sie auch nach, ob „A & B“ eine Band ist oder zwei Artists. Dafür schickt sie die Namen dorthin. Wie bei jeder Internetseite sehen diese Dienste auch deine IP-Adresse.`}</p>${wikiStand()}` : ''}`, '', 'server', true);
 function srvForm(s) {
@@ -15617,7 +15643,7 @@ const V = {
     const a = lib.artists.get(id); if (!a) return missing();
     const k = 'artist-' + id, l = sorted(k, a.songs, songPlays), pic = facePic(a), weich = !a.banner && !!pic && a.songs.some(isSrv), w = wikiOf(a), foto = !a.banner && w?.banner || '', about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
     return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(a.songs.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', a.banner && !srvNone.has(a.banner) ? a.banner : foto || (weich ? pic : ''), faceCover(a), weich && !foto)
-      + `<div class="body" data-w>${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w && (w.about && !a.about || w.img && pic === w.img || foto) ? `<p class="soft">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${tr`Foto: ${esc(w.by)}, Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(w.bpage)}" target="_blank" rel="noopener noreferrer"><u>${tr`Banner: ${esc(w.bby)}, Wikimedia Commons`}</u></a>` : ''].filter(Boolean).join('<br>')}</p>` : ''}${sortBtn(k, l, songPlays)}${a.albums.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, a.albums, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
+      + `<div class="body" data-w>${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w && (w.about && !a.about || w.img && pic === w.img || foto) ? `<p class="soft">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(w.bpage)}" target="_blank" rel="noopener noreferrer"><u>${w.bby ? tr`Banner: ${esc(w.bby)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}${sortBtn(k, l, songPlays)}${a.albums.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, a.albums, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
@@ -16054,7 +16080,8 @@ const A = {
   ownalbum: d => editOwn(lib.byId.get(d.id).tracks.map(t => t.id), true), 'm-own': () => editOwn([picked.t.id], false),
   ownclear: () => confirmDo(tr`Alle eigenen Dateien entfernen?`, tr`Die Songs verschwinden aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'ownclear2', ''),
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
-  setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
+  setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); route(); },
+  setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
   statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
   statclear2: () => { stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
   srvneu: () => srvForm(), srvedit: d => srvForm(servers[d.id]), srvload: () => loadServers(true),
