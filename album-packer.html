@@ -54,6 +54,7 @@ code{overflow-wrap:anywhere}progress{width:100%;height:10px;accent-color:var(--h
 details summary{cursor:pointer;font-weight:600;padding:6px 0}a{color:var(--link)}
 #mw{max-width:760px;padding:24px;max-height:calc(100vh - 24px);overflow:auto}#mw .stack{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}#mwliste{list-style:none;margin:0;padding:0;display:grid;gap:12px}#mwliste:empty{display:none}#mwliste li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center}#mwliste input{min-height:42px;font-weight:400;font-size:16px}#mwfehler:empty{display:none}
 @media(max-width:620px){#mwliste li{grid-template-columns:minmax(0,1fr) auto;padding-bottom:12px;border-bottom:1px solid var(--line)}#mwliste input{grid-column:1}#mwliste .ic{grid-column:2;grid-row:1}}
+.naht{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.naht input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--hot)}#nahtz>span{font-weight:600}#nahtz .soft{display:block;font-weight:400}#nahtz[hidden]{display:none}#songs .naht{grid-column:2/-1;margin:4px 0 6px 11px;font-size:15px}#songs .naht input{margin:0}
 #songs .lt{grid-column:2/-1;justify-self:start;margin-left:11px;min-height:36px;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 dialog{width:min(720px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#000a}
 dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{width:100%}
@@ -75,6 +76,7 @@ dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{widt
 <p class="err" id="abgelehnt" role="status" hidden></p>
 <ol id="songs"></ol>
 <div id="mitz" hidden><button type="button" class="btn" id="mitalbum">+ Mitwirkende am ganzen Album</button></div>
+<label class="naht" id="nahtz" hidden><input type="checkbox" id="naht"><span>Lückenloses Album<span class="soft">Alle Songs gehen ohne Pause ineinander über, zum Beispiel bei einem Konzert oder Mix. Die Musiktunnel-App spielt sie dann der Reihe nach ohne Pause und ohne Crossfade, ab Version 1.18.</span></span></label>
 <details id="alt"><summary>Album ist schon online: Songs ergänzen oder etwas ändern</summary><form id="oeffnen" class="stack" style="margin-top:10px"><label class="f">Adresse des Albums<input id="altadr" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://www.eureband.de/album/"></label><div class="btns"><button class="btn">Album öffnen</button><label class="btn">feed.xml auswählen<input type="file" id="altdatei" accept=".xml,text/xml"></label></div><p id="altmsg" class="err" role="status"></p></form></details>
 </section>
 
@@ -2619,12 +2621,25 @@ function aiff(buf) {
 }
 
 /* ---------- Umwandeln in MP3 ---------- */
+/* MP3 hängt vorn und hinten etwas Stille an. Der Info-Kopf (wie ihn LAME schreibt) sagt dem Player, wie viel, damit er sie weglässt.
+   Ohne ihn hätte ein lückenloses Album kleine Pausen. */
 const arbeiter = () => new Worker(URL.createObjectURL(new Blob([$('#lame').textContent, `
-;onmessage = e => {
+;function info(teile, laenge) {
+  const alle = new Uint8Array(teile.reduce((n, t) => n + t.length, 0)); let o = 0; for (const t of teile) { alle.set(t, o); o += t.length; }
+  const gross = p => alle[p] === 255 && (alle[p + 1] & 254) === 250 ? Math.floor(144000 * [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320][alle[p + 2] >> 4] / [44100, 48000, 32000][alle[p + 2] >> 2 & 3]) + (alle[p + 2] >> 1 & 1) : 0;
+  let zahl = 0, p = 0; for (let g; p < alle.length && (g = gross(p)); p += g) zahl++;
+  const vorn = 576, hinten = zahl * 1152 - laenge - vorn; if (p < alle.length || hinten < 0 || hinten > 4095) return null;
+  const f = new Uint8Array(gross(0) - (alle[2] >> 1 & 1)), v = new DataView(f.buffer), s = (i, t) => { for (let k = 0; k < t.length; k++) f[i + k] = t.charCodeAt(k); };
+  f.set(alle.subarray(0, 4)); f[2] &= 253; const x = 4 + (alle[3] >> 6 === 3 ? 17 : 32);
+  s(x, 'Info'); v.setUint32(x + 4, 3); v.setUint32(x + 8, zahl); v.setUint32(x + 12, alle.length + f.length); s(x + 16, 'LAME3.98 ');
+  f[x + 37] = vorn >> 4; f[x + 38] = (vorn & 15) << 4 | hinten >> 8; f[x + 39] = hinten & 255; return f;
+}
+onmessage = e => {
   const { kanaele, rate } = e.data, n = kanaele.length, enc = new lamejs.Mp3Encoder(n, rate, n === 1 ? 128 : 256), teile = [], G = 1152 * 40, laenge = kanaele[0].length;
   const zahl = (k, a) => { const q = k.subarray(a, a + G), z = new Int16Array(q.length); for (let i = 0; i < q.length; i++) { const x = Math.max(-1, Math.min(1, q[i])); z[i] = x < 0 ? x * 32768 : x * 32767; } return z; };
   for (let a = 0; a < laenge; a += G) { const d = enc.encodeBuffer(...kanaele.map(k => zahl(k, a))); if (d.length) teile.push(new Uint8Array(d)); postMessage({ stand: a / laenge }); }
   const d = enc.flush(); if (d.length) teile.push(new Uint8Array(d));
+  const kopf = info(teile, laenge); if (kopf) teile.unshift(kopf);
   postMessage({ mp3: new Blob(teile, { type: 'audio/mpeg' }) });
 };`], { type: 'text/javascript' })));
 let reihe = Promise.resolve();
@@ -2729,10 +2744,11 @@ function farbton(bild) {
 const infotext = t => t.fehler || (t.guid ? 'Schon online' + (t.sek ? ', ' + zeit(t.sek) : '') : !t.blob ? (t.stand ? `Wird zu MP3, ${Math.round(t.stand * 100)} %` : 'Wartet auf die Umwandlung zu MP3') : `${t.sek ? zeit(t.sek) + ', ' : ''}${mb(t.blob.size)}${t.mp3 ? ', in MP3 umgewandelt' : ''}`);
 function info(t) { const p = $(`#songs [data-key="${t.key}"] .info`); if (p) { p.textContent = infotext(t); p.classList.toggle('err', !!t.fehler); } }
 function zeichnen() {
-  $('#songs').innerHTML = songs.map((t, i) => `<li data-key="${t.key}"><span class="n" draggable="true" title="Ziehen zum Sortieren">${i + 1}</span><input class="tt" value="${esc(t.titel)}" aria-label="Titel von Song ${i + 1}"><span><button class="ic" data-tu="hoch" aria-label="Nach oben"${i ? '' : ' disabled'}>↑</button><button class="ic" data-tu="runter" aria-label="Nach unten"${i < songs.length - 1 ? '' : ' disabled'}>↓</button><button class="ic" data-tu="weg" aria-label="Entfernen">×</button></span>${t.von ? `<input class="von" value="${esc(t.von)}" aria-label="Künstler von Song ${i + 1}">` : ''}<span class="info${t.fehler ? ' err' : ''}">${esc(infotext(t))}</span><button type="button" class="lt" data-lt>${ltknopf(t)}</button><button type="button" class="lt" data-mit>${mitKnopf(t.mit)}</button></li>`).join('');
+  $('#songs').innerHTML = songs.map((t, i) => `<li data-key="${t.key}"><span class="n" draggable="true" title="Ziehen zum Sortieren">${i + 1}</span><input class="tt" value="${esc(t.titel)}" aria-label="Titel von Song ${i + 1}"><span><button class="ic" data-tu="hoch" aria-label="Nach oben"${i ? '' : ' disabled'}>↑</button><button class="ic" data-tu="runter" aria-label="Nach unten"${i < songs.length - 1 ? '' : ' disabled'}>↓</button><button class="ic" data-tu="weg" aria-label="Entfernen">×</button></span>${t.von ? `<input class="von" value="${esc(t.von)}" aria-label="Künstler von Song ${i + 1}">` : ''}<span class="info${t.fehler ? ' err' : ''}">${esc(infotext(t))}</span><button type="button" class="lt" data-lt>${ltknopf(t)}</button><button type="button" class="lt" data-mit>${mitKnopf(t.mit)}</button>${i < songs.length - 1 && !$('#naht').checked ? `<label class="naht"><input type="checkbox" data-naht${t.naht ? ' checked' : ''}><span>Geht ohne Pause in den nächsten Song über</span></label>` : ''}</li>`).join('');
 }
 const songVon = el => songs.find(t => t.key === Number(el.closest('li')?.dataset.key));
-$('#songs').addEventListener('input', e => { const t = songVon(e.target); t[e.target.className === 'von' ? 'von' : 'titel'] = e.target.value; });
+$('#naht').onchange = () => { nahtNeu = true; zeichnen(); geaendert(); };
+$('#songs').addEventListener('input', e => { const t = songVon(e.target); if ('naht' in e.target.dataset) { t.naht = e.target.checked; nahtNeu = true; return; } t[e.target.className === 'von' ? 'von' : 'titel'] = e.target.value; });
 $('#songs').addEventListener('click', e => {
   if (e.target.closest('[data-lt]')) return ltAuf(songVon(e.target));
   if (e.target.closest('[data-mit]')) return mwAuf(songVon(e.target));
@@ -2756,7 +2772,7 @@ $('#songs').addEventListener('dragend', () => { zieh = null; zeichnen(); });
    mitAlbum gilt fürs ganze Album, t.mit für einen Song: [{ name, was, url }], je Aufgabe ein Eintrag. was ist das Wort im Feld.
    Im Feed steht dafür <podcast:person role="guitar">. Eigene Wörter bleiben, wie sie sind. Die App kennt dieselben Aufgaben (ROLLEN in app/index.html). */
 const rollen = () => [['producer', 'Produktion'], ['songwriter', 'Songwriting'], ['composer', 'Komposition'], ['lyricist', 'Text'], ['arranger', 'Arrangement'], ['vocals', 'Gesang'], ['backing vocals', 'Hintergrundgesang'], ['rap', 'Rap'], ['guitar', 'Gitarre'], ['bass', 'Bass'], ['drums', 'Schlagzeug'], ['percussion', 'Percussion'], ['keyboards', 'Keyboard'], ['piano', 'Klavier'], ['synthesizer', 'Synthesizer'], ['violin', 'Geige'], ['cello', 'Cello'], ['saxophone', 'Saxofon'], ['trumpet', 'Trompete'], ['programming', 'Beats und Programmierung'], ['recording engineer', 'Aufnahme'], ['mixing engineer', 'Mix'], ['mastering engineer', 'Mastering'], ['cover art designer', 'Covergestaltung']];
-let mitAlbum = [], mitNeu = false, mw = null;
+let mitAlbum = [], nahtNeu = false, mitNeu = false, mw = null;
 const mwDialog = $('#mw'), glatt = x => String(x || '').replace(/\s+/g, ' ').trim();
 const mitVon = el => [...el.children].filter(c => c.nodeName.toLowerCase() === 'podcast:person' && glatt(c.getAttribute('role')) && !/^guest$/i.test(c.getAttribute('role').trim())).map(c => { const w = glatt(c.getAttribute('role')); return { name: glatt(c.textContent), was: rollen().find(r => r[0] === w.toLowerCase())?.[1] || w, url: c.getAttribute('href') || '' }; });
 const mitLink = x => { x = glatt(x); if (!x) return ''; try { const u = new URL(/^https?:\/\//i.test(x) ? x : 'https://' + x); return u.hostname.includes('.') && !u.username ? u.href : null; } catch { return null; } };
@@ -2939,7 +2955,7 @@ async function kennung(feed) {                          // podcast:guid ist eine
 }
 function feedText(a) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:musiktunnel="https://musiktunnel.de/feed/1">
 <channel>
   <title>${esc(a.titel)}</title>
   <itunes:author>${esc(a.band)}</itunes:author>
@@ -2950,9 +2966,9 @@ function feedText(a) {
   <generator>${GEN}</generator>
 ${a.bild ? `  <itunes:image href="${esc(a.basis + a.bild)}"/>\n  <image><url>${esc(a.basis + a.bild)}</url><title>${esc(a.titel)}</title><link>${esc(a.basis)}</link></image>\n` : ''}  <podcast:guid>${esc(a.guid)}</podcast:guid>
   <podcast:medium>music</podcast:medium>
-${mitZeilen(a.mit, '  ')}${a.songs.map((t, i) => `  <item>
+${mitZeilen(a.mit, '  ')}${a.naht ? '  <musiktunnel:gapless>yes</musiktunnel:gapless>\n' : ''}${a.songs.map((t, i) => `  <item>
     <title>${esc(t.titel)}</title>
-${t.von ? `    <itunes:author>${esc(t.von)}</itunes:author>\n` : ''}${(t.gaeste || []).map(g => `    <podcast:person group="cast" role="guest"${g.url ? ` href="${esc(g.url)}"` : ''}>${esc(g.name)}</podcast:person>\n`).join('')}${mitZeilen(t.mit, '    ')}    <guid isPermaLink="false">${esc(t.guid)}</guid>
+${t.von ? `    <itunes:author>${esc(t.von)}</itunes:author>\n` : ''}${(t.gaeste || []).map(g => `    <podcast:person group="cast" role="guest"${g.url ? ` href="${esc(g.url)}"` : ''}>${esc(g.name)}</podcast:person>\n`).join('')}${mitZeilen(t.mit, '    ')}${t.naht && !a.naht && i < a.songs.length - 1 ? '    <musiktunnel:gapless>yes</musiktunnel:gapless>\n' : ''}    <guid isPermaLink="false">${esc(t.guid)}</guid>
     <pubDate>${esc(t.datum)}</pubDate>
     <itunes:duration>${Math.round(t.sek)}</itunes:duration>
     <itunes:episode>${i + 1}</itunes:episode>
@@ -2993,7 +3009,7 @@ async function zip(dateien, stand) {
 function sichern(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 120000); }
 
 /* ---------- Packen ---------- */
-function geaendert() { mitAlbumKnopf(); $('#mitz').hidden = !songs.length; if (fertig) $('#veraltet').hidden = false; }
+function geaendert() { mitAlbumKnopf(); $('#mitz').hidden = !songs.length; $('#nahtz').hidden = songs.length < 2; if (fertig) $('#veraltet').hidden = false; }
 function fehlt() {
   $$('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
   const feld = (el, text) => { el.setAttribute('aria-invalid', 'true'); el.focus(); return text; };
@@ -3031,7 +3047,7 @@ $('#packen').onclick = async () => {
     });
     if (cover) dateien.push({ name: cover.name, blob: cover.blob });
     texteBeilegen(a, dateien);
-    a.mit = mitAlbum; a.xml = feedText(a);
+    a.mit = mitAlbum; a.naht = $('#naht').checked && songs.length > 1; a.xml = feedText(a);
     dateien.unshift({ name: 'index.html', blob: new Blob([seitenText(a)]) }, { name: 'feed.xml', blob: new Blob([a.xml]) }, { name: '.htaccess', blob: new Blob([HTACCESS]) });
     a.gross = dateien.filter(d => d.blob.size > (a.art === 'desk' ? 100 : 25) * 1024 * 1024).map(d => d.name);
     const ord = decodeURIComponent(new URL(a.basis).pathname.split('/').filter(Boolean).pop() || 'album');
@@ -3109,7 +3125,7 @@ async function altesAlbum(xml, basisAdr) {
   const rel = u => u && u.startsWith(b) ? decodeURIComponent(u.slice(b.length)) : '';
   const bild = rel(kind(ch, 'itunes:image')?.getAttribute('href')), titel = txt(ch, 'title'), band = txt(ch, 'itunes:author'), text = txt(ch, 'description');
   alt = { basis: b, guid: txt(ch, 'podcast:guid'), bild, farbe: '', art: /\.github\.io$/.test(new URL(b).hostname) ? 'git' : merk.get('art') === 'desk' ? 'desk' : 'web' }; cover = null;
-  songs = [...ch.children].filter(c => c.nodeName === 'item').map(it => { const e = kind(it, 'enclosure'); return { key: ++nr, titel: txt(it, 'title'), von: txt(it, 'itunes:author'), guid: txt(it, 'guid'), datum: txt(it, 'pubdate'), sek: Number(txt(it, 'itunes:duration')) || 0, name: rel(e?.getAttribute('url')), len: Number(e?.getAttribute('length')) || 0, typ: e?.getAttribute('type') || 'audio/mpeg', lrc: rel(kind(it, 'podcast:transcript')?.getAttribute('url')), mit: mitVon(it), gaeste: [...it.children].filter(c => c.nodeName.toLowerCase() === 'podcast:person' && /^guest$/i.test(c.getAttribute('role'))).map(c => ({ name: glatt(c.textContent), url: c.getAttribute('href') || '' })) }; }); mitAlbum = mitVon(ch); mitNeu = false; mitAlbumKnopf(); $('#mitz').hidden = !songs.length;
+  songs = [...ch.children].filter(c => c.nodeName === 'item').map(it => { const e = kind(it, 'enclosure'); return { key: ++nr, titel: txt(it, 'title'), von: txt(it, 'itunes:author'), guid: txt(it, 'guid'), datum: txt(it, 'pubdate'), sek: Number(txt(it, 'itunes:duration')) || 0, name: rel(e?.getAttribute('url')), len: Number(e?.getAttribute('length')) || 0, typ: e?.getAttribute('type') || 'audio/mpeg', lrc: rel(kind(it, 'podcast:transcript')?.getAttribute('url')), mit: mitVon(it), naht: txt(it, 'musiktunnel:gapless') === 'yes', gaeste: [...it.children].filter(c => c.nodeName.toLowerCase() === 'podcast:person' && /^guest$/i.test(c.getAttribute('role'))).map(c => ({ name: glatt(c.textContent), url: c.getAttribute('href') || '' })) }; }); mitAlbum = mitVon(ch); mitNeu = nahtNeu = false; $('#naht').checked = txt(ch, 'musiktunnel:gapless') === 'yes'; $('#nahtz').hidden = songs.length < 2; mitAlbumKnopf(); $('#mitz').hidden = !songs.length;
   $('#titel').value = titel; $('#band').value = band; $('#text').value = text === `${titel} von ${band}` ? '' : text;
   $('#datumf').hidden = $('#ort').hidden = true; $('#alt').open = false; zeigeCover(bild ? b + bild : '', bild ? 'Zum Austauschen anklicken.' : 'Am besten quadratisch, ab 1000 Pixel.');
   fertig = { basis: b, songs, bild, xml: '', art: alt.art, git: alt.art === 'git', ordner: b.split('/').filter(Boolean).pop() };
@@ -3143,7 +3159,7 @@ document.addEventListener('input', e => {
   if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); $('#fehlt').textContent = ''; }
   if (e.target.id !== 'altadr') { ort(); geaendert(); }
 });
-addEventListener('beforeunload', e => { if ((mitNeu || songs.some(t => t.file || t.textNeu)) && (!fertig?.xml || !$('#veraltet').hidden)) e.preventDefault(); });
+addEventListener('beforeunload', e => { if ((mitNeu || nahtNeu || songs.some(t => t.file || t.textNeu)) && (!fertig?.xml || !$('#veraltet').hidden)) e.preventDefault(); });
 $('#datum').value = new Date().toISOString().slice(0, 10); $('#band').value = merk.get('band'); $('#seite').value = merk.get('seite'); $('#gitname').value = merk.get('gitname'); $('#gitrepo').value = merk.get('gitrepo') || 'musik'; $('#app').value = merk.get('app') || 'https://musiktunnel.de/app/';
 if (['git', 'desk'].includes(merk.get('art'))) $(`[value=${merk.get('art')}]`).checked = true;
 ort();
