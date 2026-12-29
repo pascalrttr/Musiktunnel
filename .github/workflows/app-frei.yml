@@ -3,7 +3,7 @@
 # Diese Datei liegt auf main und auf dem Zweig "absprache", damit auch das Sperren und Freigeben alle offenen Pull Requests neu prüft.
 name: App-Datei frei
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
   push:
     branches: [absprache]
@@ -16,6 +16,8 @@ permissions:
 concurrency: app-frei
 jobs:
   pruefen:
+    # Pull Requests aus fremden Kopien dürfen nichts eintragen, die prüft der nächste Lauf nach Zeitplan.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       # Hier wird nur nachgesehen. Dateien aus Pull Requests werden weder geladen noch ausgeführt.
