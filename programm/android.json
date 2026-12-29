@@ -1,20 +1,34 @@
 {
-  "version": "1.6",
-  "code": 1060000,
+  "version": "1.12",
+  "code": 1120000,
   "neu": [
-    "Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.",
-    "Lade ein ganzes Profil auf einmal herunter. Neue Songs kommen von selbst dazu.",
-    "Die App lädt den nächsten Song im Voraus, damit die Musik auch im Funkloch weiterläuft. Wie viele Songs, wählst du in den Einstellungen.",
-    "Nimm Musik auf, die schon auf deinem Gerät liegt: unter „Feeds“ oder am Computer einfach ins Fenster ziehen.",
-    "Bevor ein geteilter Link etwas aus dem Netz lädt, fragt die App nach. Ist ein Link kaputt oder ein Server sehr langsam, sagt sie das jetzt verständlich.",
-    "Verbesserungen bei Sicherheit und Stabilität."
+    "Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.",
+    "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.",
+    "Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.",
+    "Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.",
+    "Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.",
+    "In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.",
+    "Songs starten schneller. Auch Musik von deinem eigenen Server spielt sofort los, während sie noch lädt.",
+    "Der Anfang des nächsten Songs liegt früher bereit, und große Bibliotheken laufen flüssiger.",
+    "Songtexte laufen beim Hören mit. Sie kommen von den Artists oder von deinem eigenen Navidrome- oder Jellyfin-Server. Tippe im Player auf „Songtext“.",
+    "Fehlt ein Text, sucht die App ihn auf Wunsch bei LRCLIB, einer freien Sammlung. Das schaltest du in den Einstellungen ein.",
+    "Songs vom eigenen Server können mehrere Artists haben und liegen dann bei allen. Compilations bleiben ein Album.",
+    "Bilder und Biografien der Artists kommen von deinem Server. Fehlt dort etwas, sucht die App auf Wunsch bei Wikipedia. Das schaltest du in den Einstellungen ein.",
+    "Cover vom eigenen Server sind beim Öffnen schärfer, und „Alle Zeiten“ zählt mit, was dein Server schon gezählt hat."
   ],
   "neu_en": [
-    "Listen to music from your own Navidrome or Jellyfin server. It sits in your library alongside everything else. You can connect it in the settings.",
-    "Download a whole artist profile at once. New songs are added automatically.",
-    "The app loads the next song in advance, so the music keeps playing without a signal. You choose how many songs in the settings.",
-    "Add music that’s already on your device: under “Feeds”, or on a computer just drag it into the window.",
-    "The app now asks before a shared link loads anything from the internet. If a link is broken or a server is very slow, it now tells you clearly.",
-    "Security and stability improvements."
+    "Assign songs, albums and artists to a season or to Christmas. Outside that time they’re hidden in your library. Search and playlists still show them.",
+    "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
+    "On your phone, “Feeds” is now in the bar at the bottom. This is also where you connect your own server.",
+    "On your phone, open the settings with the gear at the top right of the library.",
+    "On your phone, the library no longer slides sideways.",
+    "On your phone, Search now shows the music library, a hand-picked selection of releases sorted by genre. You can turn it off in the settings or enter a different list.",
+    "Songs start faster. Music from your own server also starts right away while it is still loading.",
+    "The beginning of the next song is ready sooner, and large libraries run more smoothly.",
+    "Lyrics follow along as you listen. They come from the artists or from your own Navidrome or Jellyfin server. Tap “Lyrics” in the player.",
+    "If lyrics are missing, the app can look them up on LRCLIB, a free collection. You turn this on in Settings.",
+    "Songs from your own server can have several artists and appear with each of them. Compilations stay one album.",
+    "Artist pictures and biographies come from your server. If something is missing there, the app can look on Wikipedia. You turn this on in the settings.",
+    "Covers from your own server are sharper when opened, and “All time” includes what your server has already counted."
   ]
 }
