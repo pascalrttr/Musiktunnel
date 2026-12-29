@@ -87,7 +87,7 @@ window.ABSPRACHE = (() => {
     document.body.append(fenster); document.querySelector('header').after(streifen); document.querySelector('header .right').prepend(knopf);
     let id = '', wer = '', schluessel = '', adresse = '', da = '';         // da: '' unbekannt, 'ja', 'fehlt' (nicht eingerichtet), 'nein' (antwortet nicht)
     let b = null, bau = null, st = { art: 'unklar' }, ansehen = false, bauOk = '', standOk = false, aktiv = 0, gefragt = 0, geprueft = 0, bauZeit = 0, geschrieben = '';
-    let zeigt = '', laeuft = null;
+    let zeigt = '', laeuft = null, lief = false;                            // lief: Die Absprache hat in diesem Browser schon einmal geantwortet
 
     /* Fenster: ein Satz, was los ist, und höchstens drei Knöpfe */
     function zeig(art, titel, satz, knoepfe, feld = '') {
@@ -127,8 +127,10 @@ window.ABSPRACHE = (() => {
       try {
         const r = await hol(adresse, { method: 'POST', body: JSON.stringify({ tu, wo: o.wo, id, schluessel, ...mehr }) });
         if (r.status === 404 || r.status === 403) { da = 'fehlt'; b = null; return null; }
-        const a = await r.json(); if (!r.ok) throw 0; da = 'ja'; b = a.belegung; return a;
-      } catch { da = 'nein'; if (!b?.mein) b = null; return null; }
+        const a = await r.json(); if (!r.ok) throw 0; if (!lief) { lief = true; await o.merken('absprache-lief', true); } da = 'ja'; b = a.belegung; return a;
+      } catch {
+        // Fehlt die Datei, schickt der Webspace eine Fehlerseite, die der Browser gar nicht erst herausgibt. Hat es hier noch nie geklappt, fehlt sie also wohl.
+        da = lief ? 'nein' : 'fehlt'; if (!b?.mein) b = null; return null; }
     }
     const halten = async statt => { if (!wer && schluessel && da !== 'fehlt') await nenne(); if (!wer) return null; return ruf('halten', { wer, zustand: geschrieben && !o.dirty() ? 'gespeichert' : 'offen', stand: geschrieben, ...(statt ? { statt } : {}) }); };
     /** Ist das, was zuletzt gespeichert wurde, inzwischen online? Dann ist die Stelle frei. */
@@ -161,7 +163,7 @@ window.ABSPRACHE = (() => {
       schluessel = await o.hole('annahme') || '';
       try { const t = await text(o.dir(), 'layout.js'), a = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).bibliothek?.annahme || ''; adresse = /^https:\/\/.+\/[^/]+\.php$/i.test(a) ? a.replace(/[^/]+$/, 'belegung.php') : ''; } catch { adresse = ''; }
     }
-    const bereit = (async () => { id = await o.hole('absprache-id'); if (!id) { id = hex(crypto.getRandomValues(new Uint8Array(16))); await o.merken('absprache-id', id); } wer = await o.hole('absprache-name') || ''; })();
+    const bereit = (async () => { id = await o.hole('absprache-id'); if (!id) { id = hex(crypto.getRandomValues(new Uint8Array(16))); await o.merken('absprache-id', id); } wer = await o.hole('absprache-name') || ''; lief = !!await o.hole('absprache-lief'); })();
     setInterval(() => { if (!document.hidden) pruefen(); }, MIN);
     addEventListener('focus', () => { const nun = Date.now(); if (nun - gefragt < 15000 && zeigt !== 'pull') return; gefragt = nun; pruefen(zeigt === 'pull' || nun - geprueft > MIN); });
     addEventListener('pagehide', () => { if (b?.mein && b.zustand === 'offen') navigator.sendBeacon(adresse, JSON.stringify({ wo: o.wo, id, schluessel, ...(geschrieben ? { tu: 'halten', wer, zustand: 'gespeichert', stand: geschrieben } : { tu: 'frei' }) })); });
@@ -171,12 +173,12 @@ window.ABSPRACHE = (() => {
       if (!schluessel) return zeig('info', 'Absprache einrichten', 'In diesem Browser fehlt der Zugang zur Annahmestelle. Öffne den Website-Editor, dann „Releases“ und „Annahmestelle einrichten“, und füge dort den Zugang ein.', [['Verstanden', zu]]);
       zeig('info', 'Absprache einrichten', nichts + ' Erstelle sie hier und lade sie in denselben Ordner wie „einreichen.php“.', [['Datei erstellen', async () => {
         try { const v = await text(o.dir(), 'annahme/belegung.php'); if (!v.includes('{{PRUEFSUMME}}')) throw 0; o.download(v.replace('{{PRUEFSUMME}}', hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(schluessel)))), 'belegung.php'); o.meldung('Die Datei liegt bei deinen Downloads.'); } catch { o.meldung('Die Vorlage annahme/belegung.php fehlt im Ordner.'); }
-      }], ['Verbindung prüfen', async () => { await pruefen(true); if (da === 'ja') { zu(); o.meldung('Die Absprache ist eingerichtet.'); } else o.meldung('Dort antwortet noch nichts.'); }], ['Schließen', zu]]);
+      }], ['Verbindung prüfen', async () => { await pruefen(true); if (da === 'ja') { zu(); o.meldung('Die Absprache ist eingerichtet.'); } else o.meldung('Dort antwortet noch nichts. Liegt „belegung.php“ schon neben „einreichen.php“?'); }], ['Schließen', zu]]);
     }
     knopf.onclick = () => {
       if (gesperrt()) return frage(); if (da === 'fehlt') return einrichten();
       const mein = b?.mein, info = da === 'nein' ? 'Der Webspace antwortet gerade nicht. Du kannst normal weiterarbeiten, sag der anderen Person aber kurz Bescheid.' : mein ? b.zustand === 'gespeichert' ? 'Du hast gespeichert. Lade es in GitHub Desktop hoch, dann wird der Editor von selbst frei.' : 'Die andere Person sieht, dass du hier arbeitest. Wenn du 30 Minuten nichts machst, wird der Editor von selbst frei.' : 'Gerade arbeitet hier niemand. Sobald du etwas änderst, sieht die andere Person das.';
-      zeig('info', 'Wer arbeitet gerade?', info + (st.art === 'unklar' ? ' Ob dein Ordner auf dem neuesten Stand ist, ließ sich nicht prüfen. Klick in GitHub Desktop vorsichtshalber auf „Pull origin“.' : ''), [['Schließen', zu], ...(mein && !o.dirty() ? [['Jetzt freigeben', async () => { geschrieben = ''; await ruf('frei'); zu(); male(); }]] : [])]);
+      zeig('info', 'Wer arbeitet gerade?', info + (st.art === 'unklar' ? ' Ob dein Ordner auf dem neuesten Stand ist, ließ sich nicht prüfen. Klick in GitHub Desktop vorsichtshalber auf „Pull origin“.' : ''), [['Schließen', zu], ...(da === 'nein' ? [['Neu einrichten', einrichten]] : []), ...(mein && !o.dirty() ? [['Jetzt freigeben', async () => { geschrieben = ''; await ruf('frei'); zu(); male(); }]] : [])]);
     };
     male();
     return {
