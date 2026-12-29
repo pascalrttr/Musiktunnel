@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-eZ3EYucr7QSxATLS6j8rOXGcEhd1/rR8a+sJZWtO+Tw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-QjmXBjAuJxpS67eXsFdAZoNUUzhqb5Z6SfdneNx1dmk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12653,6 +12653,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Meistgespielt im {0}": "Most played in {0}",
    "Meistgespielt {0}": "Most played in {0}",
    "Meistgespielt aller Zeiten": "Most played of all time",
+   "Die App darf deine Musikdateien gerade nicht lesen.": "The app isn’t allowed to read your music files right now.",
+   "Die Datei liegt nicht mehr dort, wo du sie ausgewählt hast.": "The file is no longer where you chose it.",
+   "Die Datei lässt sich nicht lesen.": "The file can’t be read.",
    "Unbekannt": "Unknown",
    "Verschiedene": "Various artists",
    "Dieses Format kann das Gerät nicht abspielen.": "This device can’t play this format.",
@@ -12663,7 +12666,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dieser Browser lässt die App hier nichts speichern.": "This browser doesn’t let the app save anything here.",
    "Musik wird aufgenommen": "Adding music",
    "Die Datei ist leer.": "The file is empty.",
-   "Die Datei lässt sich nicht lesen.": "The file can’t be read.",
    "{n} Songs sind jetzt in deiner Bibliothek.": {
     "one": "{n} song is now in your library.",
     "other": "{n} songs are now in your library."
@@ -12720,6 +12722,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Der Feed zu diesem Song ist auf diesem Gerät noch nicht geladen.": "The feed for this song hasn’t loaded on this device yet.",
    "Du bist offline, und dieser Song ist nicht heruntergeladen.": "You’re offline, and this song isn’t downloaded.",
    "Tippe auf Play, um zu starten.": "Tap play to start.",
+   "Erlaube der App, deine Musikdateien zu lesen. Tippe dafür auf Play.": "Allow the app to read your music files. Tap play to do so.",
+   "„{0}“ liegt nicht mehr dort, wo du die Datei ausgewählt hast. Ist die Festplatte angeschlossen? Sonst wähle sie unter „Feeds“ noch einmal aus.": "“{0}” is no longer where you chose the file. Is the drive connected? If so, choose it again under “Feeds”.",
    "Kommt als Nächstes.": "Playing next.",
    "In der Warteschlange.": "Added to the queue.",
    "„{0}“ lässt sich auf diesem Gerät nicht abspielen.": "“{0}” can’t be played on this device.",
@@ -12777,7 +12781,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Musik von diesem Gerät": "Music from this device",
    "Nimm Musikdateien auf, die du schon hast.": "Add music files you already have.",
    "Du kannst Dateien und ganze Ordner auch einfach in dieses Fenster ziehen.": "You can also just drag files and whole folders into this window.",
+   "Die App spielt sie direkt von dort ab, ohne Kopie. Lass sie also an ihrem Platz.": "The app plays them right from where they are, without a copy. So leave them in place.",
+   "Ganze Ordner spielt die App direkt von dort ab, ohne Kopie. Lass sie also an ihrem Platz. Nach jedem Neustart fragt der Browser einmal um Erlaubnis. Von einzelnen Dateien legt die App eine Kopie an.": "The app plays whole folders right from where they are, without a copy. So leave them in place. After each restart the browser asks for permission once. Single files are copied into the app.",
    "Die App legt sich eine Kopie an, sie bleibt auf diesem Gerät.": "The app makes its own copy, which stays on this device.",
+   "{0} als Kopie in der App": "{0} copied into the app",
    "Dateien auswählen": "Choose files",
    "Ordner auswählen": "Choose folder",
    "Alle entfernen": "Remove all",
@@ -13082,7 +13089,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    },
    "„{0}“ ist jetzt bei deinen Playlists.": "“{0}” is now in your playlists.",
    "Alle eigenen Dateien entfernen?": "Remove all your own files?",
-   "Die App löscht ihre Kopien.": "The app deletes its copies.",
+   "Die Songs verschwinden aus der App.": "The songs disappear from the app.",
    "In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.": "They also disappear from your playlists. Your originals on the device stay.",
    "Entfernen": "Remove",
    "Statistik löschen?": "Delete stats?",
@@ -13100,7 +13107,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Entfolgen": "Unfollow",
    "Du folgst nicht mehr. Deine Alben bleiben.": "You’re no longer following. Your albums stay.",
    "Song gespeichert.": "Song saved.",
-   "Die App löscht ihre Kopien von „{0}“.": "The app deletes its copies of “{0}”.",
+   "„{0}“ verschwindet aus der App.": "“{0}” disappears from the app.",
    "„{0}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es unter „Feeds“ bei „Entfernt“.": "“{0}” will disappear from your library. Its songs stay in your playlists. You can restore it in “Feeds” under “Removed”.",
    "Künstler entfernen?": "Remove artist?",
    "{0} verschwindet mit {1} und {2} aus deiner Bibliothek.": "{0} will disappear from your library with {1} and {2}.",
@@ -13108,9 +13115,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "In Playlists bleiben die Songs erhalten.": "Songs stay in your playlists.",
    "Du folgst dann nicht mehr.": "You’ll also stop following.",
    "Zurückholen kannst du alles unter „Feeds“ bei „Entfernt“.": "You can restore everything in “Feeds” under “Removed”.",
-   "Musik von diesem Gerät löscht die App ganz, deine Originale bleiben.": "The app deletes music from this device completely. Your originals stay.",
+   "Musik von diesem Gerät verschwindet ganz aus der App, deine Originale bleiben.": "Music from this device disappears from the app completely. Your originals stay.",
    "Song entfernen?": "Remove song?",
-   "Die App löscht ihre Kopie von „{0}“, auch aus Playlists. Dein Original auf dem Gerät bleibt.": "The app deletes its copy of “{0}”, including from playlists. Your original on the device stays.",
+   "„{0}“ verschwindet aus der App, auch aus Playlists. Dein Original auf dem Gerät bleibt.": "“{0}” disappears from the app, including from playlists. Your original on the device stays.",
    "„{0}“ verschwindet aus deiner Bibliothek. In Playlists und Lieblingssongs bleibt er erhalten. Zurückholen kannst du ihn unter „Feeds“ bei „Entfernt“.": "“{0}” will disappear from your library. It stays in your playlists and liked songs. You can restore it in “Feeds” under “Removed”.",
    "Wieder in deiner Bibliothek.": "Back in your library.",
    "Link kopiert.": "Link copied.",
@@ -14346,13 +14353,57 @@ function checkStat(d, track) {
 }
 
 /* ---------- Eigene Dateien ----------
-   Musik vom Gerät: Die App legt eine Kopie in eine eigene Datenbank, denn an die Originale kommt ein Browser später nicht mehr heran.
+   Musik vom Gerät. Am Computer merkt sich die App nur, wo die Dateien liegen, und liest sie jedes Mal von dort (Chrome, Edge und die Programme).
+   Wo das nicht geht (Handy, Safari, Firefox), legt sie eine Kopie in eine eigene Datenbank. Unter der Kennung liegt dort also die Musik selbst
+   oder ein Verweis { h: Datei oder Ordner, at: Weg darin }. Programme ohne eigene Dateiauswahl im Browser liefern stattdessen { key, at }, siehe window.ownHandle.
    own[Kennung] hält die Angaben. Eigene Songs haben die Adresse „eigen:<Kennung>“ und bleiben auf diesem Gerät: kein Abgleich, kein Teilen, keine Sicherung. */
 const OWN = 'eigen:', ownBox = box('musik-app-eigene');
 let own = {}, ownReady = false;
 const ownPics = {};                                     // Adresse des Covers -> blob-URL
 const isOwn = t => !!t?.src?.startsWith(OWN);
 const keepOwn = () => save('eigene', own);
+/** Kann die App am Original bleiben, statt zu kopieren? */
+const canLink = () => canExport && ownReady && typeof window.showOpenFilePicker === 'function' && typeof window.showDirectoryPicker === 'function';
+/** Im Browser fragt jede einzelne Datei nach jedem Start neu um Erlaubnis, ein Ordner nur einmal für alles darin. Einzelne Dateien bleiben deshalb nur in den Programmen am Platz. */
+const canLinkFiles = () => canLink() && location.protocol === 'musiktunnel:';
+const LOCKED = 'gesperrt', GONE = 'weg';                // warum ein Original gerade nicht lesbar ist
+const ownFail = why => Object.assign(new Error(why === LOCKED ? tr`Die App darf deine Musikdateien gerade nicht lesen.` : tr`Die Datei liegt nicht mehr dort, wo du sie ausgewählt hast.`), { why });
+/** Öffnet ein Original, immer nur zum Lesen. mayAsk: Der Browser darf nach der Erlaubnis fragen. */
+async function openLink(l, mayAsk) {
+  let h; try { h = l.h || await window.ownHandle(l.key); } catch { throw ownFail(GONE); }
+  if (h.queryPermission) {
+    let ok = await h.queryPermission({ mode: 'read' }) === 'granted';
+    if (!ok && mayAsk) ok = await h.requestPermission({ mode: 'read' }).catch(() => '') === 'granted';   // ohne Tippen davor lehnt der Browser ab
+    if (!ok) throw ownFail(LOCKED);
+  }
+  try {
+    l.at.forEach((n, i) => { h = Promise.resolve(h).then(d => i < l.at.length - 1 ? d.getDirectoryHandle(n) : d.getFileHandle(n)); });
+    const f = await (await h).getFile(); await f.slice(0, 1).arrayBuffer(); return f;
+  } catch (e) { throw ownFail(e.name === 'NotAllowedError' ? LOCKED : GONE); }
+}
+async function ownFile(id, mayAsk) {
+  const x = await ownBox.get(id); if (!x || x instanceof Blob) return x;
+  const f = await openLink(x, mayAsk); return f.slice(0, f.size, TYPE[/\.(\w+)$/.exec(f.name)?.[1].toLowerCase()] || f.type);
+}
+const linkOf = (root, at) => root.key ? { key: root.key, at } : { h: root, at };
+/** Alle Dateien aus ausgewählten Dateien und Ordnern, jede mit ihrem Verweis. */
+async function walkHandles(roots) {
+  const out = [], walk = async (h, root, at) => {
+    if (out.length > 20000) return;
+    try {
+      if (h.kind === 'file') return void (AUDIO.test(h.name) && out.push({ file: await h.getFile(), path: (root === h ? [] : [root.name]).concat(at.length ? at : h.name).join('/'), link: root !== h || canLinkFiles() ? linkOf(root, at) : null }));
+      for await (const x of h.values()) if (!x.name.startsWith('.')) await walk(x, root, [...at, x.name]);
+    } catch { /* nicht lesbar */ }
+  };
+  for (const h of roots) await walk(h, h, []);
+  return out;
+}
+async function pickOwn(dir) {
+  let roots;
+  try { roots = dir ? [await window.showDirectoryPicker({ id: 'musik', mode: 'read', startIn: 'music' })] : await window.showOpenFilePicker({ id: 'musik', multiple: true, startIn: 'music', types: [{ description: 'Audio', accept: { ['audio/' + '*']: Object.keys(TYPE).map(x => '.' + x) } }] }); }
+  catch (e) { if (e.name !== 'AbortError') toast(tr`Die Datei lässt sich nicht lesen.`); return; }
+  addOwn(await walkHandles(roots));
+}
 /** Ordner für die CDs eines Albums zählen nicht, dort gilt der Ordner darüber. */
 const ownDir = path => { const l = path.split('/').slice(0, -1); if (l.length > 1 && /^(cd|dis[ck])[ _-]*\d+$/i.test(l[l.length - 1])) l.pop(); return l; };
 /** Macht aus den eigenen Songs Alben, gebaut wie Feeds. Ein Album ist: gleicher Titel und gleiche Band, ohne Angabe zur Band gleicher Ordner. */
@@ -14476,26 +14527,28 @@ function work(title) {
 }
 const badRows = bad => bad.length ? `<ul class="list">${bad.slice(0, 100).map(([name, why]) => `<li class="row"><div class="go"><span class="t"><b class="cut">${esc(name)}</b><span class="err">${esc(why)}</span></span></div></li>`).join('')}</ul>` : '';
 const isFull = e => e?.name === 'QuotaExceededError' || /quota/i.test(e?.message);
-/** Nimmt Dateien in die Bibliothek auf. list: [{ file, path }], path mit Ordnern, falls bekannt. */
+/** Nimmt Dateien in die Bibliothek auf. list: [{ file, path, link }], path mit Ordnern, falls bekannt. Mit link bleibt die Musik, wo sie ist. */
 async function addOwn(list) {
   list = list.filter(({ file }) => AUDIO.test(file.name) && !file.name.startsWith('.')).sort((a, b) => a.path.localeCompare(b.path, lang, { numeric: true }));
   if (!list.length) return toast(tr`Darin ist keine Musik, die die App abspielen kann.`);
   if (!ownReady) return toast(tr`Dieser Browser lässt die App hier nichts speichern.`);
   const w = work(tr`Musik wird aufgenommen`), bad = [], neu = []; let twice = 0, stop = '';
   navigator.storage?.persist?.().catch(() => {});
-  for (const [i, { file, path }] of list.entries()) {
+  for (const [i, { file, path, link }] of list.entries()) {
     if (w.signal.aborted) break;
     w.show(i, list.length, file.name);
     try {
       if (!file.size) throw new Error(tr`Die Datei ist leer.`);
       const bit = async (a, b) => new TextDecoder('windows-1252').decode(await file.slice(a, b).arrayBuffer());
       // Dieselbe Datei bekommt immer dieselbe Kennung, so kommt nichts doppelt hinein.
-      const id = 'eigen-' + hash(file.size + '|' + await bit(0, 2e5) + await bit(Math.max(0, file.size - 5e4), file.size)); if (own[id]) { twice++; continue; }
+      const id = 'eigen-' + hash(file.size + '|' + await bit(0, 2e5) + await bit(Math.max(0, file.size - 5e4), file.size)); 
+      const keep = async blob => { if (link) try { await ownBox.put(id, link); return true; } catch { /* nicht überall erlaubt, dann als Kopie */ } if (blob) await ownBox.put(id, blob); return false; };
+      if (own[id]) { twice++; if (link && await keep()) own[id].link = true; continue; }     // neuer Platz gilt, eine frühere Kopie wird frei
       const blob = file.slice(0, file.size, TYPE[/\.(\w+)$/.exec(file.name)[1].toLowerCase()]), seconds = await lengthOf(blob), dirs = ownDir(path);
       let tag = {}; try { tag = await readTags(file); } catch { /* unlesbare Angaben, dann zählt der Dateiname */ }
       const stem = file.name.replace(/\.\w+$/, '').replace(/_/g, ' ').trim(), m = /^(\d{1,3})(?:\s*[.)-]\s*|\s+)(\S.*)$/.exec(stem);
       const no = tag.no ?? (!tag.title && m ? Number(m[1]) : null), o = { id, title: tag.title || m?.[2] || stem, artist: tag.artist || tag.band || (dirs[dirs.length - 2] || ''), band: tag.band || '', album: tag.album || dirs[dirs.length - 1] || '', no: no == null ? null : (Math.max(1, tag.disc || 1) - 1) * 1000 + no, dir: dirs.join('/').slice(0, 500), year: tag.year || 0, genre: tag.genre || '', seconds, size: file.size, added: Date.now(), image: '' };
-      await ownBox.put(id, blob);
+      if (await keep(blob)) o.link = true;
       if (tag.pic) try {
         const p = OWN + 'c' + hash(tag.pic.size + '|' + new TextDecoder('windows-1252').decode(await tag.pic.slice(0, 2e5).arrayBuffer()));
         if (!ownPics[p]) { await ownBox.put(p, tag.pic); ownPics[p] = URL.createObjectURL(tag.pic); } o.image = p;
@@ -14640,7 +14693,7 @@ async function runExport() {
   ask(`<h2>${stop ? tr`Nicht alles gespeichert` : bad.length ? tr`Fast alles gespeichert` : tr`Fertig`}</h2><p>${[plural(neu, '{n} Song gespeichert.', '{n} Songs gespeichert.'), da ? plural(da, '{n} Song lag schon dort.', '{n} Songs lagen schon dort.') : '', stop].filter(Boolean).join(' ')}</p>${badRows(bad)}<button class="btn hot" data-act="close">${tr`Schließen`}</button>`);
 }
 /** Die Musikdatei eines Songs, falls sie schon auf dem Gerät liegt. */
-const fileOf = async t => (isOwn(t) ? await ownBox.get(t.id) : t.id in saved ? await getFile(t.id) : t.id in buffered ? await getFile('v:' + t.id) : null) || null;
+const fileOf = async (t, mayAsk = true) => (isOwn(t) ? await ownFile(t.id, mayAsk) : t.id in saved ? await getFile(t.id) : t.id in buffered ? await getFile('v:' + t.id) : null) || null;
 async function picOf(src, signal) { const r = await fetch(media(src), { credentials: 'omit', signal }); if (!r.ok) return null; const p = await readMax(r, MAX_COVER, ''); return /^image\//.test(p.type) ? p : null; }
 const expBtn = (kind, id) => canExport ? `<button${E('n', 'export', 'Als Dateien speichern')} class="ic" data-act="export" data-kind="${kind}" data-id="${esc(id)}" aria-label="${tr`Als Dateien speichern`}" title="${tr`Als Dateien speichern`}">${ic('folder')}</button>` : '';
 
@@ -14698,9 +14751,9 @@ function playList(list, i = 0, shuffle = me.shuffle) {
 // Der nächste Song liegt schon bereit, denn bei gesperrtem Bildschirm bleibt keine Zeit, ihn erst zu holen.
 let ahead = {}, current = {}, turn = 0;
 const onDisk = t => t.id in saved || t.id in buffered || isOwn(live(t));
-async function fromDisk(t) {
+async function fromDisk(t, mayAsk) {
   if (!t || !onDisk(t)) return null;
-  const blob = await fileOf(live(t)).catch(() => null);
+  let why = ''; const blob = await fileOf(live(t), mayAsk).catch(e => { why = e.why; return null; }); if (why || !blob && isOwn(live(t))) return { why: why || GONE };
   if (!blob) { if (t.id in buffered) delete buffered[t.id]; if (t.id in saved) { delete saved[t.id]; sync(); } return null; }  // der Browser hat aufgeräumt, neu laden
   return { id: t.id, url: URL.createObjectURL(blob) };
 }
@@ -14708,7 +14761,7 @@ async function prepare() {
   buffer();
   const t = me.queue[me.at + 1] || (me.repeat !== 'off' ? me.queue[0] : null), mine = turn;
   if (!t || t.id === ahead.id || t.id === current.id) return;
-  const got = await fromDisk(t);
+  let got = await fromDisk(t, false); if (got?.why) got = null;
   if (mine !== turn) { if (got) URL.revokeObjectURL(got.url); return; }
   if (ahead.url) URL.revokeObjectURL(ahead.url);
   ahead = got || {};
@@ -14728,7 +14781,7 @@ function cue(at = 0) {
   let wait;
   if (current.id === t.id && current.url) set(current);
   else if (ahead.id === t.id && ahead.url) { const f = ahead; ahead = {}; set(f); }
-  else if (onDisk(t)) { audio.pause(); wait = fromDisk(t).then(f => { if (mine === turn) set(f); else if (f) URL.revokeObjectURL(f.url); return mine === turn; }); }
+  else if (onDisk(t)) { audio.pause(); wait = fromDisk(t, true).then(f => { if (mine !== turn) { if (f?.url) URL.revokeObjectURL(f.url); return false; } if (f?.why) { if (old.url) URL.revokeObjectURL(old.url); current = {}; audio.removeAttribute('src'); return f.why; } set(f); return true; }); }
   else set(null);
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: byline(live(t)), album: t.albumTitle || '', artwork: t.image ? [{ src: media(t.image), sizes: '512x512' }] : [] });
@@ -14739,14 +14792,19 @@ function start(at = 0) {
   me.pos = at;
   const go = () => { audio.play().catch(e => { if (e.name === 'NotAllowedError') toast(tr`Tippe auf Play, um zu starten.`); }); prepare(); };
   const wait = cue(at);
-  wait ? wait.then(on => on && go()) : go();
+  wait ? wait.then(on => on === true ? go() : on && noOriginal(on)) : go();
   const t = now();
   if (t?.album) me.recent = [t.album, ...me.recent.filter(a => a !== t.album)].slice(0, 12);
   keep(); drawBar(); mark(); if (location.hash === '#playing') route();
 }
+/** Das Original eines eigenen Songs ist nicht lesbar. Fehlt es, geht es mit dem nächsten weiter. */
+function noOriginal(why) {
+  toast(why === LOCKED ? tr`Erlaube der App, deine Musikdateien zu lesen. Tippe dafür auf Play.` : tr`„${now()?.title}“ liegt nicht mehr dort, wo du die Datei ausgewählt hast. Ist die Festplatte angeschlossen? Sonst wähle sie unter „Feeds“ noch einmal aus.`);
+  drawBar(); if (why !== LOCKED && ++fails < 4 && me.at < me.queue.length - 1) skipTimer = setTimeout(() => next(), 4000);
+}
 function toggle() {
   if (!now()) return;
-  if (!audio.src || audio.error) return start(me.pos);
+  if (!audio.getAttribute('src') || audio.error) return start(me.pos);
   audio.paused ? audio.play().catch(() => {}) : audio.pause();
 }
 function next(auto = false) {
@@ -14867,7 +14925,7 @@ const head = (title, extra = '') => `<header class="head" data-w>${flaeche}<h1${
 const playBtns = (name, extra = '') => `<div class="btns" data-w><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="${name}">${ic('play')}${tr`Abspielen`}</button><button${E('n', 'zufaellig', 'Knopf „Zufällig“', 1)} class="btn line" data-act="mix" data-list="${name}">${ic('shuffle')}${tr`Zufällig`}</button>${extra}</div>`;
 const addForm = () => `<form id="add" class="sec" data-w novalidate><label${E('t', 'feed-text', 'Beschriftung Feed-Adresse')} for="feedurl"><b>${tr`Adresse des Feeds oder der Künstlerseite`}</b></label><input${E('n', 'feed-feld', 'Eingabefeld Feed-Adresse')} type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button${E('n', 'feed-knopf', 'Knopf „Hinzufügen“', 1)} class="btn hot">${ic('plus')}${tr`Hinzufügen`}</button><p${E('t', 'feed-meldung', 'Platz für Meldungen')} class="msg" id="addmsg" role="status"></p><div${E('a', 'feed-hilfe', 'Platz für Hilfe zum Feed')} id="help"></div></form>`;
 /** Abschnitt „Musik von diesem Gerät“. Ordner wählen geht nur am Computer. */
-const ownSec = () => { const l = Object.values(own); return sec(merk`Musik von diesem Gerät`, `<p${E('t', 'eigene-text', 'Text zu eigenen Dateien')} class="soft">${tr`Nimm Musikdateien auf, die du schon hast.`} ${canExport ? tr`Du kannst Dateien und ganze Ordner auch einfach in dieses Fenster ziehen.` + ' ' : ''}${tr`Die App legt sich eine Kopie an, sie bleibt auf diesem Gerät.`}</p>${l.length ? `<p${E('t', 'eigene-angaben', 'Angaben zu eigenen Dateien')}>${plural(l.length, '{n} Song', '{n} Songs')}, ${size(l.reduce((n, o) => n + o.size, 0))}</p>` : ''}<div class="btns" data-w><label${E('n', 'eigene-dateien', 'Knopf „Dateien auswählen“', 1)} class="btn line" tabindex="0">${ic('plus')}${tr`Dateien auswählen`}<input type="file" id="ownfiles" accept="audio&#47;*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.flac,.wav" multiple hidden></label>${canExport ? `<label${E('n', 'eigene-ordner', 'Knopf „Ordner auswählen“', 1)} class="btn line" tabindex="0">${ic('folder')}${tr`Ordner auswählen`}<input type="file" id="owndir" webkitdirectory multiple hidden></label>` : ''}${l.length ? `<button${E('n', 'eigene-leeren', 'Knopf „Alle entfernen“', 1)} class="btn line" data-act="ownclear">${tr`Alle entfernen`}</button>` : ''}</div>`, '', 'eigene', true); };
+const ownSec = () => { const l = Object.values(own), copies = l.filter(o => !o.link).reduce((n, o) => n + o.size, 0); return sec(merk`Musik von diesem Gerät`, `<p${E('t', 'eigene-text', 'Text zu eigenen Dateien')} class="soft">${tr`Nimm Musikdateien auf, die du schon hast.`} ${canExport && (!canLink() || 'getAsFileSystemHandle' in DataTransferItem.prototype) ? tr`Du kannst Dateien und ganze Ordner auch einfach in dieses Fenster ziehen.` + ' ' : ''}${canLinkFiles() ? tr`Die App spielt sie direkt von dort ab, ohne Kopie. Lass sie also an ihrem Platz.` : canLink() ? tr`Ganze Ordner spielt die App direkt von dort ab, ohne Kopie. Lass sie also an ihrem Platz. Nach jedem Neustart fragt der Browser einmal um Erlaubnis. Von einzelnen Dateien legt die App eine Kopie an.` : tr`Die App legt sich eine Kopie an, sie bleibt auf diesem Gerät.`}</p>${l.length ? `<p${E('t', 'eigene-angaben', 'Angaben zu eigenen Dateien')}>${plural(l.length, '{n} Song', '{n} Songs')}${copies ? ', ' + tr`${size(copies)} als Kopie in der App` : ''}</p>` : ''}<div class="btns" data-w>${canLink() ? `<button${E('n', 'eigene-dateien', 'Knopf „Dateien auswählen“', 1)} class="btn line" data-act="ownpick">${ic('plus')}${tr`Dateien auswählen`}</button><button${E('n', 'eigene-ordner', 'Knopf „Ordner auswählen“', 1)} class="btn line" data-act="ownpick" data-id="dir">${ic('folder')}${tr`Ordner auswählen`}</button>` : `<label${E('n', 'eigene-dateien', 'Knopf „Dateien auswählen“', 1)} class="btn line" tabindex="0">${ic('plus')}${tr`Dateien auswählen`}<input type="file" id="ownfiles" accept="audio&#47;*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.flac,.wav" multiple hidden></label>${canExport ? `<label${E('n', 'eigene-ordner', 'Knopf „Ordner auswählen“', 1)} class="btn line" tabindex="0">${ic('folder')}${tr`Ordner auswählen`}<input type="file" id="owndir" webkitdirectory multiple hidden></label>` : ''}`}${l.length ? `<button${E('n', 'eigene-leeren', 'Knopf „Alle entfernen“', 1)} class="btn line" data-act="ownclear">${tr`Alle entfernen`}</button>` : ''}</div>`, '', 'eigene', true); };
 const CORS = '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>';
 const helpFor = url => `<div class="note"><b>${tr`Trotzdem hinzufügen`}</b><p>${tr`1. ${`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><u>`}Feed im Browser öffnen${'</u></a>'} und die Seite als Datei sichern.`}<br>${tr`2. Die Datei hier auswählen.`}</p><label class="btn line" tabindex="0">${tr`Feed-Datei auswählen`}<input type="file" id="feedfile" data-url="${esc(url)}" hidden></label><p class="soft">${tr`Neue Songs erscheinen dann erst, wenn du die Datei erneut auswählst.`}</p>
   <b>${tr`Dauerhaft lösen`}</b><p>${tr`Der Betreiber des Servers legt neben den Feed eine Datei ${'<code>.htaccess</code>'} mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:`}</p><pre>${esc(CORS)}</pre><button type="button" class="btn line" data-act="cors">${tr`Text kopieren`}</button></div>`;
@@ -15444,8 +15502,9 @@ const A = {
     me.playlists.push(p); keep(); location.hash = 'playlist-' + p.id; sync(); toast(tr`„${p.name}“ ist jetzt bei deinen Playlists.`); },
   export: d => askExport(d.kind, d.id), exportgo: () => runExport(),
   setbuffer: d => { me.buffer = Number(d.id); bufferFull = false; keep(); route(); buffer(); },
+  ownpick: d => { if (!task) pickOwn(d.id === 'dir'); },
   ownalbum: d => editOwn(lib.byId.get(d.id).tracks.map(t => t.id), true), 'm-own': () => editOwn([picked.t.id], false),
-  ownclear: () => confirmDo(tr`Alle eigenen Dateien entfernen?`, tr`Die App löscht ihre Kopien.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'ownclear2', ''),
+  ownclear: () => confirmDo(tr`Alle eigenen Dateien entfernen?`, tr`Die Songs verschwinden aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'ownclear2', ''),
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
   setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); },
   statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
@@ -15475,11 +15534,11 @@ const A = {
   'm-keep': () => { saveSong(picked.t); done(); toast(tr`Song gespeichert.`); },
   'g-one': d => playList(gift.tracks, Number(d.i), false),
   'g-song': (d, b) => { saveSong(gift.tracks[d.i]); route(); sync(); b.disabled = true; b.innerHTML = ic('check'); toast(tr`Song gespeichert.`); },
-  delalbum: d => lib.byId.get(d.id).tracks.every(isOwn) ? confirmDo(tr`Album entfernen?`, tr`Die App löscht ihre Kopien von „${esc(lib.byId.get(d.id).title)}“.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'delalbum2', d.id) : confirmDo(tr`Album entfernen?`, tr`„${esc(lib.byId.get(d.id).title)}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es unter „Feeds“ bei „Entfernt“.`, tr`Entfernen`, 'delalbum2', d.id),
+  delalbum: d => lib.byId.get(d.id).tracks.every(isOwn) ? confirmDo(tr`Album entfernen?`, tr`„${esc(lib.byId.get(d.id).title)}“ verschwindet aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'delalbum2', d.id) : confirmDo(tr`Album entfernen?`, tr`„${esc(lib.byId.get(d.id).title)}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es unter „Feeds“ bei „Entfernt“.`, tr`Entfernen`, 'delalbum2', d.id),
   delalbum2: d => { const a = lib.byId.get(d.id); dropAlbum(a); index(); removed(lib.artists.has(key(a.artist)) ? 'artist-' + key(a.artist) : 'albums'); },
-  delartist: d => { const a = lib.artists.get(d.id); confirmDo(tr`Künstler entfernen?`, [a.albums.length ? tr`${esc(a.name)} verschwindet mit ${plural(a.albums.length, '{n} Album', '{n} Alben')} und ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.` : tr`${esc(a.name)} verschwindet mit ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.`, ...(a.tracks.every(isOwn) ? [tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`] : [tr`In Playlists bleiben die Songs erhalten.`, follows(a.feed) ? tr`Du folgst dann nicht mehr.` : '', tr`Zurückholen kannst du alles unter „Feeds“ bei „Entfernt“.`, artistTracks(d.id).some(isOwn) ? tr`Musik von diesem Gerät löscht die App ganz, deine Originale bleiben.` : ''])].filter(Boolean).join(' '), tr`Entfernen`, 'delartist2', d.id); },
+  delartist: d => { const a = lib.artists.get(d.id); confirmDo(tr`Künstler entfernen?`, [a.albums.length ? tr`${esc(a.name)} verschwindet mit ${plural(a.albums.length, '{n} Album', '{n} Alben')} und ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.` : tr`${esc(a.name)} verschwindet mit ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.`, ...(a.tracks.every(isOwn) ? [tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`] : [tr`In Playlists bleiben die Songs erhalten.`, follows(a.feed) ? tr`Du folgst dann nicht mehr.` : '', tr`Zurückholen kannst du alles unter „Feeds“ bei „Entfernt“.`, artistTracks(d.id).some(isOwn) ? tr`Musik von diesem Gerät verschwindet ganz aus der App, deine Originale bleiben.` : ''])].filter(Boolean).join(' '), tr`Entfernen`, 'delartist2', d.id); },
   delartist2: d => { const a = lib.artists.get(d.id), own = new Set(a.albums.map(x => x.id)); a.albums.forEach(dropAlbum); a.tracks.filter(t => !own.has(t.album) || hasSong(t.id)).forEach(dropSong); if (a.feed && follows(a.feed)) setFollow(a.feed, false); removed('artists'); },
-  'm-del': () => isOwn(live(picked.t)) ? confirmDo(tr`Song entfernen?`, tr`Die App löscht ihre Kopie von „${esc(picked.t.title)}“, auch aus Playlists. Dein Original auf dem Gerät bleibt.`, tr`Entfernen`, 'm-del2', '') : confirmDo(tr`Song entfernen?`, tr`„${esc(picked.t.title)}“ verschwindet aus deiner Bibliothek. In Playlists und Lieblingssongs bleibt er erhalten. Zurückholen kannst du ihn unter „Feeds“ bei „Entfernt“.`, tr`Entfernen`, 'm-del2', ''),
+  'm-del': () => isOwn(live(picked.t)) ? confirmDo(tr`Song entfernen?`, tr`„${esc(picked.t.title)}“ verschwindet aus der App, auch aus Playlists. Dein Original auf dem Gerät bleibt.`, tr`Entfernen`, 'm-del2', '') : confirmDo(tr`Song entfernen?`, tr`„${esc(picked.t.title)}“ verschwindet aus deiner Bibliothek. In Playlists und Lieblingssongs bleibt er erhalten. Zurückholen kannst du ihn unter „Feeds“ bei „Entfernt“.`, tr`Entfernen`, 'm-del2', ''),
   'm-del2': () => { dropSong(live(picked.t)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
   async unweg(d) {
     if (d.k !== 'f') { const t = me.weg[d.id].t; setWeg(d.id, d.k, false); index(); if (t) saveSong(t, true); done(); return toast(tr`Wieder in deiner Bibliothek.`); }
@@ -15627,7 +15686,8 @@ const hasFiles = e => [...e.dataTransfer?.types || []].includes('Files');
 document.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
 document.addEventListener('drop', async e => {
   if (!hasFiles(e)) return; e.preventDefault(); const pics = [...e.dataTransfer.files];
-  const songs = await dropped([...e.dataTransfer.items].map(i => i.webkitGetAsEntry?.()).filter(Boolean), pics); if (songs.some(({ file }) => AUDIO.test(file.name))) { if (!task) addOwn(songs); return; }
+  const items = [...e.dataTransfer.items].filter(i => i.kind === 'file'), entries = items.map(i => i.webkitGetAsEntry?.()).filter(Boolean), handles = canLink() && items.map(i => i.getAsFileSystemHandle?.().catch(() => null));
+  const roots = handles && await Promise.all(handles), songs = roots?.length && roots.every(Boolean) ? await walkHandles(roots) : await dropped(entries, pics); if (songs.some(({ file }) => AUDIO.test(file.name))) { if (!task) addOwn(songs); return; }
   const f = pics.find(f => f.type.startsWith('image/')), p = curPl(); if (!f || !p) return;
   try { const v = await smallPic(f); if ($('#plform')) { plDraft = v; return drawPics(); } setCover(p, v); keep(); route(); toast(tr`Neues Cover gespeichert.`); } catch (err) { toast(err.message); }
 });
