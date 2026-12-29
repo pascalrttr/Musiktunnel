@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-KY5L2YOiX10EMNtwzLC/alX4Fs7POOcgIP/AQRRvYwk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-2JeNYdmVH/jJpjiTSFTLtL5oOXTCKphkbQzuJKDwY48='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12862,6 +12862,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} plays"
    },
    "Meistgespielt": "Most played",
+   "Weniger zeigen": "Show less",
+   "Alle {0} Songs zeigen": "Show all {0} songs",
    "Alben sortieren": "Sort albums",
    "Nach Titel": "By title",
    "Nach Artist": "By artist",
@@ -12872,7 +12874,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} albums without a recognisable colour are at the end."
    },
    "Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.": "Albums and songs now show who worked on them, for example on guitar or as a producer. Tap a name to see all albums and songs by that person in your library. The artists enter these details themselves.",
-   "Auf den Seiten der Artists steht die Bio jetzt ganz unten.": "On artist pages, the bio is now at the very bottom.",
+   "Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.": "Artist pages now start with the albums, followed by ten songs you play most, with the bio at the very bottom. A button expands the list to all songs.",
    "Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.": "Albums can now be sorted by title, artist, most played and the colour of their covers.",
    "Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.": "Albums, artists and songs now have their own search field at the top. As you type, you only see what matches.",
    "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
@@ -15971,6 +15973,14 @@ const times = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="im
 /* Sortierung „Meistgespielt“: ein Knopf über der Liste, gemerkt je Seite (me.sort). Er erscheint, sobald es etwas zu sortieren gibt. */
 const sorted = (k, list, n) => me.sort[k] ? [...list].sort((a, b) => n(b) - n(a)) : list;
 const sortBtn = (k, list, n) => list.length > 1 && list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
+/* Artist-Seite: erst zehn Songs, die meistgehörten und danach die zuletzt hinzugefügten. alleSongs: die Seite, auf der alle ausgeklappt sind.
+   Die Liste zum Abspielen enthält immer alle, nach den zehn geht es also mit den übrigen weiter. */
+const ZEHN = 10; let alleSongs = '';
+function zehnZuerst(l) {
+  const srv = new Map(srvFeeds().map(f => [f.id, f.since || 0])), einzeln = new Map(me.songs.map(t => [t.id, t.at])), dazu = new Map(l.map(t => [t.id, feeds[t.feed]?.added || srv.get(t.feed) || own[t.id]?.added || einzeln.get(t.id) || 0]));
+  return [...l].sort((a, b) => plays(b.id) - plays(a.id) || dazu.get(b.id) - dazu.get(a.id));
+}
+const alleBtn = (k, n) => n > ZEHN ? `<button${E('n', 'alle-songs', 'Knopf „Alle Songs zeigen“', 1)} class="btn line" data-act="allesongs" data-id="${k}" aria-expanded="${alleSongs === k}">${alleSongs === k ? tr`Weniger zeigen` : tr`Alle ${n.toLocaleString(lang)} Songs zeigen`}</button>` : '';
 const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
 /* ---------- Alben sortieren ----------
    me.sort.albums: fehlt = Titel, true = Meistgespielt (wie in älteren Fassungen), 'artist' oder 'farbe'. */
@@ -16060,7 +16070,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.17', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists steht die Bio jetzt ganz unten.']],
+  ['1.17', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.']],
   ['1.16', ['Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.']],
   ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
   ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
@@ -16400,7 +16410,7 @@ const V = {
     const a = lib.artists.get(id); if (!a) return crSeite(id);
     const k = 'artist-' + id, cr = leute().map.get(id), da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
     return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${zeitBtn('k', a.id)}${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
-      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, rows('artist', l, { limit: 100, plays: me.sort[k] && songPlays }), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', zehnZuerst(da), { limit: ZEHN, plays: me.sort[k] && songPlays }) : rows('artist', l, { plays: me.sort[k] && songPlays })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
@@ -16856,6 +16866,7 @@ const A = {
   open: () => { location.hash === '#playing' ? history.back() : location.hash = 'playing'; },
   back: () => { history.length > 1 ? history.back() : location.hash = ''; },
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
+  allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
   cover: (d, b) => showCover(b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
   sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
