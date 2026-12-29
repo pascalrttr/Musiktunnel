@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="seite.css">
 <link rel="stylesheet" href="musik-liste.css">
+<link rel="stylesheet" href="bibliothek.css">
 <style>
 :root {
   --bg: #0b1822; --panel: #12242f; --panel2: #1a303e; --line: #29414f;
@@ -69,6 +70,18 @@ input[type=color] { width: 28px; height: 24px; padding: 0; border: 1px solid var
 .item.locked { pointer-events: none; }
 #navGhost { pointer-events: none; }
 .item.player *, .item.musik * { pointer-events: none; }
+/* Fenster „Releases“ */
+#bibModal { width: min(980px, 94vw); max-height: 92vh; overflow: auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font-size: 14px; }
+#bibModal::backdrop { background: rgba(6,14,20,.8); }
+#bibModal header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+#bibModal :is(h2, h3) { margin: 0; font-size: 18px; } #bibModal h3 { font-size: 16px; }
+#bibModal .zwei { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
+#bibModal .liste { display: grid; gap: 4px; margin: 12px 0; max-height: 52vh; overflow: auto; }
+#bibModal .liste button { text-align: left; white-space: normal; } #bibModal .liste .an { border-color: var(--sel); }
+#bibModal .liste span { display: block; color: var(--dim); font-size: 12px; }
+#bibModal form { display: grid; gap: 10px; align-content: start; }
+#bibModal .f { font-size: 13px; } #bibModal .f :is(input, select, textarea) { padding: 7px 8px; font-size: 14px; } #bibModal .row { margin: 0; gap: 10px; }
+#bibModal p { margin: 0; } #bibModal [hidden] { display: none; }
 .item:hover { outline: 1px solid rgba(77,163,255,.55); }
 .item.sel { outline: 1.5px solid var(--sel); }
 .item.has-link::after { content: '↗'; position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; border-radius: 50%;
@@ -194,6 +207,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
   <input type="file" id="audioFile" accept="audio/*" hidden>
   <button id="btnMusik" title="Playlist oder Musikauswahl aus Musiktunnel hinzufügen">+ Musik</button>
   <input type="file" id="musikFile" accept=".json,application/json" hidden>
+  <button id="btnBib" title="Releases in der Musikbibliothek eintragen, ändern oder herausnehmen">Releases</button>
   <button id="btnDraw" title="Pinsel, Spraydose, Radiergummi">✎ Zeichnen</button>
   <button id="btnUndo" title="Rückgängig (⌘Z)">↶</button>
   <button id="btnRedo" title="Wiederholen (⇧⌘Z)">↷</button>
@@ -273,6 +287,7 @@ kbd { background: #1d3645; border: 1px solid #38566a; border-bottom-width: 2px; 
 <script src="layout.js"></script>
 <script src="editor-farben.js"></script>
 <script src="editor-musik.js"></script>
+<script src="editor-bibliothek.js"></script>
 <script>
 'use strict';
 /* ───────────────── Zustand ───────────────── */
@@ -288,7 +303,7 @@ const PROGRAMM = {"title": "{name} für den Computer", "description": "{name} al
 function normalize() {
   data.mobileWidth ||= 480; data.site ||= { name: '' };
   if (!data.site.programm) { data.site.programm = true; data.pages.programm ||= JSON.parse(JSON.stringify(PROGRAMM)); }
-  data.musik ||= {}; data.sprachen ||= {};
+  data.musik ||= {}; data.sprachen ||= {}; data.bibliothek ||= { mail: '', eintraege: [] };
   if (!data.site.hoeren && window.MUSIK) {              // Seite musiktunnel.de/hoeren, kommt einmal als Vorlage dazu
     data.site.hoeren = true;
     if (!data.pages.hoeren) { data.pages.hoeren = JSON.parse(JSON.stringify(MUSIK.SEITE)); Object.assign(data.musik, JSON.parse(JSON.stringify(MUSIK.DATEN))); }
@@ -413,8 +428,15 @@ const MISCHEN = [['', 'Normal'], ['multiply', 'Multiplizieren'], ['screen', 'Neg
   ['hue', 'Farbton'], ['saturation', 'Sättigung'], ['color', 'Farbe'], ['luminosity', 'Helligkeit']];
 const mischt = it => !!it.blend && MISCHEN.some(([k]) => k === it.blend);
 /* Stil eines Elements. u macht aus Einheiten eine CSS-Länge: im Editor Pixel, auf der Seite calc(). */
-const waechst = it => it.type === 'text' || it.type === 'musik' || it.type === 'sprache';   // Höhe ergibt sich aus dem Inhalt
-const merkHoehe = (it, el) => { if (sprache === 'de' && el && waechst(it)) it.h = r1(el.offsetHeight / zoom); };   // gemessen wird am deutschen Text
+const waechst = it => it.type === 'text' || it.type === 'musik' || it.type === 'bibliothek' || it.type === 'sprache';   // Höhe ergibt sich aus dem Inhalt
+const merkHoehe = (it, el) => { if (sprache === 'de' && el && waechst(it)) { const h = r1(el.offsetHeight / zoom); if (it.type === 'bibliothek') ruecken(it, h); else it.h = h; } };   // gemessen wird am deutschen Text
+/* Wird die Bibliothek höher oder niedriger, rückt alles darunter mit. Auf der fertigen Seite macht das bibliothek.js. */
+function ruecken(it, h) {
+  const d = h - it.h, ende = it.y + it.h - 1; if (Math.abs(d) < 4) return;
+  it.h = h; P().height = Math.max(400, P().height + d);
+  P().items.forEach(i => { if (i !== it && i.y >= ende) { i.y += d; const e = elOf(i.id); if (e) applyGeom(e, i); } });
+  stage.style.height = P().height * zoom + 'px'; $('#heightHandle').textContent = P().height + ' hoch';
+}
 function styleOf(it, u) {
   const type = it.type || 'image';
   let c = `left:${u(it.x)};top:${u(it.y)};width:${u(it.w)};`;
@@ -426,7 +448,7 @@ function styleOf(it, u) {
   if (type === 'text' || type === 'button' || type === 'sprache') c += `font:${it.weight || 400} ${u(it.size)}/${type !== 'button' ? it.lh || 1.3 : 1.1} '${it.font || 'Outfit'}',sans-serif;color:${it.color || '#0c2233'};`;
   if (type === 'text' || type === 'sprache') c += `text-align:${it.align || 'left'};` + (/^h[12]$/.test(it.tag) ? 'letter-spacing:-.02em;' : '');
   if (type === 'button' || type === 'box') c += `background:${it.fill || '#bfe3ff'};`;
-  if (type === 'musik') c += MUSIK.stil(it, u);
+  if (type === 'musik' || type === 'bibliothek') c += MUSIK.stil(it, u);
   if (type === 'player') c += `color:${it.color || '#0c2233'};--k:${u(it.h / 64)};--ac:${it.accent || '#ff4a1c'};`;
   if (type === 'image' && it.pos && it.pos !== '50% 50%') c += `--pos:${it.pos};`;
   return c;
@@ -471,6 +493,7 @@ function itemHtml(it, n) {
   if (it.type === 'box') return a ? `<a class="item" ${st} ${a} aria-label="${esc(it.link)}"></a>` : `<div class="item" ${st}></div>`;
   if (it.type === 'player') return `<div class="item player" ${st}>${plHtml().replace('<div class="pl">', () => `<div class="pl" data-src="${esc(fileUrl(it.src))}">`).replace('<div class="pl-title">', () => '<div class="pl-title">' + esc(zeigt(it.title)))}</div>`;
   if (it.type === 'musik') return `<div class="item musik" ${st}${it.sofort ? ' data-sofort' : ''}>${MUSIK.html(it, data.musik[it.liste], wort)}</div>`;
+  if (it.type === 'bibliothek') return `<div class="item musik bibliothek" data-h="${it.h}" ${st}${it.sofort ? ' data-sofort' : ''}>${BIBLIOTHEK.html(it, data.bibliothek, wort, sprache)}</div>`;
   const img = `<img src="${esc(fileUrl(it.src))}" alt="${esc(zeigt(it.alt))}" loading="lazy">`;
   return a ? `<a class="item" ${st} ${a}>${img}</a>` : `<div class="item" ${st}>${img}</div>`;
 }
@@ -479,9 +502,10 @@ function seiteHtml(n) {
   const p = data.pages[n], u = v => `calc(var(--u)*${v})`;
   const view = (v, cls, w) => `<div class="ansicht ${cls}" style="--breite:${w};height:${u(v.height)}${v.items.some(mischt) ? `;background:${esc(p.background || '#ffffff')};isolation:isolate` : ''}">\n${navHtml(u, cls === 'mobil', n, true)}\n${v.items.map(it => itemHtml(it, n)).filter(Boolean).join('\n')}\n</div>`;
   const all = [...p.items, ...(p.mobile ? p.mobile.items : [])], title = esc(zeigt(p.title)), desc = esc(zeigt(p.description));
+  const musik = i => i.type === 'musik' || i.type === 'bibliothek', bib = all.some(i => i.type === 'bibliothek');
   const tiefe = pfad(n, sprache).split('/').length - 1, fassungen = sprachenVon(n), adr = l => esc(data.site.adresse + '/' + pfad(n, l).replace(/(^|\/)index\.html$/, '$1'));
   const andere = data.site.adresse && fassungen.length > 1 ? fassungen.map(l => `<link rel="alternate" hreflang="${l}" href="${adr(l)}">\n`).join('') + `<link rel="alternate" hreflang="x-default" href="${adr('de')}">\n` : '';
-  const worte = sprache !== 'de' && all.some(i => i.type === 'player' || i.type === 'musik') ? `<script type="application/json" id="worte">${JSON.stringify(data.sprachen[sprache].worte || {}).replace(/</g, '\\u003c')}<\/script>\n` : '';
+  const worte = sprache !== 'de' && all.some(i => i.type === 'player' || musik(i)) ? `<script type="application/json" id="worte">${JSON.stringify(data.sprachen[sprache].worte || {}).replace(/</g, '\\u003c')}<\/script>\n` : '';
   return `<!DOCTYPE html>
 <html lang="${sprache}">
 <head>
@@ -493,13 +517,13 @@ ${desc ? `<meta name="description" content="${desc}">\n<meta property="og:descri
 ${andere}<link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="seite.css">
-${all.some(i => i.type === 'musik') ? '<link rel="stylesheet" href="musik-liste.css">\n' : ''}</head>
+${all.some(musik) ? '<link rel="stylesheet" href="musik-liste.css">\n' : ''}${bib ? '<link rel="stylesheet" href="bibliothek.css">\n' : ''}</head>
 <body class="seite${p.mobile ? ' hat-mobil' : ''}" style="background:${esc(p.background || '#ffffff')}">
 <main>
 ${view(p, 'desktop', data.width)}
 ${p.mobile ? view(p.mobile, 'mobil', data.mobileWidth) : ''}
 </main>
-${worte}${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(i => i.type === 'musik') ? '<script defer src="musik-liste.js"><\/script>\n' : ''}</body>
+${worte}${all.some(i => i.type === 'player') ? '<script defer src="player.js"><\/script>\n' : ''}${all.some(musik) ? '<script defer src="musik-liste.js"><\/script>\n' : ''}${bib ? '<script defer src="bibliothek.js"><\/script>\n' : ''}</body>
 </html>
 `;
 }
@@ -517,9 +541,10 @@ function makeEl(it) {
     el.classList.add('text', 'sprachwahl'); el.innerHTML = sprachwahl(page, false);
   } else if (it.type === 'box') {
     // nur Farbe
-  } else if (it.type === 'musik') {
-    el.innerHTML = MUSIK.html(it, data.musik[it.liste], wort);
-    el.querySelectorAll('button,a').forEach(b => { b.tabIndex = -1; });
+  } else if (it.type === 'musik' || it.type === 'bibliothek') {
+    if (it.type === 'musik') el.innerHTML = MUSIK.html(it, data.musik[it.liste], wort);
+    else { el.classList.add('musik'); el.innerHTML = BIBLIOTHEK.html(it, data.bibliothek, wort, sprache); }
+    el.querySelectorAll('button,a,select,input').forEach(b => { b.tabIndex = -1; });
     if (it.sofort) el.querySelectorAll('.ml-bild').forEach(b => { if (!b.dataset.b) return; const i = new Image(); i.alt = ''; i.onload = () => b.replaceChildren(i); i.src = b.dataset.b; });
   } else if (it.type === 'player') {
     el.innerHTML = PL_HTML; el.querySelector('.pl-title').textContent = zeigt(it.title);
@@ -737,6 +762,7 @@ async function save() {
       if (await exists(f) && !await mine(f) && n !== 'programm' && !confirm(`${f} stammt nicht aus diesem Editor.\nErsetzen?`)) { skipped.push(f); continue; }
       await writeFile(f, pageHtml(n, l));
     }
+    if (data.pages.bibliothek) for (const [f, t] of Object.entries(BIBLIOTHEK.listen(data.bibliothek, fill('{name}') + ' Musikbibliothek'))) await writeFile(f, t);   // offene Listen zum Kopieren
     const neu = new Set(dateien(data).map(([f]) => f));
     for (const [f] of old?.pages ? dateien(old) : []) {
       if (!neu.has(f) && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
@@ -1294,6 +1320,7 @@ document.addEventListener('keydown', e => {
     else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); drawPopUndo(); }
     return;
   }
+  if ($('#bibModal[open]')) return;
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
   if (mod && k === 's') { e.preventDefault(); save(); return; }
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -1351,7 +1378,7 @@ const SHORTCUTS_HTML = `<div class="sec"><div class="t">Kurzbefehle</div><div cl
         <span><kbd>⌘</kbd>+Scrollen</span><span>Zoomen</span>
         <span><kbd>⌘S</kbd></span><span>Speichern</span>
       </div></div>`;
-const nameOf = it => it.type === 'sprache' ? 'Sprachwahl' : it.type === 'text' ? 'Text' : it.type === 'player' ? 'Audio-Player' : it.type === 'musik' ? 'Musik' : it.type === 'button' ? 'Knopf' : it.type === 'box' ? 'Farbfläche' : it.src.split('/').pop();
+const nameOf = it => it.type === 'sprache' ? 'Sprachwahl' : it.type === 'text' ? 'Text' : it.type === 'player' ? 'Audio-Player' : it.type === 'musik' ? 'Musik' : it.type === 'bibliothek' ? 'Musikbibliothek' : it.type === 'button' ? 'Knopf' : it.type === 'box' ? 'Farbfläche' : it.src.split('/').pop();
 /* Übersetzen: Hinweis unter einem Textfeld und Liste der offenen Texte einer Seite */
 const feldWert = t => sprache === 'de' ? t || '' : t && data.sprachen[sprache].texte[t] || '';
 const feldHinweis = t => {
@@ -1413,7 +1440,7 @@ function renderInspector() {
       ${mixFields(its)}
       <div class="sec"><div class="btns"><button data-act="dup">Duplizieren</button><button data-act="front">Nach vorne</button><button data-act="back">Nach hinten</button><button data-act="del" class="danger">Löschen</button></div></div>`;
   } else {
-    const it = its[0], isMusik = it.type === 'musik', isSprache = it.type === 'sprache', isText = waechst(it) && !isMusik, isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox && !isMusik;
+    const it = its[0], isBib = it.type === 'bibliothek', isMusik = it.type === 'musik' || isBib, isSprache = it.type === 'sprache', isText = waechst(it) && !isMusik, isPlayer = it.type === 'player', isButton = it.type === 'button', isBox = it.type === 'box', isImage = !isText && !isPlayer && !isButton && !isBox && !isMusik;
     const title = nameOf(it);
     let h = `<h3>${esc(title)}</h3><div class="sub">${esc(it.srcOriginal || it.src || '')}</div>`;
     if (isText) h += `<div class="sec">${isSprache ? '<p class="note">Führt zur selben Seite in den anderen Sprachen. Der Text entsteht von selbst.</p>' : `<label class="f">Text<textarea data-k="text">${esc(feldWert(it.text))}</textarea></label>${feldHinweis(it.text)}`}
@@ -1435,13 +1462,13 @@ function renderInspector() {
       <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" data-k="color" value="${it.color || '#0c2233'}"></label>
       <label class="f">Akzentfarbe<input type="color" data-k="accent" value="${it.accent || '#ff4a1c'}"></label></div>
       <p class="note" style="margin-top:6px">Neue Audiodatei: oben auf <b>+ Player</b> klicken oder die Datei auf die Fläche ziehen.</p></div>`;
-    if (isMusik) h += `<div class="sec"><label class="f">Musik<select data-k="liste">${Object.entries(data.musik).map(([k, m]) => `<option value="${esc(k)}" ${k === it.liste ? 'selected' : ''}>${esc(m.name)} (${m.art === 'alben' ? m.alben.length + ' Alben' : m.songs.length + ' Songs'})</option>`).join('')}</select></label>
+    if (isMusik) h += `<div class="sec">${isBib ? `<p class="note" style="margin-top:0">${data.bibliothek.eintraege.length} Releases. Alles darunter rückt von selbst nach.</p><div class="btns"><button data-act="releases" class="primary">Releases eintragen und ändern</button></div>` : `<label class="f">Musik<select data-k="liste">${Object.entries(data.musik).map(([k, m]) => `<option value="${esc(k)}" ${k === it.liste ? 'selected' : ''}>${esc(m.name)} (${m.art === 'alben' ? m.alben.length + ' Alben' : m.songs.length + ' Songs'})</option>`).join('')}</select></label>`}
       <div class="row" style="margin-top:6px">${num('Schriftgröße', 'size', it.size, 'step="1" min="8"')}${num('Spalten', 'cols', it.cols || 1, 'step="1" min="1" max="10"')}</div>
       <div class="row" style="margin-top:6px"><label class="f">Textfarbe<input type="color" data-k="color" value="${it.color || '#181718'}"></label>
       <label class="f">Akzentfarbe<input type="color" data-k="accent" value="${it.accent || '#fca6af'}"></label></div>
       <label class="check" style="margin-top:6px"><input type="checkbox" data-k="sofort" ${it.sofort ? 'checked' : ''}> Cover sofort laden</label>
       <p class="note" style="margin-top:6px">Ohne Haken lädt die Seite Cover erst, wenn jemand etwas abspielt oder auf „Cover zeigen“ tippt. So erfahren fremde Server nicht schon beim Öffnen, wer die Seite besucht.</p>
-      <div class="btns"><button data-act="musikneu">Durch Datei aus der App ersetzen</button></div></div>`;
+      ${isBib ? '' : '<div class="btns"><button data-act="musikneu">Durch Datei aus der App ersetzen</button></div>'}</div>`;
     if (isText && !isSprache && Object.keys(data.sprachen).length) h += `<div class="sec"><label class="check"><input type="checkbox" data-k="nurUebersetzt" ${it.nurUebersetzt ? 'checked' : ''}> Nur auf übersetzten Seiten zeigen</label></div>`;
     h += `<div class="sec"><div class="t">Position und Größe</div>
       <div class="row">${num('X', 'x', it.x)}${num('Y', 'y', it.y)}</div>
@@ -1512,7 +1539,7 @@ insp.addEventListener('input', e => {
     else { if (t.value === '' || isNaN(+t.value)) return; it[k] = +t.value; }
     if (k === 'link' && !it.link) it.newTab = false;
     if (k === 'link' && /^https?:/.test(it.link)) it.newTab = true;
-    if (k === 'text' || k === 'nurUebersetzt' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik') refreshItem(it);
+    if (k === 'text' || k === 'nurUebersetzt' || k === 'link' || k === 'tag' || it.type === 'player' || it.type === 'musik' || it.type === 'bibliothek') refreshItem(it);
     else { const el = elOf(it.id); applyGeom(el, it); merkHoehe(it, el); }
   } else if (t.dataset.pos) {
     const [px, py] = (it.pos || '50% 50%').split(' ').map(parseFloat);
@@ -1540,7 +1567,7 @@ insp.addEventListener('click', e => {
   if (b.hasAttribute('data-tint')) return setTint(it, b.dataset.tint || null);
   ({ lock: () => { it.locked = true; sel.clear(); commit(); renderAll(); }, del: removeSel, dup: duplicate, front: () => layer('front'), back: () => layer('back'),
      ratio: () => resetRatio(it), musikneu: () => { musikZiel = it; $('#musikFile').click(); }, editdraw: () => openDraw(it), crop: () => openCrop(it), delpage: deletePage,
-     gomobile: () => setEditMode('mobile'), addsprache: addSprache,
+     gomobile: () => setEditMode('mobile'), releases: () => $('#btnBib').click(), addsprache: addSprache,
      passt: () => { geprueft(data.sprachen[sprache], b.dataset.t); commit(); renderInspector(); },
      mobresync: () => { if (confirm('Die mobile Ansicht wird durch eine neue, von der Desktop-Version abgeleitete Kopie ersetzt. Eigene Anpassungen in der mobilen Ansicht gehen dabei verloren. Fortfahren?')) { delete rawPage().mobile; sel.clear(); commit(); renderAll(); } },
      mobremove: () => { if (confirm('Mobile Ansicht entfernen? Auf dem Handy wird die Seite danach automatisch aus der Desktop-Version verkleinert.')) { delete rawPage().mobile; setEditMode('desktop'); commit(); } },
@@ -1575,6 +1602,7 @@ $('#audioFile').onchange = async e => {
 };
 $('#btnMusik').onclick = () => { musikZiel = null; $('#musikFile').click(); };
 $('#musikFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) musikLaden(f, musikZiel); };
+$('#btnBib').onclick = BIBLIOTHEK.fenster({ daten: () => data.bibliothek, fertig: () => { renderAll(); commit(); }, meldung: toast });
 $('#btnDraw').onclick = () => openDraw(null);
 $('#btnNewPage').onclick = newPage;
 $('#btnDesktopMode').onclick = () => setEditMode('desktop');
