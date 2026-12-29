@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-E7y9Z4K3nnjyOttPz+qe6aHB+eiFuAWi3kT/IAXMiIw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-x5heJg1h4VUWx67KupKEfCTZaUQIvgyhXjOXdK9Qdo8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -169,6 +169,8 @@ img.art[data-act]{cursor:zoom-in}
 @media(min-width:1100px){#bar .klang{display:block}}
 /* Zahnrad oben rechts in der Bibliothek */
 .zahn{position:absolute;z-index:1;top:calc(var(--top) + 20px);right:var(--g);background:var(--bg)}
+/* Musikbibliothek in der Suche */
+.card.bib div.art{background:#fca7af;color:#191718}.card.bib.f1 div.art{background:#f3c98b}.card.bib.f2 div.art{background:#c9b8e0}.card.bib.f3 div.art{background:#a9cfc0}.note .btn{justify-self:start}
 /* Songtexte */
 #texte{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--sky);color:var(--ink);overflow:hidden}#texte[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #texte header{display:flex;align-items:center;gap:12px;padding:calc(var(--top) + 12px) var(--g) 10px}#texte header div{flex:1}#texte header b,#texte header span{display:block}
@@ -12599,6 +12601,19 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
  "en": {
   "name": "English",
   "texte": {
+"In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.": "On your phone, Search now shows the music library, a hand-picked selection of releases sorted by genre. You can turn it off in the settings or enter a different list.",
+"Unter dieser Adresse liegt keine Musikbibliothek.": "There’s no music library at this address.",
+"Die Musikbibliothek ist gerade nicht erreichbar.": "The music library can’t be reached right now.",
+"Musikbibliothek wird geladen …": "Loading the music library …",
+"Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.": "Covers come straight from the artists’ servers. Those servers will see your IP address.",
+"Cover zeigen": "Show covers",
+"Neu in der Musikbibliothek": "New in the music library",
+"Musikbibliothek": "Music library",
+"Aus der Musikbibliothek": "From the music library",
+"Musikbibliothek in der Suche zeigen": "Show the music library in Search",
+"Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.": "Music we picked for you. The app loads the list when you open Search. The music comes straight from the artists’ servers. As with any website, these servers see your IP address.",
+"Eine andere Liste benutzen": "Use a different list",
+"Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.": "Anyone can offer their own music library. Enter the address of their list here. Empty means musiktunnel.de.",
 "Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.": "On your phone, “Feeds” is now in the bar at the bottom. This is also where you connect your own server.",
 "Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.": "On your phone, open the settings with the gear at the top right of the library.",
 "Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.": "On your phone, the library no longer slides sideways.",
@@ -15575,7 +15590,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.10', ['Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.', 'Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.', 'Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.']],
+  ['1.10', ['Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.', 'Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.', 'Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.', 'In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.']],
   ['1.8', ['Songtexte laufen beim Hören mit. Sie kommen von den Artists oder von deinem eigenen Navidrome- oder Jellyfin-Server. Tippe im Player auf „Songtext“.', 'Fehlt ein Text, sucht die App ihn auf Wunsch bei LRCLIB, einer freien Sammlung. Das schaltest du in den Einstellungen ein.']],
   ['1.7', ['Songs vom eigenen Server können mehrere Artists haben und liegen dann bei allen. Compilations bleiben ein Album.', 'Bilder und Biografien der Artists kommen von deinem Server. Fehlt dort etwas, sucht die App auf Wunsch bei Wikipedia. Das schaltest du in den Einstellungen ein.', 'Cover vom eigenen Server sind beim Öffnen schärfer, und „Alle Zeiten“ zählt mit, was dein Server schon gezählt hat.']],
   ['1.6', ['Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.']],
@@ -15647,6 +15662,67 @@ function feedList() {
     + (part(tr`Künstler, denen du folgst`, artists) + part(tr`Einzelne Alben`, albums) + part(tr`Einzelne Songs`, songs) + part('', gone) || `<p class="soft">${words.length ? tr`Nichts gefunden.` : tr`Hier ist gerade nichts gespeichert.`}</p>`);
 }
 
+/* ---------- Musikbibliothek in der Suche (am Handy) ----------
+   Eine Liste von Releases, die auf der Website gepflegt wird (bibliothek/liste.json). Jede Person kann eine andere Liste eintragen
+   oder die Bibliothek ausschalten. Geladen wird erst, wenn die Suche offen ist, der letzte Stand bleibt auf dem Gerät.
+   Mit den Servern der Künstler verbindet sich die App erst, wenn man ein Release öffnet oder „Cover zeigen“ wählt. */
+const BIB = 'https://musiktunnel.de/bibliothek/liste.json', bibHost = () => me.bibUrl || BIB, bibOn = () => !me.noBib && !dzWide.matches && !window.GESTALTEN;
+let bib = null, bibRun = null, bibError = '';          // bib: { url, at, list, feeds: { Adresse: { at, f } } }
+const bibGet = new Map(), bibBad = new Map(), bibFind = id => bib?.list.find(r => r.id === id);
+const bibKeep = () => save('bibliothek', bib);
+function bibRead(d) {
+  const s = (v, n = 200) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '', seen = new Set();
+  if (!Array.isArray(d?.releases)) throw new Error(tr`Unter dieser Adresse liegt keine Musikbibliothek.`);
+  return d.releases.slice(0, 1000).map(r => ({ id: hash(s(r?.feed, 1000)), title: s(r?.titel), artist: s(r?.band), feed: s(r?.feed, 1000), genre: (Array.isArray(r?.genre) ? r.genre : []).map(g => s(g, 40)).filter(Boolean).slice(0, 3), since: s(r?.seit, 10) }))
+    .filter(r => /^https?:\/\//i.test(r.feed) && r.title && !seen.has(r.id) && seen.add(r.id));
+}
+/** Holt die Liste, höchstens einmal in der Stunde. Bis sie da ist, steht dort der letzte Stand. */
+function bibLoad() {
+  return bibRun ??= (async () => {
+    await 0; const url = bibHost();   // erst zeichnen, dann laden
+    try {
+      if (!bib) { const old = await load('bibliothek'); if (Array.isArray(old?.list)) { bib = old; bib.feeds ||= {}; } }
+      if (bib && bib.url !== url) bib = null; else if (bib) bibPaint();
+      if (bib && Date.now() - bib.at < 36e5) return;
+      const list = bibRead(JSON.parse((await getText(url)).text)); if (url !== bibHost()) return;
+      const feeds = {}; for (const r of list) if (bib?.feeds[r.feed]) feeds[r.feed] = bib.feeds[r.feed];
+      bib = { url, at: Date.now(), list, feeds }; bibError = ''; bibKeep();
+    } catch (e) { bibError = e instanceof SyntaxError ? tr`Unter dieser Adresse liegt keine Musikbibliothek.` : e.message; }
+    finally { bibRun = null; bibPaint(); }
+  })();
+}
+const bibPaint = () => { const el = $('#hits'); if (el && screen === 'search' && bibOn()) { const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); el.innerHTML = hits(); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
+/** Liest den Feed eines Releases. Was schon da ist, kommt sofort und wird höchstens einmal am Tag erneuert. */
+function bibFeed(r) {
+  const old = bib.feeds[r.feed]; if (old && Date.now() - old.at < 864e5) return Promise.resolve(old.f);
+  if (!bibGet.has(r.feed)) bibGet.set(r.feed, readFeed(r.feed).then(f => { if (!f.tracks.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`); bibBad.delete(r.id); if (bib) { bib.feeds[r.feed] = { at: Date.now(), f }; bibKeep(); } return f; }).finally(() => bibGet.delete(r.feed)));
+  return bibGet.get(r.feed);
+}
+const bibMine = r => { const f = Object.values(feeds).find(x => x.url === r.feed || x.was?.includes(r.feed)); return f && albumsOf(f).find(a => lib.byId.has(a.id)); };
+const bibCard = r => { const mine = bibMine(r), pic = mine?.image || me.bibCover && bib.feeds[r.feed]?.f.image || ''; return `<a class="card bib f${parseInt(r.id.slice(-2), 36) % 4}"${pic || !me.bibCover ? '' : ` data-bib="${r.id}"`} href="#${mine ? 'album-' + mine.id : 'release-' + r.id}">${art(pic, r.title)}<b>${esc(r.title)}</b><span class="cut">${esc(r.artist)}</span></a>`; };
+let bibBusy = 0; const bibWait = [];
+const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWait.shift(), r = el.isConnected && bibFind(el.dataset.bib); if (!r || bibBad.has(r.id)) continue; bibBusy++; bibFeed(r).then(f => { for (const c of document.querySelectorAll(`[data-bib="${r.id}"]`)) { c.removeAttribute('data-bib'); if (f.image) c.querySelector('.art').outerHTML = art(f.image, r.title); } }, e => { bibBad.set(r.id, e.message); }).finally(() => { bibBusy--; bibNext(); }); } };
+const bibEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { bibEye.unobserve(e.target); bibWait.push(e.target); } bibNext(); }, { rootMargin: '200px' });
+new MutationObserver(() => { for (const c of document.querySelectorAll('[data-bib]:not([data-da])')) { c.dataset.da = ''; bibEye.observe(c); } }).observe(main, { childList: true, subtree: true });
+function bibView() {
+  if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Die Musikbibliothek ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musikbibliothek wird geladen …`}</p>`;
+  const by = new Map(), shelf = l => `<div class="shelf">${l.map(bibCard).join('')}</div>`, neu = bib.list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => b.since.localeCompare(a.since) || j - i).map(([r]) => r);
+  for (const r of neu) for (const g of r.genre) by.set(g, [...by.get(g) || [], r]);
+  return (me.bibCover ? '' : `<div class="note"><p>${tr`Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.`}</p><button class="btn line" data-act="bibcover">${tr`Cover zeigen`}</button></div>`)
+    + sec(merk`Neu in der Musikbibliothek`, shelf(neu.slice(0, 15)))
+    + [...by].sort(([a], [b]) => a.localeCompare(b, lang)).map(([g, l]) => `<section class="sec"><header><h2>${esc(g)}</h2></header>${shelf(l)}</section>`).join('');
+}
+const bibSec = () => sec(merk`Musikbibliothek`, schalter('setbib', !me.noBib, tr`Musikbibliothek in der Suche zeigen`, 'bib-schalter') + (me.noBib ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
+function bibSave(raw) {
+  let url = ''; try { if (raw.trim()) url = normal(raw); if (url && !/^https?:/.test(url)) throw 0; } catch { return toast(tr`Das ist keine gültige Adresse.`); }
+  me.bibUrl = url === BIB ? '' : url; bib = null; bibError = ''; keep(); route(); toast(tr`Gespeichert.`);
+}
+async function bibAdd(id, b) {
+  const r = bibFind(id); if (!r) return; b.disabled = true;
+  try { const got = await subscribe(r.feed); navigator.storage?.persist?.(); location.hash = got.length > 1 ? 'artist-' + key(got[0].artist) : 'album-' + albumsOf(got[0])[0].id; toast(savedText(got)); }
+  catch (e) { b.disabled = false; toast(e.message); }
+}
+
 /* ---------- Ansichten ---------- */
 // Volle Adressen, weil die App in den Programmen unter einer eigenen Adresse läuft.
 const recht = () => `<p${E('t', 'recht', 'Links zu Impressum und Datenschutz')} class="soft recht"><a href="https://musiktunnel.de/impressum.html" target="_blank" rel="noopener">${tr`Impressum`}</a><a href="https://musiktunnel.de/datenschutz.html" target="_blank" rel="noopener">${tr`Datenschutz`}</a><button data-act="lang">${langLabel()}</button><a href="#settings">${tr`Einstellungen`}</a></p>`;
@@ -15669,6 +15745,7 @@ const V = {
       ${sec(merk`Künstler`, `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler“', 1)} href="#artists">${tr`Alle Künstler`}</a>`, 'kuenstler')}${hint()}${recht()}</div>`;
   },
   search() {
+    if (bibOn()) bibLoad();
     return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album oder Künstler`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
   },
   library() {
@@ -15725,6 +15802,7 @@ const V = {
       ${dzWide.matches ? srvSec() : ''}
       ${sec(merk`Audioqualität`, schalter('setsound', !me.noSound, tr`Audioqualität anzeigen`, 'klang-schalter') + `<p${E('t', 'klang-text', 'Text zur Audioqualität', 1)} class="soft">${tr`Zeigt beim Song das Format, die Abtastrate und die Bittiefe, zum Beispiel „FLAC, 44,1 kHz, 24 Bit“. MP3 hat keine Bittiefe, dort steht die Bitrate. Dafür liest die App den Anfang der Musikdatei.`}</p>`, '', 'klang', true)}
       ${lrcSec()}
+      ${dzWide.matches ? '' : bibSec()}
       ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys(stat.m).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}
       ${sec(merk`Herunterladen`, schalter('setmp3', me.wavMp3, tr`WAV als MP3 speichern`, 'mp3-schalter') + `<p${E('t', 'mp3-text', 'Text zu WAV und MP3', 1)} class="soft">${tr`WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.`}</p><p${E('t', 'mp3-text2', 'Hinweis zu WAV und MP3', 1)} class="soft">${tr`Das gilt für neue Downloads. Was du schon gespeichert hast, entfernst du dafür einmal und lädst es neu herunter. Ohne Download hörst du weiter das Original.`}</p>`, '', 'mp3', true)}
       ${sec(merk`Puffer`, `<div${E('a', 'puffer-wahl', 'Auswahl Puffer')}><div class="chips" role="group" aria-label="${tr`Songs im Voraus laden`}">${BUFFERS.map(n => `<button class="btn line" data-act="setbuffer" data-id="${n}" aria-pressed="${bufferCount() === n}">${n ? plural(n, '{n} Song', '{n} Songs') : tr`Aus`}</button>`).join('')}</div></div><p${E('t', 'puffer-text', 'Text zum Puffer', 1)} class="soft">${tr`So viele Songs lädt die App im Voraus, während Musik läuft. Dann geht es auch im Tunnel oder im Funkloch weiter. Mehr Songs brauchen mehr Datenvolumen, wenn du oft weiterspringst.`}</p>`, '', 'puffer', true)}
@@ -15775,6 +15853,16 @@ const V = {
     return hero(plCover(p), p.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}</p>${p.about ? `<p${E('t', 'beschreibung', 'Beschreibung')} class="bio">${esc(p.about)}</p>` : ''}${l.length ? playBtns(name, offBtn('playlists', p.id)) : ''}<div class="btns" data-w>${l.length ? expBtn('playlists', p.id) + shareBtn('playlist', p.id) : ''}<button${E('n', 'umbenennen', 'Playlist bearbeiten')} class="ic" data-act="renamepl" data-id="${id}" aria-label="${tr`Playlist bearbeiten`}" title="${tr`Name, Cover und Beschreibung`}">${ic('edit')}</button><button${E('n', 'loeschen', 'Playlist löschen')} class="ic" data-act="delpl" data-id="${id}" aria-label="${tr`Playlist löschen`}">${ic('trash')}</button></div>`)
       + `<div class="body" data-w>${sortBtn(k, l, songPlays)}<div${E('a', 'liste', 'Songliste')}>${l.length ? rows(name, l, { plays: name === 'plm' && songPlays }) : `<p>${tr`Noch leer. Zieh Songs oder Alben auf den Namen dieser Playlist oder tippe bei einem Song auf die drei Punkte und dann auf „Zu Playlist“.`}</p>`}</div></div>`;
   },
+  /** Ein Release aus der Musikbibliothek, das man noch nicht gespeichert hat. */
+  release(id) {
+    const r = bibFind(id), at = () => location.hash === '#release-' + id;
+    if (!r) { if (bib || bibError || me.noBib) return missing(); bibLoad().then(() => at() && route()); return head(tr`Musikbibliothek`) + `<div class="body"><p class="soft">${tr`Wird geladen …`}</p></div>`; }
+    const mine = bibMine(r), f = bib.feeds[r.feed]?.f, bad = bibBad.get(id); if (mine) return V.album(mine.id);
+    if (!f && !bad) bibFeed(r).catch(e => { bibBad.set(id, e.message); }).then(() => at() && route()); else if (f) bibFeed(r).catch(() => {});
+    const l = f ? albumsOf(f).flatMap(a => a.tracks) : [], secs = l.reduce((s, t) => s + t.seconds, 0);
+    return hero(f?.image || '', f?.title || r.title, `<p class="by">${esc(f?.artist || r.artist)}</p><p>${f ? plural(l.length, '{n} Song', '{n} Songs') + (secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : '') : esc(r.genre.join(', '))}</p>${f ? playBtns('release', `<button class="btn line" data-act="bibadd" data-id="${id}">${ic('plus')}${tr`Album speichern`}</button>${followBtn(f.publisher, tr`Künstler folgen`)}`) : ''}`)
+      + `<div class="body" data-w>${f ? rows('release', l, { numbers: true, artist: f.artist }) : bad ? `<p>${tr`Das lässt sich nicht laden`}: ${esc(bad)}</p><button class="btn line" data-act="bibagain" data-id="${id}">${tr`Erneut versuchen`}</button>` : `<p class="soft">${tr`Wird geladen …`}</p>`}${f?.about ? `<details class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(f.about)}</p></details>` : ''}</div>`;
+  },
   // Nur im App-Editor: zeigt die Vorlage für Songzeilen und Karten.
   vorlage(kind) {
     const l = allTracks();
@@ -15794,16 +15882,16 @@ const liked = t => me.likes.some(l => l.id === t.id);
 const repBtn = tag => `<button${tag} class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="${{ off: tr`Wiederholen: aus`, all: tr`Wiederholen: alle`, one: tr`Wiederholen: diesen Song` }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
 function hits() {
   const q = searchText.trim().toLowerCase(); lists = {};
-  if (!q) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
+  if (!q) return bibOn() ? bibView() : `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
-  const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle));
-  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
+  const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
+  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
 }
 
 /* ---------- Zeichnen ---------- */
 function drawNav(view) {
   const on = (...v) => v.includes(view) ? ' aria-current="page"' : '';
-  $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search')}>${ic('search')}${tr`Suche`}</a>
+  $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search', 'release')}>${ic('search')}${tr`Suche`}</a>
     <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'playlist', 'top', 'stats', 'settings', 'sync')}>${ic('lib')}${tr`Bibliothek`}</a>
     ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler`], ['songs', 'song', merk`Songs`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['sync', 'pair', merk`Geräte abgleichen`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
     <hr${E('b', 'linie', 'Trennlinie')} class="wide"><a${E('n', 'playlists', 'Playlists', 1)} class="wide" href="#playlists"${on('playlists', 'top')}>${ic('list')}${tr`Playlists`}</a><div${E('a', 'playlist-liste', 'Deine Playlists')} class="wide pls">${me.playlists.map(p => `<a href="#playlist-${p.id}" data-drop="${p.id}"><span class="cut">${esc(p.name)}</span></a>`).join('')}</div>`;
@@ -15851,7 +15939,7 @@ function route() {
   dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
   drawNav(view); drawBar(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
-  if (shown !== h) { scrollTo(0, 0); if (window.GESTALTEN) return void (shown = h); if (view === 'search') $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
+  if (shown !== h) { scrollTo(0, 0); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && !bibOn()) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
   shown = h;
 }
 let toastTimer;
@@ -16207,6 +16295,7 @@ const A = {
   setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
   text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings'; },
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
+  setbib: () => { me.noBib = !me.noBib; keep(); route(); }, bibcover: () => { me.bibCover = !me.bibCover; keep(); route(); }, bibload: () => { bibError = ''; bibPaint(); bibLoad(); }, bibadd: (d, b) => bibAdd(d.id, b), bibagain: d => { bibBad.delete(d.id); route(); },
   setlrc: () => { me.lrc = !me.lrc; textForget(); keep(); route(); },
   statclear: () => confirmDo(tr`Statistik löschen?`, tr`Alle gezählten Wiedergaben auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.`, tr`Löschen`, 'statclear2', ''),
   statclear2: () => { stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
@@ -16413,6 +16502,7 @@ document.addEventListener('submit', async e => {
     } catch (err) { btn.disabled = false; if (err.blocked && $('#help')) $('#help').innerHTML = helpFor(err.blocked); $('#addmsg') ? $('#addmsg').textContent = err.message : toast(err.message); }
   }
   if (e.target.id === 'ownform') return saveOwn();
+  if (e.target.id === 'bibform') return bibSave($('#biburl').value);
   if (e.target.id === 'lrcform') return lrcSave($('#lrcurl').value);
   if (e.target.id === 'srvform') return srvSubmit(e.target);
   if (e.target.id === 'plform') {
