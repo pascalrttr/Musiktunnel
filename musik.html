@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-nkTd3zUx/F14dTGw/p/iptlKmtOpNrjmUGseuRv5M5c='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-Q1csGzLrEE6RuR6v21Zgl2Jj4FqDYt7fl9u3d/7gTyQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13213,6 +13213,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ohne Foto: {0}": "No photo: {0}",
    "Ohne Banner: {0}": "No banner: {0}",
    "Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.": "Listen to music from your own Navidrome or Jellyfin server. It sits in your library alongside everything else. You can connect it in the settings.",
+   "Songs starten schneller. Auch Musik von deinem eigenen Server spielt sofort los, während sie noch lädt.": "Songs start faster. Music from your own server also starts right away while it is still loading.",
+   "Der Anfang des nächsten Songs liegt früher bereit, und große Bibliotheken laufen flüssiger.": "The beginning of the next song is ready sooner, and large libraries run more smoothly.",
    "Songtexte laufen beim Hören mit. Sie kommen von den Artists oder von deinem eigenen Navidrome- oder Jellyfin-Server. Tippe im Player auf „Songtext“.": "Lyrics follow along as you listen. They come from the artists or from your own Navidrome or Jellyfin server. Tap “Lyrics” in the player.",
    "Fehlt ein Text, sucht die App ihn auf Wunsch bei LRCLIB, einer freien Sammlung. Das schaltest du in den Einstellungen ein.": "If lyrics are missing, the app can look them up on LRCLIB, a free collection. You turn this on in Settings.",
    "Songtext": "Lyrics",
@@ -14010,7 +14012,11 @@ function index() {
 const after = s => Math.max(nowSec(), (s || 0) + 1);
 const live = t => lib.tracks.get(t.id) || t;            // aktuelle Daten, sonst die gemerkte Kopie
 const keepFeeds = () => save('feeds', feeds);
-const keep = () => save('me', me);
+const keep = () => { clearTimeout(keepTimer); spot(); return save('me', me); };
+/* Die ganze Warteschlange zu speichern dauert bei großen Bibliotheken spürbar. Beim Hören merkt sich die App deshalb nur die Stelle, der Rest folgt, wenn die Musik schon läuft. */
+let keepTimer = 0;
+const spot = () => save('stelle', { id: now()?.id, at: me.at, pos: me.pos });
+const keepSoon = () => { spot(); clearTimeout(keepTimer); keepTimer = setTimeout(keep, 3000); };
 let sorter = null;                                     // einmal je Sprache, sonst dauert das Sortieren großer Bibliotheken lange
 const byName = (a, b) => { if (sorter?.lang !== lang) sorter = { lang, cmp: new Intl.Collator(lang, { numeric: true }).compare }; return sorter.cmp(a.title || a.name, b.title || b.name); };
 
@@ -14272,8 +14278,8 @@ const toMp3 = file => converting = converting.then(() => new Promise(ok => {
 }));
 /** Holt die Musikdatei eines Songs aus dem Netz. */
 async function fetchSong(t, signal = AbortSignal.timeout(900e3)) {
-  const src = media(t.src); let r;
-  try { r = await fetch(src, { credentials: 'omit', signal, ...srvOpt(t.src) }); } catch (e) {
+  const src = media(t.src), head = heads[t.id]?.u === src && heads[t.id]; let r;     // liegt der Anfang schon bereit, fehlt nur der Rest
+  try { r = await fetch(src, { credentials: 'omit', signal, ...(head ? { headers: { Range: `bytes=${head.blob.size}-` } } : {}), ...srvOpt(t.src) }); } catch (e) {
     if (signal.reason?.name === 'AbortError') throw e;
     if (isSrv(t) && srvOf(t.src)) throw new Error(srvGone(srvOf(t.src)));
     if (!navigator.onLine) throw new Error(tr`Keine Verbindung.`);
@@ -14285,6 +14291,7 @@ async function fetchSong(t, signal = AbortSignal.timeout(900e3)) {
   if (!r.ok) throw new Error(tr`Der Server meldet Fehler ${r.status}.`);
   let blob;
   try { blob = await readMax(r, MAX_SONG, tr`Dieser Song ist zu groß zum Speichern. Es gehen höchstens 500 MB.`); } catch (e) { throw e.big ? e : new Error(tr`Die Übertragung wurde unterbrochen.`); }
+  if (head && r.status === 206) { if (head.blob.size + blob.size !== head.n) { delete heads[t.id]; return fetchSong(t, signal); } blob = new Blob([head.blob, blob], { type: head.blob.type }); }
   if (!blob.size || /^text\/|[/+](json|xml)\b/.test(blob.type)) throw new Error(tr`Unter der Adresse liegt keine Musik.`);
   if (!/^(audio|video)\//.test(blob.type)) blob = new Blob([blob], { type: TYPE[/\.(\w+)(?:[?#]|$)/.exec(t.src)?.[1].toLowerCase()] || 'audio/mpeg' });
   return blob;
@@ -14804,7 +14811,7 @@ const keepServers = () => save('server', servers);
 /** Merkt sich, ob ein Server erreichbar ist, und zeigt es bei seinen Songs. */
 function srvState(s, up) {
   if (up === !srvDown.has(s.id)) return; up ? srvDown.delete(s.id) : srvDown.add(s.id);
-  if (up) { for (const [id] of failed) if (srvId(live({ id }).src) === s.id) failed.delete(id); noBuffer.clear(); sync(); } else paintOff();
+  if (up) { for (const [id] of failed) if (srvId(live({ id }).src) === s.id) failed.delete(id); noBuffer.clear(); noStrom.clear(); noHead.clear(); sync(); } else paintOff();
 }
 async function srvLoad(s, force) {
   if (srvBusy.has(s.id)) return; srvBusy.add(s.id); srvPaint();
@@ -15268,6 +15275,64 @@ const expBtn = (kind, id) => canExport ? `<button${E('n', 'export', 'Als Dateien
    unter „v:<Kennung>“ und verschwinden, sobald sie gespielt sind, spätestens beim nächsten Start. */
 const BUFFERS = [0, 1, 3, 5, 10];
 let buffered = {}, loading = null, noBuffer = new Set(), bufferFull = false;
+/* Durchreichen: sw.js gibt einen Song schon weiter, während er noch lädt. Das braucht die App für Server, die der Browser nicht direkt abspielen darf,
+   und für den Anfang des nächsten Songs (heads), damit er beim Weiterschalten sofort da ist. Geprüft ist das nur in Chrome, Edge, Brave und Verwandten. Überall sonst bleibt alles beim Alten. */
+const KOPF = 1e6, STUECK = 4e6, noHead = new Set();
+let strom = false, heads = {}, flows = [];
+const noStrom = new Set(), ways = new Map(), stromUrl = u => new URL('strom/' + hash(u), location.href.split(/[?#]/)[0]).href;
+/** Adresse zum Durchreichen, falls das für diesen Song nötig und möglich ist. Darin steht nur eine Kennung, nie die Anmeldung am Server. */
+function stromOf(t) {
+  const u = media(t.src); if (!strom || !u || noStrom.has(u) || !navigator.serviceWorker.controller || !srvOf(t.src)?.space && heads[t.id]?.u !== u) return '';
+  const at = stromUrl(u); ways.set(at, { ...ways.get(at), u, src: t.src, id: t.id }); return at;
+}
+const dropFlows = keep => { flows = flows.filter(f => keep?.(f) || (f.stop.abort(), false)); };
+async function openFlow(f) {
+  const { way, pos } = f, r = await fetch(way.u, { headers: { Range: `bytes=${pos}-` }, credentials: 'omit', signal: f.stop.signal, ...srvOpt(way.src) });
+  way.n ||= pos ? 0 : Number(r.headers.get('content-length')); way.type ||= r.headers.get('content-type') || '';
+  if (!r.ok || pos && r.status !== 206 || !way.n || /^text\/|[/+](json|xml)\b/.test(way.type)) { f.stop.abort(); throw 0; }
+  f.reader = r.body.getReader();
+}
+/** Liest weiter. Bricht die Verbindung ab, etwa nach einer langen Pause, geht es an derselben Stelle neu los. */
+async function readFlow(f) {
+  for (let i = 0; ; i++) try {
+    if (!f.reader) await openFlow(f);
+    const { done, value } = await f.reader.read(); if (done) throw 0; return value;
+  } catch (e) { f.reader = null; if (i > 2 || f.stop.signal.aborted) throw e; await new Promise(ok => setTimeout(ok, 300 * 4 ** i)); }
+}
+/** Holt einen Song ab der Stelle at und liefert davon höchstens das nächste Stück. Die Verbindung bleibt offen, das folgende Stück geht dort weiter. */
+async function flowFrom(at, way) {
+  const h = heads[way.id]; if (h?.u === way.u) { way.n = h.n; way.type = h.blob.type; if (at < h.blob.size) return { n: h.n, to: h.blob.size - 1, type: way.type, body: h.blob.slice(at).stream() }; }
+  let f = flows.find(f => f.way === way && f.pos === at && !f.busy);
+  if (!f) { f = { way, pos: at, rest: null, stop: new AbortController() }; f.busy = true; if (!way.n) await openFlow(f); const idle = flows.filter(x => !x.busy); dropFlows(x => x !== idle[0] || idle.length < 2); flows.push(f); }
+  f.busy = true; const to = Math.min(way.n, at + STUECK) - 1, end = () => { flows = flows.filter(x => x !== f); f.stop.abort(); };
+  return { n: way.n, to, type: way.type, body: new ReadableStream({ async pull(c) {
+    try {
+      let x = f.rest || await readFlow(f); f.rest = null;
+      const room = to + 1 - f.pos; if (x.length > room) { f.rest = x.slice(room); x = x.slice(0, room); }
+      f.pos += x.length; c.enqueue(x); if (f.pos > to) { f.busy = false; if (f.pos >= way.n) end(); c.close(); }
+    } catch (e) { end(); c.error(e); }
+  }, cancel: end }, { highWaterMark: 0 }) };
+}
+function askStrom() {
+  const sw = navigator.serviceWorker; if (!sw || window.GESTALTEN || !navigator.userAgentData) return;
+  sw.addEventListener('message', async e => {
+    if (e.source !== sw.controller) return; if (e.data === 'strom') return void (strom = true);
+    const port = e.ports[0], way = ways.get(e.data?.strom); if (!port) return;
+    try { if (!way) throw 0; const x = await flowFrom(e.data.at, way); port.postMessage(x, [x.body]); } catch { port.postMessage(null); }
+  });
+  const ask = () => { strom = false; sw.controller?.postMessage('strom?'); };
+  sw.addEventListener('controllerchange', ask); ask();
+}
+/** Holt nur den Anfang eines Songs. Klappt das bei einem Server nicht, bleibt es beim Vorladen nach 10 Sekunden. */
+async function loadHead(t, signal) {
+  const u = media(t.src), o = { credentials: 'omit', signal, ...srvOpt(t.src) }, r = await fetch(u, { ...o, headers: { Range: `bytes=0-${KOPF - 1}` } });
+  if (r.status !== 206) { r.body?.cancel().catch(() => {}); throw 0; }
+  const n = Number(/\/(\d+)$/.exec(r.headers.get('content-range') || '')?.[1]) || Number((await fetch(u, { ...o, method: 'HEAD' })).headers.get('content-length'));
+  const blob = await r.blob(), type = blob.type || 'audio/mpeg'; if (!(n > blob.size) || blob.size !== KOPF || /^text\/|[/+](json|xml)\b/.test(type)) throw 0;
+  heads[t.id] = { u, n, blob: new Blob([blob], { type }) };
+}
+/** Hat der laufende Song genug Vorrat? Dann darf die Leitung für den nächsten arbeiten. */
+const reserve = () => { const b = audio.buffered, left = total() - audio.currentTime; return !!current.url || b.length > 0 && b.end(b.length - 1) - audio.currentTime >= Math.min(20, left - 1); };
 const bufferCount = () => BUFFERS.includes(me.buffer) ? me.buffer : 1;
 function upNext() {
   const l = [], n = me.queue.length;
@@ -15278,13 +15343,16 @@ function buffer() {
   if (!ready || dz.edit) return;
   const next = upNext(), want = new Set(next.map(t => t.id));
   for (const id of Object.keys(buffered)) if ((!want.has(id) || id in saved) && id !== now()?.id && id !== ahead.id) { delete buffered[id]; dropFile('v:' + id).catch(() => {}); }
+  for (const id of Object.keys(heads)) if ((!want.has(id) || id in buffered || id in saved) && id !== now()?.id) delete heads[id];
   if (loading && !want.has(loading.id)) loading.abort();
-  if (loading || bufferFull || audio.paused || !navigator.onLine) return;
-  // Zuerst kommt, was gerade läuft: Vorgeladen wird erst, wenn es 10 Sekunden spielt und selbst genug Vorrat hat.
-  const b = audio.buffered, left = total() - audio.currentTime;
-  if (!current.url && (audio.currentTime < 10 || !b.length || b.end(b.length - 1) - audio.currentTime < Math.min(20, left - 1))) return;
-  const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && playable(t) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t) return;
+  if (bufferFull || audio.paused || !navigator.onLine) return;
+  // Zuerst kommt, was gerade läuft: Vorgeladen wird erst, wenn es selbst genug Vorrat hat. Den Anfang des nächsten Songs holt die App gleich, den Rest nach 10 Sekunden. Wer vorher weiterschaltet, verbraucht so kaum Daten.
+  const calm = current.url || audio.currentTime >= 10 && reserve();
+  if (loading) return;
+  if (!calm && !(strom && audio.currentTime > .5 && reserve())) return;
+  const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && playable(t) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t || !calm && (heads[t.id] || noHead.has(t.id) || noStrom.has(media(t.src)))) return;
   const c = new AbortController(), timer = setTimeout(() => c.abort(), 900e3); loading = { id: t.id, abort: () => c.abort() };
+  if (!calm) return void loadHead(t, c.signal).catch(() => { if (!c.signal.aborted) noHead.add(t.id); }).finally(() => { clearTimeout(timer); loading = null; buffer(); });
   fetchSong(t, c.signal).then(async blob => { await putFile('v:' + t.id, blob); buffered[t.id] = 1; prepare(); })
     .catch(e => { if (isFull(e)) bufferFull = true; else if (navigator.onLine && (!c.signal.aborted || want.has(t.id))) noBuffer.add(t.id); })
     .finally(() => { clearTimeout(timer); loading = null; buffer(); });
@@ -15301,6 +15369,11 @@ function playList(list, i = 0, shuffle = me.shuffle) {
   if (isOwn(live(chosen || {})) && !usable(live(chosen))) return toast(tr`Diese Datei ist nicht mehr in der App.`);
   if (isSrv(live(chosen || {})) && !usable(live(chosen))) return toast(tr`Verbinde deinen Server wieder, um diesen Song zu hören.`);
   if (chosen && !live(chosen).src) return toast(tr`Der Feed zu diesem Song ist auf diesem Gerät noch nicht geladen.`);
+  if (chosen && list.length > 300 && navigator.onLine) {                                  // lange Liste: erst die Musik, dann die Warteschlange
+    me.shuffle = shuffle; me.queue = [{ ...chosen, order: 0 }]; me.at = 0; start(0, true);
+    const mine = me.queue, go = () => { clearTimeout(timer); audio.removeEventListener('playing', go); if (fillUp === go) fillUp = null; if (me.queue !== mine) return; line(list, chosen, i, shuffle); keepSoon(); prepare(); if (location.hash === '#playing') route(); };
+    fillUp?.(); const timer = setTimeout(go, 1500); audio.addEventListener('playing', go); fillUp = go; return;
+  }
   list = list.filter(t => usable(live(t)));
   if (!list.length) return;
   if (chosen) i = list.indexOf(chosen);
@@ -15310,10 +15383,14 @@ function playList(list, i = 0, shuffle = me.shuffle) {
     if (!list.length || (pick && !list.includes(pick))) return toast(tr`Du bist offline, und dieser Song ist nicht heruntergeladen.`);
     i = pick ? list.indexOf(pick) : i;
   }
+  line(list, chosen, i, shuffle); start();
+}
+let fillUp = null;                                      // füllt die Warteschlange einer langen Liste
+function line(list, chosen, i, shuffle) {
+  list = list.filter(t => usable(live(t))); if (chosen) i = list.indexOf(chosen);
   const items = list.map((t, n) => ({ ...t, order: n }));
   if (shuffle) { const first = i >= 0 ? items.splice(i, 1) : []; me.queue = [...first, ...mix(items)]; me.at = 0; }
   else { me.queue = items; me.at = Math.max(0, i); }
-  start();
 }
 // Der nächste Song liegt schon bereit, denn bei gesperrtem Bildschirm bleibt keine Zeit, ihn erst zu holen.
 let ahead = {}, current = {}, turn = 0;
@@ -15340,14 +15417,15 @@ function cue(at = 0, still = false) {
   if (!t) return;
   const old = current; hearNew(at); srvStop?.abort(); srvStop = null;
   const set = file => {
-    current = file || {};
-    audio.src = file?.url || media(live(t).src);
+    current = file || {}; dropFlows(f => f.way.id === t.id);
+    audio.src = file?.url || file?.strom && stromOf(live(t)) || media(live(t).src);
     if (old.url && old.url !== current.url) URL.revokeObjectURL(old.url);
     if (at) audio.addEventListener('loadedmetadata', () => { audio.currentTime = at; }, { once: true });
   };
   let wait;
   if (current.id === t.id && current.url) set(current);
   else if (ahead.id === t.id && ahead.url) { const f = ahead; ahead = {}; set(f); }
+  else if (!onDisk(t) && stromOf(live(t))) set({ strom: 1 });                              // spielt, während er noch lädt
   else if (still && !onDisk(t) && srvOf(live(t).src)?.space) current = {};           // erst laden, wenn jemand auf Play tippt
   else if (onDisk(t) || srvOf(live(t).src)?.space) { audio.pause(); wait = fromDisk(t, true).then(f => f || fromServer(t)).then(f => { if (mine !== turn) { if (f?.url) URL.revokeObjectURL(f.url); return false; } if (f?.why) { if (old.url) URL.revokeObjectURL(old.url); current = {}; audio.removeAttribute('src'); return f.why; } set(f); return true; }); }
   else set(null);
@@ -15356,14 +15434,14 @@ function cue(at = 0, still = false) {
   }
   return wait;
 }
-function start(at = 0) {
+function start(at = 0, late = false) {
   me.pos = at;
   const go = () => { audio.play().catch(e => { if (e.name === 'NotAllowedError') toast(tr`Tippe auf Play, um zu starten.`); }); prepare(); };
   const wait = cue(at);
   wait ? wait.then(on => on === true ? go() : on && noOriginal(on)) : go();
   const t = now();
   if (t?.album) me.recent = [t.album, ...me.recent.filter(a => a !== t.album)].slice(0, 12);
-  keep(); drawBar(); mark(); if (location.hash === '#playing') route();
+  late ? spot() : keepSoon(); drawBar(); mark(); if (location.hash === '#playing') route();
 }
 /** Das Original eines eigenen Songs ist nicht lesbar. Fehlt es, geht es mit dem nächsten weiter. */
 function noOriginal(why) {
@@ -15378,7 +15456,7 @@ function toggle() {
 }
 function next(auto = false) {
   if (auto && me.repeat === 'one') { audio.currentTime = 0; hearNew(); return audio.play(); }
-  const ok = i => playable(live(me.queue[i])), n = me.queue.length;
+  fillUp?.(); const ok = i => playable(live(me.queue[i])), n = me.queue.length;
   let to = me.at + 1; while (to < n && !ok(to)) to++;
   if (to >= n && me.repeat !== 'off') { to = 0; while (to < me.at && !ok(to)) to++; }
   if (to < n && ok(to)) { me.at = to; start(); }
@@ -15386,6 +15464,7 @@ function next(auto = false) {
 }
 function prev() { if (audio.currentTime > 4 || me.at <= 0) { audio.currentTime = 0; hearNew(); } else { me.at--; start(); } }
 function setShuffle() {
+  fillUp?.();
   me.shuffle = !me.shuffle;
   const cur = now();
   if (cur) {
@@ -15395,6 +15474,7 @@ function setShuffle() {
   keep(); drawBar(); if (location.hash === '#playing') route();
 }
 function enqueue(t, soon) {
+  fillUp?.();
   if (!now()) { me.queue = [{ ...t, order: 0 }]; me.at = 0; return start(); }
   const spot = soon ? me.at + 1 : me.queue.length;
   me.queue.splice(spot, 0, { ...t });
@@ -15407,6 +15487,7 @@ audio.onplaying = () => { fails = 0; };
 audio.onerror = () => {
   if (!audio.getAttribute('src')) return;
   const t = now(); let host = '';
+  if (t && current.strom && navigator.onLine) { noStrom.add(media(live(t).src)); delete heads[t.id]; return start(me.pos); }     // Durchreichen klappt hier nicht: wie bisher laden
   if (t && navigator.onLine && isSrv(live(t)) && !(t.id in saved)) return void srvTrouble(live(t));
   if (current.url) { toast(tr`„${t?.title}“ lässt sich auf diesem Gerät nicht abspielen.`); drawBar(); return; }
   if (!navigator.onLine) { toast(tr`Du bist offline, und dieser Song ist nicht heruntergeladen.`); drawBar(); return; }
@@ -15418,7 +15499,7 @@ audio.onerror = () => {
 let lastSave = 0;
 audio.ontimeupdate = () => {
   me.pos = audio.currentTime; hear(); buffer();
-  if (Date.now() - lastSave > 5000) { lastSave = Date.now(); keep(); }
+  if (Date.now() - lastSave > 5000) { lastSave = Date.now(); spot(); }
   tick();
 };
 audio.onloadedmetadata = () => tick();
@@ -15567,6 +15648,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.9', ['Songs starten schneller. Auch Musik von deinem eigenen Server spielt sofort los, während sie noch lädt.', 'Der Anfang des nächsten Songs liegt früher bereit, und große Bibliotheken laufen flüssiger.']],
   ['1.8', ['Songtexte laufen beim Hören mit. Sie kommen von den Artists oder von deinem eigenen Navidrome- oder Jellyfin-Server. Tippe im Player auf „Songtext“.', 'Fehlt ein Text, sucht die App ihn auf Wunsch bei LRCLIB, einer freien Sammlung. Das schaltest du in den Einstellungen ein.']],
   ['1.7', ['Songs vom eigenen Server können mehrere Artists haben und liegen dann bei allen. Compilations bleiben ein Album.', 'Bilder und Biografien der Artists kommen von deinem Server. Fehlt dort etwas, sucht die App auf Wunsch bei Wikipedia. Das schaltest du in den Einstellungen ein.', 'Cover vom eigenen Server sind beim Öffnen schärfer, und „Alle Zeiten“ zählt mit, was dein Server schon gezählt hat.']],
   ['1.6', ['Hör Musik von deinem eigenen Navidrome- oder Jellyfin-Server. Sie steht in deiner Bibliothek neben allem anderen. Verbinden kannst du ihn in den Einstellungen.']],
@@ -16473,7 +16555,7 @@ addEventListener('resize', () => {
   if (location.hash === '#playing') drawBar(); else dzLayout(bar, 'bar', ic);
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
-addEventListener('pagehide', keep);
+addEventListener('pagehide', () => { fillUp?.(); keep(); });
 
 /* ---------- Start ---------- */
 /** Liest die eigenen Dateien. Räumt auf, was der Browser gelöscht hat oder was beim Aufnehmen liegen blieb. */
@@ -16492,7 +16574,7 @@ async function loadOwn() {
 }
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
@@ -16516,10 +16598,11 @@ route(); sync();
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
 if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
+  askStrom();
   navigator.serviceWorker.register('sw.js?datei=' + encodeURIComponent(location.pathname.split('/').pop())).catch(() => {});
   document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'app.webmanifest' }));
 }
-addEventListener('online', () => { failed.clear(); noBuffer.clear(); told = false; route(); sync(); loadWish(); loadServers(); });
+addEventListener('online', () => { failed.clear(); noBuffer.clear(); noStrom.clear(); noHead.clear(); told = false; route(); sync(); loadWish(); loadServers(); });
 addEventListener('offline', () => { route(); toast(tr`Du bist offline. Heruntergeladene Musik läuft weiter.`); });
 const stale = () => Object.values(feeds).some(x => !x.manual && Date.now() - x.checked > 3600e3);
 stale() ? refresh() : (loadWish(), loose()); loadServers(); let srvLast = Date.now();
