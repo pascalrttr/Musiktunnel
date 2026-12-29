@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-IPOZtZbsm0S1noYVDxp/tvsFv7ehYKlEx2I5iGrJaiw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-A2viFQHXdQdStnCzkQDhqpiiLB/5ZVHv/AXz8bRR1ZY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -87,7 +87,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .hero .tx{display:grid;gap:8px}.hero .by{font-size:18px;font-weight:600}
 .btns.pair{flex-wrap:nowrap;gap:0}.hero.bn{position:relative;padding-top:0}.hero .banner{width:calc(100% + 2*var(--g));max-width:none;margin:0 calc(var(--g)*-1);height:clamp(calc(var(--top) + 130px),33vw,320px);object-fit:cover;display:block}
 .hero.wb{overflow:hidden}.hero .banner[src*="wikimedia"]:not(.weich){object-position:50% 25%}.hero .banner.weich{filter:blur(26px) saturate(1.15);transform:scale(1.25);transform-origin:50% 100%;clip-path:inset(0)}.hero h1{overflow-wrap:anywhere}.quellen:empty{display:none}.hero.bn .back{position:absolute;top:calc(var(--top) + 10px);left:var(--g);margin:0;border-radius:50%;background:var(--sky)}.hero.bn .in{position:relative;margin-top:-72px}.hero.bn .in>.art{width:min(40vw,190px);box-shadow:0 0 0 5px var(--sky)}
-.row .art.round{border-radius:50%}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips .btn{min-height:40px;padding:0 16px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}.grp{font-size:16px;margin:18px 0 4px}
+.row .art.round{border-radius:50%}.btn[hidden]{display:none}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips .btn{min-height:40px;padding:0 16px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}.grp{font-size:16px;margin:18px 0 4px}
 .recht{display:flex;flex-wrap:wrap;gap:0 24px}.recht a,.recht button{padding:12px 0;text-decoration:underline}.about{max-width:65ch}.about h3{margin:16px 0 4px;font-size:1rem}.about ul{margin:0;padding-left:20px}.about li{margin:4px 0}.about summary{cursor:pointer;font-weight:600;padding:8px 0}
 
 .full{min-height:100%;background:var(--sky);padding:calc(var(--top) + 8px) var(--g) 24px;margin-bottom:calc((var(--tabs) + var(--barh) + var(--bottom) + 32px)*-1);padding-bottom:calc(var(--tabs) + var(--bottom) + 30px)}
@@ -12943,6 +12943,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Künstler, denen du folgst": "Artists you follow",
    "Einzelne Alben": "Single albums",
    "Nichts gefunden.": "Nothing found.",
+   "Alben durchsuchen": "Search albums",
+   "Künstler durchsuchen": "Search artists",
+   "Songs durchsuchen": "Search songs",
+   "Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.": "Albums, artists and songs now have their own search field at the top. As you type, you only see what matches.",
    "Hier ist gerade nichts gespeichert.": "Nothing saved here right now.",
    "Unter dieser Adresse liegt keine Musikbibliothek.": "There’s no music library at this address.",
    "Die Musikbibliothek ist gerade nicht erreichbar.": "The music library can’t be reached right now.",
@@ -15881,6 +15885,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
   ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
   ['1.13', ['Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.', 'Geräte abgleichen, Sicherung, Sprache und Version findest du am Handy jetzt in den Einstellungen.', 'Alben kannst du aus der Albumübersicht nehmen. In deiner Bibliothek bleiben sie.', 'Die Jahreszeiten sind jetzt ausgeschaltet, bis du sie in den Einstellungen einschaltest. Deine Zuordnungen bleiben gespeichert.']],
   ['1.12', ['Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.']],
@@ -15961,6 +15966,28 @@ const neuEye = new IntersectionObserver(l => {
   neuEye.disconnect(); e.target.previousElementSibling.insertAdjacentHTML('beforeend', neuListe.slice(neuZahl, neuZahl += NEUE).map(card).join('')); e.target.outerHTML = neuMehr();
 }, { rootMargin: '900px' });
 new MutationObserver(() => { const e = $('#neumehr:not([data-da])'); if (e) { e.dataset.da = ''; neuEye.disconnect(); neuEye.observe(e); } }).observe(main, { childList: true, subtree: true });
+/* ---------- Suchfelder über Alben, Künstlern und Songs ----------
+   Gefunden wird, was mit den Buchstaben anfängt, in jedem Wort. Beim Tippen wird nur die Liste neu gezeichnet, aus der schon sortierten Liste der Ansicht. */
+const listText = { albums: '', artists: '', songs: '' }, foldOf = new WeakMap(); let listAll = [];
+/** Klein, ohne Akzente und Satzzeichen, vor jedem Wort ein Leerzeichen. */
+const fold = s => ' ' + s.normalize('NFKD').toLowerCase().replace(/[\p{M}'’]/gu, '').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+/** Treffer im Titel zuerst: ganz vorn, dann in einem anderen Wort, dann über die Artists. */
+function listHits(view) {
+  const q = listText[view].trim(), f = fold(q), words = f.split(' ').filter(Boolean).map(w => ' ' + w), out = [[], [], []]; if (!q) return listAll;
+  for (const x of listAll) {
+    const a = x.title || x.name || '', b = view === 'artists' ? '' : view === 'songs' ? byline(x) : x.artist || '';
+    if (!words.length) { if (a.includes(q)) out[0].push(x); else if (b.includes(q)) out[2].push(x); continue; }
+    let c = foldOf.get(x); if (c?.a !== a || c.b !== b) foldOf.set(x, c = { a, b, t: fold(a), all: fold(a) + fold(b) });
+    if (words.every(w => c.all.includes(w))) out[c.t.startsWith(f) ? 0 : words.every(w => c.t.includes(w)) ? 1 : 2].push(x);
+  }
+  return out.flat();
+}
+const listField = (view, label) => listAll.length ? `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="lq" data-view="${view}" aria-label="${label}" placeholder="${label}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="${esc(listText[view])}">` : '';
+/** Inhalt der Liste. leer: was ohne Suche dort steht, wenn es nichts gibt. */
+function listDraw(view, leer) {
+  const l = listHits(view), nix = listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer;
+  return view === 'songs' ? (l.length ? rows('songs', l, { limit: songLimit, plays: me.sort.songs && songPlays }) : (lists.songs = [], nix)) : l.map(view === 'albums' ? card : face).join('') || nix;
+}
 const zeitHint = (k, n) => n || zeitOffen === k ? `<p class="soft zeithin">${n ? plural(n, '{n} Song passt gerade nicht zur Jahreszeit.', '{n} Songs passen gerade nicht zur Jahreszeit.') : tr`Du siehst auch Songs für andere Jahreszeiten.`} <button data-act="zeitalle" data-id="${n ? k : ''}"><u>${n ? tr`Alle zeigen` : tr`Wieder verstecken`}</u></button></p>` : '';
 
 /* ---------- Liste auf der Seite „Feeds“ ----------
@@ -16091,11 +16118,11 @@ const V = {
       ${dzWide.matches ? `<a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>${tr`Geräte abgleichen`}</span></a>
       <a${E('n', 'stats', 'Eintrag „Statistik“')} href="#stats">${ic('chart')}<span>${tr`Statistik`}</span></a>` : ''}</nav>${dzWide.matches ? '' : neuSec()}${recht()}</div>`;
   },
-  albums: () => head(tr`Alben`) + `<div class="body" data-w>${sortBtn('albums', zeigAlben(), albumPlays)}<div class="grid"${E('a', 'liste', 'Alle Alben')}>${sorted('albums', zeigAlben().sort(byName), albumPlays).map(card).join('') || (zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
-  artists: () => head(tr`Künstler`) + `<div class="body" data-w>${sortBtn('artists', zeitArtists(), albumPlays)}${!me.wiki && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<p class="soft">${dzWide.matches ? tr`Fehlen Bilder? In den Einstellungen unter „Eigener Server“ kann die App bei Wikipedia danach suchen.` : tr`Fehlen Bilder? Unter Feeds bei „Eigener Server“ kann die App bei Wikipedia danach suchen.`} <a href="#${dzWide.matches ? 'settings' : 'feeds'}"><u>${dzWide.matches ? tr`Einstellungen` : tr`Feeds`}</u></a></p>` : ''}<div class="grid"${E('a', 'liste', 'Alle Künstler')}>${sorted('artists', zeitArtists().sort(byName), albumPlays).map(face).join('') || empty()}</div></div>`,
+  albums: () => (listAll = sorted('albums', zeigAlben().sort(byName), albumPlays), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${sortBtn('albums', listAll, albumPlays)}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
+  artists: () => (listAll = sorted('artists', zeitArtists().sort(byName), albumPlays), head(tr`Künstler`, listField('artists', tr`Künstler durchsuchen`))) + `<div class="body" data-w>${sortBtn('artists', listAll, albumPlays)}${!me.wiki && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<p class="soft">${dzWide.matches ? tr`Fehlen Bilder? In den Einstellungen unter „Eigener Server“ kann die App bei Wikipedia danach suchen.` : tr`Fehlen Bilder? Unter Feeds bei „Eigener Server“ kann die App bei Wikipedia danach suchen.`} <a href="#${dzWide.matches ? 'settings' : 'feeds'}"><u>${dzWide.matches ? tr`Einstellungen` : tr`Feeds`}</u></a></p>` : ''}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Künstler')}>${listDraw('artists', empty())}</div></div>`,
   songs() {
-    const all = sorted('songs', zeitTracks(), songPlays);
-    return head(tr`Songs`, all.length ? playBtns('songs') : '') + `<div class="body" data-w>${sortBtn('songs', all, songPlays)}<div${E('a', 'liste', 'Songliste')}>${all.length ? rows('songs', all, { limit: songLimit, plays: me.sort.songs && songPlays }) : empty()}</div>${all.length > songLimit ? `<button${E('n', 'mehr', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="more">${tr`Mehr anzeigen`}</button>` : ''}</div>`;
+    listAll = sorted('songs', zeitTracks(), songPlays); const body = listDraw('songs', empty()), n = lists.songs.length;
+    return head(tr`Songs`, listField('songs', tr`Songs durchsuchen`) + (listAll.length ? playBtns('songs') : '')) + `<div class="body" data-w>${sortBtn('songs', listAll, songPlays)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${body}</div><button${E('n', 'mehr', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="more"${n > songLimit ? '' : ' hidden'}>${tr`Mehr anzeigen`}</button></div>`;
   },
   /** Alles, was einer Jahreszeit zugeordnet ist, auch wenn es gerade versteckt ist. */
   zeiten() {
@@ -16285,8 +16312,13 @@ function route() {
   if (!dz.edit && (!Object.hasOwn(V, view) || view === 'vorlage' || isGone(view))) view = lib.tracks.size ? landing() : 'home';
   const typed = $('#feedurl')?.value, msg = $('#addmsg')?.textContent;
   lists = {}; screen = Object.hasOwn(V, view) ? view : 'home';
+  // Suchtexte bleiben, solange man nur einen Treffer öffnet und zurückgeht.
+  if (!['album', 'artist', 'playing'].includes(screen)) for (const k in listText) if (k !== screen) listText[k] = '';
+  // Wer gerade in ein Suchfeld tippt, tippt weiter, auch wenn die Seite dabei neu gezeichnet wird.
+  const feld = shown === h && document.activeElement?.type === 'search' && main.contains(document.activeElement) ? document.activeElement : null, von = feld?.selectionStart, bis = feld?.selectionEnd;
   const html = V[screen](id);
   main.innerHTML = html; dropLinks(main);
+  if (feld?.id) { const f = $('#' + feld.id); if (f) { f.focus({ preventScroll: true }); f.setSelectionRange(von, bis); } }
   if (html === missing() || screen === 'vorlage' || (screen === 'playing' && !now())) screen = '';
   dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
@@ -16873,7 +16905,7 @@ function randomPlay(view) {
   // Erst mischen, dann den ersten Treffer nehmen, so wird nicht die ganze Bibliothek geprüft. Was gerade läuft, kommt nur dran, wenn es nichts anderes gibt.
   const pick = (l, same, ok) => { mix(l); return l.find(x => !same(x) && ok(x)) || l.find(ok); };
   let list, i = 0, shuffle = view !== 'albums';
-  if (view === 'songs') { list = lists.songs?.length ? lists.songs : zeitTracks(); const t = pick([...list], t => t.id === cur?.id, can); i = list.indexOf(t); }
+  if (view === 'songs') { list = screen === 'songs' && listAll.length ? listAll : zeitTracks(); const t = pick([...list], t => t.id === cur?.id, can); i = list.indexOf(t); }
   else if (view === 'albums') { const a = pick(zeigAlben(), a => a.id === (cur && live(cur).album), a => zeitTeil(a.tracks).some(can)); list = a && zeitTeil(a.tracks).filter(can); }
   else { const a = pick(zeitArtists(), a => a.id === (cur && key(live(cur).artist)), a => zeitTeil(a.songs).some(can)); list = a && zeitTeil(a.songs).filter(can); i = list ? Math.floor(Math.random() * list.length) : 0; }
   if (list?.[i]) return playList(list, i, shuffle);
@@ -16917,6 +16949,11 @@ document.addEventListener('submit', async e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { searchText = t.value; $('#hits').innerHTML = hits(); mark(); dzLayout(main, screen, ic); }
+  if (t.id === 'lq') {
+    const v = t.dataset.view; listText[v] = t.value; songLimit = 200; $('#lhits').innerHTML = listDraw(v, '');
+    if (v === 'songs') main.querySelector('[data-act=more]').hidden = lists.songs.length <= songLimit;
+    dropLinks(main); mark(); dzLayout(main, screen, ic);
+  }
   if (t.id === 'fq') { feedText = t.value; $('#flist').innerHTML = feedList(); dzLayout(main, screen, ic); }
   if (t.matches('[data-seek]')) { t.dragging = true; t.style.setProperty('--p', t.value / 10 + '%'); }
   if (t.matches('[data-vol]')) { me.volume = audio.volume = t.value / 100; t.style.setProperty('--p', t.value + '%'); keep(); }
