@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-rT8eWYqM4iv++H5hCVlP79X5cXm7jvyPfj1jC841ADY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-llDTSOOxArjZbZxtILpVu/OHQMTsJnBfw+mVYQ32dU0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12737,6 +12737,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ohne Foto: {0}": "No photo: {0}",
    "Ohne Banner: {0}": "No banner: {0}",
    "Eigener Server": "Your own server",
+   "Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.": "The app now preloads the next songs even while your own server is still converting the current one.",
    "Große Songs als MP3 abspielen": "Play large songs as MP3",
    "läuft als MP3": "playing as MP3",
    "WAV und FLAC kommen beim Abspielen als kleinere MP3 (256 kbit/s). Umwandeln tut sie dein Server, die Originale dort bleiben unverändert. Downloads und lückenlose Alben behalten das Original.": "WAV and FLAC files are played as smaller MP3s (256 kbit/s). Your server converts them, and the originals there stay unchanged. Downloads and gapless albums keep the original.",
@@ -16503,6 +16504,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.26.2', ['Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.']],
   ['1.26.1', ['Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.']],
   ['1.26', ['Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.']],
   ['1.24', ['Am Computer misst die App das Tempo deiner Songs jetzt viel schneller, mehrere Songs gleichzeitig. Das läuft auch weiter, während du in der App weiterblätterst.', 'Songs mit einem großen eingebetteten Cover galten oft als nicht erkennbar. Jetzt findet die App ihr Tempo.']],
