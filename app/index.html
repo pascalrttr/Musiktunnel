@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-x5BIcnkE0PWMXbFVydLFgW0kA1ComO7uyhAn4/Z1l+0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-A2QPH6+YGTUW8oUnIVyyn/XkZEl+o3oOytyGe1rVFwQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12886,6 +12886,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} albums without a recognisable colour are at the end."
    },
    "Trotzdem laden": "Load anyway",
+   "Am Computer misst die App das Tempo deiner Songs jetzt viel schneller, mehrere Songs gleichzeitig. Das läuft auch weiter, während du in der App weiterblätterst.": "On a computer, the app now measures the tempo of your songs much faster, several songs at once. It keeps going while you browse the app.",
+   "Songs mit einem großen eingebetteten Cover galten oft als nicht erkennbar. Jetzt findet die App ihr Tempo.": "Songs with a large embedded cover were often treated as unrecognisable. The app now finds their tempo.",
    "Songs lassen sich nach Tempo und Tonart sortieren. Artists können beides beim Veröffentlichen eintragen, sonst liest die App es aus deinen Dateien oder von deinem Server. Fehlt das Tempo, misst die App es am Computer selbst, am Handy nie.": "You can sort songs by tempo and key. Artists can enter both when publishing, otherwise the app reads them from your files or your server. If the tempo is missing, the app measures it itself on a computer, never on a phone.",
    "Songs können jetzt ineinander überblenden. Wie lange, stellst du in den Einstellungen unter „Übergänge“ ein. Am Anfang ist es aus.": "Songs can now crossfade into each other. Set how long in the settings under “Transitions”. It’s off to begin with.",
    "Lückenlose Alben laufen der Reihe nach ohne Pause. Artists geben das beim Veröffentlichen an, auf der Albumseite kannst du es selbst einschalten.": "Gapless albums play in order without pauses. Artists set this when publishing, and you can turn it on yourself on the album page.",
@@ -12980,6 +12982,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "{n} Songs ohne bekanntes Tempo stehen am Ende.": {
     "one": "{n} song without a known tempo is at the end.",
     "other": "{n} songs without a known tempo are at the end."
+   },
+   "{n} davon ließen sich nicht laden oder lesen.": {
+    "one": "{n} of them could not be loaded or read.",
+    "other": "{n} of them could not be loaded or read."
    },
    "Fehlendes Tempo misst die App nur am Computer.": "The app only measures missing tempos on a computer.",
    "Jahreszeit": "Season",
@@ -13427,25 +13433,34 @@ bitsperframe:             %d
 /* Findet das Tempo eines Songs. Läuft als eigener Arbeiter neben der App. Bekommt { x: Töne in Mono, hz }, antwortet mit { bpm }, 0 heißt: nicht erkannt.
    Zuerst wird gemessen, wo neue Töne einsetzen, dann gesucht, in welchem Abstand sich das wiederholt. */
 onmessage = e => { let bpm = 0; try { bpm = tempo(e.data.x, e.data.hz); } catch { /* nicht erkannt */ } postMessage({ bpm }); };
-function fft(re, im) {
-  const n = re.length;
-  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
-  for (let l = 2; l <= n; l <<= 1) { const h = l >> 1; for (let k = 0; k < h; k++) { const c = Math.cos(-2 * Math.PI * k / l), s = Math.sin(-2 * Math.PI * k / l); for (let i = k; i < n; i += l) { const j = i + h, x = re[j] * c - im[j] * s, y = re[j] * s + im[j] * c; re[j] = re[i] - x; im[j] = im[i] - y; re[i] += x; im[i] += y; } } }
+// Was für jeden Abschnitt gleich ist, wird nur einmal ausgerechnet: Fenster, Winkel und die Reihenfolge der Werte.
+const N = 512, H = 128, M = N / 2, re = new Float64Array(N), im = new Float64Array(N), w = Float64Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)),
+  co = Float64Array.from({ length: M }, (_, k) => Math.cos(2 * Math.PI * k / N)), si = Float64Array.from({ length: M }, (_, k) => -Math.sin(2 * Math.PI * k / N)), platz = new Uint16Array(N);
+for (let i = 1; i < N; i++) platz[i] = platz[i >> 1] >> 1 | (i & 1 ? M : 0);
+function fft() {
+  for (let i = 0; i < N; i += 2) { const a = re[i], b = im[i], c = re[i + 1], d = im[i + 1]; re[i] = a + c; im[i] = b + d; re[i + 1] = a - c; im[i + 1] = b - d; }
+  for (let h = 2, q = M >> 1; h < N; h <<= 1, q >>= 1) for (let i = 0; i < N; i += 2 * h) for (let k = 0, z = 0; k < h; k++, z += q) {
+    const a = i + k, j = a + h, c = co[z], s = si[z], u = re[j], v = im[j], x = u * c - v * s, y = u * s + v * c, p = re[a], o = im[a]; re[j] = p - x; im[j] = o - y; re[a] = p + x; im[a] = o + y;
+  }
 }
 function tempo(x, hz) {
-  const N = 512, H = 128, n = Math.floor((x.length - N) / H), r = hz / H; if (n < r * 12) return 0;      // unter 12 Sekunden ist es geraten
-  const neu = new Float32Array(n), re = new Float32Array(N), im = new Float32Array(N), w = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)); let alt = new Float32Array(N / 2), jetzt = new Float32Array(N / 2), laut = 0;
-  for (let f = 0; f < n; f++) {
-    for (let i = 0; i < N; i++) { re[i] = x[f * H + i] * w[i]; im[i] = 0; } fft(re, im); let s = 0;
-    for (let k = 1; k < N / 2; k++) { const m = Math.log1p(100 * Math.hypot(re[k], im[k])); jetzt[k] = m; if (m > alt[k]) s += m - alt[k]; }
-    [alt, jetzt] = [jetzt, alt]; neu[f] = f ? s : 0; laut += s;
+  const n = Math.floor((x.length - N) / H), r = hz / H; if (n < r * 12) return 0;      // unter 12 Sekunden ist es geraten
+  const neu = new Float32Array(n); let alt = new Float32Array(M), jetzt = new Float32Array(M), laut = 0;
+  const stufe = (k, p) => { const m = Math.log(1 + 100 * Math.sqrt(p)); jetzt[k] = m; return m > alt[k] ? m - alt[k] : 0; };
+  // Zwei Abschnitte auf einmal: Der zweite reist als zweiter Teil derselben Rechnung mit.
+  for (let f = 0; f < n; f += 2) {
+    const a = f * H, b = a + H; for (let i = 0; i < N; i++) { const j = platz[i]; re[j] = x[a + i] * w[i]; im[j] = b + i < x.length ? x[b + i] * w[i] : 0; } fft();
+    for (let g = 0; g < 2 && f + g < n; g++) {
+      let s = 0; for (let k = 1; k < M; k++) { const l = N - k, u = g ? im[k] + im[l] : re[k] + re[l], v = g ? re[l] - re[k] : im[k] - im[l]; s += stufe(k, (u * u + v * v) / 4); }
+      [alt, jetzt] = [jetzt, alt]; if (f + g) neu[f + g] = s; laut += s;
+    }
   }
   if (!laut) return 0;
   const d = new Float32Array(n), W = Math.round(r / 2); let sum = 0; for (let i = 0; i < n; i++) { sum += neu[i]; if (i >= W) sum -= neu[i - W]; d[i] = Math.max(0, neu[i] - sum / W); }
   const max = Math.min(n - 1, Math.ceil(r * 60 / 60 * 16) + 2), ac = new Float32Array(max + 2); for (let l = 0; l <= max; l++) { if (l && l < r * .1) continue; let s = 0; for (let i = l; i < n; i++) s += d[i] * d[i - l]; ac[l] = s / (n - l); }
   const at = l => { const i = Math.floor(l), f = l - i; return i + 1 > max ? 0 : ac[i] * (1 - f) + ac[i + 1] * f; };
   let best = 0, bpm = 0;
-  for (let b = 60; b < 200; b += .1) { const l = r * 60 / b, s = (at(l) + .5 * at(2 * l) + .5 * at(4 * l) + .25 * at(l / 2)) * Math.exp(-.5 * (Math.log2(b / 120) / .9) ** 2); if (s > best) { best = s; bpm = b; } }
+  for (let b = 60; b < 200; b += .1) { const l = r * 60 / b, s = (at(l) + .5 * at(2 * l) + .5 * at(4 * l) + .5 * at(8 * l) + .5 * at(16 * l) + .25 * at(l / 2)) * Math.exp(-.5 * (Math.log2(b / 120) / .9) ** 2); if (s > best) { best = s; bpm = b; } }
   if (!(best > 0)) return 0;
   // Über 8 und 16 Schläge gemessen wird die Zahl genauer.
   let top = 0, fein = bpm; for (let b = bpm * .975; b < bpm * 1.025; b += .05) { const l = r * 60 / b, s = at(4 * l) + at(8 * l) + at(16 * l); if (s > top) { top = s; fein = b; } }
@@ -16245,7 +16260,7 @@ async function farbHolen(src, signal) {
   if (!farbBild) { const c = document.createElement('canvas'); c.width = c.height = 24; farbBild = c.getContext('2d', { willReadFrequently: true }); }
   farbBild.clearRect(0, 0, 24, 24); farbBild.drawImage(bild, 0, 0, 24, 24); bild.close(); return farbZahl(farbBild.getImageData(0, 0, 24, 24).data);
 }
-const farbStopp = () => { for (const h of farbHalt) h.abort(); tempoStopp?.abort(); };
+const farbStopp = () => { for (const h of farbHalt) h.abort(); for (const h of tempoHalt) h.abort(); };
 audio.addEventListener('loadstart', farbStopp);
 addEventListener('hashchange', () => { if (location.hash !== '#albums') farbStopp(); });
 /** Rückt die Alben an ihren Platz. Die Bilder bleiben dabei stehen und laden nicht neu. */
@@ -16281,6 +16296,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.23', ['Am Computer misst die App das Tempo deiner Songs jetzt viel schneller, mehrere Songs gleichzeitig. Das läuft auch weiter, während du in der App weiterblätterst.', 'Songs mit einem großen eingebetteten Cover galten oft als nicht erkennbar. Jetzt findet die App ihr Tempo.']],
   ['1.20', ['Songs lassen sich nach Tempo und Tonart sortieren. Artists können beides beim Veröffentlichen eintragen, sonst liest die App es aus deinen Dateien oder von deinem Server. Fehlt das Tempo, misst die App es am Computer selbst, am Handy nie.']],
   ['1.19', ['Songs können jetzt ineinander überblenden. Wie lange, stellst du in den Einstellungen unter „Übergänge“ ein. Am Anfang ist es aus.', 'Lückenlose Alben laufen der Reihe nach ohne Pause. Artists geben das beim Veröffentlichen an, auf der Albumseite kannst du es selbst einschalten.']],
   ['1.18', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.', 'Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.']],
@@ -16341,12 +16357,12 @@ const installed = navigator.standalone || matchMedia('(display-mode: standalone)
 const canExport = !ios && !/Android/i.test(navigator.userAgent);      // Dateien speichern gibt es nur am Computer
 /* ---------- Tempo und Tonart ----------
    Beides kommt vom Artist (Feed), aus der eigenen Datei oder, nur das Tempo, von Navidrome. Fehlt das Tempo, misst es der Computer selbst, nie das Handy:
-   nur wenn eine Liste nach Tempo sortiert ist, ein Song nach dem anderen, einmal je Song und aus einem Ausschnitt. Songs gehen vor: Startet einer, bricht das Laden ab.
-   tempi: Kennung -> Schläge pro Minute, 0: nicht erkennbar. */
-let tempi = null, tempoLauf = null, tempoStopp = null; const tempoNein = new Set(), amComputer = canExport && !window.GESTALTEN;
+   nur wenn eine Liste nach Tempo sortiert ist, höchstens vier Songs gleichzeitig, einmal je Song und aus einem Ausschnitt. Songs gehen vor: Startet einer, bricht das Laden ab.
+   tempi: Kennung -> Schläge pro Minute, 0: nicht erkennbar. _v: Bis 1.20 galten auch Songs mit großem Cover als nicht erkennbar, sie werden einmal neu gemessen. */
+let tempi = null, tempoLauf = null; const tempoHalt = new Set(), tempoNein = new Set(), amComputer = canExport && !window.GESTALTEN;
 const songTempo = t => t.bpm || tempi?.[t.id] || 0, songTonart = t => t.key || '';
 const okTempi = o => o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).slice(0, 200000).filter(([i, n]) => /^[\w-]{1,40}$/.test(i) && okBpm(n)).map(([i, n]) => [i, okBpm(n)])) : null;
-const tempoLaden = async () => { if (!tempi) { const alt = await load('tempo'); tempi ||= { ...alt }; } };
+const tempoLaden = async () => { if (!tempi) { const alt = await load('tempo'); if (!tempi) { tempi = { ...alt }; if (tempi._v !== 2) { for (const i in tempi) if (!tempi[i]) delete tempi[i]; tempi._v = 2; } } } };
 const tempoDazu = async neu => { if (!neu || !Object.keys(neu).length) return; await tempoLaden(); for (const [i, n] of Object.entries(neu)) tempi[i] ||= n; save('tempo', tempi); if (tempoSeite()) route(); };
 const tempoArt = k => /^(tempo|tonart)$/.test(sortWie(k));
 const tempoZahl = t => songTempo(t), tonartZahl = t => songTonart(t);
@@ -16361,26 +16377,36 @@ function tempoSeite() {
 function tempoText(k, list) {
   if (sortWie(k) === 'tonart') { const n = list.filter(t => !songTonart(t)).length; return n ? plural(n, '{n} Song ohne Angabe zur Tonart steht am Ende.', '{n} Songs ohne Angabe zur Tonart stehen am Ende.') : ''; }
   if (!tempi) return ''; if (tempoLauf) return tr`Tempo wird bestimmt: ${tempoLauf.fertig} von ${tempoLauf.alle}`;
-  const n = list.filter(t => !songTempo(t)).length; return n ? plural(n, '{n} Song ohne bekanntes Tempo steht am Ende.', '{n} Songs ohne bekanntes Tempo stehen am Ende.') + (amComputer ? '' : ' ' + tr`Fehlendes Tempo misst die App nur am Computer.`) : '';
+  const ohne = list.filter(t => !songTempo(t)), n = ohne.length, nein = ohne.filter(t => tempoNein.has(t.id)).length; return n ? plural(n, '{n} Song ohne bekanntes Tempo steht am Ende.', '{n} Songs ohne bekanntes Tempo stehen am Ende.') + (amComputer ? nein ? ' ' + plural(nein, '{n} davon ließ sich nicht laden oder lesen.', '{n} davon ließen sich nicht laden oder lesen.') : '' : ' ' + tr`Fehlendes Tempo misst die App nur am Computer.`) : '';
 }
-/** Liest höchstens max Byte, ab der Stelle ab. Kennt der Server keine Ausschnitte, wird der Anfang übersprungen. */
-async function tempoStueck(t, ab, max, signal) {
+/** Wo in einem Stück MP3 der Ton beginnt (ab) und wie viele Byte für eine Minute reichen (n). null: Hier ist kein Ton, meist steckt dort noch das Cover. */
+function tempoMinute(b) {
+  const tonAb = i => b[i] === 255 && (b[i + 1] & 254) === 250 && b[i + 2] >> 4 && b[i + 2] >> 4 < 15 && (b[i + 2] & 12) !== 12;
+  for (let i = 0; i + 2 < b.length && i < 8000; i++) if (tonAb(i)) { const kb = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320][b[i + 2] >> 4], weiter = i + Math.floor(144000 * kb / [44100, 48000, 32000][b[i + 2] >> 2 & 3]) + (b[i + 2] >> 1 & 1); if (tonAb(weiter)) return { ab: i, n: Math.max(5e5, kb * 7500) }; }
+  return null;
+}
+/** Liest höchstens max Byte, ab der Stelle ab. Kennt der Server keine Ausschnitte, wird der Anfang übersprungen. Bei MP3 reicht eine Minute, und wo kein Ton ist, hört es gleich wieder auf. */
+async function tempoStueck(t, ab, max, signal, mp3) {
   const r = await fetch(media(t.src), { credentials: 'omit', signal, headers: { Range: `bytes=${ab}-${ab + max - 1}` }, ...srvOpt(t.src) }); if (r.status === 416) return null; if (!r.ok || !r.body) throw 0;
-  const reader = r.body.getReader(), teile = [], ende = r.status === 206 ? max : ab + max; let n = 0;
-  while (n < ende) { const { done, value } = await reader.read(); if (done) break; teile.push(value); n += value.length; }
-  reader.cancel().catch(() => {}); return new Blob(teile).slice(r.status === 206 ? 0 : ab, ende);
+  const reader = r.body.getReader(), teile = [], los = r.status === 206 ? 0 : ab; let n = 0, ende = los + max, offen = mp3 && !los;
+  while (n < ende) { const { done, value } = await reader.read(); if (done) break; teile.push(value); n += value.length; if (offen && n >= 16000) { offen = false; ende = Math.min(max, tempoMinute(new Uint8Array(await new Blob(teile).slice(0, 16000).arrayBuffer()))?.n || 0); } }
+  reader.cancel().catch(() => {}); return new Blob(teile).slice(los, ende);
 }
 /** Ein Ausschnitt des Songs als Töne in Mono, mit wenig Abtastrate. Bei MP3 aus dem Song heraus, sonst vom Anfang, denn dort steht, wie man die Datei liest. */
 async function tempoTon(t, signal) {
-  const datei = onDisk(t) ? await fileOf(live(t), false) : null, end = /\.(\w+)(?:[?#]|$)/.exec(isOwn(t) ? datei?.name || datei?.type.replace('audio/mpeg', '.mp3') || '' : t.src)?.[1]?.toLowerCase(), mp3 = end === 'mp3', max = mp3 ? 2e6 : end === 'wav' ? 16e6 : 8e6;
+  const datei = onDisk(t) ? await fileOf(live(t), false) : null, end = /\.(\w+)(?:[?#]|$)/.exec(isOwn(t) ? datei?.name || datei?.type.replace('audio/mpeg', '.mp3') || '' : t.src)?.[1]?.toLowerCase(), mp3 = end === 'mp3', max = mp3 ? 2e6 : end === 'wav' ? 11e6 : 8e6;
   if (isOwn(t) && !datei) throw 0;
-  const hol = (ab, n) => datei ? datei.size > ab ? datei.slice(ab, ab + n) : null : tempoStueck(t, ab, n, signal);
+  const hol = (ab, n, kurz) => datei ? datei.size > ab ? datei.slice(ab, ab + n) : null : tempoStueck(t, ab, n, signal, kurz), bytes = async b => new Uint8Array(await b.arrayBuffer());
   const lies = async b => { const u = await new OfflineAudioContext(1, 1, 11025).decodeAudioData(await b.arrayBuffer()), x = u.getChannelData(0).slice(); if (u.numberOfChannels > 1) { const y = u.getChannelData(1); for (let i = 0; i < x.length; i++) x[i] = (x[i] + y[i]) / 2; } return x; };
-  let b = mp3 ? await hol(6e5, max) : null; if (!b || b.size < 5e5) b = await hol(0, max); if (!b) throw 0;
-  try { return await lies(b); } catch (e) { if (signal.aborted || b.size < max || !/^(m4a|mp4|aac|alac)$/.test(end)) throw e; return lies(await hol(0, 6e7)); }     // bei manchen M4A steht der Bauplan am Ende
+  const ton = async b => b && tempoMinute(await bytes(b.slice(0, 16000)));
+  let b = mp3 ? await hol(6e5, max, true) : null, m = await ton(b);
+  if (b && !m) { const k = await bytes(await hol(0, 10)), cover = k[0] === 73 && k[1] === 68 && k[2] === 51 ? k[6] << 21 | k[7] << 14 | k[8] << 7 | k[9] : 0; b = await hol(cover + 6e5, max); m = await ton(b); }     // ein großes Cover überspringen
+  if (m) b = b.slice(m.ab, m.ab + m.n);                 // genau am Anfang eines Tonstücks beginnen, sonst halten manche Browser es nicht für Musik
+  if (b?.size >= 4e5) try { return await lies(b); } catch { /* dann vom Anfang */ }
+  b = await hol(0, max); if (!b) throw 0;
+  try { return await lies(b); } catch (e) { if (signal.aborted) throw e; if (b.size < max || !canPlay(end || 'mp3')) throw 'unlesbar'; return lies(await hol(0, 6e7)).catch(() => { throw 'unlesbar'; }); }     // manche Dateien lassen sich nur ganz lesen, etwa M4A mit dem Bauplan am Ende
 }
 const tempoRechnen = (w, x) => new Promise((ok, no) => { w.onmessage = e => ok(e.data.bpm); w.onerror = no; w.postMessage({ x, hz: 11025 }, [x.buffer]); });
-addEventListener('hashchange', () => tempoStopp?.abort());
 const tempoZeigen = () => { const s = tempoSeite(), e = $('#tempostand'); if (s && e) e.textContent = tempoText(s.k, s.list); };
 /** Zeichnet die Liste neu, aber nie, während jemand sie benutzt. */
 function tempoOrdnen(jetzt) {
@@ -16388,24 +16414,35 @@ function tempoOrdnen(jetzt) {
   const wahl = document.activeElement?.matches('[data-sort]'), y = scrollY; route(); scrollTo(0, y); if (wahl) main.querySelector('[data-sort]')?.focus({ preventScroll: true });
 }
 async function tempoLos() {
-  const da = tempoSeite(); if (!da || tempoLauf) return;
+  const da = tempoSeite(); if (!da) return;
   if (!tempi) { await tempoLaden(); return tempoOrdnen(true); }
   if (!amComputer || sortWie(da.k) !== 'tempo') return;
-  const offen = da.list.map(live).filter(t => !songTempo(t) && tempi[t.id] === undefined && !tempoNein.has(t.id) && playable(t) && !t.src.startsWith(SAMPLE)); if (!offen.length) return;
-  const k = da.k, lauf = tempoLauf = { fertig: 0, alle: offen.length }; let w, url, neu = 0, zuletzt = Date.now(); tempoZeigen();
+  const fehlt = t => !songTempo(t) && tempi[t.id] === undefined && !tempoNein.has(t.id) && playable(t) && !t.src.startsWith(SAMPLE);
+  if (tempoLauf) { if (tempoLauf.k !== da.k) tempoLauf.vor(da.k, da.list.map(live).filter(fehlt)); return tempoZeigen(); }
+  let offen = da.list.map(live).filter(fehlt), neu = 0, zuletzt = Date.now(), url; if (!offen.length) return;
+  // Wer weiterblättert, unterbricht das Messen nicht. Eine andere Liste nach Tempo kommt dann zuerst dran.
+  const lauf = tempoLauf = { k: da.k, zwei: new Set(), fertig: 0, alle: offen.length, vor(k, l) { const da = new Set(offen.map(t => t.id)), ids = new Set(l.map(t => t.id)), dazu = l.filter(t => da.has(t.id) || !lauf.jetzt.has(t.id)); lauf.k = k; offen = [...dazu, ...offen.filter(t => !ids.has(t.id))]; lauf.alle = lauf.fertig + lauf.jetzt.size + offen.length; }, jetzt: new Set() }; tempoZeigen();
+  const warte = () => new Promise(ok => setTimeout(ok, 300));
+  const gehen = async nr => {
+    const w = new Worker(url);
+    try {
+      while (offen.length && sortWie(lauf.k) === 'tempo') {
+        // Songs gehen vor: Solange der laufende noch wenig Vorrat hat oder die App im Hintergrund spielt, arbeitet nur einer weiter.
+        if (songKommt() || nr && !audio.paused && (document.hidden || !reserve())) { await warte(); continue; }
+        const t = offen.shift(), halt = new AbortController(); let spaet = false; const uhr = setTimeout(() => { spaet = true; halt.abort(); }, 60000); tempoHalt.add(halt); lauf.jetzt.add(t.id);
+        try {
+          if (isOwn(t) && own[t.id] && !own[t.id].tk) { const f = await fileOf(t, false), g = f ? await readTags(f).catch(() => ({})) : {}; Object.assign(own[t.id], bpmKey(g.bpm, g.key), f ? { tk: 1 } : {}); keepOwn(); if (own[t.id].bpm) tempi[t.id] = own[t.id].bpm; }
+          if (!tempi[t.id]) tempi[t.id] = okBpm(await tempoRechnen(w, await tempoTon(t, halt.signal))); neu++;
+        } catch (e) { if (halt.signal.aborted && !spaet) { offen.unshift(t); lauf.jetzt.delete(t.id); await warte(); continue; } if (e !== 'unlesbar' && !lauf.zwei.has(t.id)) { lauf.zwei.add(t.id); offen.push(t); continue; } if (navigator.onLine || onDisk(t)) tempoNein.add(t.id); }
+        finally { clearTimeout(uhr); tempoHalt.delete(halt); lauf.jetzt.delete(t.id); }
+        lauf.fertig++; if (Date.now() - zuletzt > 5000) { zuletzt = Date.now(); if (neu) save('tempo', tempi); tempoOrdnen(); } else tempoZeigen();
+      }
+    } finally { w.terminate(); }
+  };
   try {
-    url = URL.createObjectURL(new Blob([$('#tempomesser').textContent], { type: 'text/javascript' })); w = new Worker(url);
-    while (offen.length && tempoSeite()?.k === k && sortWie(k) === 'tempo') {
-      if (songKommt() || document.hidden && !audio.paused) { await new Promise(ok => setTimeout(ok, 500)); continue; }
-      const t = offen.shift(), halt = tempoStopp = new AbortController(); let spaet = false; const uhr = setTimeout(() => { spaet = true; halt.abort(); }, 60000);
-      try {
-        if (isOwn(t) && own[t.id] && !own[t.id].tk) { const f = await fileOf(t, false), g = f ? await readTags(f).catch(() => ({})) : {}; Object.assign(own[t.id], bpmKey(g.bpm, g.key), f ? { tk: 1 } : {}); keepOwn(); if (own[t.id].bpm) tempi[t.id] = own[t.id].bpm; }
-        if (!tempi[t.id]) { const x = await tempoTon(t, halt.signal); if (halt.signal.aborted) throw 0; tempi[t.id] = okBpm(await tempoRechnen(w, x)); } neu++;
-      } catch { if (halt.signal.aborted && !spaet) { offen.unshift(t); await new Promise(ok => setTimeout(ok, 500)); continue; } if (navigator.onLine || onDisk(t)) tempoNein.add(t.id); }
-      finally { clearTimeout(uhr); tempoStopp = null; }
-      lauf.fertig++; if (Date.now() - zuletzt > 5000) { zuletzt = Date.now(); if (neu) save('tempo', tempi); tempoOrdnen(); } else tempoZeigen();
-    }
-  } catch { offen.forEach(t => tempoNein.add(t.id)); } finally { w?.terminate(); URL.revokeObjectURL(url); tempoLauf = null; }
+    url = URL.createObjectURL(new Blob([$('#tempomesser').textContent], { type: 'text/javascript' }));
+    await Promise.all(Array.from({ length: Math.min(4, offen.length, Math.max(1, (navigator.hardwareConcurrency || 2) >> 1)) }, (_, i) => gehen(i)));
+  } catch { offen.forEach(t => tempoNein.add(t.id)); } finally { URL.revokeObjectURL(url); tempoLauf = null; }
   if (neu) save('tempo', tempi); tempoOrdnen(true);
 }
 new MutationObserver(() => tempoLos()).observe(main, { childList: true });
