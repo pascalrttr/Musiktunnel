@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-cv9p541tDWXadNEFaGB36Eos5E6QmPTQWz+rq0laQC8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-i8l3ipa2cR2raDfKm9QD8VGGniOZlnR4R/7m1couyDw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -142,6 +142,18 @@ pre{margin:0;overflow-x:auto;background:var(--bg);padding:10px;border-radius:8px
 #cam{width:min(100%,50vh);aspect-ratio:1;object-fit:cover;justify-self:center;border-radius:14px;background:#000}#cam.mirror{transform:scaleX(-1)}
 progress{width:100%;height:8px;accent-color:var(--hot)}.steps{padding-left:1.3em;display:grid;gap:8px}
 
+/* Großes Cover unten links, nur am Computer. --cov ist die gewünschte Größe, --cg die mögliche. */
+#gross,#griff{display:none}
+@media(min-width:860px){
+  :root{--cg:min(var(--cov,0px),var(--side,236px) - 33px,38vh)}
+  #griff:not([hidden]){display:block;position:fixed;z-index:8;left:12px;width:66px;height:18px;bottom:calc(var(--bary,0px) + var(--barh) - 16px);cursor:ns-resize;touch-action:none;color:var(--bg)}
+  #griff::before{content:"";position:absolute;left:50%;top:6px;width:32px;height:4px;margin-left:-16px;border-radius:2px;background:currentColor;opacity:.4}#griff:hover::before,#griff:focus-visible::before,.covzieht #griff::before{opacity:.9}
+  .covan #gross:not([hidden]){display:block;position:fixed;z-index:6;left:0;bottom:calc(var(--bary,0px) + var(--barh));width:var(--side,236px);padding:20px 16px 14px;background:var(--bg);border-right:1px solid var(--line)}
+  #gross button{display:block;width:var(--cg);height:var(--cg)}#gross .art{width:100%;height:100%;border-radius:12px;font-size:64px}
+  .covan #griff{color:var(--ink);left:calc(16px + var(--cg)/2 - 33px);bottom:calc(var(--bary,0px) + var(--barh) + var(--cg) + 15px)}
+  .covan #nav{bottom:calc(var(--bary,0px) + var(--barh) + var(--cg) + 34px);padding-bottom:12px}.covan #bar .now .art{display:none}
+  .covzieht,.covzieht *{cursor:ns-resize!important;user-select:none;-webkit-user-select:none}
+}
 /* Freie Gestaltung, siehe design.js: data-w sind Hüllen ohne eigene Fläche, data-e steht frei. */
 .bg{display:none}.inh,.treffer{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.treffer{gap:34px}
 #main.frei{position:relative;isolation:isolate}#nav.frei{display:block;padding:0 0 var(--bottom)}#nav.frei{height:calc(var(--tabs) + var(--bottom) + 1px)}#bar.frei:not([hidden]){display:block;padding:0}
@@ -195,6 +207,8 @@ img.art[data-act]{cursor:zoom-in}
 <nav id="nav" aria-label="Hauptmenü"></nav>
 <main id="main" tabindex="-1"></main>
 <section id="bar" aria-label="Player" hidden></section>
+<section id="gross" hidden></section>
+<div id="griff" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" hidden></div>
 <div id="toast" role="status"></div>
 <dialog id="dlg"></dialog>
 <dialog id="bild"></dialog>
@@ -12844,6 +12858,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "„{0}“ lässt sich nicht abspielen. Server: {1}.": "“{0}” can’t be played. Server: {1}.",
    "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
    "Trotzdem laden": "Load anyway",
+   "Am Computer kannst du das Cover unten links größer ziehen: am kleinen Griff darüber oder am Cover selbst. Ein Doppelklick auf den Griff stellt die normale Größe wieder her.": "On a computer, you can drag the cover at the bottom left to make it bigger: by the small handle above it or by the cover itself. Double-click the handle to go back to the normal size.",
+   "Normal": "Normal",
+   "Größe des Covers": "Cover size",
+   "Cover größer ziehen": "Drag to enlarge the cover",
    "Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.": "The visualizer can’t read this song, so the picture doesn’t move to the music.",
    "Songtext schließen": "Close lyrics",
    "Der Text wird geladen …": "Loading lyrics …",
@@ -16739,6 +16757,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.31', ['Am Computer kannst du das Cover unten links größer ziehen: am kleinen Griff darüber oder am Cover selbst. Ein Doppelklick auf den Griff stellt die normale Größe wieder her.']],
   ['1.30', ['Der Visualizer hat drei neue Bilder: Sternenflug, Plasma und Feuer. Tippe auf das Bild, dann kommt das nächste.', 'Drückst du auf Pause, klingt der Visualizer jetzt langsam aus.']],
   ['1.29', ['Im großen Player schaut beim Abspielen eine Schallplatte hinter dem Cover hervor und dreht sich, bei Pause schwingt sie aus. Ausschalten kannst du sie in den Einstellungen.']],
   ['1.28.1', ['Das Menü links am Computer ist kürzer. „Geräte abgleichen“ und die Jahreszeiten findest du jetzt in den Einstellungen.']],
@@ -17305,7 +17324,7 @@ function drawNav(view) {
 }
 function drawBar() {
   const t = now(), full = location.hash === '#playing' && innerWidth < 860;
-  bar.hidden = !t || full;
+  bar.hidden = !t || full; if (!t) covDraw();
   const big = main.querySelector('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
   main.querySelectorAll('.full [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
@@ -17315,9 +17334,60 @@ function drawBar() {
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
     <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`;
-  dzLayout(bar, 'bar', ic);
+  dzLayout(bar, 'bar', ic); covDraw(t);
   textDraw(); tick(); paintSound(); vizLos(); platteLos();
 }
+/* ---------- Großes Cover ----------
+   Am Computer lässt sich das Cover unten links größer ziehen. Es steht dann am unteren Rand des Menüs, die Leiste bleibt, wie sie ist.
+   me.cover ist die gewünschte Größe in Punkten, 0 heißt normal. Wie viel davon ins Menü passt, rechnet das CSS (--cg). */
+const COV_AB = 72, COV_MAX = 400, griff = $('#griff'), gross = $('#gross');
+let covBild = '', covZug = null;
+const covSoll = () => { const n = Math.round(+me.cover) || 0; return n < COV_AB ? 0 : Math.min(n, COV_MAX); };
+/** Größtes Cover, das gerade ins Menü passt. */
+const covPlatz = () => Math.floor(Math.min($('#nav').offsetWidth - 33, innerHeight * .38));
+function covSetz(n) {
+  const wurzel = document.documentElement; wurzel.classList.toggle('covan', !!n && !griff.hidden); wurzel.style.setProperty('--cov', n + 'px');
+  const p = n ? Math.min(100, Math.round(n / covPlatz() * 100)) : 0; griff.setAttribute('aria-valuenow', p); griff.setAttribute('aria-valuetext', p ? p + ' %' : tr`Normal`);
+}
+/** Zeichnet das große Cover. Das Bild wird nur angefasst, wenn sich das Cover ändert. */
+function covDraw(t) {
+  const da = !!t && dzWide.matches && !dz.edit && !window.GESTALTEN; griff.hidden = gross.hidden = !da;
+  if (da) { griff.setAttribute('aria-label', tr`Größe des Covers`); griff.title = tr`Cover größer ziehen`; }
+  if (da && (covSoll() || covZug)) {
+    const h = `<button data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title)}</button>`;
+    if (h !== covBild) gross.innerHTML = covBild = h;
+  } else if (covBild) gross.innerHTML = covBild = '';
+  if (!covZug) covSetz(da ? covSoll() : 0);
+}
+function covFest(n) { me.cover = n < COV_AB ? 0 : Math.min(n, COV_MAX); covDraw(now()); keep(); }
+document.addEventListener('pointerdown', e => {
+  if (e.button || !e.isPrimary || covZug || griff.hidden || dlg.open || !e.target.closest('#griff,#gross .art,#bar .now .art')) return;
+  covZug = { pid: e.pointerId, y: e.clientY, von: covSoll() && Math.min(covSoll(), covPlatz()), n: null };
+});
+document.addEventListener('pointermove', e => {
+  const z = covZug; if (!z || e.pointerId !== z.pid) return;
+  if (z.n === null) { if (Math.abs(e.clientY - z.y) < 5) return; z.n = z.von; document.documentElement.classList.add('covzieht'); covDraw(now()); }
+  const n = (z.von || 50) + z.y - e.clientY; z.n = n < COV_AB ? 0 : Math.min(n, covPlatz()); covSetz(z.n);
+});
+function covEnde(e, gilt) {
+  const z = covZug; if (!z || e.pointerId !== z.pid) return; covZug = null; if (z.n === null) return;
+  document.documentElement.classList.remove('covzieht'); wasDrag = true; setTimeout(() => { wasDrag = false; }, 50);
+  covFest(gilt ? z.n : z.von);
+}
+document.addEventListener('pointerup', e => covEnde(e, true));
+document.addEventListener('pointercancel', e => covEnde(e));
+document.addEventListener('dragstart', e => { if (e.target.closest?.('#gross,#bar .now')) e.preventDefault(); });
+const covWechsel = () => covFest(covSoll() ? 0 : covPlatz());
+griff.addEventListener('dblclick', covWechsel);
+griff.addEventListener('keydown', e => {
+  const n = Math.min(covSoll(), covPlatz()), k = e.key;
+  if (k === 'Enter' || k === ' ') covWechsel();
+  else if (k === 'ArrowUp' || k === 'ArrowRight') covFest(Math.min(n ? n + 16 : COV_AB, covPlatz()));
+  else if (k === 'ArrowDown' || k === 'ArrowLeft') covFest(n - 16);
+  else if (k === 'Home') covFest(0); else if (k === 'End') covFest(covPlatz());
+  else return;
+  e.preventDefault(); e.stopPropagation();
+});
 const mark = () => { const id = now()?.id; document.querySelectorAll('.row[data-id]').forEach(r => r.classList.toggle('on', r.dataset.id === id && !r.dataset.q)); };
 let shown = '', screen = '';
 /* Im App-Editor entfernte Bildschirme (dz.d.off). Feeds bleibt immer, sonst käme niemand mehr an neue Musik. */
