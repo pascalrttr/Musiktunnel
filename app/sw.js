@@ -5,9 +5,20 @@ const FILE = new URL(location.href).searchParams.get('datei') || '';
 const HOME = new URL(FILE === 'index.html' ? '' : FILE, self.registration.scope).href;
 const STROM = new URL('strom/', self.registration.scope).href;
 const mine = url => { const u = new URL(url); u.search = u.hash = ''; return u.href.replace(/\/index\.html$/, '/') === HOME; };
+// Legt die Nummer der gespeicherten Fassung ab. Die App liest nur sie und sagt Bescheid, wenn es eine neuere gibt.
+// Gelesen wird die Datei nur, wenn sie sich seit dem letzten Mal geändert hat.
+const NR = new URL('app-version', HOME).href;
+async function nummer(c, r) {
+  try {
+    const marke = r.headers.get('etag') || '', alt = await c.match(NR);
+    if (marke && alt?.headers.get('x-marke') === marke) return void r.body?.cancel();
+    const v = /const NEWS = \[\s*\['([\d.]+)'/.exec(await r.text())?.[1];
+    if (v) await c.put(NR, new Response(v, { headers: { 'x-marke': marke } }));
+  } catch { /* ohne Nummer gibt es nur keinen Hinweis */ }
+}
 const update = async () => {
   const r = await fetch(HOME, { cache: 'no-cache' });
-  if (r.ok) await (await caches.open(CACHE)).put(HOME, r.clone());
+  if (r.ok) { const c = await caches.open(CACHE), kopie = r.clone(); await c.put(HOME, r.clone()); await nummer(c, kopie); }
   return r;
 };
 self.addEventListener('install', e => e.waitUntil(update().then(() => self.skipWaiting())));
