@@ -2421,25 +2421,34 @@ var qrcode = function() {
 /* Findet das Tempo eines Songs. Läuft als eigener Arbeiter neben der App. Bekommt { x: Töne in Mono, hz }, antwortet mit { bpm }, 0 heißt: nicht erkannt.
    Zuerst wird gemessen, wo neue Töne einsetzen, dann gesucht, in welchem Abstand sich das wiederholt. */
 onmessage = e => { let bpm = 0; try { bpm = tempo(e.data.x, e.data.hz); } catch { /* nicht erkannt */ } postMessage({ bpm }); };
-function fft(re, im) {
-  const n = re.length;
-  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
-  for (let l = 2; l <= n; l <<= 1) { const h = l >> 1; for (let k = 0; k < h; k++) { const c = Math.cos(-2 * Math.PI * k / l), s = Math.sin(-2 * Math.PI * k / l); for (let i = k; i < n; i += l) { const j = i + h, x = re[j] * c - im[j] * s, y = re[j] * s + im[j] * c; re[j] = re[i] - x; im[j] = im[i] - y; re[i] += x; im[i] += y; } } }
+// Was für jeden Abschnitt gleich ist, wird nur einmal ausgerechnet: Fenster, Winkel und die Reihenfolge der Werte.
+const N = 512, H = 128, M = N / 2, re = new Float64Array(N), im = new Float64Array(N), w = Float64Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)),
+  co = Float64Array.from({ length: M }, (_, k) => Math.cos(2 * Math.PI * k / N)), si = Float64Array.from({ length: M }, (_, k) => -Math.sin(2 * Math.PI * k / N)), platz = new Uint16Array(N);
+for (let i = 1; i < N; i++) platz[i] = platz[i >> 1] >> 1 | (i & 1 ? M : 0);
+function fft() {
+  for (let i = 0; i < N; i += 2) { const a = re[i], b = im[i], c = re[i + 1], d = im[i + 1]; re[i] = a + c; im[i] = b + d; re[i + 1] = a - c; im[i + 1] = b - d; }
+  for (let h = 2, q = M >> 1; h < N; h <<= 1, q >>= 1) for (let i = 0; i < N; i += 2 * h) for (let k = 0, z = 0; k < h; k++, z += q) {
+    const a = i + k, j = a + h, c = co[z], s = si[z], u = re[j], v = im[j], x = u * c - v * s, y = u * s + v * c, p = re[a], o = im[a]; re[j] = p - x; im[j] = o - y; re[a] = p + x; im[a] = o + y;
+  }
 }
 function tempo(x, hz) {
-  const N = 512, H = 128, n = Math.floor((x.length - N) / H), r = hz / H; if (n < r * 12) return 0;      // unter 12 Sekunden ist es geraten
-  const neu = new Float32Array(n), re = new Float32Array(N), im = new Float32Array(N), w = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)); let alt = new Float32Array(N / 2), jetzt = new Float32Array(N / 2), laut = 0;
-  for (let f = 0; f < n; f++) {
-    for (let i = 0; i < N; i++) { re[i] = x[f * H + i] * w[i]; im[i] = 0; } fft(re, im); let s = 0;
-    for (let k = 1; k < N / 2; k++) { const m = Math.log1p(100 * Math.hypot(re[k], im[k])); jetzt[k] = m; if (m > alt[k]) s += m - alt[k]; }
-    [alt, jetzt] = [jetzt, alt]; neu[f] = f ? s : 0; laut += s;
+  const n = Math.floor((x.length - N) / H), r = hz / H; if (n < r * 12) return 0;      // unter 12 Sekunden ist es geraten
+  const neu = new Float32Array(n); let alt = new Float32Array(M), jetzt = new Float32Array(M), laut = 0;
+  const stufe = (k, p) => { const m = Math.log(1 + 100 * Math.sqrt(p)); jetzt[k] = m; return m > alt[k] ? m - alt[k] : 0; };
+  // Zwei Abschnitte auf einmal: Der zweite reist als zweiter Teil derselben Rechnung mit.
+  for (let f = 0; f < n; f += 2) {
+    const a = f * H, b = a + H; for (let i = 0; i < N; i++) { const j = platz[i]; re[j] = x[a + i] * w[i]; im[j] = b + i < x.length ? x[b + i] * w[i] : 0; } fft();
+    for (let g = 0; g < 2 && f + g < n; g++) {
+      let s = 0; for (let k = 1; k < M; k++) { const l = N - k, u = g ? im[k] + im[l] : re[k] + re[l], v = g ? re[l] - re[k] : im[k] - im[l]; s += stufe(k, (u * u + v * v) / 4); }
+      [alt, jetzt] = [jetzt, alt]; if (f + g) neu[f + g] = s; laut += s;
+    }
   }
   if (!laut) return 0;
   const d = new Float32Array(n), W = Math.round(r / 2); let sum = 0; for (let i = 0; i < n; i++) { sum += neu[i]; if (i >= W) sum -= neu[i - W]; d[i] = Math.max(0, neu[i] - sum / W); }
   const max = Math.min(n - 1, Math.ceil(r * 60 / 60 * 16) + 2), ac = new Float32Array(max + 2); for (let l = 0; l <= max; l++) { if (l && l < r * .1) continue; let s = 0; for (let i = l; i < n; i++) s += d[i] * d[i - l]; ac[l] = s / (n - l); }
   const at = l => { const i = Math.floor(l), f = l - i; return i + 1 > max ? 0 : ac[i] * (1 - f) + ac[i + 1] * f; };
   let best = 0, bpm = 0;
-  for (let b = 60; b < 200; b += .1) { const l = r * 60 / b, s = (at(l) + .5 * at(2 * l) + .5 * at(4 * l) + .25 * at(l / 2)) * Math.exp(-.5 * (Math.log2(b / 120) / .9) ** 2); if (s > best) { best = s; bpm = b; } }
+  for (let b = 60; b < 200; b += .1) { const l = r * 60 / b, s = (at(l) + .5 * at(2 * l) + .5 * at(4 * l) + .5 * at(8 * l) + .5 * at(16 * l) + .25 * at(l / 2)) * Math.exp(-.5 * (Math.log2(b / 120) / .9) ** 2); if (s > best) { best = s; bpm = b; } }
   if (!(best > 0)) return 0;
   // Über 8 und 16 Schläge gemessen wird die Zahl genauer.
   let top = 0, fein = bpm; for (let b = bpm * .975; b < bpm * 1.025; b += .05) { const l = r * 60 / b, s = at(4 * l) + at(8 * l) + at(16 * l); if (s > top) { top = s; fein = b; } }
