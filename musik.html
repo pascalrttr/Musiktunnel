@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-ULxXhrJgwyS+7bGkX/YpYBATm2ylydx278jcKk41dMU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-JYDKVpQ7dlhjWsWZOOfUpR6a2pIFNmRgd1+JFM9WsCw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13060,6 +13060,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Du hast die neueste Version.": "You have the latest version.",
    "Die Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.": "The check didn’t work. Check your connection and try again.",
    "Im Browser kannst du jetzt nach Updates suchen. Der Knopf steht bei der Versionsnummer, am Handy in den Einstellungen, am Computer unten bei „Feeds“. Außerdem sagt dir die App Bescheid, wenn eine neue Version da ist.": "In the browser you can now check for updates. The button is next to the version number: in the settings on your phone, at the bottom of “Feeds” on a computer. The app also tells you when a new version is available.",
+   "Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.": "The music no longer cuts out while the app loads other songs in the background. The song that’s playing now always comes first.",
    "Version {0}": "Version {0}",
    "Geräte abgleichen": "Sync devices",
    "Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.": "Brings your library, playlists and liked songs up to date on two devices. No account, straight from screen to camera.",
@@ -13663,13 +13664,13 @@ const AUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|flac|wav)(\?|#|$)/i;
 /* Höchstwerte für Fremdes, damit ein kaputter oder riesiger Feed die App nicht lahmlegt. */
 const MAX_FEED = 15e6, MAX_SONG = 500e6, MAX_COVER = 20e6, MAX_TRACKS = 5000, MAX_ALBUMS = 1000;
 /** Liest eine Antwort höchstens bis max Byte und bricht sonst ab. Große Dateien wandern stückweise in Blobs, nicht in den Arbeitsspeicher. */
-async function readMax(r, max, message) {
+async function readMax(r, max, message, warte) {
   const type = r.headers.get('content-type') || '', big = () => Object.assign(new Error(message), { big: true });
   if (Number(r.headers.get('content-length')) > max) { r.body?.cancel().catch(() => {}); throw big(); }
   if (!r.body) return new Blob([], { type });
   const reader = r.body.getReader(), done = []; let part = [], n = 0, held = 0;
   for (;;) {
-    const { done: end, value } = await reader.read(); if (end) break;
+    await warte?.(); const { done: end, value } = await reader.read(); if (end) break;
     n += value.length; held += value.length;
     if (n > max) { reader.cancel().catch(() => {}); throw big(); }
     part.push(value);
@@ -14687,7 +14688,8 @@ const toMp3 = file => converting = converting.then(() => new Promise(ok => {
   } catch { end(null); }
 }));
 /** Holt die Musikdatei eines Songs aus dem Netz. */
-async function fetchSong(t, signal = AbortSignal.timeout(900e3), alsMp3 = false) {
+async function fetchSong(t, signal = AbortSignal.timeout(900e3), alsMp3 = false, sanft = null) {
+  if (sanft) { const b = await inStuecken(t, signal, alsMp3); if (b) return b; sanft.ganz = true; }
   const src = alsMp3 ? kleinUrl(t) : media(t.src), head = heads[t.id]?.u === src && heads[t.id]; let r;     // liegt der Anfang schon bereit, fehlt nur der Rest
   try { r = await fetch(src, { credentials: 'omit', signal, ...(head ? { headers: { Range: `bytes=${head.blob.size}-` } } : {}), ...srvOpt(t.src) }); } catch (e) {
     if (signal.reason?.name === 'AbortError') throw e;
@@ -14700,14 +14702,14 @@ async function fetchSong(t, signal = AbortSignal.timeout(900e3), alsMp3 = false)
   }
   if (!r.ok) throw new Error(tr`Der Server meldet Fehler ${r.status}.`);
   let blob;
-  try { blob = await readMax(r, MAX_SONG, tr`Dieser Song ist zu groß zum Speichern. Es gehen höchstens 500 MB.`); } catch (e) { throw e.big ? e : new Error(tr`Die Übertragung wurde unterbrochen.`); }
-  if (head && r.status === 206) { if (head.blob.size + blob.size !== head.n) { delete heads[t.id]; return fetchSong(t, signal, alsMp3); } blob = new Blob([head.blob, blob], { type: head.blob.type }); }
+  try { blob = await readMax(r, MAX_SONG, tr`Dieser Song ist zu groß zum Speichern. Es gehen höchstens 500 MB.`, sanft && (() => vortritt(signal))); } catch (e) { throw e.big ? e : new Error(tr`Die Übertragung wurde unterbrochen.`); }
+  if (head && r.status === 206) { if (head.blob.size + blob.size !== head.n) { delete heads[t.id]; return fetchSong(t, signal, alsMp3, sanft); } blob = new Blob([head.blob, blob], { type: head.blob.type }); }
   if (!blob.size || /^text\/|[/+](json|xml)\b/.test(blob.type)) throw new Error(tr`Unter der Adresse liegt keine Musik.`);
   if (!/^(audio|video)\//.test(blob.type)) blob = new Blob([blob], { type: TYPE[/\.(\w+)(?:[?#]|$)/.exec(t.src)?.[1].toLowerCase()] || 'audio/mpeg' });
   return blob;
 }
 async function download(t) {
-  let blob = buffered[t.id] === 1 ? await getFile('v:' + t.id).catch(() => null) : null; blob ||= await fetchSong(t);
+  let blob = buffered[t.id] === 1 ? await getFile('v:' + t.id).catch(() => null) : null; blob ||= await fetchSong(t, AbortSignal.timeout(3600e3), false, {});
   delete me.mp3[t.id];
   if (me.wavMp3 && await blob.slice(0, 4).text().then(x => x === 'RIFF' || x === 'RF64')) { const small = await toMp3(blob); if (small) { blob = small; me.mp3[t.id] = 1; } }
   if (t.worte || isSrv(t)) textFor(t, true).catch(() => {});  // der Songtext soll auch ohne Netz da sein
@@ -15864,8 +15866,37 @@ async function loadHead(t, signal) {
   const blob = await r.blob(), type = blob.type || 'audio/mpeg'; if (!(n > blob.size) || blob.size !== KOPF || /^text\/|[/+](json|xml)\b/.test(type)) throw 0;
   heads[t.id] = { u, n, blob: new Blob([blob], { type }) };
 }
+/* Musik geht vor: Alles, was nebenbei lädt (nächster Song, Downloads, Tempo messen), kommt in kleinen Stücken. Vor jedem Stück wartet es, bis der laufende
+   Song genug Vorrat hat. Sonst nehmen die Downloads ihm die Leitung weg, und der Ton setzt aus, obwohl die Zeit noch kurz weiterläuft. */
+/** So viele Sekunden des laufenden Songs sind schon geladen. Unendlich: Er braucht die Leitung gerade nicht. */
+function vorrat() {
+  if (current.url || audio.paused) return Infinity;
+  const b = audio.buffered, at = audio.currentTime; let bis = at;
+  for (let i = 0; i < b.length; i++) if (b.start(i) <= at + .5 && b.end(i) > bis) bis = b.end(i);
+  return bis >= total() - 1 && total() > 0 ? Infinity : bis - at;
+}
 /** Hat der laufende Song genug Vorrat? Dann darf die Leitung für den nächsten arbeiten. */
-const reserve = () => { const b = audio.buffered, left = total() - audio.currentTime; return !!current.url || b.length > 0 && b.end(b.length - 1) - audio.currentTime >= Math.min(20, left - 1); };
+const reserve = () => vorrat() >= 20;
+/** Wartet, bis der laufende Song genug Vorrat hat. Manche Browser laden nie so weit voraus, dann geht es nach 15 Sekunden mit etwas weniger weiter. */
+async function vortritt(signal) {
+  for (let i = 0; ; i++) { signal?.throwIfAborted(); const v = vorrat(); if (v >= 12 || i > 30 && v >= 8) return; await new Promise(ok => setTimeout(ok, 500)); }
+}
+/** Lädt einen Song in Stücken von etwa zwei Sekunden Dauer. null: Der Server kann das nicht. */
+async function inStuecken(t, signal, alsMp3) {
+  const u = alsMp3 ? kleinUrl(t) : media(t.src), o = { credentials: 'omit', signal, ...srvOpt(t.src) }, head = heads[t.id]?.u === u ? heads[t.id] : null;
+  const teile = head ? [head.blob] : []; let at = head ? head.blob.size : 0, n = head?.n || 0, type = head?.blob.type || '', gross = 1e6;
+  try {
+    while (!n || at < n) {
+      await vortritt(signal); const t0 = performance.now(), r = await fetch(u, { ...o, headers: { Range: `bytes=${at}-${(n ? Math.min(n, at + gross) : at + gross) - 1}` } });
+      if (r.status !== 206) { r.body?.cancel().catch(() => {}); return null; }
+      const ganz = Number(/\/(\d+)$/.exec(r.headers.get('content-range') || '')?.[1]) || n || Number((await fetch(u, { ...o, method: 'HEAD' })).headers.get('content-length')), b = await r.blob();
+      if (!ganz || n && ganz !== n || ganz > MAX_SONG || !b.size || b.size !== Math.min(gross, ganz - at)) return null;
+      n = ganz; type ||= b.type || 'audio/mpeg'; if (/^text\/|[/+](json|xml)\b/.test(type)) return null;
+      teile.push(b); at += b.size; gross = Math.round(Math.min(8e6, Math.max(25e4, b.size / Math.max(.05, (performance.now() - t0) / 1000) * 2)));
+    }
+  } catch (e) { if (signal.aborted) throw e; if (teile.length > (head ? 1 : 0)) throw new Error(tr`Die Übertragung wurde unterbrochen.`); return null; }
+  return new Blob(teile, { type: /^(audio|video)\//.test(type) ? type : TYPE[/\.(\w+)(?:[?#]|$)/.exec(t.src)?.[1].toLowerCase()] || 'audio/mpeg' });
+}
 const bufferCount = () => BUFFERS.includes(me.buffer) ? me.buffer : 1;
 function upNext() {
   const l = [], n = me.queue.length;
@@ -15878,16 +15909,17 @@ function buffer() {
   for (const id of Object.keys(buffered)) if ((!want.has(id) || id in saved) && id !== now()?.id && id !== ahead.id) { delete buffered[id]; dropFile('v:' + id).catch(() => {}); }
   for (const id of Object.keys(heads)) if ((!want.has(id) || id in buffered || id in saved) && id !== now()?.id) delete heads[id];
   if (loading && !want.has(loading.id)) loading.abort();
+  if (loading?.sanft?.ganz && vorrat() < 5) loading.abort();                              // kommt am Stück und lässt sich nicht bremsen
   if (bufferFull || audio.paused || !navigator.onLine) return;
   // Zuerst kommt, was gerade läuft: Vorgeladen wird erst, wenn es selbst genug Vorrat hat. Den Anfang des nächsten Songs holt die App gleich, den Rest nach 10 Sekunden. Wer vorher weiterschaltet, verbraucht so kaum Daten.
   const calm = current.url || audio.currentTime >= 10 && reserve();
   if (loading) return;
   if (!calm && !(strom && audio.currentTime > .5 && reserve())) return;
   const t = next.find(t => t.src && !isOwn(t) && !t.src.startsWith(SAMPLE) && playable(t) && t.id !== now()?.id && !(t.id in saved) && !(t.id in buffered) && bereit?.id !== t.id && !jobs.has(t.id) && !noBuffer.has(t.id)); if (!t || !calm && (heads[t.id] || noHead.has(t.id) || noStrom.has(media(t.src)))) return;
-  const c = new AbortController(), timer = setTimeout(() => c.abort(), 900e3); loading = { id: t.id, abort: () => c.abort() };
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), 900e3); loading = { id: t.id, abort: () => c.abort(), sanft: {} };
   if (!calm) return void loadHead(t, c.signal).catch(() => { if (!c.signal.aborted) noHead.add(t.id); }).finally(() => { clearTimeout(timer); loading = null; buffer(); });
   const mp3 = klein(t);                                    // buffered: 1 = Original, 2 = MP3
-  fetchSong(t, c.signal, mp3).then(async blob => { await putFile('v:' + t.id, blob); buffered[t.id] = mp3 ? 2 : 1; prepare(); })
+  fetchSong(t, c.signal, mp3, loading.sanft).then(async blob => { await putFile('v:' + t.id, blob); buffered[t.id] = mp3 ? 2 : 1; prepare(); })
     .catch(e => { if (isFull(e)) bufferFull = true; else if (mp3 && navigator.onLine && !c.signal.aborted) kleinNein.add(t.id); else if (navigator.onLine && (!c.signal.aborted || want.has(t.id))) noBuffer.add(t.id); })
     .finally(() => { clearTimeout(timer); loading = null; buffer(); });
 }
@@ -16130,7 +16162,7 @@ async function taktLos() {
   const t = [now(), me.queue[i]].filter(Boolean).map(live).find((t, nr) => takte[t.id] === undefined && !taktNein.has(t.id) && playable(t) && !t.src?.startsWith(SAMPLE) && !(t.seconds > 900) && !(nr && kommt(t))); if (!t) return;
   taktLauf = true; const halt = new AbortController(), uhr = setTimeout(() => halt.abort(), 300e3); let w, url; tempoHalt.add(halt);
   try {
-    const datei = onDisk(t) ? await fileOf(t, false) : await fetchSong(t, halt.signal, klein(t)); if (!datei || datei.size > 15e7) throw 0;
+    const datei = onDisk(t) ? await fileOf(t, false) : await fetchSong(t, halt.signal, klein(t), {}); if (!datei || datei.size > 15e7) throw 0;
     const u = await new OfflineAudioContext(1, 1, 11025).decodeAudioData(await datei.arrayBuffer()), x = u.getChannelData(0).slice(); if (u.numberOfChannels > 1) { const y = u.getChannelData(1); for (let i = 0; i < x.length; i++) x[i] = (x[i] + y[i]) / 2; }
     url = URL.createObjectURL(new Blob([$('#taktmesser').textContent], { type: 'text/javascript' })); w = new Worker(url);
     takte[t.id] = await new Promise((ok, no) => { w.onmessage = e => ok(e.data.takt); w.onerror = no; w.postMessage({ x, hz: 11025 }, [x.buffer]); }); save('takt', takte); if (location.hash === '#playing') taktZeigen();
@@ -16463,6 +16495,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.26.1', ['Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.']],
   ['1.26', ['Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.']],
   ['1.25', ['Neu ist das musikalische Crossfade: Der nächste Song setzt genau auf der 1 ein, ohne dass der Takt stolpert. Du schaltest es in den Einstellungen unter „Übergänge“ ein.', 'Im Player kannst du einen Übergang anhören und die 1 verschieben, falls die App sie falsch erkannt hat.']],
   ['1.24', ['Am Computer misst die App das Tempo deiner Songs jetzt viel schneller, mehrere Songs gleichzeitig. Das läuft auch weiter, während du in der App weiterblätterst.', 'Songs mit einem großen eingebetteten Cover galten oft als nicht erkennbar. Jetzt findet die App ihr Tempo.']],
@@ -16559,10 +16592,15 @@ function tempoMinute(b) {
 }
 /** Liest höchstens max Byte, ab der Stelle ab. Kennt der Server keine Ausschnitte, wird der Anfang übersprungen. Bei MP3 reicht eine Minute, und wo kein Ton ist, hört es gleich wieder auf. */
 async function tempoStueck(t, ab, max, signal, mp3) {
-  const r = await fetch(media(t.src), { credentials: 'omit', signal, headers: { Range: `bytes=${ab}-${ab + max - 1}` }, ...srvOpt(t.src) }); if (r.status === 416) return null; if (!r.ok || !r.body) throw 0;
-  const reader = r.body.getReader(), teile = [], los = r.status === 206 ? 0 : ab; let n = 0, ende = los + max, offen = mp3 && !los;
-  while (n < ende) { const { done, value } = await reader.read(); if (done) break; teile.push(value); n += value.length; if (offen && n >= 16000) { offen = false; ende = Math.min(max, tempoMinute(new Uint8Array(await new Blob(teile).slice(0, 16000).arrayBuffer()))?.n || 0); } }
-  reader.cancel().catch(() => {}); return new Blob(teile).slice(los, ende);
+  const teile = [], STUFE = 1e6; let n = 0, ende = max, offen = mp3;
+  while (n < ende) {
+    await vortritt(signal); const r = await fetch(media(t.src), { credentials: 'omit', signal, headers: { Range: `bytes=${ab + n}-${ab + Math.min(ende, n + STUFE) - 1}` }, ...srvOpt(t.src) });
+    if (r.status === 416) { if (n) break; return null; } if (!r.ok || !r.body) throw 0; if (n && r.status !== 206) { r.body.cancel().catch(() => {}); throw 0; }
+    const reader = r.body.getReader(), los = r.status === 206 ? 0 : ab, vorher = n; ende += los; if (los) offen = false;
+    while (n < ende) { if (r.status !== 206) await vortritt(signal); const { done, value } = await reader.read(); if (done) break; teile.push(value); n += value.length; if (offen && n >= 16000) { offen = false; ende = Math.min(max, tempoMinute(new Uint8Array(await new Blob(teile).slice(0, 16000).arrayBuffer()))?.n || 0); } }
+    reader.cancel().catch(() => {}); if (r.status !== 206) return new Blob(teile).slice(los, ende); if (n - vorher < STUFE) break;
+  }
+  return new Blob(teile).slice(0, ende);
 }
 /** Ein Ausschnitt des Songs als Töne in Mono, mit wenig Abtastrate. Bei MP3 aus dem Song heraus, sonst vom Anfang, denn dort steht, wie man die Datei liest. */
 async function tempoTon(t, signal) {
@@ -16600,8 +16638,8 @@ async function tempoLos() {
     try {
       while (offen.length && sortWie(lauf.k) === 'tempo') {
         // Songs gehen vor: Solange der laufende noch wenig Vorrat hat oder die App im Hintergrund spielt, arbeitet nur einer weiter.
-        if (songKommt() || nr && !audio.paused && (document.hidden || !reserve())) { await warte(); continue; }
-        const t = offen.shift(), halt = new AbortController(); let spaet = false; const uhr = setTimeout(() => { spaet = true; halt.abort(); }, 60000); tempoHalt.add(halt); lauf.jetzt.add(t.id);
+        if (songKommt() || !audio.paused && (vorrat() < 8 || nr && (document.hidden || !reserve()))) { await warte(); continue; }
+        const t = offen.shift(), halt = new AbortController(); let spaet = false; const uhr = setTimeout(() => { spaet = true; halt.abort(); }, 300e3); tempoHalt.add(halt); lauf.jetzt.add(t.id);
         try {
           if (isOwn(t) && own[t.id] && !own[t.id].tk) { const f = await fileOf(t, false), g = f ? await readTags(f).catch(() => ({})) : {}; Object.assign(own[t.id], bpmKey(g.bpm, g.key), f ? { tk: 1 } : {}); keepOwn(); if (own[t.id].bpm) tempi[t.id] = own[t.id].bpm; }
           if (!tempi[t.id]) tempi[t.id] = okBpm(await tempoRechnen(w, await tempoTon(t, halt.signal))); neu++;
