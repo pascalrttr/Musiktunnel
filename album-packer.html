@@ -62,7 +62,7 @@ dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{widt
 #ltzeilen{list-style:none;height:min(42dvh,380px);overflow:auto;padding:0 6px;position:relative;border-block:1.5px solid var(--line)}#ltzeilen::before,#ltzeilen::after{content:"";display:block;height:35%}
 #ltzeilen button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;min-height:44px;padding:7px 8px;border-radius:10px;text-align:left;font-size:19px;line-height:1.35;align-items:baseline;overflow-wrap:anywhere;color:var(--soft)}
 #ltzeilen button[disabled]{cursor:default}#ltzeilen small{font-size:14px;font-variant-numeric:tabular-nums}#ltzeilen .an{background:var(--sky);color:var(--ink);font-weight:600}
-#ltjetzt{width:100%;min-height:84px;border-radius:20px;touch-action:manipulation}
+.ltbtns{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#ltjetzt{width:100%;min-height:84px;border-radius:20px;touch-action:manipulation}#ltnote{min-height:84px;border-radius:20px;padding:10px 20px;touch-action:manipulation;flex-direction:column;line-height:1.25}#ltnote span{font-size:24px;line-height:1}
 </style>
 </head>
 <body>
@@ -110,13 +110,13 @@ dialog h2{overflow-wrap:anywhere}#lttext{min-height:min(44dvh,380px)}#ltton{widt
 </div></dialog>
 <dialog id="lt" aria-labelledby="lttitel"><div class="stack">
 <h2 id="lttitel"></h2>
-<div id="ltschreiben" class="stack"><label class="f">Songtext <span class="soft">Jede gesungene Zeile in eine eigene Zeile. Leere Zeilen stören nicht.</span><textarea id="lttext" spellcheck="false"></textarea></label>
+<div id="ltschreiben" class="stack"><label class="f">Songtext <span class="soft">Jede gesungene Zeile in eine eigene Zeile. Leere Zeilen stören nicht, ♪ steht für Musik ohne Gesang.</span><textarea id="lttext" spellcheck="false"></textarea></label>
 <p id="ltstand" class="soft" role="status"></p>
 <div class="btns"><button type="button" class="btn hot" id="ltstart">Zeiten setzen</button><button type="button" class="btn" id="ltprobe">Probe hören</button><label class="btn">Textdatei laden<input type="file" id="ltdatei" accept=".lrc,.txt,text/plain"></label><button type="button" class="btn" id="ltzu">Fertig</button></div>
 <p class="soft">Mit Zeiten kann der Text beim Hören mitlaufen, ohne geht es auch. Hast du schon eine LRC-Datei, bringt sie die Zeiten mit. Die Musiktunnel-App zeigt Songtexte ab Version 1.8 an, ältere Versionen noch nicht.</p></div>
 <div id="ltspielen" class="stack" hidden><p id="lthilfe" role="status"></p>
 <ol id="ltzeilen"></ol><audio id="ltton" controls preload="auto"></audio>
-<button type="button" class="btn hot big" id="ltjetzt"></button>
+<div class="ltbtns"><button type="button" class="btn hot big" id="ltjetzt"></button><button type="button" class="btn" id="ltnote"><span aria-hidden="true">♪</span><b>Nur Musik</b></button></div>
 <div class="btns"><button type="button" class="btn" id="ltzurueck">Eine Zeile zurück</button><button type="button" class="btn" id="ltvorn">Von vorn</button><button type="button" class="btn" id="ltab">Ab dieser Zeile neu setzen</button><button type="button" class="btn" id="ltraus"></button></div></div>
 </div></dialog>
 <script>//---------------------------------------------------------------------
@@ -2872,6 +2872,7 @@ mwDialog.addEventListener('close', () => { const { t, l } = mw; for (let i = l.l
 /* ---------- Songtexte ----------
    t.text ist der Text, t.marken = { n, zeiten } sind die Sekunden zu jeder nicht leeren Zeile. Sie gelten nur, solange die Zahl der Zeilen stimmt.
    t.lrc ist die Textdatei, die schon online liegt, t.textNeu heißt: hier geändert. Mit Zeiten wird daraus eine LRC-Datei, ohne Zeiten eine TXT-Datei. */
+const NOTE = '♪';                                       // Musik ohne Gesang: im Text eine Zeile mit ♪, in der LRC-Datei eine Zeit ohne Text
 const zeilenVon = s => String(s || '').split(/\r\n?|\n/).map(x => x.trim()).filter(Boolean);
 const zeitenVon = t => { const n = zeilenVon(t.text).length; return n && t.marken?.n === n ? t.marken.zeiten : null; };
 const ltknopf = t => zeilenVon(t.text).length ? (zeitenVon(t) ? 'Songtext mit Zeiten' : 'Songtext ohne Zeiten') : t.lrc && !t.textNeu ? 'Songtext ist online' : 'Songtext hinzufügen';
@@ -2881,16 +2882,17 @@ function lrcLesen(roh) {
   for (let z of roh.split(/\r\n?|\n/)) {
     const kopf = /^\s*\[([a-z#]+):(.*)\]\s*$/i.exec(z); if (kopf) { if (/^offset$/i.test(kopf[1])) versatz = (parseInt(kopf[2]) || 0) / 1000; continue; }
     const zeiten = []; for (let m; (m = marke.exec(z)); z = z.slice(m[0].length)) zeiten.push(m[1] * 60 + +m[2] + (m[3] ? +('0.' + m[3]) : 0));
-    const text = z.replace(/<\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?>/g, '').replace(/\s+/g, ' ').trim(); if (!text) continue;
+    const text = z.replace(/<\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?>/g, '').replace(/\s+/g, ' ').trim() || (zeiten.length ? NOTE : ''); if (!text) continue;
     if (!zeiten.length) return { text: roh, zeiten: null };
     for (const s of zeiten) liste.push({ s, text });
   }
   if (!liste.length) return { text: roh, zeiten: null };
-  liste.sort((a, b) => a.s - b.s);
+  liste.sort((a, b) => a.s - b.s); while (liste.length && liste[0].text === NOTE) liste.shift(); while (liste.length && liste[liste.length - 1].text === NOTE) liste.pop();
+  if (!liste.length) return { text: '', zeiten: null };
   return { text: liste.map(x => x.text).join('\n'), zeiten: liste.map(x => Math.max(0, x.s - versatz)) };
 }
 const lrcZeit = s => { const h = Math.round(s * 100); return `[${String(Math.floor(h / 6000)).padStart(2, '0')}:${String(Math.floor(h / 100) % 60).padStart(2, '0')}.${String(h % 100).padStart(2, '0')}]`; };
-const lrcText = (t, a) => { const z = zeitenVon(t), eins = s => s.replace(/[\r\n\[\]]+/g, ' ').trim(); return `[ti:${eins(t.titel)}]\n[ar:${eins(t.von || a.band)}]\n[al:${eins(a.titel)}]\n${zeilenVon(t.text).map((x, i) => lrcZeit(z[i]) + x).join('\n')}\n`; };
+const lrcText = (t, a) => { const z = zeitenVon(t), eins = s => s.replace(/[\r\n\[\]]+/g, ' ').trim(); return `[ti:${eins(t.titel)}]\n[ar:${eins(t.von || a.band)}]\n[al:${eins(a.titel)}]\n${zeilenVon(t.text).map((x, i) => lrcZeit(z[i]) + (x === NOTE ? '' : x)).join('\n')}\n`; };
 async function textLesen(f) {
   if (f.size > 300000) throw new Error('zu groß');
   const b = await lies(f, 0, f.size); if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b);
@@ -2940,22 +2942,25 @@ async function ltLaden(t) {
 }
 function ltListe() {
   const setzen = lt.art === 'setzen';
-  $('#ltzeilen').innerHTML = lt.zeilen.map((x, i) => `<li><button type="button" data-i="${i}"${setzen ? ' disabled' : ''}><small></small><span>${esc(x)}</span></button></li>`).join('');
-  $('#ltjetzt').hidden = $('#ltzurueck').hidden = $('#ltvorn').hidden = !setzen; $('#ltab').hidden = setzen; $('#ltraus').textContent = setzen ? 'Abbrechen' : 'Fertig';
+  $('#ltzeilen').innerHTML = [NOTE, ...lt.zeilen].map((x, n) => [x, n - 1]).map(([x, i]) => `<li><button type="button" data-i="${i}"${setzen ? ' disabled' : ''}><small></small><span>${esc(x)}</span></button></li>`).join('');
+  $('.ltbtns').hidden = $('#ltzurueck').hidden = $('#ltvorn').hidden = !setzen; $('#ltab').hidden = setzen; $('#ltraus').textContent = setzen ? 'Abbrechen' : 'Fertig';
   $('#ltschreiben').hidden = true; $('#ltspielen').hidden = false; ltMalen();
 }
+/** Markiert ist immer, was gerade zu hören ist, beim Setzen genau wie später beim Abspielen. -1 ist die Note vor der ersten Zeile. */
 function ltMalen() {
-  const setzen = lt.art === 'setzen', an = setzen ? Math.min(lt.i, lt.zeilen.length - 1) : lt.wahl;
-  $$('#ltzeilen button').forEach((b, i) => { const z = lt.zeiten[i]; b.classList.toggle('an', i === an); b.firstChild.textContent = z == null || setzen && i >= lt.i ? '' : zeit(Math.floor(z)); });
-  const b = $$('#ltzeilen button')[Math.max(0, an)], l = $('#ltzeilen'); l.scrollTo({ top: b.offsetTop - l.clientHeight / 2 + b.offsetHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const setzen = lt.art === 'setzen', an = setzen ? lt.i - 1 : lt.wahl, knoepfe = $$('#ltzeilen button');
+  knoepfe.forEach((b, n) => { const i = n - 1, z = i < 0 ? 0 : lt.zeiten[i]; b.classList.toggle('an', i === an); b.firstChild.textContent = z == null || setzen && i >= lt.i ? '' : zeit(Math.floor(z)); });
+  const b = knoepfe[an + 1], l = $('#ltzeilen'); l.scrollTo({ top: b.offsetTop - l.clientHeight / 2 + b.offsetHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   $('#ltab').disabled = lt.wahl < 0;
   if (!setzen) return;
-  $('#ltjetzt').textContent = ltTon.paused ? 'Song abspielen' : 'Jetzt beginnt diese Zeile'; $('#ltzurueck').disabled = !lt.i;
-  $('#lthilfe').textContent = ltTon.ended ? 'Der Song ist zu Ende, es fehlen aber noch Zeilen. Geh eine Zeile zurück oder fang von vorn an.' : ltTon.paused ? 'Spiel den Song ab, mit der Leertaste oder dem Knopf.' : 'Drück die Leertaste oder den Knopf genau dann, wenn die markierte Zeile beginnt.';
+  const erste = !lt.i;
+  $('#ltjetzt').textContent = ltTon.paused ? 'Song abspielen' : erste ? 'Die erste Zeile beginnt' : 'Die nächste Zeile beginnt'; $('#ltzurueck').disabled = erste;
+  $('#ltnote').disabled = ltTon.paused || erste || lt.zeilen[lt.i - 1] === NOTE;
+  $('#lthilfe').textContent = ltTon.ended ? 'Der Song ist zu Ende, es fehlen aber noch Zeilen. Geh eine Zeile zurück oder fang von vorn an.' : ltTon.paused ? 'Spiel den Song ab, mit der Leertaste oder dem Knopf.' : erste ? 'Drück die Leertaste oder den Knopf, sobald die erste Zeile beginnt.' : 'Markiert ist die Zeile, die gerade läuft. Drück die Leertaste, sobald die nächste beginnt. Kommt erst nur Musik, klick auf die Note.';
 }
 const ltSpiel = () => ltTon.play().catch(() => { if (lt?.art) $('#lthilfe').textContent = 'Der Song lässt sich gerade nicht abspielen.'; });
 function ltSetzen(ab = 0) {
-  lt = { ...lt, art: 'setzen', zeilen: zeilenVon(lt.t.text), zeiten: (zeitenVon(lt.t) || []).slice(0, ab), i: ab, wahl: -1 };
+  lt = { ...lt, art: 'setzen', zeilen: zeilenVon(lt.t.text), zeiten: (zeitenVon(lt.t) || []).slice(0, ab), i: ab, wahl: -1, noten: [] };
   ltTon.pause(); ltListe(); ltHin(); $('#ltjetzt').focus();
 }
 /** Springt kurz vor die Zeile, die als Nächstes dran ist. */
@@ -2964,29 +2969,47 @@ function ltProbe() {
   lt = { ...lt, art: 'probe', zeilen: zeilenVon(lt.t.text), zeiten: zeitenVon(lt.t), wahl: -1 }; ltTon.pause(); ltTon.currentTime = 0; ltListe();
   $('#lthilfe').textContent = 'So läuft dein Text mit. Klick auf eine Zeile, um dorthin zu springen. Passt eine Stelle nicht, setz ab dort neu.'; ltSpiel();
 }
+/** Geht auf Zeile n zurück. Noten, die erst bei diesem Durchgang dazukamen, verschwinden dabei wieder. */
+function ltKuerzen(n) {
+  lt.i = n; lt.zeiten.length = n; let neu = false;
+  while (lt.noten.length && lt.noten[lt.noten.length - 1] >= n) { lt.zeilen.splice(lt.noten.pop(), 1); neu = true; }
+  neu ? ltListe() : ltMalen();
+}
+/** Ab jetzt nur Musik. Steht im Text an dieser Stelle schon eine Note, ist sie gemeint. */
+function ltNote() {
+  if (ltTon.paused || !lt.i || lt.zeilen[lt.i - 1] === NOTE) return;
+  if (lt.zeilen[lt.i] !== NOTE) { lt.zeilen.splice(lt.i, 0, NOTE); lt.noten.push(lt.i); ltListe(); }
+  ltJetzt();
+}
+/** Schreibt neue Noten in den Text, Leerzeilen bleiben, wo sie sind. */
+function ltNotenMerken() {
+  if (!lt.noten.length) return; let k = 0; const aus = [];
+  for (const x of lt.t.text.split(/\r\n?|\n/)) { if (x.trim()) { if (lt.noten.includes(k)) { aus.push(NOTE); k++; } k++; } aus.push(x); }
+  lt.t.text = aus.join('\n');
+}
 function ltJetzt() {
   if (ltTon.paused) { if (!ltTon.ended) ltSpiel(); return; }
   const s = Math.max(ltTon.currentTime, lt.i ? lt.zeiten[lt.i - 1] + .01 : 0); lt.zeiten[lt.i++] = s;
   if (lt.i < lt.zeilen.length) return ltMalen();
-  Object.assign(lt.t, { marken: { n: lt.zeilen.length, zeiten: lt.zeiten }, textNeu: true }); geaendert(); ltProbe();
+  ltNotenMerken(); Object.assign(lt.t, { marken: { n: lt.zeilen.length, zeiten: lt.zeiten }, textNeu: true }); geaendert(); ltProbe();
 }
 $('#lttext').oninput = e => { const t = lt.t, roh = e.target.value; if (/^\s*\[\d{1,3}:\d{1,2}/m.test(roh) && lrcLesen(roh).zeiten) { textSetzen(t, roh); e.target.value = t.text; } else { t.text = roh; t.textNeu = true; } ltStand(); };
 $('#ltdatei').onchange = async e => { const f = e.target.files[0], t = lt.t; e.target.value = ''; if (!f) return; try { textSetzen(t, await textLesen(f)); geaendert(); if (lt?.t === t) { $('#lttext').value = t.text; ltStand(); } } catch { ltStand('Diese Datei lässt sich nicht als Text lesen.'); } };
 $('#ltstart').onclick = async () => { if (await ltLaden(lt.t)) ltSetzen(); };
 $('#ltprobe').onclick = async () => { if (await ltLaden(lt.t)) ltProbe(); };
-$('#ltjetzt').onclick = ltJetzt;
-$('#ltzurueck').onclick = () => { if (!lt.i) return; lt.vorher = lt.zeiten[--lt.i]; lt.zeiten.length = lt.i; ltHin(); ltSpiel(); ltMalen(); };
-$('#ltvorn').onclick = () => { lt.i = 0; lt.zeiten = []; ltHin(); ltSpiel(); ltMalen(); };
+$('#ltjetzt').onclick = ltJetzt; $('#ltnote').onclick = ltNote;
+$('#ltzurueck').onclick = () => { if (!lt.i) return; lt.vorher = lt.zeiten[lt.i - 1]; ltKuerzen(lt.i - 1); ltHin(); ltSpiel(); };
+$('#ltvorn').onclick = () => { ltKuerzen(0); ltHin(); ltSpiel(); };
 $('#ltab').onclick = () => { lt.vorher = lt.zeiten[lt.wahl]; ltSetzen(lt.wahl); };
 $('#ltraus').onclick = ltSchreiben; $('#ltzu').onclick = () => ltDialog.close();
-$('#ltzeilen').onclick = e => { const b = e.target.closest('button'); if (!b || lt.art !== 'probe') return; ltTon.currentTime = lt.zeiten[b.dataset.i]; lt.wahl = +b.dataset.i; ltMalen(); ltSpiel(); };
+$('#ltzeilen').onclick = e => { const b = e.target.closest('button'); if (!b || lt.art !== 'probe') return; ltTon.currentTime = lt.zeiten[b.dataset.i] || 0; lt.wahl = +b.dataset.i; ltMalen(); ltSpiel(); };
 ltTon.ontimeupdate = () => { if (lt?.art !== 'probe') return; const i = lt.zeiten.findLastIndex(z => z <= ltTon.currentTime + .05); if (i !== lt.wahl) { lt.wahl = i; ltMalen(); } };
 // Wer den Song selbst zurückspult, nimmt damit die Zeilen danach wieder zurück.
-ltTon.onseeked = () => { if (lt?.art !== 'setzen') return; while (lt.i && lt.zeiten[lt.i - 1] > ltTon.currentTime + .3) lt.zeiten.length = --lt.i; ltMalen(); };
+ltTon.onseeked = () => { if (lt?.art !== 'setzen') return; let n = lt.i; while (n && lt.zeiten[n - 1] > ltTon.currentTime + .3) n--; ltKuerzen(n); };
 ltTon.onplay = ltTon.onpause = ltTon.onended = () => { if (lt?.art === 'setzen') ltMalen(); };
 ltTon.onerror = () => { if (lt?.art) $('#lthilfe').textContent = 'Der Song lässt sich gerade nicht abspielen.'; };
-// Die Leertaste gehört beim Setzen immer der nächsten Zeile, egal welcher Knopf gerade markiert ist.
-for (const art of ['keydown', 'keyup']) ltDialog.addEventListener(art, e => { if (e.key !== ' ' || lt?.art !== 'setzen') return; e.preventDefault(); e.stopPropagation(); if (art === 'keydown' && !e.repeat) ltJetzt(); }, true);
+// Die Leertaste gehört beim Setzen immer der nächsten Zeile, egal welcher Knopf gerade ausgewählt ist. Nach einem Mausklick ist am Mac oft keiner ausgewählt, deshalb hört die ganze Seite zu.
+for (const art of ['keydown', 'keyup']) document.addEventListener(art, e => { if (e.key !== ' ' || lt?.art !== 'setzen') return; e.preventDefault(); e.stopPropagation(); if (art === 'keydown' && !e.repeat) ltJetzt(); }, true);
 ltDialog.addEventListener('cancel', e => { if (lt?.art) { e.preventDefault(); ltSchreiben(); } });
 ltDialog.addEventListener('close', () => { const t = lt.t; ltTon.pause(); ltTon.removeAttribute('src'); ltTon.load(); if (ltQuelle) URL.revokeObjectURL(ltQuelle); ltQuelle = ''; lt = null; zeichnen(); $(`#songs [data-key="${t.key}"] [data-lt]`)?.focus(); });
 
