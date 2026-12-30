@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-in3MeBtUI4aAwc5/Va7PMn0eb5r8FFqLkz8wqNAi1Ho='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-Z3CsTus0OkGFbZTeHdhD7xF8h0hqCk57kTcbfQPZOBM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12712,6 +12712,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Wird geladen": "Downloading",
    "{0} Bit": "{0}-bit",
    "{0} kbit/s": "{0} kbps",
+   "läuft als MP3": "playing as MP3",
    "Meistgespielt im {0}": "Most played in {0}",
    "Meistgespielt {0}": "Most played in {0}",
    "Meistgespielt aller Zeiten": "Most played of all time",
@@ -12737,14 +12738,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ohne Foto: {0}": "No photo: {0}",
    "Ohne Banner: {0}": "No banner: {0}",
    "Eigener Server": "Your own server",
-   "Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.": "The app now preloads the next songs even while your own server is still converting the current one.",
-   "Große Songs als MP3 abspielen": "Play large songs as MP3",
-   "läuft als MP3": "playing as MP3",
-   "WAV und FLAC kommen beim Abspielen als kleinere MP3 (256 kbit/s). Umwandeln tut sie dein Server, die Originale dort bleiben unverändert. Downloads und lückenlose Alben behalten das Original.": "WAV and FLAC files are played as smaller MP3s (256 kbit/s). Your server converts them, and the originals there stay unchanged. Downloads and gapless albums keep the original.",
-   "Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.": "The app now plays large songs (WAV and FLAC) from your own server as smaller MP3s, so they start faster on slow connections. You can turn this off in the section for your own server.",
    "Du hast Navidrome oder Jellyfin? Dann steht die Musik von dort in deiner Bibliothek, zusammen mit allem anderen. Der Zugang bleibt auf diesem Gerät.": "Do you use Navidrome or Jellyfin? Its music then appears in your library along with everything else. Your login stays on this device.",
    "Server verbinden": "Connect a server",
    "Neue Musik suchen": "Check for new music",
+   "Große Songs als MP3 abspielen": "Play large songs as MP3",
+   "WAV und FLAC kommen beim Abspielen als kleinere MP3 (256 kbit/s). Umwandeln tut sie dein Server, die Originale dort bleiben unverändert. Downloads und lückenlose Alben behalten das Original.": "WAV and FLAC files are played as smaller MP3s (256 kbit/s). Your server converts them, and the originals there stay unchanged. Downloads and gapless albums keep the original.",
    "Bilder und Biografien aus Wikipedia": "Pictures and biographies from Wikipedia",
    "Fehlt auf deinem Server zu einem Artist ein Bild, eine Biografie oder ein Banner, sucht die App bei Wikipedia, Wikidata und Wikimedia Commons. Dort fragt sie auch nach, ob „A & B“ eine Band ist oder zwei Artists. Dafür schickt sie die Namen dorthin. Wie bei jeder Internetseite sehen diese Dienste auch deine IP-Adresse.": "If your server is missing a picture, biography or banner for an artist, the app looks on Wikipedia, Wikidata and Wikimedia Commons. It also asks there whether “A & B” is one band or two artists. To do this it sends them the names. As with any website, these services also see your IP address.",
    "Adresse des Servers": "Server address",
@@ -12840,6 +12838,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "In der Warteschlange.": "Added to the queue.",
    "„{0}“ lässt sich auf diesem Gerät nicht abspielen.": "“{0}” can’t be played on this device.",
    "„{0}“ lässt sich nicht abspielen. Server: {1}.": "“{0}” can’t be played. Server: {1}.",
+   "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
+   "Trotzdem laden": "Load anyway",
+   "Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.": "The visualizer can’t read this song, so the picture doesn’t move to the music.",
    "Songtext schließen": "Close lyrics",
    "Der Text wird geladen …": "Loading lyrics …",
    "Position": "Position",
@@ -12894,11 +12895,16 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "{n} album without a recognisable colour is at the end.",
     "other": "{n} albums without a recognisable colour are at the end."
    },
-   "Trotzdem laden": "Load anyway",
+   "Das Menü links am Computer ist kürzer. „Geräte abgleichen“ und die Jahreszeiten findest du jetzt in den Einstellungen.": "The menu on the left on a computer is shorter. You’ll now find “Sync devices” and seasons in the settings.",
    "Auf Albumseiten steckt jetzt vieles hinter den drei Punkten: Download, lückenlos, Jahreszeit, Albumübersicht, Speichern als Dateien und der Papierkorb.": "On album pages, much more now sits behind the three dots: download, gapless, season, album overview, save as files and the trash.",
    "Die Jahreszeiten sind jetzt von Anfang an eingeschaltet, und am Computer werden heruntergeladene WAV-Dateien zu MP3. Die Audioqualität ist ausgeschaltet. Alles davon kannst du in den Einstellungen ändern.": "Seasons are now on from the start, and on a computer, downloaded WAV files are turned into MP3. Audio quality is off. You can change all of this in the settings.",
    "Eine Jahreszeit wählst du jetzt für Songs und Alben, nicht mehr für Artists. Was du bei Artists eingestellt hattest, gilt nun für ihre Alben.": "You now choose a season for songs and albums, no longer for artists. What you had set for artists now applies to their albums.",
    "Fehlt ein Songtext oder ein Bild, fragt dich die App einmal, ob sie im Netz danach suchen soll.": "If lyrics or a picture are missing, the app asks you once whether it should look for them on the web.",
+   "Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.": "A retro visualizer can now dance to your music in the player. Tap “Visualizer” there and it takes the place of the cover. Tap the picture to switch between bars, a wave line and swirling colors.",
+   "Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.": "Every artist with a picture now has a sharp banner. If the app finds no photo shoot picture, it uses the large artist picture.",
+   "Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.": "The app now preloads the next songs even while your own server is still converting the current one.",
+   "Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.": "The music no longer cuts out while the app loads other songs in the background. The song that’s playing now always comes first.",
+   "Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.": "The app now plays large songs (WAV and FLAC) from your own server as smaller MP3s, so they start faster on slow connections. You can turn this off in the section for your own server.",
    "Am Computer misst die App das Tempo deiner Songs jetzt viel schneller, mehrere Songs gleichzeitig. Das läuft auch weiter, während du in der App weiterblätterst.": "On a computer, the app now measures the tempo of your songs much faster, several songs at once. It keeps going while you browse the app.",
    "Songs mit einem großen eingebetteten Cover galten oft als nicht erkennbar. Jetzt findet die App ihr Tempo.": "Songs with a large embedded cover were often treated as unrecognisable. The app now finds their tempo.",
    "In jedem Album und jeder Playlist gibt es jetzt ein kleines Suchfeld. Auch die automatischen Playlists lassen sich sortieren, zum Beispiel nach Tempo.": "Every album and playlist now has a small search field. Automatic playlists can be sorted too, for example by tempo.",
@@ -13069,8 +13075,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Version": "Version",
    "Du benutzt Version {0}.": "You’re using version {0}.",
    "Was ist neu": "What’s new",
-   "Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.": "Every artist with a picture now has a sharp banner. If the app finds no photo shoot picture, it uses the large artist picture.",
-   "Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.": "The music no longer cuts out while the app loads other songs in the background. The song that’s playing now always comes first.",
    "Version {0}": "Version {0}",
    "Geräte abgleichen": "Sync devices",
    "Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.": "Brings your library, playlists and liked songs up to date on two devices. No account, straight from screen to camera.",
@@ -13091,6 +13095,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Musik nach Jahreszeiten zeigen": "Show music by season",
    "Ordne Songs und Alben einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Assign songs and albums to a season or Christmas. Outside that time, they’re hidden in your library. Search and playlists still show them.",
    "Schaltest du das aus, siehst du immer alles. Deine Zuordnungen bleiben gespeichert.": "If you turn this off, you’ll always see everything. The seasons you’ve assigned are kept.",
+   "Zugeordnete Musik ansehen": "See assigned music",
    "{0}, wie auf deinem Gerät": "{0}, same as your device",
    "Sprache ändern": "Change language",
    "Ein Song zählt als geskippt, wenn er mindestens 2 Sekunden lief und du auf „Weiter“ tippst, bevor er als gehört zählt.": "A song counts as skipped if it played for at least 2 seconds and you tap “Next” before it counts as played.",
@@ -13199,16 +13204,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Datei laden": "Load file",
    "Gerade läuft nichts.": "Nothing is playing right now.",
    "Player schließen": "Close player",
+   "Visualizer, nächstes Bild": "Visualizer, next visual",
+   "Nächstes Bild": "Next visual",
    "Lieblingssong": "Liked song",
    "Mehr": "More",
    "Zufällige Reihenfolge": "Shuffle",
-   "Visualizer": "Visualizer",
-   "Nächstes Bild": "Next visual",
-   "Visualizer, nächstes Bild": "Visualizer, next visual",
-   "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
-   "Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.": "The visualizer can’t read this song, so the picture doesn’t move to the music.",
-   "Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.": "A retro visualizer can now dance to your music in the player. Tap “Visualizer” there and it takes the place of the cover. Tap the picture to switch between bars, a wave line and swirling colors.",
    "Songtext": "Lyrics",
+   "Visualizer": "Visualizer",
    "Als Nächstes": "Up next",
    "Die Warteschlange ist leer.": "The queue is empty.",
    "{n} Minuten": {
@@ -16646,6 +16648,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.28.1', ['Das Menü links am Computer ist kürzer. „Geräte abgleichen“ und die Jahreszeiten findest du jetzt in den Einstellungen.']],
   ['1.28', ['Auf Albumseiten steckt jetzt vieles hinter den drei Punkten: Download, lückenlos, Jahreszeit, Albumübersicht, Speichern als Dateien und der Papierkorb.', 'Die Jahreszeiten sind jetzt von Anfang an eingeschaltet, und am Computer werden heruntergeladene WAV-Dateien zu MP3. Die Audioqualität ist ausgeschaltet. Alles davon kannst du in den Einstellungen ändern.', 'Eine Jahreszeit wählst du jetzt für Songs und Alben, nicht mehr für Artists. Was du bei Artists eingestellt hattest, gilt nun für ihre Alben.', 'Fehlt ein Songtext oder ein Bild, fragt dich die App einmal, ob sie im Netz danach suchen soll.']],
   ['1.27', ['Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.']],
   ['1.26.3', ['Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.']],
@@ -17009,7 +17012,7 @@ const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versions
 const syncSec = () => sec(merk`Geräte abgleichen`, `<p${E('t', 'sync-text', 'Text zum Abgleich', 1)} class="soft">${tr`Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.`}</p><div class="btns" data-w><a${E('n', 'sync-knopf', 'Knopf „Geräte abgleichen“', 1)} class="btn line" href="#sync">${ic('pair')}${tr`Geräte abgleichen`}</a></div>`, '', 'abgleich', true);
 const fadeText = n => n ? plural(n, '{n} Sekunde', '{n} Sekunden') : tr`Aus`;
 const fadeSec = () => sec(merk`Übergänge`, (ios ? '' : `<div${E('a', 'fade-wahl', 'Regler Crossfade')} class="fade"><label for="fade">${tr`Crossfade`}</label><output id="fadewert">${fadeText(fadeSek())}</output><input type="range" id="fade" data-fade min="0" max="${FADE_MAX}" step="1" value="${fadeSek()}" style="--p:${fadeSek() / FADE_MAX * 100}%" aria-valuetext="${fadeText(fadeSek())}"></div>` + (TAKT ? schalter('settakt', !!me.takt, tr`Musikalisches Crossfade`, 'takt-schalter') + `<p${E('t', 'takt-text', 'Text zum musikalischen Crossfade', 1)} class="soft">${tr`Der nächste Song setzt genau auf der 1 ein, auch wenn das Tempo anders ist. Hat ein Song keinen festen Beat, gilt der Regler für Crossfade.`} ${amComputer ? tr`Den Takt misst die App, während Musik läuft. Dafür lädt sie den ganzen Song.` : tr`Den Takt misst nur der Computer. Aufs Handy kommt er mit einer Sicherung oder dem Abgleich per Datei.`}</p>` : '')) + `<p${E('t', 'fade-text', 'Text zu den Übergängen', 1)} class="soft">${ios ? tr`Auf iPhone und iPad kann eine Website Songs nicht ineinander überblenden. Sie laufen dort nacheinander.` : tr`Der nächste Song beginnt, während der letzte leiser wird. Tippst du selbst auf einen Song, startet er sofort. Lückenlose Alben bleiben, wie sie sind, wenn du sie der Reihe nach hörst.`}</p>`, '', 'uebergaenge', true);
-const zeitSec = () => sec(merk`Jahreszeiten`, schalter('setzeit', !!me.zeitAn, tr`Musik nach Jahreszeiten zeigen`, 'zeit-schalter') + `<p${E('t', 'zeit-text', 'Text zu den Jahreszeiten', 1)} class="soft">${tr`Ordne Songs und Alben einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.`} ${tr`Schaltest du das aus, siehst du immer alles. Deine Zuordnungen bleiben gespeichert.`}</p>`, '', 'jahreszeiten', true);
+const zeitSec = () => sec(merk`Jahreszeiten`, schalter('setzeit', !!me.zeitAn, tr`Musik nach Jahreszeiten zeigen`, 'zeit-schalter') + `<p${E('t', 'zeit-text', 'Text zu den Jahreszeiten', 1)} class="soft">${tr`Ordne Songs und Alben einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.`} ${tr`Schaltest du das aus, siehst du immer alles. Deine Zuordnungen bleiben gespeichert.`}</p>` + (zeitAn() ? `<div class="btns" data-w><a${E('n', 'zeit-liste', 'Knopf „Zugeordnete Musik ansehen“', 1)} class="btn line" href="#zeiten">${ic('zeit')}${tr`Zugeordnete Musik ansehen`}</a></div>` : ''), '', 'jahreszeiten', true);
 const langSec = () => sec(merk`Sprache`, `<p${E('t', 'sprache-text', 'Gewählte Sprache')}>${me.lang ? esc(langName(lang)) : tr`${esc(langName(lang))}, wie auf deinem Gerät`}</p><div class="btns" data-w><button${E('n', 'sprache-knopf', 'Knopf „Sprache ändern“', 1)} class="btn line" data-act="lang">${tr`Sprache ändern`}</button></div>`, '', 'sprache', true);
 let span = 'monat';                                     // gewählter Zeitraum der Statistik
 const rankRow = (i, href, img, name, sub, n) => `<li class="row"><${href ? `a class="go" href="${href}"` : 'div class="go"'}><span class="platz">${i + 1}</span>${img}<span class="t"><b class="cut">${esc(name)}</b>${sub ? `<span class="cut">${esc(sub)}</span>` : ''}</span>${times(n)}</${href ? 'a' : 'div'}></li>`;
@@ -17116,7 +17119,7 @@ const V = {
       ${fadeSec()}
       ${sec(merk`Puffer`, `<div${E('a', 'puffer-wahl', 'Auswahl Puffer')}><div class="chips" role="group" aria-label="${tr`Songs im Voraus laden`}">${BUFFERS.map(n => `<button class="btn line" data-act="setbuffer" data-id="${n}" aria-pressed="${bufferCount() === n}">${n ? plural(n, '{n} Song', '{n} Songs') : tr`Aus`}</button>`).join('')}</div></div><p${E('t', 'puffer-text', 'Text zum Puffer', 1)} class="soft">${tr`So viele Songs lädt die App im Voraus, während Musik läuft. Dann geht es auch im Tunnel oder im Funkloch weiter. Mehr Songs brauchen mehr Datenvolumen, wenn du oft weiterspringst.`}</p>`, '', 'puffer', true)}
       ${canExport ? sec(merk`Musik als Dateien`, `<p${E('t', 'export-text', 'Text zum Speichern als Dateien', 1)} class="soft">${tr`Speichert die Songs deiner Bibliothek als normale Musikdateien auf deinen Computer, geordnet nach Namen und Album. Einzelne Alben speicherst du dort über die drei Punkte, Profile und Playlists über das Ordner-Zeichen.`}</p><div class="btns" data-w><button${E('n', 'export-knopf', 'Knopf „Ganze Bibliothek speichern“', 1)} class="btn line" data-act="export" data-kind="all">${ic('folder')}${tr`Ganze Bibliothek speichern`}</button></div>`, '', 'export', true) : ''}
-      ${dzWide.matches ? '' : syncSec() + sichSec()}${langSec()}${dzWide.matches ? '' : versSec()}${recht(true)}</div>`,
+      ${syncSec()}${dzWide.matches ? '' : sichSec()}${langSec()}${dzWide.matches ? '' : versSec()}${recht(true)}</div>`,
   feeds() {
     const all = Object.values(feeds).sort(byName);
     return head(tr`Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Die App prüft beim Öffnen und danach jede Stunde, ob es Neues gibt.`}</p>`) + `<div class="body" data-w>${addForm()}${dzWide.matches ? '' : srvSec()}${ownSec()}
@@ -17202,7 +17205,7 @@ function drawNav(view) {
   const on = (...v) => v.includes(view) ? ' aria-current="page"' : '';
   $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search', 'release')}>${ic('search')}${tr`Suche`}</a>
     <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'zeiten', 'likes', 'offline', 'playlists', 'playlist', 'top', 'stats', 'skips', 'settings', 'sync')}>${ic('lib')}${tr`Bibliothek`}</a>
-    ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler`], ['songs', 'song', merk`Songs`], ['zeiten', 'zeit', merk`Jahreszeiten`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['sync', 'pair', merk`Geräte abgleichen`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].filter(([h]) => h !== 'zeiten' || zeitAn()).map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${h === 'stats' ? on(h, 'skips') : on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
+    ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler`], ['songs', 'song', merk`Songs`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${h === 'stats' ? on(h, 'skips') : h === 'settings' ? on(h, 'sync', 'zeiten') : on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
     <hr${E('b', 'linie', 'Trennlinie')} class="wide"><a${E('n', 'playlists', 'Playlists', 1)} class="wide" href="#playlists"${on('playlists', 'top')}>${ic('list')}${tr`Playlists`}</a><div${E('a', 'playlist-liste', 'Deine Playlists')} class="wide pls">${me.playlists.map(p => `<a href="#playlist-${p.id}" data-drop="${p.id}"><span class="cut">${esc(p.name)}</span></a>`).join('')}</div>`;
   dropLinks($('#nav')); dzLayout($('#nav'), 'nav', ic);
 }
