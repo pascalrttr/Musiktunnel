@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-92Ov8XBQe6G2NG3gNi5HcAL/kb8J4Hdfbi++RaKGDmw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-scN/p+kCJyRCKf400iVqKKWObr66U7tNBxiUVOFDGMM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -164,7 +164,7 @@ img.art[data-act]{cursor:zoom-in}
 .klang{font-size:14px;color:var(--soft)}.klang:empty{display:none}#bar .klang{display:none;color:inherit;opacity:.75;white-space:nowrap}
 .mal{font-size:14.5px;color:var(--soft);font-variant-numeric:tabular-nums;flex:none}.row .platz{width:20px;text-align:center;color:var(--soft);flex:none;font-variant-numeric:tabular-nums}
 .ord{display:flex;margin-bottom:10px}.such{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px;margin-bottom:10px}.such input[type=search]{width:auto;flex:0 1 260px;min-width:150px;height:40px;border-radius:20px;font-size:16px}.such .ord{margin:0;min-width:0}.ord .btn{min-height:40px;padding:0 16px}.ord [aria-pressed=true]{background:var(--ink);color:var(--bg)}.ord.wahl{flex-wrap:wrap;align-items:center;gap:8px 14px}.ord label{position:relative;display:inline-flex;align-items:center}.ord select.btn{appearance:none;-webkit-appearance:none;border:0;max-width:100%;padding-right:42px;cursor:pointer;font-size:16px}.ord option{background:var(--bg);color:var(--ink);font-weight:400}.ord label svg{position:absolute;right:14px;width:18px;height:18px;pointer-events:none}.ord p{margin:0}
-.fade{display:grid;grid-template-columns:1fr auto;gap:4px 14px;max-width:420px;font-weight:600}.fade input{grid-column:1/-1}#takt{justify-content:center}#takt:empty{display:none}
+.fade{display:grid;grid-template-columns:1fr auto;gap:4px 14px;max-width:420px;font-weight:600}.fade input{grid-column:1/-1}
 .schalter{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;font-weight:600}.schalter i{flex:none;width:50px;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px currentColor;position:relative}
 .schalter i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:currentColor;left:6px;top:6px;transition:translate .15s}.schalter[aria-checked=true] i{background:var(--ink);color:var(--bg);box-shadow:none}.schalter[aria-checked=true] i::after{translate:20px 0}
 .feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go .t a:hover,div.go .t a:focus-visible{text-decoration:underline}@media(hover:none){div.go .t a{pointer-events:none}}
@@ -12835,8 +12835,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "In der Warteschlange.": "Added to the queue.",
    "„{0}“ lässt sich auf diesem Gerät nicht abspielen.": "“{0}” can’t be played on this device.",
    "„{0}“ lässt sich nicht abspielen. Server: {1}.": "“{0}” can’t be played. Server: {1}.",
-   "Übergang anhören": "Listen to transition",
-   "1 verschieben": "Shift the one",
    "Songtext schließen": "Close lyrics",
    "Der Text wird geladen …": "Loading lyrics …",
    "Position": "Position",
@@ -13374,11 +13372,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die Songs verschwinden aus der App.": "The songs disappear from the app.",
    "In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.": "They also disappear from your playlists. Your originals on the device stay.",
    "Entfernen": "Remove",
-   "Die 1 von „{0}“ liegt jetzt {n} Schläge später.": {
-    "one": "The one of “{0}” is now {n} beat later.",
-    "other": "The one of “{0}” is now {n} beats later."
-   },
-   "Die 1 von „{0}“ liegt wieder wie gemessen.": "The one of “{0}” is back where it was measured.",
    "„{0}“ läuft der Reihe nach ohne Pause und ohne Crossfade.": "“{0}” now plays in order without pauses or crossfade.",
    "„{0}“ läuft wie andere Alben.": "“{0}” now plays like other albums.",
    "„{0}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.": "“{0}” is no longer in the album overview. It stays in your library.",
@@ -16233,13 +16226,10 @@ async function taktLos() {
     const datei = onDisk(t) ? await fileOf(t, false) : await fetchSong(t, halt.signal); if (!datei || datei.size > 15e7) throw 0;
     const u = await new OfflineAudioContext(1, 1, 11025).decodeAudioData(await datei.arrayBuffer()), x = u.getChannelData(0).slice(); if (u.numberOfChannels > 1) { const y = u.getChannelData(1); for (let i = 0; i < x.length; i++) x[i] = (x[i] + y[i]) / 2; }
     url = URL.createObjectURL(new Blob([$('#taktmesser').textContent], { type: 'text/javascript' })); w = new Worker(url);
-    takte[t.id] = await new Promise((ok, no) => { w.onmessage = e => ok(e.data.takt); w.onerror = no; w.postMessage({ x, hz: 11025 }, [x.buffer]); }); save('takt', takte); if (location.hash === '#playing') taktZeigen();
+    takte[t.id] = await new Promise((ok, no) => { w.onmessage = e => ok(e.data.takt); w.onerror = no; w.postMessage({ x, hz: 11025 }, [x.buffer]); }); save('takt', takte);
   } catch { if (!halt.signal.aborted && navigator.onLine) taktNein.add(t.id); }
   finally { clearTimeout(uhr); tempoHalt.delete(halt); w?.terminate(); URL.revokeObjectURL(url); taktLauf = false; }
 }
-/** Knöpfe im Player: den Übergang anhören und die 1 verschieben. */
-const taktKnoepfe = () => { const i = naechster(), a = live(now() || {}), b = i < 0 ? null : live(me.queue[i]); return !me.takt || !zweiPlayer || !takte?.[a.id] ? '' : `${b && takte[b.id] ? `<button class="btn line" data-act="takthoeren">${tr`Übergang anhören`}</button>` : ''}<button class="btn line" data-act="taktschieben">${tr`1 verschieben`}</button>`; };
-const taktZeigen = () => { const e = $('#takt'); if (e) e.innerHTML = taktKnoepfe(); };
 /** Läuft bei jeder Zeitmeldung, tut aber nur in den letzten Sekunden eines Songs etwas. */
 function uebergang() {
   if (!zweiPlayer || gesperrt || blende || audio.paused || audio.seeking) return;
@@ -17050,7 +17040,6 @@ const V = {
       <div class="seek" data-w><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div data-w><span${E('t', 'zeit', 'Zeit')} data-pos>0:00</span><span${E('t', 'dauer', 'Gesamtdauer')} data-dur></span></div></div>
       <div class="ctl" data-w><button${E('n', 'zufall', 'Zufall')} class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button${E('n', 'play', 'Play-Knopf')} class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</div>
       <div class="btns vz" data-w><button${E('n', 'songtext', 'Knopf „Songtext“', 1)} class="btn line" data-act="text">${ic('text')}${tr`Songtext`}</button><button${E('n', 'visualizer', 'Knopf „Visualizer“', 1)} class="btn line" data-act="viz">${ic(me.vizAn ? 'album' : 'chart')}${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}</button></div></div>
-      <div class="btns" id="takt">${taktKnoepfe()}</div>
       <section class="next" data-w><h2${E('t', 'naechste-titel', 'Überschrift „Als Nächstes“', 1)}>${tr`Als Nächstes`}</h2><div${E('a', 'naechste', 'Warteschlange')}>${up.length ? rows('queue', up, { queue: me.at + 1 }) : `<p>${tr`Die Warteschlange ist leer.`}</p>`}</div></section></div>`;
   },
   album(id) {
@@ -17535,8 +17524,6 @@ const A = {
   ownclear: () => confirmDo(tr`Alle eigenen Dateien entfernen?`, tr`Die Songs verschwinden aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'ownclear2', ''),
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
   settakt: () => { me.takt = !me.takt; if (!me.takt) ablegen(); else taktLaden(); keep(); route(); },
-  taktschieben: () => { const t = live(now() || {}), x = takte?.[t.id]; if (!x) return; x[4] = ((x[4] || 0) + 1) % 4; ablegen(); save('takt', takte); toast(x[4] ? plural(x[4], 'Die 1 von „{0}“ liegt jetzt {n} Schlag später.', 'Die 1 von „{0}“ liegt jetzt {n} Schläge später.', t.title) : tr`Die 1 von „${t.title}“ liegt wieder wie gemessen.`); },
-  takthoeren: () => { const i = naechster(), a = live(now() || {}), b = i < 0 ? null : live(me.queue[i]), x = takte?.[a.id]; if (!b || !x) return; ablegen(); stille(); audio.currentTime = Math.max(0, x[1] - 14); if (audio.paused) audio.play().catch(() => {}); },
   setzeit: () => { me.zeitAn = !me.zeitAn; zeitRechnen(); keep(); route(); },
   albummenu: d => albumMenu(d.id), albumoff: d => { if (isOff('albums', d.id)) return A.off(d); dlg.close(); setOff('albums', d.id, true); route(); },
   naht: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !istNaht(a); if (on === !!a.naht) delete me.naht[a.id]; else me.naht[a.id] = on; keep(); route(); toast(on ? tr`„${a.title}“ läuft der Reihe nach ohne Pause und ohne Crossfade.` : tr`„${a.title}“ läuft wie andere Alben.`); },
