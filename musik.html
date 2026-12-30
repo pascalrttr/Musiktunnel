@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-SeNj4I83IVoCaTNVTJf3elPbMJAMW3WY1LPkQre89eQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-in3MeBtUI4aAwc5/Va7PMn0eb5r8FFqLkz8wqNAi1Ho='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13069,6 +13069,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Version": "Version",
    "Du benutzt Version {0}.": "You’re using version {0}.",
    "Was ist neu": "What’s new",
+   "Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.": "Every artist with a picture now has a sharp banner. If the app finds no photo shoot picture, it uses the large artist picture.",
    "Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.": "The music no longer cuts out while the app loads other songs in the background. The song that’s playing now always comes first.",
    "Version {0}": "Version {0}",
    "Geräte abgleichen": "Sync devices",
@@ -16647,6 +16648,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 const NEWS = [
   ['1.28', ['Auf Albumseiten steckt jetzt vieles hinter den drei Punkten: Download, lückenlos, Jahreszeit, Albumübersicht, Speichern als Dateien und der Papierkorb.', 'Die Jahreszeiten sind jetzt von Anfang an eingeschaltet, und am Computer werden heruntergeladene WAV-Dateien zu MP3. Die Audioqualität ist ausgeschaltet. Alles davon kannst du in den Einstellungen ändern.', 'Eine Jahreszeit wählst du jetzt für Songs und Alben, nicht mehr für Artists. Was du bei Artists eingestellt hattest, gilt nun für ihre Alben.', 'Fehlt ein Songtext oder ein Bild, fragt dich die App einmal, ob sie im Netz danach suchen soll.']],
   ['1.27', ['Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.']],
+  ['1.26.3', ['Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.']],
   ['1.26.2', ['Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.']],
   ['1.26.1', ['Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.']],
   ['1.26', ['Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.']],
