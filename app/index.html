@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-LtpR4nPP5RQqWK3R2TinMxd3dNcE+qEOny2Tq61eHuU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-DZKkVrc2QQ/o919N6koA8SarqZIPpI5+unlFtoADldY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -181,7 +181,7 @@ img.art[data-act]{cursor:zoom-in}
 #texte .zeilen.lauf::after{content:"";display:block;height:55%}#texte .zeilen>:is(button,p){display:block;width:100%;text-align:left;font-size:clamp(23px,5.4vw,34px);line-height:1.3;font-weight:650;padding:9px 0;overflow-wrap:anywhere}#texte .zeilen>button{opacity:.5;transition:opacity .2s}#texte .zeilen>button.an{opacity:1}
 #texte .zeilen.still>p{font-size:19px;font-weight:400;line-height:1.55;padding:0;min-height:1.55em}#texte .zeilen>.leer{display:grid;gap:16px;justify-items:start;padding:20px 0;font-size:18px}
 #texte footer{padding:6px var(--g) calc(14px + var(--bottom));display:grid;gap:6px;max-width:calc(760px + 2*var(--g));width:100%;margin:0 auto}#texte .ctl{display:flex;justify-content:center;align-items:center;gap:26px}#texte .quelle{font-size:14px;opacity:.75;min-height:1.45em}
-.full .deck>.btn{justify-self:center}
+.full .deck>.btn{justify-self:center}.vz{justify-content:center}#viz{background:#000;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}#vizhin{display:grid;gap:8px;justify-items:center;text-align:center;font-size:14px}#vizhin:empty{display:none}
 @media(hover:hover){#texte .zeilen>button:hover{opacity:.8}#texte .zeilen>button.an:hover{opacity:1}}
 /* Was nichts tut, fängt auch keine Berührung ab. Sonst läge ein Knopf unter einem breiten Text still. */
 .frei [data-e]:is(h1,h2,p,time,span,.bg,.art:not([data-act]),[data-x]:not([data-act])):not([data-e] *,.now *){pointer-events:none}.frei p :is(a,button){pointer-events:auto}
@@ -13184,6 +13184,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Lieblingssong": "Liked song",
    "Mehr": "More",
    "Zufällige Reihenfolge": "Shuffle",
+   "Visualizer": "Visualizer",
+   "Nächstes Bild": "Next visual",
+   "Visualizer, nächstes Bild": "Visualizer, next visual",
+   "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
+   "Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.": "The visualizer can’t read this song, so the picture doesn’t move to the music.",
+   "Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.": "A retro visualizer can now dance to your music in the player. Tap “Visualizer” there and it takes the place of the cover. Tap the picture to switch between bars, a wave line and swirling colors.",
    "Songtext": "Lyrics",
    "Als Nächstes": "Up next",
    "Die Warteschlange ist leer.": "The queue is empty.",
@@ -16035,6 +16041,139 @@ if ('mediaSession' in navigator) {
   on('seekto', e => { audio.currentTime = e.seekTime; });
 }
 
+/* ---------- Visualizer ----------
+   Steht im großen Player anstelle des Covers, mit 96 mal 96 groben Bildpunkten und höchstens 20 Bildern pro Sekunde. Er fasst den Player nicht an, sondern liest nur dessen Stelle:
+   Die App rechnet den Song einmal nebenbei in wenige Töne um (vizTon) und schaut beim Zeichnen dort nach. Das beginnt erst, wenn der Song läuft und genug Vorrat hat.
+   Bei Pause, im Hintergrund, unter dem Songtext, aus dem Bild gerollt oder auf anderen Seiten steht alles still. Gibt es keine Töne, bewegt sich das Bild nur ruhig. */
+const VIZ = 96, VIZ_N = 1024, VIZ_HZ = 11025, VIZ_SEK = 1200, VIZ_BYTE = 15e7, VIZ_BAND = 16;
+let vizTon = null, vizUhr = 0, vizMobil = false, vizDa = true, vizFlaeche = null;     // vizTon: { id, x: Töne, nein: geht nicht, mobil: wartet auf Erlaubnis, halt }
+let vizVersuch = {};
+/** Hat der laufende Song für so viele Sekunden Vorrat, oder ist er ganz geladen? Nur dann darf die App nebenbei etwas holen. */
+const vizVorrat = sek => { const b = audio.buffered, hier = audio.currentTime; for (let i = 0; i < b.length; i++) if (b.start(i) <= hier + .1 && b.end(i) > hier) return b.end(i) - hier >= Math.min(sek, total() - hier - 1); return false; };
+const vizArt = () => [1, 2, 3].includes(me.viz) ? me.viz : 1;
+const vizSicht = new IntersectionObserver(l => { vizDa = l.at(-1).isIntersecting; });
+function vizFrei() { vizTon?.halt.abort(); vizTon = null; }
+/** Läuft nach jedem Zeichnen der Leiste, also auch bei Play, Pause und einem neuen Song. */
+function vizLos() {
+  if (vizTon && vizTon.id !== now()?.id) vizFrei();
+  const c = $('#viz'); if (!c || dz.edit) { if (vizTon && !vizTon.x) vizFrei(); clearTimeout(vizUhr); vizUhr = 0; if (vizFlaeche) { vizSicht.disconnect(); vizFlaeche = null; } return; }
+  if (c !== vizFlaeche) { vizSicht.disconnect(); vizDa = true; vizFlaeche = c; vizSicht.observe(c); vizHinweis(); vizMalen(); }
+  if (!vizUhr) vizTakt();
+}
+function vizTakt() {
+  vizUhr = 0; if (!vizFlaeche?.isConnected || audio.paused || document.hidden) return;
+  const zu = !vizDa || textBox.open; vizUhr = setTimeout(vizTakt, zu ? 500 : 50); if (zu) return;
+  if (vizTon?.laedt && !vizVorrat(15)) { const id = vizTon.id; vizFrei(); vizVersuch = { id, n: vizVersuch.id === id ? vizVersuch.n + 1 : 1 }; if (vizVersuch.n > 1) { vizTon = { id, nein: true, halt: new AbortController() }; vizHinweis(); } }     // die Leitung gehört der Musik
+  vizHolen(); requestAnimationFrame(vizMalen);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) vizLos(); });
+function vizHinweis() {
+  const e = $('#vizhin'); if (!e) return;
+  e.innerHTML = vizTon?.mobil ? `<span>${tr`Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.`}</span><button class="btn line" data-act="vizmobil">${tr`Trotzdem laden`}</button>` : vizTon?.nein ? `<span>${tr`Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.`}</span>` : '';
+}
+async function vizHolen() {
+  const t = now(); if (!t || vizTon || audio.currentTime < .5 || songKommt()) return;
+  const l = live(t), da = onDisk(t) || current.id === t.id && !!current.url, ton = { id: t.id, x: null, halt: new AbortController() };
+  if (total() > VIZ_SEK) { ton.nein = true; vizTon = ton; return vizHinweis(); }
+  if (!da) {
+    if (!navigator.onLine || !vizVorrat(40) || loading) return;     // erst die Musik, auch die des nächsten Songs
+    if (!vizMobil && (navigator.connection?.saveData || navigator.connection?.type === 'cellular')) { ton.mobil = true; vizTon = ton; return vizHinweis(); }
+  }
+  vizTon = ton; ton.laedt = !da;
+  try {
+    const b = current.id === t.id && current.url ? await (await fetch(current.url)).blob() : da ? await fileOf(l, false) : await fetchSong(l, ton.halt.signal);
+    ton.laedt = false; if (vizTon !== ton) return; if (!b || b.size > VIZ_BYTE) throw 0;
+    const daten = await b.arrayBuffer(); if (vizTon !== ton) return;
+    const u = await new OfflineAudioContext(1, 1, VIZ_HZ).decodeAudioData(daten), n = u.length, x = new Int16Array(n), k = Math.min(2, u.numberOfChannels), a = u.getChannelData(0), z = u.getChannelData(k - 1);
+    for (let i = 0; i < n;) { if (vizTon !== ton) return; for (const e = Math.min(n, i + 3e5); i < e; i++) x[i] = Math.max(-1, Math.min(1, (a[i] + z[i]) / 2)) * 32767; await new Promise(ok => setTimeout(ok)); }
+    ton.x = x;
+  } catch { ton.laedt = false; if (vizTon === ton) { ton.nein = true; vizHinweis(); } }
+}
+/* Zeichnen: Jeder Bildpunkt ist eine Nummer von 0 bis 255 (vizP), die Farbe dazu steht in einer Palette. */
+let vizP = new Uint8Array(VIZ * VIZ), vizQ = new Uint8Array(VIZ * VIZ), vizZuletzt = 0, vizLaut = 1, vizBass = 0, vizWeg = null, vizWegBis = 0, vizNr = 0;
+const vizBild = new ImageData(VIZ, VIZ), vizAus = new Uint32Array(vizBild.data.buffer), vizFarbe = new Uint32Array(256);
+const vizHoch = new Float32Array(VIZ_BAND), vizSpitze = new Float32Array(VIZ_BAND), vizFall = new Float32Array(VIZ_BAND), vizWelle = new Float32Array(VIZ), vizRe = new Float32Array(VIZ_N), vizIm = new Float32Array(VIZ_N);
+const vizFenster = Float32Array.from({ length: VIZ_N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / VIZ_N)), vizRand = Array.from({ length: VIZ_BAND + 1 }, (_, i) => Math.round(4 * (460 / 4) ** (i / VIZ_BAND)) + i * .5 | 0);
+const vizRgb = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;     // so liegen die Farben im Speicher
+/** Zerlegt vizRe und vizIm in Tonhöhen. */
+function vizFft() {
+  const n = VIZ_N, re = vizRe, im = vizIm;
+  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const t = re[i]; re[i] = re[j]; re[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const h = len >> 1, w = -2 * Math.PI / len;
+    for (let k = 0; k < h; k++) { const c = Math.cos(w * k), s = Math.sin(w * k); for (let i = k; i < n; i += len) { const j = i + h, a = re[j] * c - im[j] * s, b = re[j] * s + im[j] * c; re[j] = re[i] - a; im[j] = im[i] - b; re[i] += a; im[i] += b; } }
+  }
+}
+/** Liest die Töne an der Stelle, die gerade zu hören ist: vizHoch bekommt die Balken von 0 bis 1, vizWelle die Schwingung. */
+function vizMessen(jetzt, dt) {
+  const x = vizTon?.id === now()?.id && vizTon?.x, ziel = new Float32Array(VIZ_BAND);
+  if (x) {
+    const mitte = Math.floor(audio.currentTime * VIZ_HZ), ab = mitte - VIZ_N / 2; let p = mitte - 144;
+    for (let i = 0; i < VIZ_N; i++) { vizRe[i] = (x[ab + i] || 0) / 32768 * vizFenster[i]; vizIm[i] = 0; }
+    vizFft(); let max = 0;
+    for (let b = 0; b < VIZ_BAND; b++) { let m = 0; for (let i = vizRand[b]; i < Math.max(vizRand[b] + 1, vizRand[b + 1]); i++) m = Math.max(m, vizRe[i] * vizRe[i] + vizIm[i] * vizIm[i]); ziel[b] = Math.sqrt(m) * (1 + b * .35); max = Math.max(max, ziel[b]); }
+    vizLaut = Math.max(max, vizLaut * .985 ** (dt * 20), 4);     // leise Songs schlagen genauso aus wie laute
+    for (let b = 0; b < VIZ_BAND; b++) ziel[b] = Math.max(0, Math.min(1, 1 + 20 * Math.log10(ziel[b] / vizLaut + 1e-6) / 34));
+    for (let i = 0; i < 200 && !(x[p - 1] < 0 && x[p] >= 0); i++) p++;     // immer an einem Nulldurchgang beginnen, sonst zappelt die Welle
+    let g = 3000; for (let i = 0; i < VIZ; i++) g = Math.max(g, Math.abs(x[p + i * 3] || 0));
+    for (let i = 0, q = p; i < VIZ; i++, q += 3) vizWelle[i] = ((x[q - 1] || 0) + (x[q] || 0) + (x[q + 1] || 0)) / 3 / g * Math.min(1, .35 + g / 26000);
+  } else {
+    const an = audio.paused ? 0 : 1, s = jetzt / 1000;
+    for (let b = 0; b < VIZ_BAND; b++) ziel[b] = an * (.2 + .12 * Math.sin(s * 1.1 + b * .5) + .06 * Math.sin(s * .7 - b));
+    for (let i = 0; i < VIZ; i++) vizWelle[i] = an * .22 * Math.sin(i * .13 + s * 1.6) * Math.cos(s * .5);
+  }
+  for (let b = 0; b < VIZ_BAND; b++) {
+    vizHoch[b] = Math.max(ziel[b], vizHoch[b] - 1.9 * dt);
+    if (vizHoch[b] >= vizSpitze[b]) { vizSpitze[b] = vizHoch[b]; vizFall[b] = -.25; } else { vizFall[b] += 1.5 * dt; vizSpitze[b] = Math.max(vizHoch[b], vizSpitze[b] - Math.max(0, vizFall[b]) * dt); }
+  }
+  vizBass = (ziel[0] + ziel[1] + ziel[2]) / 3;
+}
+function vizBalken() {
+  for (let i = 0; i < 256; i++) vizFarbe[i] = vizRgb(0, 0, 0);
+  for (let i = 0; i < 32; i++) { vizFarbe[1 + i] = i < 16 ? vizRgb(20 + i * 14, 190 + i * 3, 30) : vizRgb(250, 235 - (i - 16) * 13, 30); vizFarbe[40 + i] = vizRgb(10, 22 + i / 4, 16); }
+  vizFarbe[80] = vizRgb(205, 215, 235); vizP.fill(0);
+  for (let b = 0; b < VIZ_BAND; b++) {
+    const h = Math.round(vizHoch[b] * 31), s = Math.min(31, Math.round(vizSpitze[b] * 31));
+    for (let r = 0; r < 32; r++) { const c = r === s && s ? 80 : r < h ? 1 + r : 40 + r, y = (VIZ - 2 - r * 3) * VIZ; for (let k = b * 6; k < b * 6 + 5; k++) { vizP[y + k] = c; if (c !== 80) vizP[y - VIZ + k] = c; } }
+  }
+}
+/** Zieht eine Linie, zwei Punkte dick. */
+function vizLinie(x0, y0, x1, y1, c) {
+  const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
+  for (let i = 0; i <= n; i++) { const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n); if (x >= 0 && y >= 0 && x < VIZ - 1 && y < VIZ - 1) { const p = y * VIZ + x; vizP[p] = vizP[p + 1] = vizP[p + VIZ] = c; } }
+}
+function vizLeuchten() {
+  for (let i = 0; i < 256; i++) vizFarbe[i] = i > 200 ? vizRgb((i - 200) * 4, 255, 120 + (i - 200) * 2) : vizRgb(0, i * 1.15, 10 + i * .45);
+  for (let i = 0; i < vizP.length; i++) vizP[i] = vizP[i] * .72;
+  for (let i = 1; i < VIZ; i++) vizLinie(i - 1, 47 - vizWelle[i - 1] * 40, i, 47 - vizWelle[i] * 40, 255);
+}
+/** Woher jeder Punkt seine Farbe bekommt: ein Wirbel, der sich dreht und wächst. Er wird alle 9 Sekunden neu berechnet. Je Punkt steht hier die Stelle und wie weit sie zwischen zwei Punkten liegt. */
+function vizWirbelWeg() {
+  const w = new Uint16Array(VIZ * VIZ * 3), art = vizNr++ % 4, dreh = [.06, -.045, .02, -.03][art], zoom = [.95, .935, .955, .96][art], welle = [0, .035, .05, 0][art], m = (VIZ - 1) / 2, eng = v => Math.max(0, Math.min(VIZ - 1.01, v));
+  for (let y = 0, i = 0; y < VIZ; y++) for (let x = 0; x < VIZ; x++) {
+    const dx = x - m, dy = y - m, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx), q = r * (zoom + welle * Math.sin(a * (art + 2))), n = a + dreh + (art === 3 ? 2 / (r + 12) : 0), u = eng(m + Math.cos(n) * q), v = eng(m + Math.sin(n) * q);
+    w[i++] = (v | 0) * VIZ + (u | 0); w[i++] = (u % 1) * 16; w[i++] = (v % 1) * 16;
+  }
+  return w;
+}
+function vizWirbel(jetzt) {
+  if (!vizWeg || jetzt > vizWegBis) { vizWeg = vizWirbelWeg(); vizWegBis = jetzt + 9000; }
+  const w = vizWeg, p = vizP;
+  for (let i = 0, k = 0; i < p.length; i++) { const o = w[k++], u = w[k++], v = w[k++], n = ((p[o] * (16 - u) + p[o + 1] * u) * (16 - v) + (p[o + VIZ] * (16 - u) + p[o + VIZ + 1] * u) * v) * 247 >> 16; vizQ[i] = n > 1 ? n - 1 : 0; }
+  [vizP, vizQ] = [vizQ, vizP];
+  const s = jetzt / 1000, r = 9 + vizBass * 13; let ax, ay;
+  for (let i = 0; i <= 64; i++) { const k = i % 64, a = k / 64 * 2 * Math.PI + s * .4, q = r + vizWelle[k] * (k > 52 ? (64 - k) / 12 : Math.min(1, k / 12)) * 13, x = 47.5 + Math.cos(a) * q, y = 47.5 + Math.sin(a) * q; if (i) vizLinie(ax, ay, x, y, 255); ax = x; ay = y; }
+  // Von außen nach innen: Schwarz, zwei Farben, die langsam wandern, und Weiß in der Mitte
+  const farbe = (t, o) => .5 + .5 * Math.cos(2 * Math.PI * (t + o)), t1 = s * .021, t2 = t1 + .22;
+  for (let i = 0; i < 256; i++) { const f = i / 255, h = Math.min(1, f * 2.2), g = Math.max(0, Math.min(1, (f - .3) * 2.4)), z = Math.max(0, (f - .82) * 4), k = o => 255 * Math.min(1, h * (farbe(t1, o) * (1 - g) + farbe(t2, o) * g) + z); vizFarbe[i] = vizRgb(k(.62), k(.3), k(0)); }
+}
+function vizMalen() {
+  const c = vizFlaeche, jetzt = performance.now(), dt = Math.min(.1, (jetzt - vizZuletzt) / 1000); if (!c?.isConnected) return; vizZuletzt = jetzt;
+  vizMessen(jetzt, dt); [vizBalken, vizLeuchten, vizWirbel][vizArt() - 1](jetzt);
+  for (let i = 0; i < vizP.length; i++) vizAus[i] = vizFarbe[vizP[i]];
+  c.getContext('2d', { alpha: false }).putImageData(vizBild, 0, 0);
+}
+
 /* ---------- Übergänge ----------
    Für Crossfade (me.fade Sekunden) und lückenlose Alben gibt es einen zweiten Player. Er bekommt den nächsten Song erst kurz vor dem Ende des laufenden
    und ist sonst leer. Beim Übergang tauschen beide die Rollen: audio ist immer der Song, der in der Leiste steht. Beide Songs laufen nur während der
@@ -16414,6 +16553,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.27', ['Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.']],
   ['1.25', ['Neu ist das musikalische Crossfade: Der nächste Song setzt genau auf der 1 ein, ohne dass der Takt stolpert. Du schaltest es in den Einstellungen unter „Übergänge“ ein.', 'Im Player kannst du einen Übergang anhören und die 1 verschieben, falls die App sie falsch erkannt hat.']],
   ['1.24', ['Am Computer misst die App das Tempo deiner Songs jetzt viel schneller, mehrere Songs gleichzeitig. Das läuft auch weiter, während du in der App weiterblätterst.', 'Songs mit einem großen eingebetteten Cover galten oft als nicht erkennbar. Jetzt findet die App ihr Tempo.']],
   ['1.23', ['In jedem Album und jeder Playlist gibt es jetzt ein kleines Suchfeld. Auch die automatischen Playlists lassen sich sortieren, zum Beispiel nach Tempo.']],
@@ -16891,11 +17031,11 @@ const V = {
   playing() {
     const t = now(); if (!t) return head(tr`Player`) + `<div class="body"><p>${tr`Gerade läuft nichts.`}</p></div>`;
     const up = me.queue.slice(me.at + 1, me.at + 101).map(live);
-    return `<div class="full" data-w><button${E('n', 'zu', 'Player schließen')} class="ic" data-act="back" aria-label="${tr`Player schließen`}">${ic('down')}</button><div class="deck" data-w>${art(srvBig(t.image), t.title, '', E('p', 'cover', 'Cover') + zoom(t.image, t.title), t.image)}
+    return `<div class="full" data-w><button${E('n', 'zu', 'Player schließen')} class="ic" data-act="back" aria-label="${tr`Player schließen`}">${ic('down')}</button><div class="deck" data-w>${me.vizAn && !dz.edit ? `<canvas${E('p', 'cover', 'Cover')} id="viz" class="art" width="${VIZ}" height="${VIZ}" data-act="vizbild" role="button" tabindex="0" aria-label="${tr`Visualizer, nächstes Bild`}" title="${tr`Nächstes Bild`}"></canvas><p id="vizhin" class="soft"></p>` : art(srvBig(t.image), t.title, '', E('p', 'cover', 'Cover') + zoom(t.image, t.title), t.image)}
       <div class="row" data-w><div class="t" data-w><h1${E('t', 'titel', 'Songtitel')}>${esc(t.title)}</h1><a${E('t', 'kuenstler', 'Künstler')} href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : `<p${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></p>`}</div><button${E('n', 'herz', 'Herz')} class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}</button><button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
       <div class="seek" data-w><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div data-w><span${E('t', 'zeit', 'Zeit')} data-pos>0:00</span><span${E('t', 'dauer', 'Gesamtdauer')} data-dur></span></div></div>
       <div class="ctl" data-w><button${E('n', 'zufall', 'Zufall')} class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button${E('n', 'play', 'Play-Knopf')} class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</div>
-      <button${E('n', 'songtext', 'Knopf „Songtext“', 1)} class="btn line" data-act="text">${ic('text')}${tr`Songtext`}</button></div>
+      <div class="btns vz" data-w><button${E('n', 'songtext', 'Knopf „Songtext“', 1)} class="btn line" data-act="text">${ic('text')}${tr`Songtext`}</button><button${E('n', 'visualizer', 'Knopf „Visualizer“', 1)} class="btn line" data-act="viz">${ic(me.vizAn ? 'album' : 'chart')}${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}</button></div></div>
       <div class="btns" id="takt">${taktKnoepfe()}</div>
       <section class="next" data-w><h2${E('t', 'naechste-titel', 'Überschrift „Als Nächstes“', 1)}>${tr`Als Nächstes`}</h2><div${E('a', 'naechste', 'Warteschlange')}>${up.length ? rows('queue', up, { queue: me.at + 1 }) : `<p>${tr`Die Warteschlange ist leer.`}</p>`}</div></section></div>`;
   },
@@ -16975,7 +17115,7 @@ function drawBar() {
     <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`;
   dzLayout(bar, 'bar', ic);
-  textDraw(); tick(); paintSound();
+  textDraw(); tick(); paintSound(); vizLos();
 }
 const mark = () => { const id = now()?.id; document.querySelectorAll('.row[data-id]').forEach(r => r.classList.toggle('on', r.dataset.id === id && !r.dataset.q)); };
 let shown = '', screen = '';
@@ -17388,6 +17528,7 @@ const A = {
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
   setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   setwiki: () => { me.wiki = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
+  viz: () => { me.vizAn = !me.vizAn; if (!me.vizAn) vizFrei(); keep(); route(); }, vizbild: () => { me.viz = vizArt() % 3 + 1; vizP.fill(0); keep(); vizMalen(); }, vizmobil: () => { vizMobil = true; vizFrei(); vizHinweis(); },
   text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings'; },
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) audio.currentTime = s; me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
   setbib: () => { me.noBib = !me.noBib; keep(); route(); }, bibcover: () => { me.bibCover = !me.bibCover; keep(); route(); }, bibload: () => { bibError = ''; bibPaint(); bibLoad(); }, bibadd: (d, b) => bibAdd(d.id, b), bibagain: d => { bibBad.delete(d.id); route(); },
@@ -17704,7 +17845,7 @@ document.addEventListener('error', e => {                // Cover nicht erreichb
 document.addEventListener('keydown', e => {
   if (e.key === ' ' && !e.target.closest('input,button,a,summary,select,label,dialog,[role=button]')) { e.preventDefault(); toggle(); }
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img[role=button],div.go')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img[role=button],#viz,div.go')) { e.preventDefault(); e.target.click(); } });
 addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
