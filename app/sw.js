@@ -24,7 +24,7 @@ const update = async () => {
 self.addEventListener('install', e => e.waitUntil(update().then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('musik-app-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 // Die App fragt nach, ob diese Fassung Songs durchreichen kann.
-self.addEventListener('message', e => { if (e.data === 'strom?') e.source?.postMessage('strom'); });
+self.addEventListener('message', e => { if (e.data === 'strom?') { e.source?.postMessage('strom'); e.source?.postMessage('strom-offen'); } });
 /** Reicht einen Song durch, während er lädt. „strom/<Kennung>“ gibt es nur auf dem Gerät: Die Musik holt die App selbst, Stück für Stück, denn nur sie
     darf mit Servern im Heimnetz sprechen. Jede Antwort ist ein Teil der Datei, danach fragt der Browser von selbst nach dem nächsten. */
 async function strom(e) {
@@ -32,6 +32,8 @@ async function strom(e) {
   const at = Number(/^bytes=(\d+)-/.exec(e.request.headers.get('range') || '')?.[1] || 0), { port1, port2 } = new MessageChannel();
   const x = await new Promise(ok => { port1.onmessage = m => ok(m.data); app.postMessage({ strom: e.request.url, at }, [port2]); });
   if (!x) return Response.error();
+  // Der Server wandelt den Song noch um, die Länge kennt niemand. Dann kommt er in einem Stück.
+  if (x.offen) return at ? Response.error() : new Response(x.body, { headers: { 'content-type': x.type || 'audio/mpeg', 'accept-ranges': 'none', 'cache-control': 'no-store' } });
   return new Response(x.body, { status: 206, headers: { 'content-type': x.type || 'audio/mpeg', 'accept-ranges': 'bytes', 'cache-control': 'no-store', 'content-range': `bytes ${at}-${x.to}/${x.n}`, 'content-length': String(x.to - at + 1) } });
 }
 self.addEventListener('fetch', e => {
