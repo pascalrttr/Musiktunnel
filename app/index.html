@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-x5BIcnkE0PWMXbFVydLFgW0kA1ComO7uyhAn4/Z1l+0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-VFTiCq/yx0D1Cs949vGOT00AJo9bMt/UmTk8XE4nv0k='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -103,6 +103,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .zeithin button{min-height:32px}
 .note{background:var(--sky);border-radius:14px;padding:16px;display:grid;gap:10px}
 #toast{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:calc(var(--tabs) + var(--barh) + var(--bottom) + 20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}
+#neu{position:fixed;z-index:7;left:50%;translate:-50% 0;bottom:calc(var(--tabs) + var(--barh) + var(--bottom) + 20px);background:var(--ink);color:var(--bg);padding:8px 6px 8px 18px;border-radius:16px;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:10px}#neu .btn{min-height:40px;padding:0 16px}main:has(.full)~#neu{display:none}
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:86%;overflow:auto}
 dialog::backdrop{background:#04101a99}dialog .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px var(--g) calc(22px + var(--bottom))}
 dialog .menu{display:grid;margin-inline:-8px}dialog .menu button{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 8px;text-align:left;border-radius:10px}
@@ -13038,6 +13039,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Version": "Version",
    "Du benutzt Version {0}.": "You’re using version {0}.",
    "Was ist neu": "What’s new",
+   "Nach Updates suchen": "Check for updates",
+   "Jetzt aktualisieren": "Update now",
+   "Aktualisieren": "Update",
+   "Version {0} ist da.": "Version {0} is available.",
+   "Du hast die neueste Version.": "You have the latest version.",
+   "Die Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.": "The check didn’t work. Check your connection and try again.",
+   "Im Browser kannst du jetzt nach Updates suchen. Der Knopf steht bei der Versionsnummer, am Handy in den Einstellungen, am Computer unten bei „Feeds“. Außerdem sagt dir die App Bescheid, wenn eine neue Version da ist.": "In the browser you can now check for updates. The button is next to the version number: in the settings on your phone, at the bottom of “Feeds” on a computer. The app also tells you when a new version is available.",
    "Version {0}": "Version {0}",
    "Geräte abgleichen": "Sync devices",
    "Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.": "Brings your library, playlists and liked songs up to date on two devices. No account, straight from screen to camera.",
@@ -16281,6 +16289,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.22', ['Im Browser kannst du jetzt nach Updates suchen. Der Knopf steht bei der Versionsnummer, am Handy in den Einstellungen, am Computer unten bei „Feeds“. Außerdem sagt dir die App Bescheid, wenn eine neue Version da ist.']],
   ['1.20', ['Songs lassen sich nach Tempo und Tonart sortieren. Artists können beides beim Veröffentlichen eintragen, sonst liest die App es aus deinen Dateien oder von deinem Server. Fehlt das Tempo, misst die App es am Computer selbst, am Handy nie.']],
   ['1.19', ['Songs können jetzt ineinander überblenden. Wie lange, stellst du in den Einstellungen unter „Übergänge“ ein. Am Anfang ist es aus.', 'Lückenlose Alben laufen der Reihe nach ohne Pause. Artists geben das beim Veröffentlichen an, auf der Albumseite kannst du es selbst einschalten.']],
   ['1.18', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.', 'Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.']],
@@ -16558,7 +16567,40 @@ async function bibAdd(id, b) {
 /* Am Handy stehen die Links nur in den Einstellungen und auf der ersten Seite, solange die App noch leer ist. */
 const recht = (immer = false) => !dzWide.matches ? immer ? `<p${E('t', 'recht', 'Links zu Impressum und Datenschutz')} class="soft recht"><a href="https://musiktunnel.de/impressum.html" target="_blank" rel="noopener">${tr`Impressum`}</a><a href="https://musiktunnel.de/datenschutz.html" target="_blank" rel="noopener">${tr`Datenschutz`}</a></p>` : '' : `<p${E('t', 'recht', 'Links zu Impressum und Datenschutz')} class="soft recht"><a href="https://musiktunnel.de/impressum.html" target="_blank" rel="noopener">${tr`Impressum`}</a><a href="https://musiktunnel.de/datenschutz.html" target="_blank" rel="noopener">${tr`Datenschutz`}</a><button data-act="lang">${langLabel()}</button><a href="#settings">${tr`Einstellungen`}</a></p>`;
 const sichSec = () => sec(merk`Sicherung`, `<p${E('t', 'sicherung-text', 'Text zur Sicherung')} class="soft">${tr`Deine Bibliothek liegt nur in diesem Browser. Eine Sicherung bringt sie zurück, falls er sie löscht. Zwei Geräte bringst du unter ${'<a href="#sync"><u>'}Geräte abgleichen${'</u></a>'} auf denselben Stand.`}</p><div class="btns" data-w><button${E('n', 'sicherung-speichern', 'Knopf „Sicherung speichern“', 1)} class="btn line" data-act="backup">${tr`Sicherung speichern`}</button><label${E('n', 'sicherung-laden', 'Knopf „Sicherung laden“', 1)} class="btn line" tabindex="0">${tr`Sicherung laden`}<input type="file" id="restore" accept=".json,application/json" hidden></label></div>`, '', 'sicherung', true);
-const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p><details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
+/* Neue Version der Web-App. sw.js holt sie beim Öffnen und legt ihre Nummer daneben ab (app-version), die App liest dann nur diese Nummer.
+   Selbst laden muss die App nur, wenn jemand „Nach Updates suchen“ antippt. Die Programme bekommen Updates anders und zeigen nichts davon. */
+const WEBAPP = !!$('#beispiele') && location.protocol.startsWith('http') && location.hostname !== 'musiktunnel.localhost';
+const APP_URL = new URL(location.pathname.replace(/\/index\.html$/, '/'), location.href).href, UPD_NR = new URL('app-version', APP_URL).href;
+const versNeuer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+let upd = '';      // Nummer der neuen Version, sobald eine da ist
+const updText = () => upd ? tr`Version ${upd} ist da.` : '', updBtn = () => upd ? tr`Jetzt aktualisieren` : tr`Nach Updates suchen`;
+const updKnopf = () => WEBAPP ? `<p id="updtext" class="soft" role="status"${upd ? '' : ' hidden'}>${updText()}</p><div class="btns" data-w><button${E('n', 'version-suchen', 'Knopf „Nach Updates suchen“', 1)} id="updknopf" class="btn line" data-act="${upd ? 'updjetzt' : 'updsuchen'}">${updBtn()}</button></div>` : '';
+function updZeig(text = updText()) {
+  const t = $('#updtext'), b = $('#updknopf'); if (!t || !b) return;
+  t.textContent = text; t.hidden = !text; b.disabled = false; b.textContent = updBtn(); b.dataset.act = upd ? 'updjetzt' : 'updsuchen'; dzLayout(main, screen, ic);
+}
+async function updSuchen() {
+  const b = $('#updknopf'); if (b) { b.disabled = true; b.textContent = tr`Wird geprüft …`; }
+  try {
+    const r = await fetch(APP_URL, { cache: 'no-cache', signal: AbortSignal.timeout(90e3) }); if (!r.ok) throw 0;
+    const text = await r.text(), v = /const NEWS = \[\s*\['([\d.]+)'/.exec(text)?.[1]; if (!v) throw 0;
+    if (versNeuer(v, VERSION)) {
+      // Beim Neuladen antwortet sw.js aus seinem Speicher, deshalb kommt die neue Fassung gleich dorthin.
+      const name = window.caches && (await caches.keys()).find(n => n.startsWith('musik-app-'));
+      if (name) { const c = await caches.open(name); await c.put(APP_URL, new Response(text, { headers: { 'content-type': 'text/html; charset=utf-8' } })); await c.put(UPD_NR, new Response(v)); }
+      upd = v; $('#neu')?.remove();
+    }
+    updZeig(upd ? updText() : tr`Du hast die neueste Version.`);
+  } catch { updZeig(tr`Die Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.`); }
+}
+/** Liest nur die abgelegte Nummer, kein Laden aus dem Netz. */
+async function updSchau() {
+  if (!WEBAPP || window.GESTALTEN || upd || !window.caches || !navigator.serviceWorker?.controller) return;
+  const v = await caches.match(UPD_NR).then(r => r?.text()).catch(() => ''); if (!v || upd || !versNeuer(v, VERSION)) return;
+  upd = v; updZeig(); if (await load('updweg') === v || $('#neu')) return;
+  $('#toast').insertAdjacentHTML('beforebegin', `<div id="neu" role="status"><span>${esc(updText())}</span><button class="btn hot" data-act="updjetzt">${tr`Aktualisieren`}</button><button class="ic" data-act="updweg" aria-label="${tr`Schließen`}">${ic('x')}</button></div>`);
+}
+const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p>${updKnopf()}<details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
 const syncSec = () => sec(merk`Geräte abgleichen`, `<p${E('t', 'sync-text', 'Text zum Abgleich', 1)} class="soft">${tr`Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.`}</p><div class="btns" data-w><a${E('n', 'sync-knopf', 'Knopf „Geräte abgleichen“', 1)} class="btn line" href="#sync">${ic('pair')}${tr`Geräte abgleichen`}</a></div>`, '', 'abgleich', true);
 const fadeText = n => n ? plural(n, '{n} Sekunde', '{n} Sekunden') : tr`Aus`;
 const fadeSec = () => sec(merk`Übergänge`, (ios ? '' : `<div${E('a', 'fade-wahl', 'Regler Crossfade')} class="fade"><label for="fade">${tr`Crossfade`}</label><output id="fadewert">${fadeText(fadeSek())}</output><input type="range" id="fade" data-fade min="0" max="${FADE_MAX}" step="1" value="${fadeSek()}" style="--p:${fadeSek() / FADE_MAX * 100}%" aria-valuetext="${fadeText(fadeSek())}"></div>`) + `<p${E('t', 'fade-text', 'Text zu den Übergängen', 1)} class="soft">${ios ? tr`Auf iPhone und iPad kann eine Website Songs nicht ineinander überblenden. Sie laufen dort nacheinander.` : tr`Der nächste Song beginnt, während der letzte leiser wird. Tippst du selbst auf einen Song, startet er sofort. Lückenlose Alben bleiben, wie sie sind, wenn du sie der Reihe nach hörst.`}</p>`, '', 'uebergaenge', true);
@@ -17188,7 +17230,7 @@ const A = {
   statclear2: () => { skipped = []; stat = { v: 1, t: {}, m: {} }; sums = {}; save('stat', stat); done(); toast(tr`Statistik gelöscht.`); },
   srvneu: () => srvForm(), srvedit: d => srvForm(servers[d.id]), srvload: () => loadServers(true),
   srvweg: d => confirmDo(tr`Server trennen?`, tr`Die Musik von ${esc(srvName(servers[d.id]))} verschwindet aus der App, auch die Downloads. Auf dem Server ändert sich nichts. In Playlists bleiben die Songs stehen und spielen wieder, sobald du ihn neu verbindest.`, tr`Trennen`, 'srvweg2', d.id), srvweg2: d => srvDrop(d.id),
-  refresh, demo: () => demo().then(route, e => toast(e.message)), nohint: () => { me.hint = false; keep(); route(); }, close: () => dlg.close(),
+  refresh, demo: () => demo().then(route, e => toast(e.message)), updsuchen: () => updSuchen(), updjetzt: () => { keep(); location.reload(); }, updweg: () => { save('updweg', upd); $('#neu')?.remove(); }, nohint: () => { me.hint = false; keep(); route(); }, close: () => dlg.close(),
   lang: () => ask(`<h2>${langLabel()}</h2><div class="menu">${['', ...langs].map(l => `<button data-act="setlang" data-id="${l}"${l ? ` lang="${l}"` : ''} aria-pressed="${(me.lang || '') === l}">${(me.lang || '') === l ? ic('check') : '<svg></svg>'}${l ? esc(langName(l)) : tr`Wie auf dem Gerät`}</button>`).join('')}${`<button data-act="close">${ic('x')}${tr`Schließen`}</button>`}</div>`),
   setlang: d => {
     me.lang = d.id; useLang(); dlg.close(); keep(); index(); route();
@@ -17548,6 +17590,8 @@ document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
   askStrom();
   navigator.serviceWorker.register('sw.js?datei=' + encodeURIComponent(location.pathname.split('/').pop())).catch(() => {});
+  for (const t of [10e3, 60e3]) setTimeout(updSchau, t);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updSchau(); });
   document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'app.webmanifest' }));
 }
 addEventListener('online', () => { failed.clear(); noBuffer.clear(); noStrom.clear(); noHead.clear(); told = false; route(); sync(); loadWish(); loadServers(); });
