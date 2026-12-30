@@ -54,7 +54,7 @@ window.BIBLIOTHEK = (() => {
     l: offen ? 'app/index.html#abo-' + encodeURIComponent(a.f) : await MUSIK.teilen({ v: 1, k: 'p', n: a.t, s: a.songs.map(x => [x.id, x.u, x.t, x.k, x.b, x.sek, a.t]), f: [] }) });
 
   /* ── Kleine Kopie des Covers, höchstens 480 Pixel. Der Name kommt aus dem Inhalt, ein neues Cover bekommt also einen neuen Namen. ── */
-  const KOPIE = /^[0-9a-f]{16}\.(webp|jpg)$/, KOPIE_AB = '2026-12-31';   // Seit diesem Tag fragt das Formular nach der Zustimmung zur Kopie.
+  const KOPIE = /^[0-9a-f]{16}\.(webp|jpg)$/, KOPIE_AB = '2027-01-01';   // Seit diesem Tag fragt das Formular nach der Zustimmung zur Kopie.
   async function kopie(quelle) {
     if (typeof quelle === 'string') { const r = await fetch(quelle, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('Bild nicht gefunden'); quelle = await r.blob(); }
     const bild = await createImageBitmap(quelle), s = Math.min(1, 480 / Math.max(bild.width, bild.height)), c = new OffscreenCanvas(Math.max(1, Math.round(bild.width * s)), Math.max(1, Math.round(bild.height * s))), x = c.getContext('2d');
