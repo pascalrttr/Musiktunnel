@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-652nU0ljzadG/apHDrrwCIcV1cBXiUToRRDg5XVy0PI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-0NBKJFf2oYsShmFipUBFkuL1gpzaADRMTsLDjWjxPnU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -18429,13 +18429,14 @@ $('#nav').addEventListener('click', e => {
 });
 /* ---------- Doppelklick aufs Cover ----------
    Nur mit Maus oder Trackpad: Zwei Klicks auf das Cover eines Songs öffnen sein Album. In Songlisten startet das Cover dafür keinen Song mehr (Wunsch von Biene), Titel und Zeile starten ihn sofort wie immer.
-   Unten in der Leiste öffnet der erste Klick gleich den Player. Im großen Player wartet nur das Vergrößern kurz auf einen zweiten Klick.
+   Auf dem Cover in der Leiste und im großen Player wartet ein Klick kurz (COV_WARTE), ob ein zweiter kommt, sonst blitzt vor dem Album der Player auf (Wunsch von Biene). Titel und Fläche daneben öffnen den Player sofort.
    Gezählt wird nach Zeit und Ort, nicht mit „dblclick“, denn der erste Klick kann die Seite wechseln. Der zweite trifft deshalb auch nichts auf der neuen Seite. */
+const COV_WARTE = 300;
 let covKlick = null, covGross = 0;
 function zumAlbum(t, von) {
   const id = live(t).album; if (!lib.byId.has(id)) return toast(tr`Das Album zu diesem Song ist nicht in deiner Bibliothek.`);
   const ziel = '#album-' + id; if (location.hash === ziel) return;
-  // Hat der erste Klick den Player geöffnet, soll „Zurück“ nicht dort landen.
+  // Hat bei einem langsamen Doppelklick der erste Klick den Player geöffnet, soll „Zurück“ nicht dort landen.
   if (von != null && von !== '#playing' && location.hash === '#playing') return decodeURIComponent(von) === ziel ? history.back() : location.replace(ziel);
   location.hash = ziel.slice(1);
 }
@@ -18449,8 +18450,8 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.art'); if (!c || dlg.open) return;
   const go = c.closest('.row.song .go[data-act=play]'), neu = { at: e.timeStamp, x: e.clientX, y: e.clientY };
   if (go) { neu.t = lists[go.dataset.list]?.[go.dataset.i]; halt(); }
-  else if (c.closest('#bar .now, #gross')) { neu.t = now(); neu.von = location.hash; }
-  else if (c.id !== 'viz' && c.closest('.full .deck')) { neu.t = now(); if (c.dataset.act) { halt(); clearTimeout(covGross); covGross = setTimeout(() => { if (location.hash === '#playing') A.cover(c.dataset, c); }, 250); } }
+  else if (c.closest('#bar .now, #gross')) { neu.t = now(); neu.von = location.hash; halt(); clearTimeout(covGross); covGross = setTimeout(A.open, COV_WARTE); }
+  else if (c.id !== 'viz' && c.closest('.full .deck')) { neu.t = now(); if (c.dataset.act) { halt(); clearTimeout(covGross); covGross = setTimeout(() => { if (location.hash === '#playing') A.cover(c.dataset, c); }, COV_WARTE); } }
   else if (!c.closest('#main a[href^="#"]')) return;
   covKlick = neu;
 }, true);
