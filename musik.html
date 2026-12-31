@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-IFAGovtT7EhIZJT2H+2W5z2cq/ZF96pKmC2J7tcX6tI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-mqd6TcCYO++4TgK45DFYMZkqZ5dddSPX12p91uxx06o='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
-<meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstlern, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
+<meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#bfe3ff" media="(prefers-color-scheme: light)">
@@ -12866,6 +12866,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "„{0}“ lässt sich nicht abspielen. Server: {1}.": "“{0}” can’t be played. Server: {1}.",
    "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
    "Trotzdem laden": "Load anyway",
+   "Die App spricht jetzt alle an: Statt „Künstler“ steht überall „Künstler*innen“.": "The German version of the app now uses gender-inclusive wording everywhere.",
    "Am Computer kannst du das Cover unten links größer ziehen: am kleinen Griff darüber oder am Cover selbst. Ein Doppelklick auf den Griff stellt die normale Größe wieder her.": "On a computer, you can drag the cover at the bottom left to make it bigger: by the small handle above it or by the cover itself. Double-click the handle to go back to the normal size.",
    "Normal": "Normal",
    "Größe des Covers": "Cover size",
@@ -12931,7 +12932,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Eine Jahreszeit wählst du jetzt für Songs und Alben, nicht mehr für Artists. Was du bei Artists eingestellt hattest, gilt nun für ihre Alben.": "You now choose a season for songs and albums, no longer for artists. What you had set for artists now applies to their albums.",
    "Fehlt ein Songtext oder ein Bild, fragt dich die App einmal, ob sie im Netz danach suchen soll.": "If lyrics or a picture are missing, the app asks you once whether it should look for them on the web.",
    "Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.": "A retro visualizer can now dance to your music in the player. Tap “Visualizer” there and it takes the place of the cover. Tap the picture to switch between bars, a wave line and swirling colors.",
-   "Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.": "Every artist with a picture now has a sharp banner. If the app finds no photo shoot picture, it uses the large artist picture.",
+   "Alle Artists mit einem Bild haben jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.": "Every artist with a picture now has a sharp banner. If the app finds no photo shoot picture, it uses the large artist picture.",
    "Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.": "The app now preloads the next songs even while your own server is still converting the current one.",
    "Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.": "The music no longer cuts out while the app loads other songs in the background. The song that’s playing now always comes first.",
    "Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.": "The app now plays large songs (WAV and FLAC) from your own server as smaller MP3s, so they start faster on slow connections. You can turn this off in the section for your own server.",
@@ -12946,15 +12947,15 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.": "Albums and songs now show who worked on them, for example on guitar or as a producer. Tap a name to see all albums and songs by that person in your library. The artists enter these details themselves.",
    "Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.": "Artist pages now start with the albums, followed by ten songs you play most, with the bio at the very bottom. A button expands the list to all songs.",
    "Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.": "Banners no longer use live photos, but portraits and landscape pictures from photo shoots. If there is none, the blurred picture stays.",
-   "Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstlern, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.": "You can now sort everywhere: songs, liked songs, offline, albums, artists, feeds and playlists. New options are album, “Recently added” and release date.",
+   "Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstler*innen, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.": "You can now sort everywhere: songs, liked songs, offline, albums, artists, feeds and playlists. New options are album, “Recently added” and release date.",
    "Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.": "Albums can now be sorted by title, artist, most played and the colour of their covers.",
-   "Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.": "Albums, artists and songs now have their own search field at the top. As you type, you only see what matches.",
-   "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
+   "Alben, Künstler*innen und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.": "Albums, artists and songs now have their own search field at the top. As you type, you only see what matches.",
+   "Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler*innen“ eine Künstler*in und auf „Songs“ einen Song.": "On a computer, double-clicking in the menu on the left plays something random: an album from “Albums”, an artist from “Artists” and a song from “Songs”.",
    "Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.": "On your phone, the library now shows your albums, most recently added first. Open your stats at the top right, next to the gear.",
    "Geräte abgleichen, Sicherung, Sprache und Version findest du am Handy jetzt in den Einstellungen.": "On your phone, device sync, backup, language and version are now in the settings.",
    "Alben kannst du aus der Albumübersicht nehmen. In deiner Bibliothek bleiben sie.": "You can take albums out of the album overview. They stay in your library.",
    "Die Jahreszeiten sind jetzt ausgeschaltet, bis du sie in den Einstellungen einschaltest. Deine Zuordnungen bleiben gespeichert.": "Seasons are now off until you turn them on in the settings. The seasons you’ve assigned are kept.",
-   "Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Assign songs, albums and artists to a season or to Christmas. Outside that time they’re hidden in your library. Search and playlists still show them.",
+   "Ordne Songs, Alben und Künstler*innen einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Assign songs, albums and artists to a season or to Christmas. Outside that time they’re hidden in your library. Search and playlists still show them.",
    "In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.": "Stats now also show which songs you’ve skipped. They’re only counted on your device.",
    "Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.": "On your phone, “Feeds” is now in the bar at the bottom. This is also where you connect your own server.",
    "Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.": "On your phone, open the settings with the gear at the top right of the library.",
@@ -12980,9 +12981,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die App gibt es jetzt auch auf Englisch. Sie richtet sich nach der Sprache deines Geräts, umstellen kannst du sie unten in der Bibliothek und unter „Feeds“.": "The app is now available in English too. It follows your device’s language. You can change it at the bottom of the library and under “Feeds”.",
    "Tippe auf ein Cover, dann siehst du es groß.": "Tap a cover to see it full size.",
    "Beim Song stehen jetzt Format, Abtastrate und Bittiefe. Ausschalten kannst du das in den Einstellungen.": "Songs now show their format, sample rate and bit depth. You can turn this off in Settings.",
-   "Neu ist die Statistik: Sie zeigt, welche Songs, Alben, Künstler und Genres du am meisten hörst. Gezählt wird nur auf deinem Gerät.": "New: Stats show which songs, albums, artists and genres you play most. Plays are only counted on your device.",
+   "Neu ist die Statistik: Sie zeigt, welche Songs, Alben, Künstler*innen und Genres du am meisten hörst. Gezählt wird nur auf deinem Gerät.": "New: Stats show which songs, albums, artists and genres you play most. Plays are only counted on your device.",
    "Drei Playlists füllen sich von selbst mit deinen meistgespielten Songs: für den Monat, für das Jahr und für alle Zeiten.": "Three playlists fill themselves with your most played songs: this month, this year and all time.",
-   "Playlists, Alben, Künstlerseiten und Songlisten lassen sich nach „Meistgespielt“ sortieren.": "Playlists, albums, artist pages and song lists can be sorted by “Most played”.",
+   "Playlists, Alben, Seiten von Künstler*innen und Songlisten lassen sich nach „Meistgespielt“ sortieren.": "Playlists, albums, artist pages and song lists can be sorted by “Most played”.",
    "Feature Artists stehen jetzt beim Song.": "Featured artists now appear with the song.",
    "WAV-Dateien speichert die App auf Wunsch als kleinere MP3. Einschalten kannst du das in den Einstellungen.": "The app can save WAV files as smaller MP3s. You can turn this on in Settings.",
    "Album veröffentlichen: WAV und FLAC auf Wunsch im Original hochladen, Features und Genre eintragen.": "Publish an album: upload WAV and FLAC as originals if you like, add featured artists and a genre.",
@@ -12993,18 +12994,18 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Songs in einer Playlist ordnest du jetzt durch Ziehen. Auch die Warteschlange.": "You can now reorder songs in a playlist by dragging. The queue too.",
    "Zieh Songs oder ganze Alben auf eine Playlist. Am Handy hältst du dafür kurz den Finger drauf.": "Drag songs or whole albums onto a playlist. On a phone, hold your finger down briefly first.",
    "Playlists können ein eigenes Cover und eine kleine Beschreibung haben.": "Playlists can have their own cover and a short description.",
-   "Song speichern, Album speichern und Künstler folgen sind jetzt getrennt. Du bekommst nur das, was du auswählst.": "Saving a song, saving an album and following an artist are now separate. You only get what you choose.",
-   "Wenn du einem Künstler folgst, kommen seine neuen Alben von selbst dazu.": "When you follow an artist, their new albums are added automatically.",
-   "Unter „Feeds“ kannst du nach Künstlern, Alben, Songs und Entferntem filtern und suchen.": "Under “Feeds” you can filter and search by artists, albums, songs and removed items.",
+   "Song speichern, Album speichern und Künstler*innen folgen sind jetzt getrennt. Du bekommst nur das, was du auswählst.": "Saving a song, saving an album and following an artist are now separate. You only get what you choose.",
+   "Wenn du Künstler*innen folgst, kommen ihre neuen Alben von selbst dazu.": "When you follow an artist, their new albums are added automatically.",
+   "Unter „Feeds“ kannst du nach Künstler*innen, Alben, Songs und Entferntem filtern und suchen.": "Under “Feeds” you can filter and search by artists, albums, songs and removed items.",
    "Die App zeigt ihre Version und was neu ist.": "The app shows its version and what’s new.",
    "Die erste Fassung: Musik abonnieren, hören und für unterwegs herunterladen.": "The first version: subscribe to music, listen and download it for on the go.",
-   "Songs, Alben, Playlists und Künstler per Link oder QR-Code teilen und aus der Bibliothek entfernen.": "Share songs, albums, playlists and artists by link or QR code, and remove them from your library.",
-   "Künstlerseiten mit Foto, Banner und Bio.": "Artist pages with photo, banner and bio.",
+   "Songs, Alben, Playlists und Künstler*innen per Link oder QR-Code teilen und aus der Bibliothek entfernen.": "Share songs, albums, playlists and artists by link or QR code, and remove them from your library.",
+   "Künstler*innen-Seiten mit Foto, Banner und Bio.": "Artist pages with photo, banner and bio.",
    "Mit dem Programm für den Computer eigene Alben veröffentlichen.": "Publish your own albums with the desktop app.",
    "Mehr zu {0}": "More options for {0}",
    "Abspielen": "Play",
    "Zufällig": "Shuffle",
-   "Adresse des Feeds oder der Künstlerseite": "Address of the feed or artist page",
+   "Adresse des Feeds oder der Künstler*innen-Seite": "Address of the feed or artist page",
    "Hinzufügen": "Add",
    "Musik von diesem Gerät": "Music from this device",
    "Nimm Musikdateien auf, die du schon hast.": "Add music files you already have.",
@@ -13022,7 +13023,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Feed-Datei auswählen": "Choose feed file",
    "Neue Songs erscheinen dann erst, wenn du die Datei erneut auswählst.": "New songs will only appear when you choose the file again.",
    "Dauerhaft lösen": "Fix it for good",
-   "Der Betreiber des Servers legt neben den Feed eine Datei {0} mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:": "The person running the server puts a file called {0} with this content next to the feed (for Apache web hosting). If the songs are in a different folder, it goes there too, so they can be saved offline:",
+   "Wer den Server betreibt, legt neben den Feed eine Datei {0} mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:": "The person running the server puts a file called {0} with this content next to the feed (for Apache web hosting). If the songs are in a different folder, it goes there too, so they can be saved offline:",
    "Text kopieren": "Copy text",
    "-Moll": " minor",
    "-Dur": " major",
@@ -13059,7 +13060,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Alle zeigen": "Show all",
    "Wieder verstecken": "Hide again",
    "Alle": "All",
-   "Künstler": "Artists",
+   "Künstler*innen": "Artists",
    "Alben": "Albums",
    "Songs": "Songs",
    "Entfernt": "Removed",
@@ -13074,19 +13075,19 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "{0} zurückholen": "Restore {0}",
    "Zurückholen": "Restore",
    "Filter": "Filter",
-   "Künstler, denen du folgst": "Artists you follow",
+   "Künstler*innen, denen du folgst": "Artists you follow",
    "Einzelne Alben": "Single albums",
    "Hier ist gerade nichts gespeichert.": "Nothing saved here right now.",
    "Unter dieser Adresse liegt keine Musikbibliothek.": "There’s no music library at this address.",
    "Die Musikbibliothek ist gerade nicht erreichbar.": "The music library can’t be reached right now.",
    "Erneut versuchen": "Try again",
    "Musikbibliothek wird geladen …": "Loading the music library …",
-   "Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.": "Covers come straight from the artists’ servers. Those servers will see your IP address.",
+   "Cover kommen direkt von den Servern der Künstler*innen. Diese sehen dann deine IP-Adresse.": "Covers come straight from the artists’ servers. Those servers will see your IP address.",
    "Cover zeigen": "Show covers",
    "Neu in der Musikbibliothek": "New in the music library",
    "Musikbibliothek": "Music library",
    "Musikbibliothek in der Suche zeigen": "Show the music library in Search",
-   "Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.": "Music we picked for you. The app loads the list when you open Search. The music comes straight from the artists’ servers. As with any website, these servers see your IP address.",
+   "Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler*innen. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.": "Music we picked for you. The app loads the list when you open Search. The music comes straight from the artists’ servers. As with any website, these servers see your IP address.",
    "Eine andere Liste benutzen": "Use a different list",
    "Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.": "Anyone can offer their own music library. Enter the address of their list here. Empty means musiktunnel.de.",
    "Impressum": "Legal notice (German)",
@@ -13134,7 +13135,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Geskippt, alle Zeiten": "Skipped, all time",
    "Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.": "A song counts once you’ve listened for 30 seconds. Very short songs count after half.",
    "Musik aus Feeds": "Music from feeds",
-   "Abonniere Künstler über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.": "Subscribe to artists through their RSS feed. Their albums appear here and are streamed straight from their server.",
+   "Abonniere Künstler*innen über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.": "Subscribe to artists through their RSS feed. Their albums appear here and are streamed straight from their server.",
    "Noch kein Feed zur Hand?": "No feed at hand yet?",
    "Mit Beispielmusik ausprobieren": "Try it with sample music",
    "Start": "Home",
@@ -13144,16 +13145,16 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Alle Alben": "All albums",
    "Von diesem Gerät": "From this device",
    "Deine Playlists": "Your playlists",
-   "Alle Künstler": "All artists",
+   "Alle Künstler*innen": "All artists",
    "Suche": "Search",
-   "Song, Album oder Künstler": "Song, album or artist",
+   "Song, Album oder Künstler*in": "Song, album or artist",
    "Bibliothek": "Library",
    "Statistik": "Stats",
    "Offline": "Offline",
    "Playlists": "Playlists",
    "Alben durchsuchen": "Search albums",
    "Du hast alle Alben ausgeblendet.": "You’ve hidden all your albums.",
-   "Künstler durchsuchen": "Search artists",
+   "Künstler*innen durchsuchen": "Search artists",
    "Auf deinem Server fehlen Bilder von Artists. Soll die App bei Wikipedia, Wikidata und Wikimedia Commons danach suchen, auch nach Biografien? Dafür schickt sie die Namen dorthin. Diese Dienste sehen auch deine IP-Adresse. Ausschalten kannst du es beim eigenen Server.": "Some artist pictures are missing on your server. Should the app look for them on Wikipedia, Wikidata and Wikimedia Commons, along with biographies? It sends the names there. These services also see your IP address. You can turn this off under your own server.",
    "Songs durchsuchen": "Search songs",
    "Die Jahreszeiten sind ausgeschaltet. Einschalten kannst du sie in den {0}Einstellungen{1}.": "Seasons are off. You can turn them on in the {0}settings{1}.",
@@ -13171,7 +13172,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "other": "{n} songs will download when you’re online."
    },
    "Nicht gespeichert": "Not saved",
-   "Streamen geht trotzdem. Zum Speichern legt der Künstler in den Ordner mit seinen Songs eine Datei {0} mit diesem Inhalt (für Apache-Webspace):": "Streaming still works. To allow saving, the artist puts a file called {0} with this content into the folder with their songs (for Apache web hosting):",
+   "Streamen geht trotzdem. Zum Speichern legt die Künstler*in in den Ordner mit ihren Songs eine Datei {0} mit diesem Inhalt (für Apache-Webspace):": "Streaming still works. To allow saving, the artist puts a file called {0} with this content into the folder with their songs (for Apache web hosting):",
    "Profile, Alben und Playlists": "Profiles, albums and playlists",
    "Alles entfernen": "Remove all",
    "Noch nichts gespeichert. Öffne ein Album oder eine Playlist und tippe auf „Herunterladen“. Einzelne Songs speicherst du über die drei Punkte.": "Nothing saved yet. Open an album or playlist and tap “Download”. Save single songs using the three dots.",
@@ -13212,13 +13213,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die App prüft beim Öffnen und danach jede Stunde, ob es Neues gibt.": "The app checks for new releases when you open it and every hour after that.",
    "Deine Musik": "Your music",
    "Deine Musik filtern": "Filter your music",
-   "Künstler, Album oder Song": "Artist, album or song",
+   "Künstler*in, Album oder Song": "Artist, album or song",
    "Jetzt prüfen": "Check now",
    "Noch nicht geladen": "Not loaded yet",
    "Diese Feeds kommen aus einem Abgleich.": "These feeds come from a sync.",
    "Wird geladen, sobald du online bist.": "Will load when you’re online.",
    "Feed-Listen tauschen": "Share feed lists",
-   "Speichere deine Alben und Künstler als Liste (OPML) und schick sie Freunden. Sie laden die Liste hier und haben dieselbe Musik.": "Save your albums and artists as a list (OPML) and send it to friends. They load the list here and have the same music.",
+   "Speichere deine Alben und Künstler*innen als Liste (OPML) und schick sie Freund*innen. Sie laden die Liste hier und haben dieselbe Musik.": "Save your albums and artists as a list (OPML) and send it to friends. They load the list here and have the same music.",
    "Liste speichern": "Save list",
    "Liste laden": "Load list",
    "Öffne die App auf beiden Geräten.": "Open the app on both devices.",
@@ -13247,11 +13248,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "{n} minute",
     "other": "{n} minutes"
    },
-   "Künstler folgen": "Follow artist",
+   "Künstler*in folgen": "Follow artist",
    "Album zu einer Playlist hinzufügen": "Add album to a playlist",
    "Mitwirkende": "Credits",
    "Über dieses Album": "About this album",
-   "Webseite des Künstlers": "Artist’s website",
+   "Webseite der Künstler*in": "Artist’s website",
    "Auch dabei": "Also featured on",
    "Mitgewirkt: {0}": "Credits: {0}",
    "Über {0}": "About {0}",
@@ -13312,7 +13313,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Aus Playlist entfernen": "Remove from playlist",
    "Zum Album": "Go to album",
    "Zu {0}": "Go to {0}",
-   "Zum Künstler": "Go to artist",
+   "Zur Künstler*in": "Go to artist",
    "Song speichern": "Save song",
    "Wie beim Album: {0}": "Same as the album: {0}",
    "Du kannst mehrere wählen. Weihnachten geht vom 1. bis 28. Dezember, gleichzeitig mit dem Winter.": "You can choose more than one. Christmas runs from December 1 to 28, at the same time as winter.",
@@ -13378,7 +13379,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Playlist übernehmen": "Save playlist",
    "Album ansehen": "View album",
    "Du nutzt die App vom Home-Bildschirm? Sie hat eine eigene Bibliothek. Öffne sie, tippe auf „Geräte abgleichen“ und „Code scannen“, oder füge den Link dort unter „Feeds“ ein.": "Using the app from your home screen? It has its own library. Open it, tap “Sync devices” and “Scan code”, or paste the link there under “Feeds”.",
-   "{n} Künstler": {
+   "{n} Künstler*innen": {
     "one": "{n} artist",
     "other": "{n} artists"
    },
@@ -13438,7 +13439,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die Songs bleiben in deiner Bibliothek.": "The songs stay in your library.",
    "Album entfernen?": "Remove album?",
    "„{0}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es hier bei „Entfernt“.": "“{0}” will disappear from your library. Its songs stay in your playlists. You can restore it here under “Removed”.",
-   "diesem Künstler": "this artist",
+   "dieser Künstler*in": "this artist",
    "Nicht mehr folgen?": "Stop following?",
    "Neue Veröffentlichungen von {0} kommen dann nicht mehr von selbst. Die Alben, die du schon hast, bleiben.": "New releases by {0} will no longer be added automatically. The albums you already have stay.",
    "Entfolgen": "Unfollow",
@@ -13446,7 +13447,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Song gespeichert.": "Song saved.",
    "„{0}“ verschwindet aus der App.": "“{0}” disappears from the app.",
    "„{0}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es unter „Feeds“ bei „Entfernt“.": "“{0}” will disappear from your library. Its songs stay in your playlists. You can restore it in “Feeds” under “Removed”.",
-   "Künstler entfernen?": "Remove artist?",
+   "Künstler*in entfernen?": "Remove artist?",
    "{0} verschwindet mit {1} und {2} aus deiner Bibliothek.": "{0} will disappear from your library with {1} and {2}.",
    "{0} verschwindet mit {1} aus deiner Bibliothek.": "{0} will disappear from your library with {1}.",
    "In Playlists bleiben die Songs erhalten.": "Songs stay in your playlists.",
@@ -16778,6 +16779,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.33', ['Die Schallplatte im großen Player dreht sich langsamer. Willst du sie nicht sehen, zieh das Cover nach rechts darüber. Zieh es nach links, und sie kommt wieder heraus. Am Handy gibt es sie nicht mehr.']],
+  ['1.32.1', ['Die App spricht jetzt alle an: Statt „Künstler“ steht überall „Künstler*innen“.']],
   ['1.32', ['Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.', 'Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.']],
   ['1.31', ['Am Computer kannst du das Cover unten links größer ziehen: am kleinen Griff darüber oder am Cover selbst. Ein Doppelklick auf den Griff stellt die normale Größe wieder her.']],
   ['1.30', ['Drückst du auf Pause, klingt der Visualizer jetzt langsam aus.']],
@@ -16785,7 +16787,7 @@ const NEWS = [
   ['1.28.1', ['Das Menü links am Computer ist kürzer. „Geräte abgleichen“ und die Jahreszeiten findest du jetzt in den Einstellungen.']],
   ['1.28', ['Auf Albumseiten steckt jetzt vieles hinter den drei Punkten: Download, lückenlos, Jahreszeit, Albumübersicht, Speichern als Dateien und der Papierkorb.', 'Die Jahreszeiten sind jetzt von Anfang an eingeschaltet, und am Computer werden heruntergeladene WAV-Dateien zu MP3. Die Audioqualität ist ausgeschaltet. Alles davon kannst du in den Einstellungen ändern.', 'Eine Jahreszeit wählst du jetzt für Songs und Alben, nicht mehr für Artists. Was du bei Artists eingestellt hattest, gilt nun für ihre Alben.', 'Fehlt ein Songtext oder ein Bild, fragt dich die App einmal, ob sie im Netz danach suchen soll.']],
   ['1.27', ['Im Player tanzt auf Wunsch ein Retro-Visualizer zur Musik. Tippe dort auf „Visualizer“, dann steht er anstelle des Covers. Tippst du auf das Bild, wechselt es zwischen Balken, Wellenlinie und Farbwirbel.']],
-  ['1.26.3', ['Jeder Artist mit einem Bild hat jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.']],
+  ['1.26.3', ['Alle Artists mit einem Bild haben jetzt ein scharfes Banner. Findet die App kein Foto aus einem Fotoshooting, nimmt sie das Artist-Bild in groß.']],
   ['1.26.2', ['Die nächsten Songs lädt die App auch dann vor, wenn dein eigener Server den laufenden Song noch umwandelt.']],
   ['1.26.1', ['Die Musik setzt nicht mehr aus, wenn die App nebenbei andere Songs lädt. Der laufende Song hat jetzt immer Vorrang.']],
   ['1.26', ['Große Songs (WAV und FLAC) von deinem eigenen Server spielt die App jetzt als kleinere MP3 ab. Bei langsamem Internet starten sie so schneller. Ausschalten kannst du das beim eigenen Server.']],
@@ -16796,12 +16798,12 @@ const NEWS = [
   ['1.20', ['Songs lassen sich nach Tempo und Tonart sortieren. Artists können beides beim Veröffentlichen eintragen, sonst liest die App es aus deinen Dateien oder von deinem Server. Fehlt das Tempo, misst die App es am Computer selbst, am Handy nie.']],
   ['1.19', ['Songs können jetzt ineinander überblenden. Wie lange, stellst du in den Einstellungen unter „Übergänge“ ein. Am Anfang ist es aus.', 'Lückenlose Alben laufen der Reihe nach ohne Pause. Artists geben das beim Veröffentlichen an, auf der Albumseite kannst du es selbst einschalten.']],
   ['1.18', ['Bei Alben und Songs steht jetzt, wer mitgewirkt hat, zum Beispiel an der Gitarre oder bei der Produktion. Tippe auf einen Namen, dann siehst du alle Alben und Songs dieser Person in deiner Bibliothek. Die Angaben tragen die Artists selbst ein.', 'Auf den Seiten der Artists stehen jetzt zuerst die Alben, dann zehn Songs, die du am meisten hörst, und ganz unten die Bio. Alle Songs klappst du mit einem Knopf auf.', 'Als Banner kommen keine Live-Fotos mehr, sondern Porträts und Bilder aus Fotoshootings im Querformat. Gibt es keins, bleibt das unscharfe Bild.']],
-  ['1.17', ['Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstlern, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.']],
+  ['1.17', ['Sortieren geht jetzt überall: bei Songs, Lieblingssongs, Offline, Alben, Künstler*innen, Feeds und in Playlists. Neu sind Album, „Zuletzt hinzugefügt“ und das Release-Datum.']],
   ['1.16', ['Alben lassen sich jetzt nach Titel, Artist, Meistgespielt und nach der Farbe ihrer Cover sortieren.']],
-  ['1.15', ['Alben, Künstler und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
-  ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler“ einen Artist und auf „Songs“ einen Song.']],
+  ['1.15', ['Alben, Künstler*innen und Songs haben jetzt oben ein eigenes Suchfeld. Schon beim Tippen siehst du nur noch, was passt.']],
+  ['1.14', ['Am Computer startet ein Doppelklick links im Menü zufällige Musik: auf „Alben“ ein Album, auf „Künstler*innen“ eine Künstler*in und auf „Songs“ einen Song.']],
   ['1.13', ['Am Handy zeigt die Bibliothek jetzt deine Alben, die zuletzt hinzugefügten zuerst. Die Statistik öffnest du oben rechts neben dem Zahnrad.', 'Geräte abgleichen, Sicherung, Sprache und Version findest du am Handy jetzt in den Einstellungen.', 'Alben kannst du aus der Albumübersicht nehmen. In deiner Bibliothek bleiben sie.', 'Die Jahreszeiten sind jetzt ausgeschaltet, bis du sie in den Einstellungen einschaltest. Deine Zuordnungen bleiben gespeichert.']],
-  ['1.12', ['Ordne Songs, Alben und Künstler einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.']],
+  ['1.12', ['Ordne Songs, Alben und Künstler*innen einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.']],
   ['1.11', ['In der Statistik siehst du jetzt auch, welche Songs du geskippt hast. Gezählt wird nur auf deinem Gerät.']],
   ['1.10', ['Am Handy steht „Feeds“ jetzt unten in der Leiste. Dort verbindest du auch deinen eigenen Server.', 'Die Einstellungen öffnest du am Handy über das Zahnrad oben rechts in der Bibliothek.', 'Die Bibliothek lässt sich am Handy nicht mehr seitlich verschieben.', 'In der Suche findest du am Handy jetzt die Musikbibliothek mit ausgesuchten Releases, sortiert nach Genre. In den Einstellungen kannst du sie ausschalten oder eine andere Liste eintragen.']],
   ['1.9', ['Songs starten schneller. Auch Musik von deinem eigenen Server spielt sofort los, während sie noch lädt.', 'Der Anfang des nächsten Songs liegt früher bereit, und große Bibliotheken laufen flüssiger.']],
@@ -16816,13 +16818,13 @@ const NEWS = [
     'Album veröffentlichen: Mit „Umziehen“ bringt ihr alle eure Alben auf einmal zu einem neuen Webspace.']],
   ['1.3', ['Die App gibt es jetzt auch auf Englisch. Sie richtet sich nach der Sprache deines Geräts, umstellen kannst du sie unten in der Bibliothek und unter „Feeds“.',
     'Tippe auf ein Cover, dann siehst du es groß.', 'Beim Song stehen jetzt Format, Abtastrate und Bittiefe. Ausschalten kannst du das in den Einstellungen.',
-    'Neu ist die Statistik: Sie zeigt, welche Songs, Alben, Künstler und Genres du am meisten hörst. Gezählt wird nur auf deinem Gerät.', 'Drei Playlists füllen sich von selbst mit deinen meistgespielten Songs: für den Monat, für das Jahr und für alle Zeiten.', 'Playlists, Alben, Künstlerseiten und Songlisten lassen sich nach „Meistgespielt“ sortieren.', 'Feature Artists stehen jetzt beim Song.', 'WAV-Dateien speichert die App auf Wunsch als kleinere MP3. Einschalten kannst du das in den Einstellungen.',
+    'Neu ist die Statistik: Sie zeigt, welche Songs, Alben, Künstler*innen und Genres du am meisten hörst. Gezählt wird nur auf deinem Gerät.', 'Drei Playlists füllen sich von selbst mit deinen meistgespielten Songs: für den Monat, für das Jahr und für alle Zeiten.', 'Playlists, Alben, Seiten von Künstler*innen und Songlisten lassen sich nach „Meistgespielt“ sortieren.', 'Feature Artists stehen jetzt beim Song.', 'WAV-Dateien speichert die App auf Wunsch als kleinere MP3. Einschalten kannst du das in den Einstellungen.',
     'Album veröffentlichen: WAV und FLAC auf Wunsch im Original hochladen, Features und Genre eintragen.', 'Einladungen für andere Bands laufen nach 7 Tagen ab und zeigen, auf welchen Server die Musik kommt.', 'Alben kannst du jetzt auch bei lima-city veröffentlichen, der Ordner wird von selbst gefunden.']],
   ['1.2.3', ['Verbesserungen bei Sicherheit und Stabilität.']],
   ['1.2.2', ['Impressum und Datenschutz findest du jetzt in der App, unten in der Bibliothek und unter „Feeds“.', 'Unter Android öffnen gescannte Codes und geteilte Links jetzt direkt die App.']],
   ['1.2', ['Songs in einer Playlist ordnest du jetzt durch Ziehen. Auch die Warteschlange.', 'Zieh Songs oder ganze Alben auf eine Playlist. Am Handy hältst du dafür kurz den Finger drauf.', 'Playlists können ein eigenes Cover und eine kleine Beschreibung haben.']],
-  ['1.1', ['Song speichern, Album speichern und Künstler folgen sind jetzt getrennt. Du bekommst nur das, was du auswählst.', 'Wenn du einem Künstler folgst, kommen seine neuen Alben von selbst dazu.', 'Unter „Feeds“ kannst du nach Künstlern, Alben, Songs und Entferntem filtern und suchen.', 'Die App zeigt ihre Version und was neu ist.']],
-  ['1.0', ['Die erste Fassung: Musik abonnieren, hören und für unterwegs herunterladen.', 'Songs, Alben, Playlists und Künstler per Link oder QR-Code teilen und aus der Bibliothek entfernen.', 'Künstlerseiten mit Foto, Banner und Bio.', 'Mit dem Programm für den Computer eigene Alben veröffentlichen.']],
+  ['1.1', ['Song speichern, Album speichern und Künstler*innen folgen sind jetzt getrennt. Du bekommst nur das, was du auswählst.', 'Wenn du Künstler*innen folgst, kommen ihre neuen Alben von selbst dazu.', 'Unter „Feeds“ kannst du nach Künstler*innen, Alben, Songs und Entferntem filtern und suchen.', 'Die App zeigt ihre Version und was neu ist.']],
+  ['1.0', ['Die erste Fassung: Musik abonnieren, hören und für unterwegs herunterladen.', 'Songs, Alben, Playlists und Künstler*innen per Link oder QR-Code teilen und aus der Bibliothek entfernen.', 'Künstler*innen-Seiten mit Foto, Banner und Bio.', 'Mit dem Programm für den Computer eigene Alben veröffentlichen.']],
 ];
 const VERSION = NEWS[0][0];
 const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${esc(a.artist)}</span></a>`;
@@ -16832,7 +16834,7 @@ const rows = (name, list, o = {}) => {
   lists[name] = list;
   return `<ol class="list">${list.slice(0, o.limit || Infinity).map((t, i) => `<li class="row song${o.numbers ? ' num' : ''}${o.numbers && byline(t) === o.artist ? ' solo' : ''}${playable(live(t)) ? '' : ' gone'}" data-id="${t.id}"${o.queue ? ` data-q="${i + o.queue}"` : ''}>
     <${isSrv(t) ? 'div role="button" tabindex="0"' : 'button'} class="go" data-act="play" data-list="${name}" data-i="${i}">${o.rank ? `<span${T('t', 'platz', 'Platz')} class="platz">${o.nr ? o.nr(t) : i + 1}</span>` : ''}${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${o.nr ? o.nr(t) : i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover'))}
-    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? (o.skips ? skips : o.plays.zeig || times)(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${isSrv(t) ? 'div' : 'button'}>
+    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler*in')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? (o.skips ? skips : o.plays.zeig || times)(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${isSrv(t) ? 'div' : 'button'}>
     ${o.queue || name === 'pl' ? `<span${T('n', 'griff', 'Griff zum Ziehen')} class="ic grip" aria-hidden="true">${ic('grip')}</span>` : ''}<button${T('n', 'mehr', 'Drei Punkte')} class="ic" data-act="menu" data-list="${name}" data-i="${i}" aria-label="${tr`Mehr zu ${esc(t.title)}`}">${ic('more')}</button></li>`).join('')}</ol>`;
 };
 // key macht Überschrift, Zusatz und Inhalt einzeln beweglich. free: Der Inhalt kennzeichnet seine Teile selbst.
@@ -16842,12 +16844,12 @@ const sec = (title, body, more = '', key = '', free = false) => key
 const flaeche = `<div class="bg"${E('b', 'flaeche', 'Farbfläche oben')}></div>`;
 const head = (title, extra = '') => `<header class="head" data-w>${flaeche}<h1${E('t', 'titel', 'Titel', 1)}>${title}</h1>${extra}</header>`;
 const playBtns = (name, extra = '') => `<div class="btns" data-w><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="${name}">${ic('play')}${tr`Abspielen`}</button><button${E('n', 'zufaellig', 'Knopf „Zufällig“', 1)} class="btn line" data-act="mix" data-list="${name}">${ic('shuffle')}${tr`Zufällig`}</button>${extra}</div>`;
-const addForm = () => `<form id="add" class="sec" data-w novalidate><label${E('t', 'feed-text', 'Beschriftung Feed-Adresse')} for="feedurl"><b>${tr`Adresse des Feeds oder der Künstlerseite`}</b></label><input${E('n', 'feed-feld', 'Eingabefeld Feed-Adresse')} type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button${E('n', 'feed-knopf', 'Knopf „Hinzufügen“', 1)} class="btn hot">${ic('plus')}${tr`Hinzufügen`}</button><p${E('t', 'feed-meldung', 'Platz für Meldungen')} class="msg" id="addmsg" role="status"></p><div${E('a', 'feed-hilfe', 'Platz für Hilfe zum Feed')} id="help"></div></form>`;
+const addForm = () => `<form id="add" class="sec" data-w novalidate><label${E('t', 'feed-text', 'Beschriftung Feed-Adresse')} for="feedurl"><b>${tr`Adresse des Feeds oder der Künstler*innen-Seite`}</b></label><input${E('n', 'feed-feld', 'Eingabefeld Feed-Adresse')} type="url" id="feedurl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/feed.xml" required><button${E('n', 'feed-knopf', 'Knopf „Hinzufügen“', 1)} class="btn hot">${ic('plus')}${tr`Hinzufügen`}</button><p${E('t', 'feed-meldung', 'Platz für Meldungen')} class="msg" id="addmsg" role="status"></p><div${E('a', 'feed-hilfe', 'Platz für Hilfe zum Feed')} id="help"></div></form>`;
 /** Abschnitt „Musik von diesem Gerät“. Ordner wählen geht nur am Computer. */
 const ownSec = () => { const l = Object.values(own), copies = l.filter(o => !o.link).reduce((n, o) => n + o.size, 0); return sec(merk`Musik von diesem Gerät`, `<p${E('t', 'eigene-text', 'Text zu eigenen Dateien')} class="soft">${tr`Nimm Musikdateien auf, die du schon hast.`} ${canExport && (!canLink() || 'getAsFileSystemHandle' in DataTransferItem.prototype) ? tr`Du kannst Dateien und ganze Ordner auch einfach in dieses Fenster ziehen.` + ' ' : ''}${canLinkFiles() ? tr`Die App spielt sie direkt von dort ab, ohne Kopie. Lass sie also an ihrem Platz.` : canLink() ? tr`Ganze Ordner spielt die App direkt von dort ab, ohne Kopie. Lass sie also an ihrem Platz. Nach jedem Neustart fragt der Browser einmal um Erlaubnis. Von einzelnen Dateien legt die App eine Kopie an.` : tr`Die App legt sich eine Kopie an, sie bleibt auf diesem Gerät.`}</p>${l.length ? `<p${E('t', 'eigene-angaben', 'Angaben zu eigenen Dateien')}>${plural(l.length, '{n} Song', '{n} Songs')}${copies ? ', ' + tr`${size(copies)} als Kopie in der App` : ''}</p>` : ''}<div class="btns" data-w>${canLink() ? `<button${E('n', 'eigene-dateien', 'Knopf „Dateien auswählen“', 1)} class="btn line" data-act="ownpick">${ic('plus')}${tr`Dateien auswählen`}</button><button${E('n', 'eigene-ordner', 'Knopf „Ordner auswählen“', 1)} class="btn line" data-act="ownpick" data-id="dir">${ic('folder')}${tr`Ordner auswählen`}</button>` : `<label${E('n', 'eigene-dateien', 'Knopf „Dateien auswählen“', 1)} class="btn line" tabindex="0">${ic('plus')}${tr`Dateien auswählen`}<input type="file" id="ownfiles" accept="audio&#47;*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.flac,.wav" multiple hidden></label>${canExport ? `<label${E('n', 'eigene-ordner', 'Knopf „Ordner auswählen“', 1)} class="btn line" tabindex="0">${ic('folder')}${tr`Ordner auswählen`}<input type="file" id="owndir" webkitdirectory multiple hidden></label>` : ''}`}${l.length ? `<button${E('n', 'eigene-leeren', 'Knopf „Alle entfernen“', 1)} class="btn line" data-act="ownclear">${tr`Alle entfernen`}</button>` : ''}</div>`, '', 'eigene', true); };
 const CORS = '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>';
 const helpFor = url => `<div class="note"><b>${tr`Trotzdem hinzufügen`}</b><p>${tr`1. ${`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><u>`}Feed im Browser öffnen${'</u></a>'} und die Seite als Datei sichern.`}<br>${tr`2. Die Datei hier auswählen.`}</p><label class="btn line" tabindex="0">${tr`Feed-Datei auswählen`}<input type="file" id="feedfile" data-url="${esc(url)}" hidden></label><p class="soft">${tr`Neue Songs erscheinen dann erst, wenn du die Datei erneut auswählst.`}</p>
-  <b>${tr`Dauerhaft lösen`}</b><p>${tr`Der Betreiber des Servers legt neben den Feed eine Datei ${'<code>.htaccess</code>'} mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:`}</p><pre>${esc(CORS)}</pre><button type="button" class="btn line" data-act="cors">${tr`Text kopieren`}</button></div>`;
+  <b>${tr`Dauerhaft lösen`}</b><p>${tr`Wer den Server betreibt, legt neben den Feed eine Datei ${'<code>.htaccess</code>'} mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:`}</p><pre>${esc(CORS)}</pre><button type="button" class="btn line" data-act="cors">${tr`Text kopieren`}</button></div>`;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const canExport = !ios && !/Android/i.test(navigator.userAgent);      // Dateien speichern gibt es nur am Computer
@@ -17023,7 +17025,7 @@ function feedOrdnen(l, was) {
 function feedList() {
   const words = feedText.toLowerCase().split(/\s+/).filter(Boolean), fits = (...t) => { const x = t.join(' ').toLowerCase(); return words.every(w => x.includes(w)); };
   const all = Object.values(feeds).sort(byName), weg = wegList(), of = u => all.filter(f => f.publisher === u);
-  const kinds = [['alle', tr`Alle`], ['artists', tr`Künstler`, followed().length], ['albums', tr`Alben`, all.length], ['songs', tr`Songs`, me.songs.length], ['weg', tr`Entfernt`, weg.length]].filter(([, , n]) => n !== 0);
+  const kinds = [['alle', tr`Alle`], ['artists', tr`Künstler*innen`, followed().length], ['albums', tr`Alben`, all.length], ['songs', tr`Songs`, me.songs.length], ['weg', tr`Entfernt`, weg.length]].filter(([, , n]) => n !== 0);
   if (!kinds.some(([k]) => k === feedFilter)) feedFilter = 'alle';
   const on = k => feedFilter === k || feedFilter === 'alle' && k !== 'weg';
   const row = (href, img, title, sub, err, btn) => `<li class="row"><${href ? `a class="go" href="#${href}"` : 'div class="go"'}>${img}<span class="t"><b class="cut">${esc(title)}</b><span class="${err ? 'err' : 'cut'}">${esc(err || sub)}</span></span></${href ? 'a' : 'div'}>${btn}</li>`;
@@ -17037,7 +17039,7 @@ function feedList() {
   const gone = !on('weg') ? [] : weg.filter(w => fits(w.title, w.artist || '')).slice(0, 200).map(w => row('', '', w.title, `${w.k === 's' ? tr`Song` : tr`Album`}${w.artist ? ', ' + w.artist : ''}`, '', `<button class="btn line" data-act="unweg" data-id="${esc(w.id)}" data-k="${w.k}" aria-label="${tr`${esc(w.title)} zurückholen`}">${tr`Zurückholen`}</button>`));
   const part = (title, l) => l.length ? `${feedFilter === 'alle' ? `<h3 class="grp">${title}</h3>` : ''}<ul class="list">${l.join('')}</ul>` : '';
   return `<div class="chips" role="group" aria-label="${tr`Filter`}">${kinds.length > 2 || weg.length ? kinds.map(([k, n, c]) => `<button class="btn line" data-act="ffilter" data-id="${k}" aria-pressed="${feedFilter === k}">${n}${c ? ' ' + c : ''}</button>`).join('') : ''}</div>`
-    + (part(tr`Künstler, denen du folgst`, artists) + part(tr`Einzelne Alben`, albums) + part(tr`Einzelne Songs`, songs) + part('', gone) || `<p class="soft">${words.length ? tr`Nichts gefunden.` : tr`Hier ist gerade nichts gespeichert.`}</p>`);
+    + (part(tr`Künstler*innen, denen du folgst`, artists) + part(tr`Einzelne Alben`, albums) + part(tr`Einzelne Songs`, songs) + part('', gone) || `<p class="soft">${words.length ? tr`Nichts gefunden.` : tr`Hier ist gerade nichts gespeichert.`}</p>`);
 }
 
 /* ---------- Musikbibliothek in der Suche (am Handy) ----------
@@ -17089,11 +17091,11 @@ function bibView() {
   if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Die Musikbibliothek ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musikbibliothek wird geladen …`}</p>`;
   const by = new Map(), shelf = l => `<div class="shelf">${l.map(bibCard).join('')}</div>`, neu = bib.list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => b.since.localeCompare(a.since) || j - i).map(([r]) => r);
   for (const r of neu) for (const g of r.genre) by.set(g, [...by.get(g) || [], r]);
-  return (me.bibCover || bib.list.every(r => r.pic) ? '' : `<div class="note"><p>${tr`Cover kommen direkt von den Servern der Künstler. Diese sehen dann deine IP-Adresse.`}</p><button class="btn line" data-act="bibcover">${tr`Cover zeigen`}</button></div>`)
+  return (me.bibCover || bib.list.every(r => r.pic) ? '' : `<div class="note"><p>${tr`Cover kommen direkt von den Servern der Künstler*innen. Diese sehen dann deine IP-Adresse.`}</p><button class="btn line" data-act="bibcover">${tr`Cover zeigen`}</button></div>`)
     + sec(merk`Neu in der Musikbibliothek`, shelf(neu.slice(0, 15)))
     + [...by].sort(([a], [b]) => a.localeCompare(b, lang)).map(([g, l]) => `<section class="sec"><header><h2>${esc(g)}</h2></header>${shelf(l)}</section>`).join('');
 }
-const bibSec = () => sec(merk`Musikbibliothek`, schalter('setbib', !me.noBib, tr`Musikbibliothek in der Suche zeigen`, 'bib-schalter') + (me.noBib || !me.bibUrl && !bib?.list.some(r => !r.pic) ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
+const bibSec = () => sec(merk`Musikbibliothek`, schalter('setbib', !me.noBib, tr`Musikbibliothek in der Suche zeigen`, 'bib-schalter') + (me.noBib || !me.bibUrl && !bib?.list.some(r => !r.pic) ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler*innen. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
 function bibSave(raw) {
   let url = ''; try { if (raw.trim()) url = normal(raw); if (url && !/^https?:/.test(url)) throw 0; } catch { return toast(tr`Das ist keine gültige Adresse.`); }
   me.bibUrl = url === BIB ? '' : url; bib = null; bibError = ''; keep(); route(); toast(tr`Gespeichert.`);
@@ -17156,7 +17158,7 @@ const topCard = p => { const l = topTracks(p); return `<a class="card" href="#to
 const countRule = () => tr`Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.`;
 const V = {
   home() {
-    if (!lib.tracks.size || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : tr`Musik aus Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Abonniere Künstler über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.`}</p>`)
+    if (!lib.tracks.size || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : tr`Musik aus Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Abonniere Künstler*innen über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.`}</p>`)
       + `<div class="body" data-w>${addForm()}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">${tr`Noch kein Feed zur Hand?`}</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">${tr`Mit Beispielmusik ausprobieren`}</button></section>${hint()}${recht(true)}</div>`;
     const da = zeitAlben(), recent = me.recent.map(id => lib.byId.get(id)).filter(a => a && zeitAlbum(a));
     const artists = [...lib.artists.values()].filter(a => a.albums.length && zeitArtist(a)), since = new Map(srvFeeds().map(f => [f.id, f.since || 1])), at = a => since.get(a.id) ?? a.date, fresh = da.filter(a => feeds[a.feed] || since.has(a.id)).sort((a, b) => at(b) - at(a)), mine = da.filter(a => !feeds[a.feed] && !since.has(a.id));
@@ -17165,11 +17167,11 @@ const V = {
       ${fresh.length ? sec(since.size ? merk`Neu in deiner Bibliothek` : merk`Neu in deinen Feeds`, `<div class="shelf">${fresh.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">${tr`Alle Alben`}</a>`, 'neu') : ''}
       ${mine.length ? sec(merk`Von diesem Gerät`, `<div class="shelf">${mine.slice(0, 15).map(card).join('')}</div>`, '', 'eigene') : ''}
       ${me.playlists.length ? sec(merk`Deine Playlists`, `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`, '', 'playlists') : ''}
-      ${sec(merk`Künstler`, `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler“', 1)} href="#artists">${tr`Alle Künstler`}</a>`, 'kuenstler')}${hint()}${recht()}</div>`;
+      ${sec(merk`Künstler*innen`, `<div class="shelf">${artists.slice(0, 15).map(face).join('')}</div>`, `<a${E('t', 'kuenstler-mehr', 'Link „Alle Künstler*innen“', 1)} href="#artists">${tr`Alle Künstler*innen`}</a>`, 'kuenstler')}${hint()}${recht()}</div>`;
   },
   search() {
     if (bibOn()) bibLoad();
-    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album oder Künstler`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
+    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album oder Künstler*in`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
   },
   library() {
     return head(tr`Bibliothek`, `<a${E('n', 'einstellungen', 'Zahnrad für die Einstellungen')} class="ic zahn" href="#settings" aria-label="${tr`Einstellungen`}">${ic('zahn')}</a>` + (dzWide.matches ? '' : `<a${E('n', 'statistik', 'Statistik-Zeichen')} class="ic zahn stat" href="#stats" aria-label="${tr`Statistik`}" title="${tr`Statistik`}">${ic('chart')}</a>`)) + `<div class="body" data-w><nav class="links" data-w aria-label="${tr`Bibliothek`}">
@@ -17177,14 +17179,14 @@ const V = {
       <a${E('n', 'offline', 'Eintrag „Offline“')} href="#offline">${ic('saved')}<span>${tr`Offline`}</span><span>${Object.keys(saved).length}</span></a>
       <a${E('n', 'playlists', 'Eintrag „Playlists“')} href="#playlists">${ic('list')}<span>${tr`Playlists`}</span><span>${me.playlists.length}</span></a>
       <a${E('n', 'albums', 'Eintrag „Alben“')} href="#albums">${ic('album')}<span>${tr`Alben`}</span><span>${zeigAlben().length}</span></a>
-      <a${E('n', 'artists', 'Eintrag „Künstler“')} href="#artists">${ic('artist')}<span>${tr`Künstler`}</span><span>${zeitArtists().length}</span></a>
+      <a${E('n', 'artists', 'Eintrag „Künstler*innen“')} href="#artists">${ic('artist')}<span>${tr`Künstler*innen`}</span><span>${zeitArtists().length}</span></a>
       <a${E('n', 'songs', 'Eintrag „Songs“')} href="#songs">${ic('song')}<span>${tr`Songs`}</span><span>${lib.tracks.size - lib.zu.size}</span></a>
       ${zeitAn() ? `<a${E('n', 'zeiten', 'Eintrag „Jahreszeiten“')} href="#zeiten">${ic('zeit')}<span>${tr`Jahreszeiten`}</span></a>` : ''}
       ${dzWide.matches ? `<a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>${tr`Geräte abgleichen`}</span></a>
       <a${E('n', 'stats', 'Eintrag „Statistik“')} href="#stats">${ic('chart')}<span>${tr`Statistik`}</span></a>` : ''}</nav>${dzWide.matches ? '' : neuSec()}${recht()}</div>`;
   },
   albums: () => (listAll = albListe(), sortWie('albums') === 'farbe' && setTimeout(farbLos, 400), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${albWahl()}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
-  artists: () => (listAll = sorted('artists', zeitArtists().sort(byName), albumPlays), head(tr`Künstler`, listField('artists', tr`Künstler durchsuchen`))) + `<div class="body" data-w>${sortBtn('artists', listAll, albumPlays)}${!me.wiki && !me.wikiNein && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<div class="note"><p>${tr`Auf deinem Server fehlen Bilder von Artists. Soll die App bei Wikipedia, Wikidata und Wikimedia Commons danach suchen, auch nach Biografien? Dafür schickt sie die Namen dorthin. Diese Dienste sehen auch deine IP-Adresse. Ausschalten kannst du es beim eigenen Server.`}</p><div class="btns"><button class="btn hot" data-act="wikija">${tr`Ja, suchen`}</button><button class="btn line" data-act="wikinein">${tr`Nein`}</button></div></div>` : ''}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Künstler')}>${listDraw('artists', empty())}</div></div>`,
+  artists: () => (listAll = sorted('artists', zeitArtists().sort(byName), albumPlays), head(tr`Künstler*innen`, listField('artists', tr`Künstler*innen durchsuchen`))) + `<div class="body" data-w>${sortBtn('artists', listAll, albumPlays)}${!me.wiki && !me.wikiNein && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<div class="note"><p>${tr`Auf deinem Server fehlen Bilder von Artists. Soll die App bei Wikipedia, Wikidata und Wikimedia Commons danach suchen, auch nach Biografien? Dafür schickt sie die Namen dorthin. Diese Dienste sehen auch deine IP-Adresse. Ausschalten kannst du es beim eigenen Server.`}</p><div class="btns"><button class="btn hot" data-act="wikija">${tr`Ja, suchen`}</button><button class="btn line" data-act="wikinein">${tr`Nein`}</button></div></div>` : ''}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Künstler*innen')}>${listDraw('artists', empty())}</div></div>`,
   songs() {
     listAll = sorted('songs', zeitTracks(), songPlays); const body = listDraw('songs', empty()), n = lists.songs.length;
     return head(tr`Songs`, listField('songs', tr`Songs durchsuchen`) + (listAll.length ? playBtns('songs') : '')) + `<div class="body" data-w>${sortBtn('songs', listAll, songPlays)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${body}</div><button${E('n', 'mehr', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="more"${n > songLimit ? '' : ' hidden'}>${tr`Mehr anzeigen`}</button></div>`;
@@ -17209,7 +17211,7 @@ const V = {
     const block = bad.map(t => failed.get(t.id)).find(e => e.blocked);
     freeSpace();
     return head(tr`Offline`, `<p${E('t', 'angaben', 'Angaben zum Speicher')}>${tr`${plural(here.length, '{n} Song', '{n} Songs')}, ${size(sum)} auf diesem Gerät.`}<span id="free">${window.GESTALTEN ? ' ' + tr`Noch etwa ${size(38e9)} frei.` : ''}</span>${left ? `<br>${navigator.onLine ? plural(left, '{n} Song wird gerade geladen.', '{n} Songs werden gerade geladen.') : plural(left, '{n} Song wird geladen, sobald du online bist.', '{n} Songs werden geladen, sobald du online bist.')}` : ''}</p>${here.length ? playBtns('offline') : ''}`)
-      + `<div class="body" data-w>${bad.length ? sec(merk`Nicht gespeichert`, `<ul class="list">${bad.map(t => `<li class="row"><div class="go">${art(t.image, t.title)}<span class="t"><b class="cut">${esc(t.title)}</b><span class="err">${esc(failed.get(t.id).message)}</span></span></div></li>`).join('')}</ul>${block ? `<div class="note"><p>${tr`Streamen geht trotzdem. Zum Speichern legt der Künstler in den Ordner mit seinen Songs eine Datei ${'<code>.htaccess</code>'} mit diesem Inhalt (für Apache-Webspace):`}</p><pre>${esc(CORS)}</pre><button class="btn line" data-act="cors">${tr`Text kopieren`}</button></div>` : ''}`, `<button${E('n', 'nochmal', 'Knopf „Erneut versuchen“', 1)} class="btn line" data-act="retry">${tr`Erneut versuchen`}</button>`, 'fehler') : ''}
+      + `<div class="body" data-w>${bad.length ? sec(merk`Nicht gespeichert`, `<ul class="list">${bad.map(t => `<li class="row"><div class="go">${art(t.image, t.title)}<span class="t"><b class="cut">${esc(t.title)}</b><span class="err">${esc(failed.get(t.id).message)}</span></span></div></li>`).join('')}</ul>${block ? `<div class="note"><p>${tr`Streamen geht trotzdem. Zum Speichern legt die Künstler*in in den Ordner mit ihren Songs eine Datei ${'<code>.htaccess</code>'} mit diesem Inhalt (für Apache-Webspace):`}</p><pre>${esc(CORS)}</pre><button class="btn line" data-act="cors">${tr`Text kopieren`}</button></div>` : ''}`, `<button${E('n', 'nochmal', 'Knopf „Erneut versuchen“', 1)} class="btn line" data-act="retry">${tr`Erneut versuchen`}</button>`, 'fehler') : ''}
       ${colls.length ? sec(merk`Profile, Alben und Playlists`, `<div class="shelf">${colls.join('')}</div>`, '', 'sammlungen') : ''}
       ${here.length ? sec(merk`Songs`, sortBtn('offline', here, songPlays) + rows('offline', sorted('offline', here, songPlays), { plays: zahlBei('offline') }), '', 'songs') + `<div class="btns" data-w>${canExport ? `<button${E('n', 'export', 'Knopf „Als Dateien speichern“', 1)} class="btn line" data-act="export" data-kind="saved">${ic('folder')}${tr`Als Dateien speichern`}</button>` : ''}<button${E('n', 'leeren', 'Knopf „Alles entfernen“', 1)} class="btn line" data-act="offclear">${tr`Alles entfernen`}</button></div>` : want.length ? '' : `<p${E('t', 'leer', 'Hinweis ohne Downloads')}>${tr`Noch nichts gespeichert. Öffne ein Album oder eine Playlist und tippe auf „Herunterladen“. Einzelne Songs speicherst du über die drei Punkte.`}</p>`}</div>`;
   },
@@ -17236,7 +17238,7 @@ const V = {
     return head(tr`Statistik`, `<div${E('a', 'zeitraum', 'Zeitraum')}><div class="chips" role="group" aria-label="${tr`Zeitraum`}">${[['monat', tr`Dieser Monat`], ['jahr', tr`Dieses Jahr`], ['immer', tr`Alle Zeiten`]].map(([p, name]) => `<button class="btn line" data-act="span" data-id="${p}" aria-pressed="${span === p}">${name}</button>`).join('')}</div></div><p${E('t', 'angaben', 'Anzahl Wiedergaben')}>${plural(sum, '{n} Wiedergabe', '{n} Wiedergaben')}, ${plural(top.length, '{n} Song', '{n} Songs')}</p>`)
       + `<div class="body" data-w>${top.length ? sec(merk`Songs`, rows('stats', ten(top).map(x => x.t), { rank: true, plays: t => n.get(t.id) }), `<a${E('t', 'songs-mehr', 'Link „Alle anzeigen“', 1)} href="#top-${span}">${tr`Alle anzeigen`}</a>`, 'songs')
         + (albums.length ? sec(merk`Alben`, `<ol class="list">${ten(albums).map((a, i) => rankRow(i, lib.byId.has(a.id) ? '#album-' + a.id : '', art(lib.byId.get(a.id)?.image || a.t.image, a.name), a.name, a.t.artist, a.n)).join('')}</ol>`, '', 'alben') : '')
-        + sec(merk`Künstler`, `<ol class="list">${ten(artists).map((a, i) => rankRow(i, lib.artists.has(a.id) ? '#artist-' + a.id : '', art(lib.artists.has(a.id) ? facePic(lib.artists.get(a.id)) : a.t.image, a.name, 'round', '', a.t.image), a.name, '', a.n)).join('')}</ol>`, '', 'kuenstler')
+        + sec(merk`Künstler*innen`, `<ol class="list">${ten(artists).map((a, i) => rankRow(i, lib.artists.has(a.id) ? '#artist-' + a.id : '', art(lib.artists.has(a.id) ? facePic(lib.artists.get(a.id)) : a.t.image, a.name, 'round', '', a.t.image), a.name, '', a.n)).join('')}</ol>`, '', 'kuenstler')
         + (kinds.length ? sec(merk`Genres`, `<ol class="list">${ten(kinds).map((g, i) => rankRow(i, '', '', g.name, '', g.n)).join('')}</ol>`, '', 'genres') : '')
         : `<p${E('t', 'leer', 'Hinweis ohne Wiedergaben')}>${me.noCount ? tr`Das Zählen ist ausgeschaltet.` : tr`Noch nichts gezählt.`}</p>`}
       ${skl.length || top.length && !me.noCount ? sec(merk`Geskippt`, skl.length ? rows('skips', ten(skl).map(x => x.t), { rank: true, skips: true, plays: t => sk.get(t.id) }) : `<p>${tr`Noch nichts geskippt.`}</p>`, skl.length ? `<a${E('t', 'geskippt-mehr', 'Link „Alle anzeigen“', 1)} href="#skips-${span}">${tr`Alle anzeigen`}</a>` : '', 'geskippt') : ''}
@@ -17258,11 +17260,11 @@ const V = {
   feeds() {
     const all = Object.values(feeds).sort(byName);
     return head(tr`Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Die App prüft beim Öffnen und danach jede Stunde, ob es Neues gibt.`}</p>`) + `<div class="body" data-w>${addForm()}${dzWide.matches ? '' : srvSec()}${ownSec()}
-      ${all.length || me.songs.length || followed().length || wegList().length ? sec(merk`Deine Musik`, `<input type="search" id="fq" aria-label="${tr`Deine Musik filtern`}" placeholder="${tr`Künstler, Album oder Song`}" autocomplete="off" value="${esc(feedText)}">${sortWahl('feeds')}<div id="flist">${feedList()}</div>`,
+      ${all.length || me.songs.length || followed().length || wegList().length ? sec(merk`Deine Musik`, `<input type="search" id="fq" aria-label="${tr`Deine Musik filtern`}" placeholder="${tr`Künstler*in, Album oder Song`}" autocomplete="off" value="${esc(feedText)}">${sortWahl('feeds')}<div id="flist">${feedList()}</div>`,
         `<button${E('n', 'pruefen', 'Knopf „Jetzt prüfen“')} class="btn line" data-act="refresh"${busy ? ' disabled' : ''}>${busy ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`, 'abos') : ''}
       ${me.wish.length ? sec(merk`Noch nicht geladen`, `<p class="soft">${tr`Diese Feeds kommen aus einem Abgleich.`}</p><ul class="list">${me.wish.map((w, i) => `<li class="row"><button class="go" data-act="wish" data-i="${i}"><span class="t"><b class="cut">${esc(w.url)}</b><span class="err">${esc(w.error || tr`Wird geladen, sobald du online bist.`)}</span></span></button><button class="ic" data-act="unwish" data-i="${i}" aria-label="${tr`${esc(w.url)} entfernen`}">${ic('x')}</button></li>`).join('')}</ul>`, '', 'wartend') : ''}
       ${dzWide.matches ? sichSec() : ''}
-      ${sec(merk`Feed-Listen tauschen`, `<p${E('t', 'tauschen-text', 'Text zu Feed-Listen', 1)} class="soft">${tr`Speichere deine Alben und Künstler als Liste (OPML) und schick sie Freunden. Sie laden die Liste hier und haben dieselbe Musik.`}</p><div class="btns" data-w>${all.length ? `<button${E('n', 'liste-speichern', 'Knopf „Liste speichern“', 1)} class="btn line" data-act="opml">${tr`Liste speichern`}</button>` : ''}<label${E('n', 'liste-laden', 'Knopf „Liste laden“', 1)} class="btn line" tabindex="0">${tr`Liste laden`}<input type="file" id="opml" accept=".opml,.xml,text/xml,text/x-opml" hidden></label></div>`, '', 'tauschen', true)}
+      ${sec(merk`Feed-Listen tauschen`, `<p${E('t', 'tauschen-text', 'Text zu Feed-Listen', 1)} class="soft">${tr`Speichere deine Alben und Künstler*innen als Liste (OPML) und schick sie Freund*innen. Sie laden die Liste hier und haben dieselbe Musik.`}</p><div class="btns" data-w>${all.length ? `<button${E('n', 'liste-speichern', 'Knopf „Liste speichern“', 1)} class="btn line" data-act="opml">${tr`Liste speichern`}</button>` : ''}<label${E('n', 'liste-laden', 'Knopf „Liste laden“', 1)} class="btn line" tabindex="0">${tr`Liste laden`}<input type="file" id="opml" accept=".opml,.xml,text/xml,text/x-opml" hidden></label></div>`, '', 'tauschen', true)}
       ${dzWide.matches ? langSec() : ''}
       ${dzWide.matches ? versSec() : ''}${recht()}</div>`;
   },
@@ -17275,7 +17277,7 @@ const V = {
     const t = now(); if (!t) return head(tr`Player`) + `<div class="body"><p>${tr`Gerade läuft nichts.`}</p></div>`;
     const up = me.queue.slice(me.at + 1, me.at + 101).map(live);
     return `<div class="full" data-w><button${E('n', 'zu', 'Player schließen')} class="ic" data-act="back" aria-label="${tr`Player schließen`}">${ic('down')}</button><div class="deck" data-w>${me.vizAn && !dz.edit ? `<canvas${E('p', 'cover', 'Cover')} id="viz" class="art" width="${VIZ}" height="${VIZ}" data-act="vizbild" role="button" tabindex="0" aria-label="${tr`Visualizer, nächstes Bild`}" title="${tr`Nächstes Bild`}"></canvas><p id="vizhin" class="soft"></p>` : huelle(art(srvBig(t.image), t.title, '', E('p', 'cover', 'Cover') + zoom(t.image, t.title), t.image))}
-      <div class="row" data-w><div class="t" data-w><h1${E('t', 'titel', 'Songtitel')}>${esc(t.title)}</h1><a${E('t', 'kuenstler', 'Künstler')} href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : `<p${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></p>`}</div><button${E('n', 'herz', 'Herz')} class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}</button><button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
+      <div class="row" data-w><div class="t" data-w><h1${E('t', 'titel', 'Songtitel')}>${esc(t.title)}</h1><a${E('t', 'kuenstler', 'Künstler*in')} href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : `<p${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></p>`}</div><button${E('n', 'herz', 'Herz')} class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}</button><button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
       <div class="seek" data-w><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div data-w><span${E('t', 'zeit', 'Zeit')} data-pos>0:00</span><span${E('t', 'dauer', 'Gesamtdauer')} data-dur></span></div></div>
       <div class="ctl" data-w><button${E('n', 'zufall', 'Zufall')} class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button${E('n', 'play', 'Play-Knopf')} class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</div>
       <div class="btns vz" data-w><button${E('n', 'songtext', 'Knopf „Songtext“', 1)} class="btn line" data-act="text">${ic('text')}${tr`Songtext`}</button><button${E('n', 'visualizer', 'Knopf „Visualizer“', 1)} class="btn line" data-act="viz">${ic(me.vizAn ? 'album' : 'chart')}${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}</button></div></div>
@@ -17284,13 +17286,13 @@ const V = {
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing();
     const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = listAll = sorted(k, da, songPlays); listSeite = { name: 'album', o: { numbers: true, nr: listNr(l), artist: a.artist, plays: zahlBei(k) } };
-    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', followBtn(feeds[a.feed]?.publisher, tr`Künstler folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${feeds[a.feed] ? shareBtn('album', a.id) : ''}<button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}" title="${tr`Mehr`}">${ic('more')}</button></div>`)}${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}`)
-      + `<div class="body" data-w>${listKopf(k, l)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${listDraw(k, '')}</div>${zeitHint(k, a.tracks.length - da.length)}${a.tracks.some(t => t.cr) ? `<details${E('a', 'mitwirkende', 'Mitwirkende')} class="about" open><summary>${tr`Mitwirkende`}</summary>${crListe(a.tracks)}</details>` : ''}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite des Künstlers`}</u></a></p>` : ''}</details>` : ''}</div>`;
+    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', followBtn(feeds[a.feed]?.publisher, tr`Künstler*in folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${feeds[a.feed] ? shareBtn('album', a.id) : ''}<button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}" title="${tr`Mehr`}">${ic('more')}</button></div>`)}${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}`)
+      + `<div class="body" data-w>${listKopf(k, l)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${listDraw(k, '')}</div>${zeitHint(k, a.tracks.length - da.length)}${a.tracks.some(t => t.cr) ? `<details${E('a', 'mitwirkende', 'Mitwirkende')} class="about" open><summary>${tr`Mitwirkende`}</summary>${crListe(a.tracks)}</details>` : ''}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite der Künstler*in`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   artist(id) {
     const a = lib.artists.get(id); if (!a) return crSeite(id);
     const k = 'artist-' + id, cr = leute().map.get(id), da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
-    return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
+    return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler*in entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
       + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', sortWie(k) === 'frisch' ? zehnZuerst(da) : l, { limit: ZEHN, plays: zahlBei(k) }) : rows('artist', l, { limit: artLimit, plays: zahlBei(k) })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
   },
   playlist(id) {
@@ -17307,7 +17309,7 @@ const V = {
     const mine = bibMine(r), f = bib.feeds[r.feed]?.f, bad = bibBad.get(id); if (mine) return V.album(mine.id);
     if (!f && !bad) bibFeed(r).catch(e => { bibBad.set(id, e.message); }).then(() => at() && route()); else if (f) bibFeed(r).catch(() => {});
     const l = f ? albumsOf(f).flatMap(a => a.tracks) : [], secs = l.reduce((s, t) => s + t.seconds, 0);
-    return hero(f?.image || '', f?.title || r.title, `<p class="by">${esc(f?.artist || r.artist)}</p><p>${f ? plural(l.length, '{n} Song', '{n} Songs') + (secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : '') : esc(r.genre.join(', '))}</p>${f ? playBtns('release', `<button class="btn line" data-act="bibadd" data-id="${id}">${ic('plus')}${tr`Album speichern`}</button>${followBtn(f.publisher, tr`Künstler folgen`)}`) : ''}`)
+    return hero(f?.image || '', f?.title || r.title, `<p class="by">${esc(f?.artist || r.artist)}</p><p>${f ? plural(l.length, '{n} Song', '{n} Songs') + (secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : '') : esc(r.genre.join(', '))}</p>${f ? playBtns('release', `<button class="btn line" data-act="bibadd" data-id="${id}">${ic('plus')}${tr`Album speichern`}</button>${followBtn(f.publisher, tr`Künstler*in folgen`)}`) : ''}`)
       + `<div class="body" data-w>${f ? rows('release', l, { numbers: true, artist: f.artist }) : bad ? `<p>${tr`Das lässt sich nicht laden`}: ${esc(bad)}</p><button class="btn line" data-act="bibagain" data-id="${id}">${tr`Erneut versuchen`}</button>` : `<p class="soft">${tr`Wird geladen …`}</p>`}${f?.about ? `<details class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(f.about)}</p></details>` : ''}</div>`;
   },
   // Nur im App-Editor: zeigt die Vorlage für Songzeilen und Karten.
@@ -17362,7 +17364,7 @@ function hits() {
   if (!q) return bibOn() ? bibView() : `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
   const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), cr = [...leute().map.values()].filter(p => !lib.artists.has(p.id) && has(p.name)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
-  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
+  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
 }
 
 /* ---------- Zeichnen ---------- */
@@ -17370,7 +17372,7 @@ function drawNav(view) {
   const on = (...v) => v.includes(view) ? ' aria-current="page"' : '';
   $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search', 'release')}>${ic('search')}${tr`Suche`}</a>
     <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'zeiten', 'likes', 'offline', 'playlists', 'playlist', 'top', 'stats', 'skips', 'settings', 'sync')}>${ic('lib')}${tr`Bibliothek`}</a>
-    ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler`], ['songs', 'song', merk`Songs`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${h === 'stats' ? on(h, 'skips') : h === 'settings' ? on(h, 'sync', 'zeiten') : on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
+    ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler*innen`], ['songs', 'song', merk`Songs`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${h === 'stats' ? on(h, 'skips') : h === 'settings' ? on(h, 'sync', 'zeiten') : on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
     <hr${E('b', 'linie', 'Trennlinie')} class="wide"><a${E('n', 'playlists', 'Playlists', 1)} class="wide" href="#playlists"${on('playlists', 'top')}>${ic('list')}${tr`Playlists`}</a><div${E('a', 'playlist-liste', 'Deine Playlists')} class="wide pls">${navOrdner()}</div>`;
   dropLinks($('#nav')); dzLayout($('#nav'), 'nav', ic);
 }
@@ -17380,7 +17382,7 @@ function drawBar() {
   const big = main.querySelector('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
   main.querySelectorAll('.full [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
-  bar.innerHTML = `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler')} class="cut">${esc(byline(live(t)))}</span></span></button>
+  bar.innerHTML = `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(byline(live(t)))}</span></span></button>
     <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button>
     <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
@@ -17492,7 +17494,7 @@ function songMenu(t, from, i) {
     ${item('m-like', 'heart', liked(t) ? tr`Aus Lieblingssongs entfernen` : tr`Zu Lieblingssongs`)}${item('m-pl', 'plus', tr`Zu Playlist`)}${zeitAn() && lib.tracks.has(t.id) ? item('m-zeit', 'zeit', tr`Jahreszeit`) : ''}
     ${me.offline.songs.some(x => x.id === t.id) ? item('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : item('m-save', 'save', tr`Herunterladen`)}
     ${pl ? (own && i > 0 ? item('m-up', 'up', tr`Nach oben`) : '') + (own && i < last ? item('m-down', 'down', tr`Nach unten`) : '') + item('m-rm', 'x', tr`Aus Playlist entfernen`) : ''}
-    ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${isSrv(live(t)) && live(t).feat?.length ? [live(t).artist, ...live(t).feat.map(g => g.name)].filter(n => lib.artists.has(key(n))).slice(0, 6).map(n => `<button data-act="m-artist" data-id="${key(n)}">${ic('artist')}${tr`Zu ${esc(n)}`}</button>`).join('') : lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zum Künstler`) : ''}${live(t).cr ? item('m-cr', 'artist', tr`Mitwirkende`) : ''}${t.src && !isSrv(t) && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src && !isSrv(live(t)) ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
+    ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${isSrv(live(t)) && live(t).feat?.length ? [live(t).artist, ...live(t).feat.map(g => g.name)].filter(n => lib.artists.has(key(n))).slice(0, 6).map(n => `<button data-act="m-artist" data-id="${key(n)}">${ic('artist')}${tr`Zu ${esc(n)}`}</button>`).join('') : lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zur Künstler*in`) : ''}${live(t).cr ? item('m-cr', 'artist', tr`Mitwirkende`) : ''}${t.src && !isSrv(t) && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src && !isSrv(live(t)) ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
   if (!me.noSound) loadSound(live(t)).then(() => { if (picked?.t === t && $('#mklang')) $('#mklang').textContent = soundText(soundKnown(live(t))); });
 }
 /** Jahreszeiten für einen Song (s) oder ein Album (a). Gezeigt wird, was gilt, auch wenn es vom Album kommt. */
@@ -17589,7 +17591,7 @@ function checkBackup(text) {
     weg: Object.fromEntries(Object.entries(d.weg || {}).filter(([i, w]) => w && (/^[sa]$/.test(w.k) ? /^[\w-]{1,40}$/.test(i) : w.k === 'f' && web(i))).map(([i, w]) => [i, { k: w.k, at: num(w.at), on: !!w.on, title: str(w.title), artist: str(w.artist), ...(w.file ? { file: true } : {}), ...(w.id ? { id: id(w.id) } : {}), ...(w.t ? { t: track(w.t) } : {}) }])) };
 }
 /* ---------- Abo-Link ----------
-   …/app/#abo-<Adresse des Feeds> zeigt ein Album oder einen Künstler und fragt, was man speichern oder wem man folgen möchte. Solche Links baut der Album-Packer. */
+   …/app/#abo-<Adresse des Feeds> zeigt ein Album oder eine Künstler*in und fragt, was man speichern oder wem man folgen möchte. Solche Links baut der Album-Packer. */
 let aboRun = null, aboUrl = '', aboBand = false;
 const savedText = got => got.some(f => follows(f.publisher)) ? tr`Du folgst ${got[0].artist}. Neues kommt jetzt von selbst.` : got.length === 1 ? tr`„${got[0].title}“ gespeichert.` : plural(got.length, '{n} Album gespeichert.', '{n} Alben gespeichert.');
 dlg.addEventListener('close', () => { aboRun = null; });
@@ -17618,7 +17620,7 @@ async function openAbo(raw) {
     gift = { k: 'l', name: f.title, tracks: aboBand ? [] : albumsOf(f).flatMap(a => a.tracks), feeds: [] };
     if (!f.tracks.length && !f.remotes.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`);
     ask(`<div class="row"><div class="go">${art(f.image, f.title)}<span class="t"><b>${esc(f.title)}</b><span>${esc(f.artist)}${f.tracks.length ? ', ' + plural(f.tracks.length, '{n} Song', '{n} Songs') : f.remotes.length ? ', ' + plural(f.remotes.length, '{n} Album', '{n} Alben') : ''}</span></span></div></div>
-      <button class="btn hot" data-act="abo2">${ic('plus')}${aboBand ? tr`Folgen` : other ? tr`Neue Adresse übernehmen` : tr`Album speichern`}</button>${other ? `<p class="soft">${tr`Dieses Album hast du schon, aber von einer anderen Adresse.`}</p>` : ''}${aboBand ? `<p class="soft">${tr`Alle Alben kommen in deine Bibliothek, neue von selbst dazu.`}</p>` : followBtn(f.publisher, tr`Künstler folgen`) + (f.publisher && !follows(f.publisher) ? `<p class="soft">${tr`Mit „Folgen“ bekommst du alle Alben, neue von selbst dazu.`}</p>` : '')}
+      <button class="btn hot" data-act="abo2">${ic('plus')}${aboBand ? tr`Folgen` : other ? tr`Neue Adresse übernehmen` : tr`Album speichern`}</button>${other ? `<p class="soft">${tr`Dieses Album hast du schon, aber von einer anderen Adresse.`}</p>` : ''}${aboBand ? `<p class="soft">${tr`Alle Alben kommen in deine Bibliothek, neue von selbst dazu.`}</p>` : followBtn(f.publisher, tr`Künstler*in folgen`) + (f.publisher && !follows(f.publisher) ? `<p class="soft">${tr`Mit „Folgen“ bekommst du alle Alben, neue von selbst dazu.`}</p>` : '')}
       ${aboBand ? '' : `<details><summary>${tr`Einzelne Songs`}</summary><ol class="list">${gift.tracks.map((t, i) => `<li class="row"><button class="go" data-act="g-one" data-i="${i}" aria-label="${tr`${esc(t.title)} abspielen`}">${ic('play').replace('<svg', '<svg width="18" height="18"')}<span class="t"><b class="cut">${esc(t.title)}</b></span></button><button class="ic" data-act="g-song" data-i="${i}" aria-label="${tr`${esc(t.title)} speichern`}"${lib.tracks.has(t.id) ? ' disabled' : ''}>${ic(lib.tracks.has(t.id) ? 'check' : 'plus')}</button></li>`).join('')}</ol></details>`}<button class="btn line" data-act="abocopy">${tr`Adresse kopieren`}</button>
       ${ios && !installed ? `<p class="soft">${tr`Du nutzt die App vom Home-Bildschirm? Sie hat eine eigene Bibliothek. Kopiere die Adresse und füge sie dort unter „Feeds“ ein.`}</p>` : ''}<button class="btn line" data-act="close">${tr`Abbrechen`}</button>`);
   } catch (e) {
@@ -17748,7 +17750,7 @@ function mergeSync(raw) {
   feeds = m.feeds; const vor = new Set(followed()); Object.assign(me, { weg: m.weg, zeit: m.zeit, aus: m.aus, ordner: m.ordner, follow: m.follow, songs: m.songs, wish: m.wish, likes: m.likes, playlists: m.playlists, gone: m.gone });
   index(); keepFeeds(); keep(); route(); sync(); loadWish();
   const dazu = followed().filter(u => !vor.has(u)); if (dazu.length) follow([], dazu).then(() => { index(); route(); sync(); });
-  const news = [[m.wish.filter(w => !had.w.has(w.url)).length, n => plural(n, '{n} Album', '{n} Alben')], [dazu.length, n => plural(n, '{n} Künstler', '{n} Künstler')], [m.songs.filter(t => !had.s.has(t.id)).length, n => plural(n, '{n} Song', '{n} Songs')], [m.playlists.filter(p => !had.p.has(p.id)).length, n => plural(n, '{n} Playlist', '{n} Playlists')], [m.likes.filter(t => !had.l.has(t.id)).length, n => plural(n, '{n} Lieblingssong', '{n} Lieblingssongs')]].filter(([n]) => n);
+  const news = [[m.wish.filter(w => !had.w.has(w.url)).length, n => plural(n, '{n} Album', '{n} Alben')], [dazu.length, n => plural(n, '{n} Künstler*in', '{n} Künstler*innen')], [m.songs.filter(t => !had.s.has(t.id)).length, n => plural(n, '{n} Song', '{n} Songs')], [m.playlists.filter(p => !had.p.has(p.id)).length, n => plural(n, '{n} Playlist', '{n} Playlists')], [m.likes.filter(t => !had.l.has(t.id)).length, n => plural(n, '{n} Lieblingssong', '{n} Lieblingssongs')]].filter(([n]) => n);
   return news.length ? tr`Neu auf diesem Gerät: ${news.map(([n, text]) => text(n)).join(', ')}.` : tr`Dieses Gerät ist auf dem neuesten Stand.`;
 }
 async function showCode() {
@@ -17885,7 +17887,7 @@ const A = {
   unsub: d => confirmDo(tr`Album entfernen?`, tr`„${esc(feeds[d.id].title)}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es hier bei „Entfernt“.`, tr`Entfernen`, 'unsub2', d.id),
   unsub2: d => { dropFeed(feeds[d.id]); index(); keepFeeds(); done(); },
   follow: async (d, b) => {
-    const u = d.id, name = bands[u]?.name || me.follow[u]?.name || tr`diesem Künstler`;
+    const u = d.id, name = bands[u]?.name || me.follow[u]?.name || tr`dieser Künstler*in`;
     if (follows(u)) return confirmDo(tr`Nicht mehr folgen?`, tr`Neue Veröffentlichungen von ${esc(name)} kommen dann nicht mehr von selbst. Die Alben, die du schon hast, bleiben.`, tr`Entfolgen`, 'unfollow', u);
     b.disabled = true;
     try { const got = await subscribe(u); keep(); navigator.storage?.persist?.(); dlg.close(); route(); sync(); toast(tr`Du folgst ${got[0].artist}. Neues kommt jetzt von selbst.`); }
@@ -17898,7 +17900,7 @@ const A = {
   'g-song': (d, b) => { saveSong(gift.tracks[d.i]); route(); sync(); b.disabled = true; b.innerHTML = ic('check'); toast(tr`Song gespeichert.`); },
   delalbum: d => lib.byId.get(d.id).tracks.every(isOwn) ? confirmDo(tr`Album entfernen?`, tr`„${esc(lib.byId.get(d.id).title)}“ verschwindet aus der App.` + ' ' + tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`, tr`Entfernen`, 'delalbum2', d.id) : confirmDo(tr`Album entfernen?`, tr`„${esc(lib.byId.get(d.id).title)}“ verschwindet aus deiner Bibliothek. In Playlists bleiben die Songs erhalten. Zurückholen kannst du es unter „Feeds“ bei „Entfernt“.`, tr`Entfernen`, 'delalbum2', d.id),
   delalbum2: d => { const a = lib.byId.get(d.id); dropAlbum(a); index(); removed(lib.artists.has(key(a.artist)) ? 'artist-' + key(a.artist) : 'albums'); },
-  delartist: d => { const a = lib.artists.get(d.id); confirmDo(tr`Künstler entfernen?`, [a.albums.length ? tr`${esc(a.name)} verschwindet mit ${plural(a.albums.length, '{n} Album', '{n} Alben')} und ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.` : tr`${esc(a.name)} verschwindet mit ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.`, ...(a.tracks.every(isOwn) ? [tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`] : [tr`In Playlists bleiben die Songs erhalten.`, follows(a.feed) ? tr`Du folgst dann nicht mehr.` : '', tr`Zurückholen kannst du alles unter „Feeds“ bei „Entfernt“.`, artistTracks(d.id).some(isOwn) ? tr`Musik von diesem Gerät verschwindet ganz aus der App, deine Originale bleiben.` : ''])].filter(Boolean).join(' '), tr`Entfernen`, 'delartist2', d.id); },
+  delartist: d => { const a = lib.artists.get(d.id); confirmDo(tr`Künstler*in entfernen?`, [a.albums.length ? tr`${esc(a.name)} verschwindet mit ${plural(a.albums.length, '{n} Album', '{n} Alben')} und ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.` : tr`${esc(a.name)} verschwindet mit ${plural(a.tracks.length, '{n} Song', '{n} Songs')} aus deiner Bibliothek.`, ...(a.tracks.every(isOwn) ? [tr`In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.`] : [tr`In Playlists bleiben die Songs erhalten.`, follows(a.feed) ? tr`Du folgst dann nicht mehr.` : '', tr`Zurückholen kannst du alles unter „Feeds“ bei „Entfernt“.`, artistTracks(d.id).some(isOwn) ? tr`Musik von diesem Gerät verschwindet ganz aus der App, deine Originale bleiben.` : ''])].filter(Boolean).join(' '), tr`Entfernen`, 'delartist2', d.id); },
   delartist2: d => { const a = lib.artists.get(d.id), own = new Set(a.albums.map(x => x.id)); a.albums.forEach(dropAlbum); a.tracks.filter(t => !own.has(t.album) || hasSong(t.id)).forEach(dropSong); if (a.feed && follows(a.feed)) setFollow(a.feed, false); removed('artists'); },
   'm-del': () => isOwn(live(picked.t)) ? confirmDo(tr`Song entfernen?`, tr`„${esc(picked.t.title)}“ verschwindet aus der App, auch aus Playlists. Dein Original auf dem Gerät bleibt.`, tr`Entfernen`, 'm-del2', '') : confirmDo(tr`Song entfernen?`, tr`„${esc(picked.t.title)}“ verschwindet aus deiner Bibliothek. In Playlists und Lieblingssongs bleibt er erhalten. Zurückholen kannst du ihn unter „Feeds“ bei „Entfernt“.`, tr`Entfernen`, 'm-del2', ''),
   'm-del2': () => { dropSong(live(picked.t)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
