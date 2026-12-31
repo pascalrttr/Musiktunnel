@@ -57,7 +57,8 @@
   const falle = el('div', { className: 'bib-falle' }, el('input', { type: 'text', name: 'webseite', tabIndex: -1, autocomplete: 'off' })); falle.setAttribute('aria-hidden', 'true');
   const rest = el('div', { className: 'rest', hidden: true }, fund, welchesFeld, namenFelder, genreFeld,
     el('div', { className: 'paar' }, feld('o', 'Woher kommt ihr? (Ort)', { maxLength: 100 }), el('label', {}, wort('Land'), laender)),
-    el('label', { className: 'haken' }, el('input', { type: 'checkbox', name: 'r' }), el('span', { textContent: wort('Wir haben die Rechte an der Musik und am Cover. Das Release darf mit diesen Angaben in der Bibliothek stehen und dort abgespielt werden.') })), falle);
+    el('label', { className: 'haken' }, el('input', { type: 'checkbox', name: 'r' }), el('span', { textContent: wort('Wir haben die Rechte an der Musik und am Cover. Das Release darf mit diesen Angaben in der Bibliothek stehen und dort abgespielt werden.') })),
+    el('label', { className: 'haken' }, el('input', { type: 'checkbox', name: 'm' }), el('span', { textContent: wort('Musiktunnel darf eine kleine Kopie unseres Covers auf musiktunnel.de speichern und in der App und auf der Website zeigen. Das können wir jederzeit per E-Mail widerrufen.') })), falle);
   const form = el('form', { noValidate: true },
     feld('f', 'Link zu eurem Release', { inputMode: 'url', maxLength: 1000, placeholder: 'https://', autocomplete: 'off' }, 'Der Link aus „Teilen“ in Musiktunnel oder die Adresse eures RSS-Feeds.'),
     stand, rest, fehler, el('div', { className: 'ml-top' }, senden, zu()),
@@ -102,6 +103,7 @@
     if (!wert('o')) return sage('Woher kommt ihr?', F.o);
     if (!wert('c')) return sage('Wählt noch das Land.', F.c);
     if (!F.r.checked) return sage('Ohne eure Zustimmung können wir das Release nicht zeigen.', F.r);
+    if (!F.m.checked) return sage('Ohne eure Zustimmung zur kleinen Kopie des Covers können wir das Release nicht zeigen.', F.m);
     sage(''); const x = { f: adresse, k: wert('k'), t: wert('t'), g, o: wert('o'), c: wert('c') };
     if (annahme) {
       senden.disabled = true; senden.textContent = wort('Wird eingereicht …');
@@ -112,7 +114,7 @@
     }
     // Die Zeilen liest der Website-Editor (editor-bibliothek.js) wieder ein.
     const text = [wort('Hallo, wir möchten dieses Release einreichen:'), '', `Link: ${x.f}`, `Band: ${x.k}`, `${wort('Titel')}: ${x.t}`, `Genre: ${g.join(', ')}`, `${wort('Ort')}: ${x.o}`, `${wort('Land')}: ${namen.of(x.c)} (${x.c})`,
-      `${wort('Rechte')}: ${wort('Ja, wir haben die Rechte an Musik und Cover, und das Release darf in der Bibliothek stehen und dort abgespielt werden.')}`, ''].join('\r\n');
+      `${wort('Rechte')}: ${wort('Ja, wir haben die Rechte an Musik und Cover, und das Release darf in der Bibliothek stehen und dort abgespielt werden.')}`, `Cover: ${wort('Ja, eine kleine Kopie des Covers darf auf musiktunnel.de liegen und in der App und auf der Website gezeigt werden.')}`, ''].join('\r\n');
     bereit(text, `${wort('Release für die Bibliothek')}: ${x.k} – ${x.t}`);
   });
   function danke(x) {

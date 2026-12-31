@@ -795,6 +795,7 @@ async function save() {
       await writeFile(f, pageHtml(n, l));
     }
     if (data.pages.bibliothek) for (const [f, t] of Object.entries(BIBLIOTHEK.listen(data.bibliothek, fill('{name}') + ' Musikbibliothek'))) await writeFile(f, t);   // offene Listen zum Kopieren
+    try { const h = await (await dir.getDirectoryHandle('bibliothek')).getDirectoryHandle('cover'), da = []; for await (const n of h.keys()) da.push(n); for (const n of BIBLIOTHEK.verwaist(data.bibliothek, da)) await h.removeEntry(n); } catch { /* noch keine Cover-Kopien */ }
     const neu = new Set(dateien(data).map(([f]) => f));
     for (const [f] of old?.pages ? dateien(old) : []) {
       if (!neu.has(f) && await exists(f) && await mine(f)) { const [d, name] = await dirOf(f, false); await d.removeEntry(name); }
@@ -1641,7 +1642,7 @@ $('#btnMusik').onclick = () => { musikZiel = null; $('#musikFile').click(); };
 $('#musikFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) musikLaden(f, musikZiel); };
 const annahme = BIBLIOTHEK.stelle({ daten: () => data.bibliothek, merken: idbSet, holeGemerktes: idbGet }), bibZahl = n => { $('#btnBib').textContent = n ? `Releases (${n} neu)` : 'Releases'; };
 annahme.start().then(() => annahme.laden()).then(l => bibZahl(l.length)).catch(() => {});
-$('#btnBib').onclick = BIBLIOTHEK.fenster({ annahme, zahl: bibZahl, website: () => data.site.adresse, vorlage: async () => { if (!dir) throw new Error('Erst den Website-Ordner verbinden.'); return (await readFile('annahme/einreichen.php')).text(); }, daten: () => data.bibliothek, fertig: () => { renderAll(); commit(); }, meldung: toast });
+$('#btnBib').onclick = BIBLIOTHEK.fenster({ schreibe: async (pfad, blob) => { if (!dir) throw Object.assign(new Error('Verbinde zuerst oben den Website-Ordner, damit das Cover gespeichert werden kann.'), { ordner: true }); await writeFile(pfad, blob); }, annahme, zahl: bibZahl, website: () => data.site.adresse, vorlage: async () => { if (!dir) throw new Error('Erst den Website-Ordner verbinden.'); return (await readFile('annahme/einreichen.php')).text(); }, daten: () => data.bibliothek, fertig: () => { renderAll(); commit(); }, meldung: toast });
 $('#btnDraw').onclick = () => openDraw(null);
 $('#btnNewPage').onclick = newPage;
 $('#btnDesktopMode').onclick = () => setEditMode('desktop');
