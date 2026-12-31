@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-ib96be8bVJTNqZCLzFxG2NRqdGclOGqzH6xMbO8VlOI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-0LM/6IOjumUObSikwTZIixUvTwRVCAjb4+C1CkVXxCk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -195,7 +195,7 @@ img.art[data-act]{cursor:zoom-in}
 .fade{display:grid;grid-template-columns:1fr auto;gap:4px 14px;max-width:420px;font-weight:600}.fade input{grid-column:1/-1}
 .schalter{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;font-weight:600}.schalter i{flex:none;width:50px;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px currentColor;position:relative}
 .schalter i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:currentColor;left:6px;top:6px;transition:translate .15s}.schalter[aria-checked=true] i{background:var(--ink);color:var(--bg);box-shadow:none}.schalter[aria-checked=true] i::after{translate:20px 0}
-.feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go .t a:hover,div.go .t a:focus-visible,.now a:hover,.now a:focus-visible,.zu:hover,a.by:hover{text-decoration:underline}.zu{font-style:normal;cursor:pointer}div.now{cursor:pointer}@media(hover:none){div.go .t a{pointer-events:none}}
+.feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go[data-act]>.art[title]{cursor:default}div.go .t a:hover,div.go .t a:focus-visible,.now a:hover,.now a:focus-visible,.zu:hover,a.by:hover{text-decoration:underline}.zu{font-style:normal;cursor:pointer}div.now{cursor:pointer}@media(hover:none){div.go .t a{pointer-events:none}}
 @media(max-width:479.98px){.mal~time{display:none}}
 @media(min-width:1100px){#bar .klang{display:block}}
 /* Zahnrad oben rechts in der Bibliothek */
@@ -13523,6 +13523,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Das ist keine Sicherung dieser App.": "This isn’t a backup from this app.",
    "In der Datei stehen keine Feeds.": "There are no feeds in this file.",
    "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing.",
+   "Doppelklick öffnet das Album": "Double-click to open the album",
+   "Das Album zu diesem Song ist nicht in deiner Bibliothek.": "The album this song belongs to is not in your library.",
+   "Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.": "On a computer, double-clicking a cover opens the album, in every song list, in the bar at the bottom and in the full player. In song lists, the cover no longer starts the song. Click the title instead.",
    "Schallplatte": "Vinyl record",
    "Schallplatte im Player zeigen": "Show the record in the player",
    "Foto der Schallplatte: {0}FML, Wikimedia Commons{1}, {2}CC BY-SA 2.5{3}, verkleinert und Etikett geschwärzt.": "Photo of the record: {0}FML, Wikimedia Commons{1}, {2}CC BY-SA 2.5{3}, resized, label blacked out.",
@@ -17130,6 +17133,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.45', ['Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.']],
+  ['1.43', ['Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.']],
   ['1.42.1', ['Drückst du auf Pause, fährt die Schallplatte jetzt sofort hinter das Cover.']],
   ['1.42', ['Wenn du Navidrome auf Version 0.64 oder neuer bringst, bleiben deine Herzen, Playlists und Downloads mit Songs von deinem Server in Musiktunnel erhalten.']],
   ['1.41', ['Die App lädt jetzt von Anfang an fünf Songs im Voraus. Wie viele es sein sollen, wählst du in den Einstellungen unter „Puffer“.', 'Welche Version du hast, steht jetzt ganz unten in den Einstellungen.']],
@@ -17190,9 +17194,9 @@ const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title,
 const face = a => `<a class="card face"${wikiNeed(a) ? ` data-leute="${a.id}"` : ''} href="#artist-${a.id}">${art(facePic(a), a.name, 'round', T('p', 'bild', 'Bild'), faceCover(a))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(zeitTeil(a.songs).length, '{n} Song', '{n} Songs')}</span></a>`;
 let lists = {};                                         // Songlisten der aktuellen Ansicht, für Abspielen und Menüs
 const rows = (name, list, o = {}) => {
-  lists[name] = list; const an = namenAn();
+  lists[name] = list; const an = namenAn(), tipp = an ? ` title="${tr`Doppelklick öffnet das Album`}"` : '';
   return `<ol class="list">${list.slice(0, o.limit || Infinity).map((t, i) => `<li class="row song${o.numbers ? ' num' : ''}${o.numbers && byline(t) === o.artist ? ' solo' : ''}${playable(live(t)) ? '' : ' gone'}" data-id="${t.id}"${o.queue ? ` data-q="${i + o.queue}"` : ''}>
-    <${an || isSrv(t) ? 'div role="button" tabindex="0"' : 'button'} class="go" data-act="play" data-list="${name}" data-i="${i}">${o.rank ? `<span${T('t', 'platz', 'Platz')} class="platz">${o.nr ? o.nr(t) : i + 1}</span>` : ''}${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${o.nr ? o.nr(t) : i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover'))}
+    <${an || isSrv(t) ? 'div role="button" tabindex="0"' : 'button'} class="go" data-act="play" data-list="${name}" data-i="${i}">${o.rank ? `<span${T('t', 'platz', 'Platz')} class="platz">${o.nr ? o.nr(t) : i + 1}</span>` : ''}${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${o.nr ? o.nr(t) : i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover') + tipp)}
     <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler*in')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? (o.skips ? skips : o.plays.zeig || times)(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${an || isSrv(t) ? 'div' : 'button'}>
     ${o.queue || name === 'pl' ? `<span${T('n', 'griff', 'Griff zum Ziehen')} class="ic grip" aria-hidden="true">${ic('grip')}</span>` : ''}<button${T('n', 'mehr', 'Drei Punkte')} class="ic" data-act="menu" data-list="${name}" data-i="${i}" aria-label="${tr`Mehr zu ${esc(t.title)}`}">${ic('more')}</button></li>`).join('')}</ol>`;
 };
@@ -18503,6 +18507,34 @@ $('#nav').addEventListener('click', e => {
   const twice = navLast?.to === to && e.timeStamp - navLast.at < 500; navLast = { to: twice ? '' : to, at: e.timeStamp };
   if (twice) randomPlay(to.slice(1));
 });
+/* ---------- Doppelklick aufs Cover ----------
+   Nur mit Maus oder Trackpad: Zwei Klicks auf das Cover eines Songs öffnen sein Album. In Songlisten startet das Cover dafür keinen Song mehr (Wunsch von Biene), Titel und Zeile starten ihn sofort wie immer.
+   Auf dem Cover in der Leiste und im großen Player wartet ein Klick kurz (COV_WARTE), ob ein zweiter kommt, sonst blitzt vor dem Album der Player auf (Wunsch von Biene). Titel und Fläche daneben öffnen den Player sofort.
+   Gezählt wird nach Zeit und Ort, nicht mit „dblclick“, denn der erste Klick kann die Seite wechseln. Der zweite trifft deshalb auch nichts auf der neuen Seite. */
+const COV_WARTE = 300;
+let covKlick = null, covGross = 0;
+function zumAlbum(t, von) {
+  const id = live(t).album; if (!lib.byId.has(id)) return toast(tr`Das Album zu diesem Song ist nicht in deiner Bibliothek.`);
+  const ziel = '#album-' + id; if (location.hash === ziel) return;
+  // Hat bei einem langsamen Doppelklick der erste Klick den Player geöffnet, soll „Zurück“ nicht dort landen.
+  if (von != null && von !== '#playing' && location.hash === '#playing') return decodeURIComponent(von) === ziel ? history.back() : location.replace(ziel);
+  location.hash = ziel.slice(1);
+}
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || !e.detail || !namenAn()) return;
+  const halt = () => { e.preventDefault(); e.stopPropagation(); }, k = covKlick; covKlick = null;
+  if (k && e.timeStamp - k.at < 500 && Math.hypot(e.clientX - k.x, e.clientY - k.y) < 8) {
+    halt(); clearTimeout(covGross); covKlick = { at: e.timeStamp, x: e.clientX, y: e.clientY };       // ein dritter Klick zählt nicht
+    if (k.t) { if (bild.open) bild.close(); zumAlbum(k.t, k.von); } return;
+  }
+  const c = e.target.closest('.art'); if (!c || dlg.open) return;
+  const go = c.closest('.row.song .go[data-act=play]'), neu = { at: e.timeStamp, x: e.clientX, y: e.clientY };
+  if (go) { neu.t = lists[go.dataset.list]?.[go.dataset.i]; halt(); }
+  else if (c.closest('#bar .now, #gross')) { neu.t = now(); neu.von = location.hash; halt(); clearTimeout(covGross); covGross = setTimeout(A.open, COV_WARTE); }
+  else if (c.id !== 'viz' && c.closest('.full .deck')) { neu.t = now(); if (c.dataset.act) { halt(); clearTimeout(covGross); covGross = setTimeout(() => { if (location.hash === '#playing') A.cover(c.dataset, c); }, COV_WARTE); } }
+  else if (!c.closest('#main a[href^="#"]')) return;
+  covKlick = neu;
+}, true);
 document.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
   const n = e.target.closest('.zu'); if (n) { e.preventDefault(); location.hash = 'artist-' + n.dataset.zu; return; }
