@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-tRUNG80Tsclrmf8eA6zF1B7OrQOLDDydu7Fjxa+mnQc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-cplR0d7CGuvbnaTboHjn5WKFSXCAHwo57f2bmV5UVz8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -16580,15 +16580,15 @@ const vizFormen = {
   /** Eine Schwingung quer durchs Bild, die sich langsam dreht. */
   welle(e, s, u, v, d, l) { vizQuer(d, (v - .5) * 95 * (.5 + .55 * l), vizSchwung(v) * 24); }
 };
-/** Zeichnet die Fäden. Zwischen zwei Formen a und b liegt jeder Punkt auf dem Weg von der einen zur anderen, die Fäden brechen nacheinander auf. */
+/** Zeichnet die Fäden. Zwischen zwei Formen a und b liegt jeder Punkt auf dem Weg von der einen zur anderen, die Enden gehen voran, die Mitte folgt. So reißt keine Linie. */
 function vizFaeden(a, b, k, d, l, c) {
   for (let s = 0; s < VIZ_F; s++) {
-    let q = Math.max(0, Math.min(1, k * 1.6 - s * 7 % VIZ_F / VIZ_F * .6)), ax, ay; q = q * q * (3 - 2 * q); const dick = a.dick + ((b ? b.dick : a.dick) - a.dick) * q;
+    let ax, ay;
     for (let i = 0; i < VIZ_P; i++) {
-      const u = i / (VIZ_P - 1), v = (s + u) / VIZ_F; let x = 0, y = 0;
+      const u = i / (VIZ_P - 1), v = (s + u) / VIZ_F; let x = 0, y = 0, q = Math.max(0, Math.min(1, k * 1.6 - (1 - Math.abs(1 - 2 * v)) * .6)); q = q * q * (3 - 2 * q);
       if (q < 1) { vizFormen[a.form](a, s, u, v, d, l); x = vizX * (1 - q); y = vizY * (1 - q); }
       if (q > 0) { vizFormen[b.form](b, s, u, v, d, l); x += vizX * q; y += vizY * q; }
-      x += VIZ_M; y += VIZ_M; if (i) { vizFaden(ax, ay, x, y, c); if (dick > .05) vizFaden(ax, ay + 1, x, y + 1, c * dick); } ax = x; ay = y;
+      const dick = a.dick + ((b ? b.dick : a.dick) - a.dick) * q; x += VIZ_M; y += VIZ_M; if (i) { vizFaden(ax, ay, x, y, c); if (dick > .05) vizFaden(ax, ay + 1, x, y + 1, c * dick); } ax = x; ay = y;
     }
   }
 }
