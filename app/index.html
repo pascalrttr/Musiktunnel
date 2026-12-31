@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+mdsyFhrxd8s8YQXND9r5Hj4OKupgSSh8RYm4AgmbVs='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-YpdnBF27Zb9+38uDhQoqKM0YHpCDMLPjD5mAFzEZkKU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -16406,7 +16406,7 @@ TON.loadedmetadata = () => { if (current.mp3) { const l = audio.seekable; curren
    Solange noch Ton da ist, holt der zweite Player den Song mit einer frischen Verbindung ab einer Stelle kurz voraus und übernimmt dort (retten). Geht das nicht, lädt die App den Song ab der letzten hörbaren Stelle neu.
    Kommen noch Daten, wenn auch langsam, greift er nicht ein. Ohne Störung läuft kein Zeitgeber. */
 const WACH = 1500, STUMM = 1.2, RETTEN = 7;     // WACH: so viele ms kam nichts mehr. STUMM: So viele Sekunden vor dem Ende des Geladenen hört der Ton schon auf (auf dem Mac gemessen). RETTEN: ab so wenig Vorrat
-let wache = null, retter = null, daten = 0, abHier = 0;     // wache: { id, mal: Versuche, ab: frühestens der nächste, stelle, uhr }. daten: Wann kam zuletzt etwas. abHier: Ziel des letzten Sprungs
+let wache = null, retter = null, daten = 0, abHier = 0;     // wache: { id, mal: Versuche, ab: frühestens der nächste, stelle, hier und seit: seit wann er an dieser Stelle steht, uhr }. daten: Wann kam zuletzt etwas. abHier: Ziel des letzten Sprungs
 TON.progress = () => { daten = performance.now(); };
 TON.loadstart = TON.seeking = () => { daten = performance.now(); abHier = audio.currentTime; };
 /** Bis hierhin ist der Song an der laufenden Stelle geladen. */
@@ -16418,15 +16418,16 @@ function wachen() {
   if (rest > RETTEN || total() && bis > total() - 1) { wache = null; return; }     // Vorrat genug
   if (um - daten < WACH || audio.networkState !== 2 || !navigator.onLine) { if (wache) wache.uhr = setTimeout(wachen, 500); return; }
   wache ||= { id: t.id, mal: 0, ab: 0, uhr: 0 }; wache.uhr = setTimeout(wachen, 500);
+  if (hier !== wache.hier) { wache.hier = hier; wache.seit = um; }
   if (um < wache.ab) return;
-  if (rest > STUMM + .2) { if (!retter) retten(t); return; }
+  if (rest > STUMM + .2 && um - wache.seit < 1000) { if (!retter) retten(t); return; }     // es ist noch Ton da, und er läuft
   if (retter && um - retter.seit < 3000) return;     // kommt gleich
   retter?.weg(); const ab = wache.stelle = hier < .5 ? wache.stelle || hier : bis > 0 ? Math.max(abHier, Math.min(hier, bis - STUMM)) : hier; wache.ab = um + 4000 * 2 ** Math.min(3, wache.mal++); neuLaden(ab, true);
 }
 /** Holt den laufenden Song im zweiten Player neu und wechselt ohne Pause dorthin, sobald er an der Reihe ist. */
 function retten(t) {
   if (!zweiPlayer || !zweit || gesperrt || bereit || blende || current.strom || current.offen) return;
-  const a = zweit, alt = audio, mine = turn, ende = geladenBis() - STUMM; let ziel = -1, dran = false;
+  const a = zweit, alt = audio, mine = turn, ende = geladenBis() - STUMM; let ziel = -1, dran = false, stelle = -1, seit = 0;
   const r = retter = { seit: performance.now(), weg: () => { clearInterval(uhr); if (retter !== r) return; retter = null; if (a === zweit && !bereit) leeren(a); } };
   const gilt = () => retter === r && audio === alt && zweit === a && turn === mine && !bereit && !blende && !alt.paused && !a.error;
   const uhr = setInterval(() => {
@@ -16436,8 +16437,9 @@ function retten(t) {
       clearInterval(uhr); retter = null; daten = performance.now(); abHier = ziel; wechseln({ id: t.id, a, file: { ...current }, los: false, timer: 0 }, {}); me.pos = a.currentTime; drawBar(); tick(); return;
     }
     if (dran || a.readyState < 1 || a.seeking) return;
-    const hier = alt.currentTime, tonDa = hier < ende;
-    if (ziel < 0 || tonDa && hier > ziel) { ziel = Math.max(abHier, tonDa ? Math.min(ende, hier + 1) : ende); a.currentTime = ziel; return; }
+    const hier = alt.currentTime, um = performance.now(); if (hier !== stelle) { stelle = hier; seit = um; }
+    const steht = um - seit > 500, tonDa = hier < ende && !steht;     // steht der alte schon, geht es genau dort weiter
+    if (ziel < 0 || tonDa && hier > ziel || steht && ziel > hier + .3) { ziel = Math.max(abHier, tonDa ? Math.min(ende, hier + 1) : Math.min(ende, hier)); a.currentTime = ziel; return; }
     if (a.readyState < 3 || tonDa && hier < ziel - frueh()) return;
     dran = true; a.play().catch(() => r.weg());
   }, 30);
