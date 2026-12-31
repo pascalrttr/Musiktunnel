@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-U7KeSH6G4PIM0UnvK9IMLRKIQZZ9p/Vf4eGzQtWTDXE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+mdsyFhrxd8s8YQXND9r5Hj4OKupgSSh8RYm4AgmbVs='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -16430,15 +16430,16 @@ function retten(t) {
   const r = retter = { seit: performance.now(), weg: () => { clearInterval(uhr); if (retter !== r) return; retter = null; if (a === zweit && !bereit) leeren(a); } };
   const gilt = () => retter === r && audio === alt && zweit === a && turn === mine && !bereit && !blende && !alt.paused && !a.error;
   const uhr = setInterval(() => {
-    if (!gilt() || performance.now() - r.seit > 15000 || !dran && geladenBis() - alt.currentTime > RETTEN + 5) return r.weg();     // die alte Verbindung läuft wieder
+    if (!gilt() || performance.now() - r.seit > 15000 || geladenBis() - alt.currentTime > RETTEN + 5) return r.weg();     // die alte Verbindung läuft wieder
+    // Safari meldet „bereit“, auch wenn an der Stelle noch gar nichts da ist. Deshalb läuft der zweite Player erst stumm an und übernimmt, sobald er wirklich vorankommt.
+    if (dran && !a.paused && a.currentTime > ziel + .05) {
+      clearInterval(uhr); retter = null; daten = performance.now(); abHier = ziel; wechseln({ id: t.id, a, file: { ...current }, los: false, timer: 0 }, {}); me.pos = a.currentTime; drawBar(); tick(); return;
+    }
     if (dran || a.readyState < 1 || a.seeking) return;
     const hier = alt.currentTime, tonDa = hier < ende;
     if (ziel < 0 || tonDa && hier > ziel) { ziel = Math.max(abHier, tonDa ? Math.min(ende, hier + 1) : ende); a.currentTime = ziel; return; }
     if (a.readyState < 3 || tonDa && hier < ziel - frueh()) return;
-    dran = true; a.play().then(() => {
-      if (!gilt()) return r.weg();
-      clearInterval(uhr); retter = null; daten = performance.now(); abHier = ziel; wechseln({ id: t.id, a, file: { ...current }, los: false, timer: 0 }, {}); me.pos = a.currentTime; drawBar(); tick();
-    }, () => r.weg());
+    dran = true; a.play().catch(() => r.weg());
   }, 30);
   a.volume = 0; a.src = alt.src;
 }
