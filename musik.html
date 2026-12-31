@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-mqd6TcCYO++4TgK45DFYMZkqZ5dddSPX12p91uxx06o='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-rI/6lSAY58gRGyKZBsQae0XBcWLsTLYxCj8prne8RXs='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ img.art[data-act]{cursor:zoom-in}
 .fade{display:grid;grid-template-columns:1fr auto;gap:4px 14px;max-width:420px;font-weight:600}.fade input{grid-column:1/-1}
 .schalter{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;font-weight:600}.schalter i{flex:none;width:50px;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px currentColor;position:relative}
 .schalter i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:currentColor;left:6px;top:6px;transition:translate .15s}.schalter[aria-checked=true] i{background:var(--ink);color:var(--bg);box-shadow:none}.schalter[aria-checked=true] i::after{translate:20px 0}
-.feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go .t a:hover,div.go .t a:focus-visible{text-decoration:underline}@media(hover:none){div.go .t a{pointer-events:none}}
+.feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go .t a:hover,div.go .t a:focus-visible,.now a:hover,.now a:focus-visible,.zu:hover,a.by:hover{text-decoration:underline}.zu{font-style:normal;cursor:pointer}div.now{cursor:pointer}@media(hover:none){div.go .t a{pointer-events:none}}
 @media(max-width:479.98px){.mal~time{display:none}}
 @media(min-width:1100px){#bar .klang{display:block}}
 /* Zahnrad oben rechts in der Bibliothek */
@@ -13262,6 +13262,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Banner: {0}, Wikimedia Commons": "Banner: {0}, Wikimedia Commons",
    "Banner: Wikimedia Commons": "Banner: Wikimedia Commons",
    "Anderes Banner": "Another banner",
+   "Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.": "On a computer, every name now takes you straight to the artist’s page: in the bar at the bottom, below albums and in all song lists.",
    "Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.": "You can now put playlists into folders: on a computer just drag them there, on a phone use the folder icon in the playlist.",
    "Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.": "Your automatic playlists are ready in the “Automatic” folder, on a computer also in the menu on the left.",
    "Neuer Ordner": "New folder",
@@ -16565,8 +16566,16 @@ const art = (src, name, cls = '', tag = '', statt = '') => hasPic(src) ? `<img${
 const zoom = (src, name) => hasPic(src) ? ` data-act="cover"${/^server:/.test(src) ? ` data-gross="${esc(src.replace(/^(server:[\w-]+)\/[bp]\//, '$1/o/'))}"` : ''} data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
 const byline = t => t.artist + (t.feat?.length ? (isSrv(t) ? ', ' : ' feat. ') + t.feat.map(g => g.name).join(', ') : '');
-/** Songs vom eigenen Server: jeder Name führt zur eigenen Seite. */
-const bylinks = t => isSrv(t) ? [t.artist, ...(t.feat || []).map(g => g.name)].map(n => lib.artists.has(key(n)) ? `<a href="#artist-${key(n)}">${esc(n)}</a>` : esc(n)).join(', ') : esc(byline(t));
+/* Am Computer führt jeder Name direkt zur Seite der Künstler*innen. Am Handy läge er mitten auf der Fläche, die einen Song startet, dort bleibt er Text.
+   Wer keine Seite hat, bleibt Text, ebenso der Name auf der eigenen Seite. */
+const maus = matchMedia('(hover:hover) and (pointer:fine)'), namenAn = () => maus.matches && !dz.edit && !window.GESTALTEN;
+const seiteVon = n => { const k = key(n); return lib.artists.has(k) && location.hash !== '#artist-' + k ? k : ''; };
+const nameLink = n => { const k = seiteVon(n); return k ? `<a href="#artist-${k}">${esc(n)}</a>` : esc(n); };
+/** Für Namen, die selbst in einem Link stehen, etwa unter einem Cover. Den Klick nimmt der gemeinsame Klick-Empfänger an. */
+const nameIn = n => { const k = namenAn() && seiteVon(n); return k ? `<i class="zu" data-zu="${k}">${esc(n)}</i>` : esc(n); };
+/** Die Namen bei einem Song. Bei Songs vom eigenen Server sind es immer Links. */
+const bylinks = t => isSrv(t) ? [t.artist, ...(t.feat || []).map(g => g.name)].map(nameLink).join(', ')
+  : namenAn() ? nameLink(t.artist) + (t.feat?.length ? ' feat. ' + t.feat.map(g => nameLink(g.name)).join(', ') : '') : esc(byline(t));
 /** Feature Artists zum Antippen: ihre Seite in der Bibliothek, sonst ihr Feed. */
 const featLinks = t => t.feat?.length ? `<p${E('t', 'feature', 'Feature Artists')} class="feat">${isSrv(t) ? '' : 'feat. '}${t.feat.map((g, i) => lib.artists.has(key(g.name)) ? `<a href="#artist-${key(g.name)}">${esc(g.name)}</a>` : g.url ? `<button data-act="feat" data-i="${i}">${esc(g.name)}</button>` : esc(g.name)).join(', ')}</p>` : '';
 const skips = n => `<span class="mal"${T('t', 'anzahl', 'Wiedergaben')} role="img" aria-label="${plural(n, '{n}-mal geskippt', '{n}-mal geskippt')}">${n.toLocaleString(lang)}×</span>`;
@@ -16778,7 +16787,8 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.33', ['Die Schallplatte im großen Player dreht sich langsamer. Willst du sie nicht sehen, zieh das Cover nach rechts darüber. Zieh es nach links, und sie kommt wieder heraus. Am Handy gibt es sie nicht mehr.']],
+  ['1.37', ['Die Schallplatte im großen Player dreht sich langsamer. Willst du sie nicht sehen, zieh das Cover nach rechts darüber. Zieh es nach links, und sie kommt wieder heraus. Am Handy gibt es sie nicht mehr.']],
+  ['1.35', ['Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.']],
   ['1.32.1', ['Die App spricht jetzt alle an: Statt „Künstler“ steht überall „Künstler*innen“.']],
   ['1.32', ['Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.', 'Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.']],
   ['1.31', ['Am Computer kannst du das Cover unten links größer ziehen: am kleinen Griff darüber oder am Cover selbst. Ein Doppelklick auf den Griff stellt die normale Größe wieder her.']],
@@ -16827,14 +16837,14 @@ const NEWS = [
   ['1.0', ['Die erste Fassung: Musik abonnieren, hören und für unterwegs herunterladen.', 'Songs, Alben, Playlists und Künstler*innen per Link oder QR-Code teilen und aus der Bibliothek entfernen.', 'Künstler*innen-Seiten mit Foto, Banner und Bio.', 'Mit dem Programm für den Computer eigene Alben veröffentlichen.']],
 ];
 const VERSION = NEWS[0][0];
-const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${esc(a.artist)}</span></a>`;
+const card = a => `<a class="card" href="#album-${a.id}">${art(a.image, a.title, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(a.title)}</b><span${T('t', 'unter', 'Zweite Zeile')} class="cut">${nameIn(a.artist)}</span></a>`;
 const face = a => `<a class="card face"${wikiNeed(a) ? ` data-leute="${a.id}"` : ''} href="#artist-${a.id}">${art(facePic(a), a.name, 'round', T('p', 'bild', 'Bild'), faceCover(a))}<b${T('t', 'titel', 'Name')}>${esc(a.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(zeitTeil(a.songs).length, '{n} Song', '{n} Songs')}</span></a>`;
 let lists = {};                                         // Songlisten der aktuellen Ansicht, für Abspielen und Menüs
 const rows = (name, list, o = {}) => {
-  lists[name] = list;
+  lists[name] = list; const an = namenAn();
   return `<ol class="list">${list.slice(0, o.limit || Infinity).map((t, i) => `<li class="row song${o.numbers ? ' num' : ''}${o.numbers && byline(t) === o.artist ? ' solo' : ''}${playable(live(t)) ? '' : ' gone'}" data-id="${t.id}"${o.queue ? ` data-q="${i + o.queue}"` : ''}>
-    <${isSrv(t) ? 'div role="button" tabindex="0"' : 'button'} class="go" data-act="play" data-list="${name}" data-i="${i}">${o.rank ? `<span${T('t', 'platz', 'Platz')} class="platz">${o.nr ? o.nr(t) : i + 1}</span>` : ''}${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${o.nr ? o.nr(t) : i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover'))}
-    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler*in')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? (o.skips ? skips : o.plays.zeig || times)(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${isSrv(t) ? 'div' : 'button'}>
+    <${an || isSrv(t) ? 'div role="button" tabindex="0"' : 'button'} class="go" data-act="play" data-list="${name}" data-i="${i}">${o.rank ? `<span${T('t', 'platz', 'Platz')} class="platz">${o.nr ? o.nr(t) : i + 1}</span>` : ''}${o.numbers ? `<span${T('t', 'nummer', 'Nummer')} class="n">${o.nr ? o.nr(t) : i + 1}</span>` : art(t.image, t.title, '', T('p', 'bild', 'Cover'))}
+    <span class="t"><b${T('t', 'titel', 'Titel')} class="cut">${esc(t.title)}</b>${o.numbers && byline(t) === o.artist ? '' : `<span${T('t', 'kuenstler', 'Künstler*in')} class="cut">${bylinks(t)}</span>`}</span>${o.plays && o.plays(t) ? (o.skips ? skips : o.plays.zeig || times)(o.plays(t)) : ''}<span${T('n', 'offline', 'Offline-Zeichen')} data-off="${t.id}">${offMark(t.id)}</span>${t.seconds ? `<time${T('t', 'zeit', 'Dauer')}>${clock(t.seconds)}</time>` : ''}</${an || isSrv(t) ? 'div' : 'button'}>
     ${o.queue || name === 'pl' ? `<span${T('n', 'griff', 'Griff zum Ziehen')} class="ic grip" aria-hidden="true">${ic('grip')}</span>` : ''}<button${T('n', 'mehr', 'Drei Punkte')} class="ic" data-act="menu" data-list="${name}" data-i="${i}" aria-label="${tr`Mehr zu ${esc(t.title)}`}">${ic('more')}</button></li>`).join('')}</ol>`;
 };
 // key macht Überschrift, Zusatz und Inhalt einzeln beweglich. free: Der Inhalt kennzeichnet seine Teile selbst.
@@ -16962,7 +16972,7 @@ function albumMenu(id) {
 }
 const zeigAlben = () => zeitAlben().filter(a => !isAus(a.id));
 /** Unter der Albumübersicht: was man herausgenommen hat. */
-const ausListe = () => { const l = lib.albums.filter(a => isAus(a.id)).sort(byName); return l.length ? `<details${E('a', 'ausgeblendet', 'Ausgeblendete Alben')} class="about"${ausOffen ? ' open' : ''} id="auslist"><summary>${tr`Ausgeblendete Alben`} (${l.length})</summary><ul class="list">${l.map(a => `<li class="row"><a class="go" href="#album-${a.id}">${art(a.image, a.title)}<span class="t"><b class="cut">${esc(a.title)}</b><span class="cut">${esc(a.artist)}</span></span></a><button class="ic" data-act="aus" data-id="${a.id}" aria-label="${tr`${esc(a.title)} wieder zeigen`}" title="${tr`Wieder in der Albumübersicht zeigen`}">${ic('auge')}</button></li>`).join('')}</ul></details>` : ''; };
+const ausListe = () => { const l = lib.albums.filter(a => isAus(a.id)).sort(byName); return l.length ? `<details${E('a', 'ausgeblendet', 'Ausgeblendete Alben')} class="about"${ausOffen ? ' open' : ''} id="auslist"><summary>${tr`Ausgeblendete Alben`} (${l.length})</summary><ul class="list">${l.map(a => `<li class="row"><a class="go" href="#album-${a.id}">${art(a.image, a.title)}<span class="t"><b class="cut">${esc(a.title)}</b><span class="cut">${nameIn(a.artist)}</span></span></a><button class="ic" data-act="aus" data-id="${a.id}" aria-label="${tr`${esc(a.title)} wieder zeigen`}" title="${tr`Wieder in der Albumübersicht zeigen`}">${ic('auge')}</button></li>`).join('')}</ul></details>` : ''; };
 let ausOffen = false;
 main.addEventListener('toggle', e => { if (e.target.id === 'auslist') ausOffen = e.target.open; }, true);
 /* ---------- Zuletzt hinzugefügte Alben in der Bibliothek am Handy ----------
@@ -17028,13 +17038,13 @@ function feedList() {
   const kinds = [['alle', tr`Alle`], ['artists', tr`Künstler*innen`, followed().length], ['albums', tr`Alben`, all.length], ['songs', tr`Songs`, me.songs.length], ['weg', tr`Entfernt`, weg.length]].filter(([, , n]) => n !== 0);
   if (!kinds.some(([k]) => k === feedFilter)) feedFilter = 'alle';
   const on = k => feedFilter === k || feedFilter === 'alle' && k !== 'weg';
-  const row = (href, img, title, sub, err, btn) => `<li class="row"><${href ? `a class="go" href="#${href}"` : 'div class="go"'}>${img}<span class="t"><b class="cut">${esc(title)}</b><span class="${err ? 'err' : 'cut'}">${esc(err || sub)}</span></span></${href ? 'a' : 'div'}>${btn}</li>`;
+  const row = (href, img, title, sub, err, btn, wer) => `<li class="row"><${href ? `a class="go" href="#${href}"` : 'div class="go"'}>${img}<span class="t"><b class="cut">${esc(title)}</b><span class="${err ? 'err' : 'cut'}">${!err && wer ? nameIn(wer) : esc(err || sub)}</span></span></${href ? 'a' : 'div'}>${btn}</li>`;
   const x = (act, id, label) => `<button class="ic" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(label)}">${ic('x')}</button>`;
   const artists = !on('artists') ? [] : feedOrdnen(followed().map(u => ({ u, name: bands[u]?.name || me.follow[u].name || u, own: of(u) })).filter(a => fits(a.name, ...a.own.map(f => f.title))).sort(byName), a => ({ artist: a.name, seit: hoechst(a.own, f => f.added), songs: a.own.flatMap(f => f.tracks) })).map(({ u, name, own }) => {
     const bad = own.filter(f => f.error).length;
     return row(lib.artists.has(key(name)) ? 'artist-' + key(name) : '', art(bands[u]?.image || own[0]?.image, name, 'round'), name, plural(own.length, '{n} Album', '{n} Alben') + ', ' + tr`du folgst`, bad && plural(bad, '{n} Album ist gerade nicht erreichbar.', '{n} Alben sind gerade nicht erreichbar.'), x('follow', u, tr`${name} entfolgen`));
   });
-  const albums = !on('albums') ? [] : feedOrdnen(all.filter(f => (feedFilter === 'albums' || !follows(f.publisher)) && fits(f.title, f.artist)), f => ({ artist: f.artist, seit: f.added, songs: f.tracks })).map(f => row('album-' + (albumsOf(f).find(a => lib.byId.has(a.id)) || f).id, art(f.image, f.title), f.title, f.artist, f.error, x('unsub', f.id, tr`${f.title} entfernen`)));
+  const albums = !on('albums') ? [] : feedOrdnen(all.filter(f => (feedFilter === 'albums' || !follows(f.publisher)) && fits(f.title, f.artist)), f => ({ artist: f.artist, seit: f.added, songs: f.tracks })).map(f => row('album-' + (albumsOf(f).find(a => lib.byId.has(a.id)) || f).id, art(f.image, f.title), f.title, f.artist, f.error, x('unsub', f.id, tr`${f.title} entfernen`), f.artist));
   const songs = !on('songs') ? [] : feedOrdnen(me.songs.filter(t => fits(t.title, t.artist)), t => ({ artist: t.artist, seit: t.at * 1000, songs: [t] })).map(t => row('artist-' + key(t.artist), art(t.image, t.title), t.title, t.artist, '', x('delsong', t.id, tr`${t.title} entfernen`)));
   const gone = !on('weg') ? [] : weg.filter(w => fits(w.title, w.artist || '')).slice(0, 200).map(w => row('', '', w.title, `${w.k === 's' ? tr`Song` : tr`Album`}${w.artist ? ', ' + w.artist : ''}`, '', `<button class="btn line" data-act="unweg" data-id="${esc(w.id)}" data-k="${w.k}" aria-label="${tr`${esc(w.title)} zurückholen`}">${tr`Zurückholen`}</button>`));
   const part = (title, l) => l.length ? `${feedFilter === 'alle' ? `<h3 class="grp">${title}</h3>` : ''}<ul class="list">${l.join('')}</ul>` : '';
@@ -17082,7 +17092,7 @@ function bibFeed(r) {
   return bibGet.get(r.feed);
 }
 const bibMine = r => { const f = Object.values(feeds).find(x => x.url === r.feed || x.was?.includes(r.feed)); return f && albumsOf(f).find(a => lib.byId.has(a.id)); };
-const bibCard = r => { const mine = bibMine(r), pic = mine?.image || r.pic || me.bibCover && bib.feeds[r.feed]?.f.image || ''; return `<a class="card bib f${parseInt(r.id.slice(-2), 36) % 4}"${pic || !me.bibCover ? '' : ` data-bib="${r.id}"`} href="#${mine ? 'album-' + mine.id : 'release-' + r.id}">${art(pic, r.title)}<b>${esc(r.title)}</b><span class="cut">${esc(r.artist)}</span></a>`; };
+const bibCard = r => { const mine = bibMine(r), pic = mine?.image || r.pic || me.bibCover && bib.feeds[r.feed]?.f.image || ''; return `<a class="card bib f${parseInt(r.id.slice(-2), 36) % 4}"${pic || !me.bibCover ? '' : ` data-bib="${r.id}"`} href="#${mine ? 'album-' + mine.id : 'release-' + r.id}">${art(pic, r.title)}<b>${esc(r.title)}</b><span class="cut">${nameIn(r.artist)}</span></a>`; };
 let bibBusy = 0; const bibWait = [];
 const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWait.shift(), r = el.isConnected && bibFind(el.dataset.bib); if (!r || bibBad.has(r.id)) continue; bibBusy++; bibFeed(r).then(f => { for (const c of document.querySelectorAll(`[data-bib="${r.id}"]`)) { c.removeAttribute('data-bib'); if (f.image) c.querySelector('.art').outerHTML = art(f.image, r.title); } }, e => { bibBad.set(r.id, e.message); }).finally(() => { bibBusy--; bibNext(); }); } };
 const bibEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { bibEye.unobserve(e.target); bibWait.push(e.target); } bibNext(); }, { rootMargin: '200px' });
@@ -17151,7 +17161,7 @@ const fadeSec = () => sec(merk`Übergänge`, (ios ? '' : `<div${E('a', 'fade-wah
 const zeitSec = () => sec(merk`Jahreszeiten`, schalter('setzeit', !!me.zeitAn, tr`Musik nach Jahreszeiten zeigen`, 'zeit-schalter') + `<p${E('t', 'zeit-text', 'Text zu den Jahreszeiten', 1)} class="soft">${tr`Ordne Songs und Alben einer Jahreszeit oder Weihnachten zu. Außerhalb dieser Zeit sind sie in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.`} ${tr`Schaltest du das aus, siehst du immer alles. Deine Zuordnungen bleiben gespeichert.`}</p>` + (zeitAn() ? `<div class="btns" data-w><a${E('n', 'zeit-liste', 'Knopf „Zugeordnete Musik ansehen“', 1)} class="btn line" href="#zeiten">${ic('zeit')}${tr`Zugeordnete Musik ansehen`}</a></div>` : ''), '', 'jahreszeiten', true);
 const langSec = () => sec(merk`Sprache`, `<p${E('t', 'sprache-text', 'Gewählte Sprache')}>${me.lang ? esc(langName(lang)) : tr`${esc(langName(lang))}, wie auf deinem Gerät`}</p><div class="btns" data-w><button${E('n', 'sprache-knopf', 'Knopf „Sprache ändern“', 1)} class="btn line" data-act="lang">${tr`Sprache ändern`}</button></div>`, '', 'sprache', true);
 let span = 'monat';                                     // gewählter Zeitraum der Statistik
-const rankRow = (i, href, img, name, sub, n) => `<li class="row"><${href ? `a class="go" href="${href}"` : 'div class="go"'}><span class="platz">${i + 1}</span>${img}<span class="t"><b class="cut">${esc(name)}</b>${sub ? `<span class="cut">${esc(sub)}</span>` : ''}</span>${times(n)}</${href ? 'a' : 'div'}></li>`;
+const rankRow = (i, href, img, name, sub, n) => `<li class="row"><${href ? `a class="go" href="${href}"` : 'div class="go"'}><span class="platz">${i + 1}</span>${img}<span class="t"><b class="cut">${esc(name)}</b>${sub ? `<span class="cut">${nameIn(sub)}</span>` : ''}</span>${times(n)}</${href ? 'a' : 'div'}></li>`;
 const skipRule = () => tr`Ein Song zählt als geskippt, wenn er mindestens 2 Sekunden lief und du auf „Weiter“ tippst, bevor er als gehört zählt.`;
 const skipName = p => p === 'monat' ? tr`Geskippt im ${new Date().toLocaleDateString(lang, { month: 'long' })}` : p === 'jahr' ? tr`Geskippt ${monthKey().slice(0, 4)}` : tr`Geskippt, alle Zeiten`;
 const topCard = p => { const l = topTracks(p); return `<a class="card" href="#top-${p}">${art(l[0]?.t.image, spanName(p), '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(spanName(p))}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(Math.min(100, l.length), '{n} Song', '{n} Songs')}</span></a>`; };
@@ -17309,7 +17319,7 @@ const V = {
     const mine = bibMine(r), f = bib.feeds[r.feed]?.f, bad = bibBad.get(id); if (mine) return V.album(mine.id);
     if (!f && !bad) bibFeed(r).catch(e => { bibBad.set(id, e.message); }).then(() => at() && route()); else if (f) bibFeed(r).catch(() => {});
     const l = f ? albumsOf(f).flatMap(a => a.tracks) : [], secs = l.reduce((s, t) => s + t.seconds, 0);
-    return hero(f?.image || '', f?.title || r.title, `<p class="by">${esc(f?.artist || r.artist)}</p><p>${f ? plural(l.length, '{n} Song', '{n} Songs') + (secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : '') : esc(r.genre.join(', '))}</p>${f ? playBtns('release', `<button class="btn line" data-act="bibadd" data-id="${id}">${ic('plus')}${tr`Album speichern`}</button>${followBtn(f.publisher, tr`Künstler*in folgen`)}`) : ''}`)
+    return hero(f?.image || '', f?.title || r.title, `<p class="by">${namenAn() ? nameLink(f?.artist || r.artist) : esc(f?.artist || r.artist)}</p><p>${f ? plural(l.length, '{n} Song', '{n} Songs') + (secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : '') : esc(r.genre.join(', '))}</p>${f ? playBtns('release', `<button class="btn line" data-act="bibadd" data-id="${id}">${ic('plus')}${tr`Album speichern`}</button>${followBtn(f.publisher, tr`Künstler*in folgen`)}`) : ''}`)
       + `<div class="body" data-w>${f ? rows('release', l, { numbers: true, artist: f.artist }) : bad ? `<p>${tr`Das lässt sich nicht laden`}: ${esc(bad)}</p><button class="btn line" data-act="bibagain" data-id="${id}">${tr`Erneut versuchen`}</button>` : `<p class="soft">${tr`Wird geladen …`}</p>`}${f?.about ? `<details class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(f.about)}</p></details>` : ''}</div>`;
   },
   // Nur im App-Editor: zeigt die Vorlage für Songzeilen und Karten.
@@ -17382,7 +17392,8 @@ function drawBar() {
   const big = main.querySelector('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
   main.querySelectorAll('.full [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
-  bar.innerHTML = `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(byline(live(t)))}</span></span></button>
+  const an = namenAn();
+  bar.innerHTML = `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
     <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button>
     <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
@@ -18097,7 +18108,8 @@ $('#nav').addEventListener('click', e => {
 });
 document.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
-  const b = e.target.closest('[data-act]'); if (b && !(b.matches('div.go') && e.target.closest('a'))) A[b.dataset.act]?.(b.dataset, b);
+  const n = e.target.closest('.zu'); if (n) { e.preventDefault(); location.hash = 'artist-' + n.dataset.zu; return; }
+  const b = e.target.closest('[data-act]'); if (b && !(b.matches('div.go,div.now') && e.target.closest('a'))) A[b.dataset.act]?.(b.dataset, b);
 });
 document.addEventListener('submit', async e => {
   e.preventDefault();
@@ -18186,7 +18198,7 @@ document.addEventListener('error', e => {                // Cover nicht erreichb
 document.addEventListener('keydown', e => {
   if (e.key === ' ' && !e.target.closest('input,button,a,summary,select,label,dialog,[role=button]')) { e.preventDefault(); toggle(); }
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img[role=button],#viz,div.go')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img[role=button],#viz,div.go,div.now')) { e.preventDefault(); e.target.click(); } });
 addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
