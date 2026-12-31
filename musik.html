@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-+KpjWQ+4ZMt5o9eua7lar0fR/efzTFrMNz8kqKi84wQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-DUnLCqM505IWLhfhARPfr3s7mnroQPV3IjU3SPY9lgQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -209,6 +209,10 @@ img.art[data-act]{cursor:zoom-in}
 @media(hover:hover){#texte .zeilen>button:hover{opacity:.8}#texte .zeilen>button.an:hover{opacity:1}}
 /* Was nichts tut, fängt auch keine Berührung ab. Sonst läge ein Knopf unter einem breiten Text still. */
 .frei [data-e]:is(h1,h2,p,time,span,.bg,.art:not([data-act]),[data-x]:not([data-act])):not([data-e] *,.now *){pointer-events:none}.frei p :is(a,button){pointer-events:auto}
+.smart{width:100%;min-height:56px;border-radius:28px;font-size:18px}@media(min-width:860px){.smart{width:auto;justify-self:start;padding:0 34px}}
+/* Cover vom Rückblick */
+.art.rb{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:#fff;text-align:left;background:radial-gradient(circle at 100% 15%,var(--b),transparent 70%),linear-gradient(160deg,var(--a),var(--c) 85%)}
+.card .rb+span{margin-top:8px}.art.rb>*{display:block;margin:0 0 0 16px;margin:0 0 0 9cqw;font-style:normal;color:#fff}.art.rb>:last-child{margin-bottom:16px;margin-bottom:9cqw}.art.rb i{position:absolute;top:9%;left:0;font-size:15px;font-size:9cqw;line-height:1;font-weight:600}.art.rb b{font-size:26px;font-size:17.5cqw;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.art.rb b.lang{font-size:22px;font-size:15cqw}.art.rb em{font-size:18px;font-size:12cqw;line-height:1.15;font-weight:500}
 </style>
 </head>
 <body>
@@ -12739,9 +12743,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "{0} Bit": "{0}-bit",
    "{0} kbit/s": "{0} kbps",
    "läuft als MP3": "playing as MP3",
-   "Meistgespielt im {0}": "Most played in {0}",
-   "Meistgespielt {0}": "Most played in {0}",
-   "Meistgespielt aller Zeiten": "Most played of all time",
+   "Rückblick {0}": "{0} recap",
+   "Rückblick": "Recap",
    "Dein Server {0} ist gerade nicht erreichbar.": "Your server {0} can’t be reached right now.",
    "Name oder Passwort stimmen nicht.": "The name or password is wrong.",
    "Der Server meldet: {0}": "The server says: {0}",
@@ -13262,6 +13265,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Banner: {0}, Wikimedia Commons": "Banner: {0}, Wikimedia Commons",
    "Banner: Wikimedia Commons": "Banner: Wikimedia Commons",
    "Anderes Banner": "Another banner",
+   "Die Suche zeigt jetzt gleich deine Musik: zuletzt gehörte und meistgespielte Alben. „Smart Shuffle“ mischt deine ganze Bibliothek.": "Search now shows your music right away: recently played and most played albums. “Smart Shuffle” shuffles your whole library.",
+   "Deine automatischen Playlists heißen jetzt „Rückblick“ und haben eigene Cover. In der Suche blätterst du durch alle Monate und Jahre.": "Your automatic playlists are now called “Recap” and have their own covers. In Search you can flick through every month and year.",
    "Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.": "On a computer, every name now takes you straight to the artist’s page: in the bar at the bottom, below albums and in all song lists.",
    "Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.": "You can now put playlists into folders: on a computer just drag them there, on a phone use the folder icon in the playlist.",
    "Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.": "Your automatic playlists are ready in the “Automatic” folder, on a computer also in the menu on the left.",
@@ -14938,8 +14943,11 @@ function paintSound() {
    s: Geskipptes, gebaut wie m. Fehlt in Statistiken vor 1.11. */
 let stat = { v: 1, t: {}, m: {} }, sums = {};
 const SPANS = ['monat', 'jahr', 'immer'], monthKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-const spanKey = p => p === 'monat' ? monthKey() : p === 'jahr' ? monthKey().slice(0, 4) : '';
-const spanName = p => p === 'monat' ? tr`Meistgespielt im ${new Date().toLocaleDateString(lang, { month: 'long' })}` : p === 'jahr' ? tr`Meistgespielt ${monthKey().slice(0, 4)}` : tr`Meistgespielt aller Zeiten`;
+const isSpan = p => SPANS.includes(p) || /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(p);          // auch ältere Monate (2026-11) und Jahre (2025)
+const spanKey = p => p === 'monat' ? monthKey() : p === 'jahr' ? monthKey().slice(0, 4) : p === 'immer' ? '' : p;
+const spanMonth = k => new Date(+k.slice(0, 4), +k.slice(5) - 1, 15).toLocaleDateString(lang, { month: 'long' });
+const spanShort = (p, k = spanKey(p)) => !k ? tr`Rückblick ${'All-Time'}` : tr`Rückblick ${k.length > 4 ? spanMonth(k) : k}`;
+const spanName = (p, k = spanKey(p)) => k.length > 4 ? tr`Rückblick ${spanMonth(k) + ' ' + k.slice(0, 4)}` : spanShort(p);
 const monthSum = (months, k) => { const m = new Map(); for (const [month, l] of Object.entries(months || {})) if (month.startsWith(k)) for (const [id, n] of Object.entries(l)) m.set(id, (m.get(id) || 0) + n); return m; };
 /** Wiedergaben je Song im Zeitraum. */
 function playsIn(p) {
@@ -16819,6 +16827,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.39', ['Die Suche zeigt jetzt gleich deine Musik: zuletzt gehörte und meistgespielte Alben. „Smart Shuffle“ mischt deine ganze Bibliothek.', 'Deine automatischen Playlists heißen jetzt „Rückblick“ und haben eigene Cover. In der Suche blätterst du durch alle Monate und Jahre.']],
   ['1.38', ['Neu in der Bibliothek: Genres. Jedes Genre ist auch eine Playlist, die sich von selbst füllt. Du findest sie auch bei den Playlists im Ordner „Genres“.', 'Am Handy stehen die Jahreszeiten nicht mehr in der Bibliothek. Du findest sie in den Einstellungen.']],
   ['1.37', ['Die Schallplatte im großen Player dreht sich langsamer. Willst du sie nicht sehen, zieh das Cover nach rechts darüber. Zieh es nach links, und sie kommt wieder heraus. Am Handy gibt es sie nicht mehr.']],
   ['1.35', ['Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.']],
@@ -17117,7 +17126,7 @@ function bibLoad() {
     finally { bibRun = null; bibPaint(); }
   })();
 }
-const bibPaint = () => { const el = $('#hits'); if (el && screen === 'search' && bibOn()) { const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); el.innerHTML = hits(); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
+const bibPaint = () => { const el = $('#hits'), teil = $('#bibteil'); if (el && screen === 'search' && bibOn()) { if (teil) { const x = [...teil.querySelectorAll('.shelf')].map(s => s.scrollLeft); teil.innerHTML = bibView(); [...teil.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); return void dzLayout(main, screen, ic); } const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); el.innerHTML = hits(); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
 /** Liest den Feed eines Releases. Was schon da ist, kommt sofort und wird höchstens einmal am Tag erneuert. */
 function bibFeed(r) {
   const old = bib.feeds[r.feed]; if (old && Date.now() - old.at < 864e5) return Promise.resolve(old.f);
@@ -17198,7 +17207,32 @@ const rankRow = (i, href, img, name, sub, n) => `<li class="row"><${href ? `a cl
 const skipRule = () => tr`Ein Song zählt als geskippt, wenn er mindestens 2 Sekunden lief und du auf „Weiter“ tippst, bevor er als gehört zählt.`;
 const skipName = p => p === 'monat' ? tr`Geskippt im ${new Date().toLocaleDateString(lang, { month: 'long' })}` : p === 'jahr' ? tr`Geskippt ${monthKey().slice(0, 4)}` : tr`Geskippt, alle Zeiten`;
 const genreCard = g => `<a class="card" href="#genre-${g.id}">${art(g.image, g.name, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(g.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(g.songs.length, '{n} Song', '{n} Songs')}</span></a>`;
-const topCard = p => { const l = topTracks(p); return `<a class="card" href="#top-${p}">${art(l[0]?.t.image, spanName(p), '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(spanName(p))}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(Math.min(100, l.length), '{n} Song', '{n} Songs')}</span></a>`; };
+/* ---------- Rückblick ----------
+   Cover aus einem Farbverlauf, den der Browser selbst malt. So lädt nichts, und es kostet kaum Akku. Jeder Monat hat seine Farben, Jahre wechseln sich ab. */
+const RB_FARBEN = ['3a7bd5 2948b8 141e5a', '9d50bb e0457b 3b1a78', '1fa27a 2f80c9 14506b', 'e0559a f08a5d 7a2a8c', '2e9e5b 9ab82e 0d5c55', 'f0883e e84a7a 7a2478', 'ef5a3c f2a03d a01858', '0f9bb5 2b6fd6 1c2f86', 'c9712b d9443f 5c2350', 'd9552b 8a2f5f 3a1440', '5b6fa8 8a4f9e 23234f', 'd8434f f08a4b 5a1f8a'];
+const RB_JAHRE = ['1577d6 7b4fe0 1b1f7a', 'd63d8c 7a3fe0 2a1266', '0f9a8a 1b62c4 122a63', 'e4572e c22f7e 3f1360'], RB_IMMER = '8e3be0 e04fb0 2414a0';
+const rbBild = (p, tag = '') => {
+  const k = spanKey(p), [a, b, c] = (!k ? RB_IMMER : k.length > 4 ? RB_FARBEN[+k.slice(5) - 1] : RB_JAHRE[k % 4]).split(' '), name = !k ? 'All-Time' : k.length > 4 ? spanMonth(k) : k;
+  return `<div${tag} class="art rb" style="--a:#${a};--b:#${b};--c:#${c}" aria-hidden="true"><i>${tr`Rückblick`}</i><b${name.length > 7 ? ' class="lang"' : ''}>${esc(name)}</b>${k.length > 4 ? `<em>${k.slice(0, 4)}</em>` : ''}</div>`;
+};
+const topCard = p => `<a class="card" href="#top-${p}" aria-label="${esc(spanName(p))}">${rbBild(p, T('p', 'bild', 'Cover'))}<span${T('t', 'unter', 'Zweite Zeile')}>${plural(Math.min(100, topTracks(p).length), '{n} Song', '{n} Songs')}</span></a>`;
+/** Dieser Monat, dieses Jahr und All-Time zuerst, dann ältere Monate und Jahre. Nur, wo auch etwas gezählt ist. */
+function rbListe() {
+  const mo = Object.keys(stat.m).filter(m => isSpan(m) && Object.keys(stat.m[m]).length).sort().reverse(), ja = [...new Set(mo.map(m => m.slice(0, 4)))], nun = [monthKey(), monthKey().slice(0, 4)];
+  return [...nun.filter(k => mo.includes(k) || ja.includes(k)), ...(playsIn('immer').size ? ['immer'] : []), ...mo.filter(k => !nun.includes(k)), ...ja.filter(k => !nun.includes(k))].filter(p => p === 'immer' || topTracks(p).length);
+}
+/** Meistgespielte Alben und Singles. Geht nur durch, was gehört wurde, nicht durch die ganze Bibliothek. */
+function oftAlben() {
+  const m = new Map(); for (const [id, n] of playsIn('immer')) { const a = lib.byId.get(lib.tracks.get(id)?.album); if (a && zeitAlbum(a)) m.set(a, (m.get(a) || 0) + n); }
+  return [...m].sort(([a, n], [b, k]) => k - n || byName(a, b)).slice(0, 20).map(([a]) => a);
+}
+/** Die Suche, solange nichts eingetippt ist. */
+function sucheLeer() {
+  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
+  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '';
+  return `<button class="btn hot smart" data-act="surprise">${ic('shuffle')}Smart Shuffle</button>`
+    + regal(merk`Zuletzt gehört`, me.recent.map(id => lib.byId.get(id)).filter(a => a && zeitAlbum(a)).map(card)) + regal(merk`Meistgespielt`, oftAlben().map(card)) + regal(merk`Rückblick`, rbListe().map(topCard));
+}
 const countRule = () => tr`Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.`;
 const V = {
   home() {
@@ -17276,10 +17310,10 @@ const V = {
   playlists: () => head(tr`Playlists`, `<div class="btns" data-w><button${E('n', 'neu', 'Knopf „Neue Playlist“', 1)} class="btn hot" data-act="newpl">${ic('plus')}${tr`Neue Playlist`}</button><button${E('n', 'neuer-ordner', 'Knopf „Neuer Ordner“', 1)} class="btn line" data-act="ordnerneu">${ic('ordner')}${tr`Neuer Ordner`}</button><label${E('n', 'laden', 'Knopf „Playlist laden“', 1)} class="btn line" tabindex="0">${tr`Playlist laden`}<input type="file" id="plfile" accept=".json,application/json" hidden></label></div>`) + `<div class="body" data-w>${ordnerListe().map(o => { const l = ordnerIn(o.id); return ordnerSec(o.id, o.name, l.length, () => l.length ? `<div class="grid">${l.map(plCard).join('')}</div>` : `<p class="soft">${tr`Noch leer. Zieh Playlists hierher oder tippe auf den Stift.`}</p>`, `<button class="ic" data-act="ordneredit" data-id="${o.id}" aria-label="${tr`Ordner bearbeiten`}" title="${tr`Ordner bearbeiten`}">${ic('edit')}</button><button class="ic" data-act="ordnerweg" data-id="${o.id}" aria-label="${tr`Ordner löschen`}" title="${tr`Ordner löschen`}">${ic('trash')}</button>`); }).join('')}<div class="inh"${E('a', 'automatisch', 'Ordner „Automatisch“')}>${ordnerSec(AUTO, tr`Automatisch`, SPANS.length, () => `<div class="grid">${SPANS.map(topCard).join('')}</div>`)}${genreListe().l.length ? ordnerSec(GENRE, tr`Genres`, genreListe().l.length, () => `<div class="grid">${genreListe().l.map(genreCard).join('')}</div>`) : ''}</div>${ordnerIn('').length ? `<h2 class="ohne">${tr`Ohne Ordner`}</h2>` : ''}<div class="grid"${E('a', 'liste', 'Playlists ohne Ordner')}>${ordnerIn('').map(plCard).join('') || (me.playlists.length ? '' : `<p>${tr`Noch keine Playlist.`}</p>`)}</div></div>`,
   /** Automatische Playlist: Meistgespieltes eines Zeitraums. */
   top(id) {
-    if (!SPANS.includes(id)) return missing();
-    const k = 'top-' + id, l = topTracks(id).slice(0, 100), n = playsIn(id), cover = l[0]?.t.image, oft = sortWie(k) === 'oft', alle = l.map(x => live(x.t));
+    if (!isSpan(id)) return missing();
+    const k = 'top-' + id, l = topTracks(id).slice(0, 100), n = playsIn(id), oft = sortWie(k) === 'oft', alle = l.map(x => live(x.t));
     listAll = sorted(k, alle, songPlays); listSeite = { name: 'top', o: { rank: oft, nr: listNr(alle), plays: oft ? t => n.get(t.id) : zahlBei(k) } };
-    return hero(cover, spanName(id), `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}, ${plural(l.reduce((s, x) => s + x.n, 0), '{n} Wiedergabe', '{n} Wiedergaben')}</p>${l.length ? playBtns('top', `<button${E('n', 'speichern', 'Knopf „Als Playlist speichern“', 1)} class="btn line" data-act="topsave" data-id="${id}">${ic('plus')}${tr`Als Playlist speichern`}</button>`) : ''}`)
+    return hero(rbBild(id, E('p', 'cover', 'Cover')), spanName(id), `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}, ${plural(l.reduce((s, x) => s + x.n, 0), '{n} Wiedergabe', '{n} Wiedergaben')}</p>${l.length ? playBtns('top', `<button${E('n', 'speichern', 'Knopf „Als Playlist speichern“', 1)} class="btn line" data-act="topsave" data-id="${id}">${ic('plus')}${tr`Als Playlist speichern`}</button>`) : ''}`)
       + `<div class="body" data-w>${listKopf(k, listAll)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${l.length ? listDraw(k, '') : `<p>${me.noCount ? tr`Das Zählen ist ausgeschaltet. Einschalten kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.` : tr`Noch leer. Diese Playlist füllt sich von selbst, wenn du Musik hörst.` + ' ' + countRule()}</p>`}</div></div>`;
   },
   /** Alles, was im Zeitraum geskippt wurde. */
@@ -17396,7 +17430,7 @@ const navPl = p => `<a href="#playlist-${p.id}" data-drop="${p.id}"><span class=
 const navOrdner = () => {
   const drin = {}; for (const p of me.playlists) { const o = ordnerVon(p); if (!me.ordnerZu[o]) drin[o] = (drin[o] || '') + navPl(p); }
   return ordnerListe().map(o => `<div class="mp" data-ordner="${o.id}">${ordnerKopf(o.id, o.name)}${drin[o.id] || ''}</div>`).join('')
-    + `<div class="mp">${ordnerKopf(AUTO, tr`Automatisch`)}${me.ordnerZu[AUTO] ? '' : SPANS.map(p => `<a href="#top-${p}"><span class="cut">${esc(spanName(p))}</span></a>`).join('')}</div>`
+    + `<div class="mp">${ordnerKopf(AUTO, tr`Automatisch`)}${me.ordnerZu[AUTO] ? '' : SPANS.map(p => `<a href="#top-${p}"><span class="cut">${esc(spanShort(p))}</span></a>`).join('')}</div>`
     + (lib.tracks.size ? `<div class="mp">${ordnerKopf(GENRE, tr`Genres`)}${ordnerIstZu(GENRE) ? '' : genreListe().l.map(g => `<a href="#genre-${g.id}"><span class="cut">${esc(g.name)}</span></a>`).join('')}</div>` : '') + (drin[''] || '');
 };
 /** Ordner anlegen (ohne id) oder bearbeiten: Name und welche Playlists darin liegen. dazu: Playlist, die gleich hinein soll. */
@@ -17415,13 +17449,13 @@ function ordnerSave(form) {
 }
 const plCover = p => p.cover || (p.tracks[0] && live(p.tracks[0]).image);
 const plCard = p => `<a class="card" href="#playlist-${p.id}">${art(plCover(p), p.name, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(p.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(p.tracks.length, '{n} Song', '{n} Songs')}</span></a>`;
-const hero = (img, title, info, cls = '', banner = '', statt = '', weich = false) => `<header class="hero${banner ? ' bn' : ''}${weich ? ' wb' : ''}" data-w>${flaeche}${banner ? `<img${E('p', 'banner', 'Banner')} class="banner${weich ? ' weich' : ''}" src="${srvWait(banner) ? `${NIX}" data-srv="${esc(banner)}` : esc(media(banner))}" alt="">` : ''}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><div class="in" data-w>${art(srvBig(img), title, cls, E('p', 'cover', 'Cover') + zoom(img, title), statt || img)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
+const hero = (img, title, info, cls = '', banner = '', statt = '', weich = false) => `<header class="hero${banner ? ' bn' : ''}${weich ? ' wb' : ''}" data-w>${flaeche}${banner ? `<img${E('p', 'banner', 'Banner')} class="banner${weich ? ' weich' : ''}" src="${srvWait(banner) ? `${NIX}" data-srv="${esc(banner)}` : esc(media(banner))}" alt="">` : ''}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><div class="in" data-w>${img?.[0] === '<' ? img : art(srvBig(img), title, cls, E('p', 'cover', 'Cover') + zoom(img, title), statt || img)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
 const hint = () => ios && location.protocol === 'https:' && !installed && me.hint ? `<section${E('a', 'hinweis', 'Hinweis fürs iPhone')} class="note"><b>${tr`Als App aufs iPhone`}</b><p>${tr`Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.`}</p><button class="btn line" data-act="nohint">${tr`Verstanden`}</button></section>` : '';
 const liked = t => me.likes.some(l => l.id === t.id);
 const repBtn = tag => `<button${tag} class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="${{ off: tr`Wiederholen: aus`, all: tr`Wiederholen: alle`, one: tr`Wiederholen: diesen Song` }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
 function hits() {
   const q = searchText.trim().toLowerCase(); lists = {};
-  if (!q) return bibOn() ? bibView() : `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
+  if (!q) return sucheLeer() + (bibOn() ? `<div class="treffer" id="bibteil">${bibView()}</div>` : '');
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
   const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), cr = [...leute().map.values()].filter(p => !lib.artists.has(p.id) && has(p.name)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
   return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
@@ -17536,7 +17570,7 @@ function route() {
   dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
   drawNav(view); drawBar(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
-  if (shown !== h) { scrollTo(0, 0); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && !bibOn()) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
+  if (shown !== h) { scrollTo(0, 0); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
   shown = h;
 }
 let toastTimer;
@@ -18023,7 +18057,8 @@ const A = {
   offclear: () => confirmDo(tr`Alle Downloads entfernen?`, tr`Die Songs bleiben in deiner Bibliothek und lassen sich weiter streamen.`, tr`Entfernen`, 'offclear2', ''),
   offclear2: () => { dlg.close(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false }; sync(); },
   go: d => { if (d.to[0] === '#') location.hash = d.to.slice(1); else open(d.to, '_blank', 'noopener,noreferrer'); },
-  surprise: () => { const l = zeitTracks(); l.length ? playList(l, -1, true) : toast(lib.tracks.size ? tr`Deine Musik gehört gerade zu anderen Jahreszeiten.` : tr`Füge zuerst Musik hinzu.`); },
+  // Mischt die ganze Bibliothek. Der erste Song steht vorher fest, so startet er auch bei sehr vielen Songs sofort.
+  surprise: () => { const l = zeitTracks(); let i = -1; if (navigator.onLine) for (let n = 0; n < 40 && i < 0 && l.length; n++) { const j = Math.floor(Math.random() * l.length); if (playable(live(l[j]))) i = j; } l.length ? playList(l, i, true) : toast(lib.tracks.size ? tr`Deine Musik gehört gerade zu anderen Jahreszeiten.` : tr`Füge zuerst Musik hinzu.`); },
   zeit: d => zeitMenu(d.kind, d.id), 'm-zeit': () => zeitMenu('s', picked.t.id), zeitalle: d => { zeitOffen = d.id; route(); },
   zeitw: d => {
     const w = zeitWahl; w.auto = d.id === 'auto';
