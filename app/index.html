@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-LqUH8klC18lEYNWzRHfLkdRp/+FNlUj3mPJAlg3ue64='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-tRUNG80Tsclrmf8eA6zF1B7OrQOLDDydu7Fjxa+mnQc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13252,7 +13252,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Zufällige Reihenfolge": "Shuffle",
    "Visualizer": "Visualizer",
    "Drückst du auf Pause, klingt der Visualizer jetzt langsam aus.": "When you press pause, the visualizer now slowly winds down.",
-   "Der Visualizer sieht jetzt mehr nach dem alten Windows Media Player aus: drehende Strahlen, Ringe und Kacheln, die ineinanderfließen und ständig die Farbe wechseln. Tippe auf das Bild, dann kommt das nächste. Balken und Wellenlinie gibt es weiter.": "The visualizer now looks more like the old Windows Media Player: spinning rays, rings and tiles that flow into each other and keep changing color. Tap the picture for the next one. Bars and the wave line are still there.",
+   "Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.": "The visualizer is now one flowing picture like in the old Windows Media Player that keeps slowly transforming: rays turn into rings, tiles, stripes and a wave line. Tap the picture to make it transform right away. The bars are gone.",
    "Songtext": "Lyrics",
    "Als Nächstes": "Up next",
    "Die Warteschlange ist leer.": "The queue is empty.",
@@ -16456,7 +16456,6 @@ let vizTon = null, vizPause = 1, vizUhr = 0, vizMobil = false, vizDa = true, viz
 let vizVersuch = {};
 /** Hat der laufende Song für so viele Sekunden Vorrat, oder ist er ganz geladen? Nur dann darf die App nebenbei etwas holen. */
 const vizVorrat = sek => { const b = audio.buffered, hier = audio.currentTime; for (let i = 0; i < b.length; i++) if (b.start(i) <= hier + .1 && b.end(i) > hier) return b.end(i) - hier >= Math.min(sek, total() - hier - 1); return false; };
-const vizArt = () => vizMaler[me.vizBild - 1] ? me.vizBild : 1;
 const vizSicht = new IntersectionObserver(l => { vizDa = l.at(-1).isIntersecting; });
 function vizFrei() { vizTon?.halt.abort(); vizTon = null; }
 /** Läuft nach jedem Zeichnen der Leiste, also auch bei Play, Pause und einem neuen Song. */
@@ -16499,7 +16498,7 @@ async function vizHolen() {
 /* Zeichnen: Jeder Bildpunkt ist eine Nummer von 0 bis 255 (vizP), die Farbe dazu steht in einer Palette. */
 let vizP = new Uint8Array(VIZ * VIZ), vizQ = new Uint8Array(VIZ * VIZ), vizZuletzt = 0, vizLaut = 1, vizBass = 0, vizKraft = 0, vizZeit = 0;
 const vizBild = new ImageData(VIZ, VIZ), vizAus = new Uint32Array(vizBild.data.buffer), vizFarbe = new Uint32Array(256);
-const vizHoch = new Float32Array(VIZ_BAND), vizSpitze = new Float32Array(VIZ_BAND), vizFall = new Float32Array(VIZ_BAND), vizWelle = new Float32Array(VIZ), vizRe = new Float32Array(VIZ_N), vizIm = new Float32Array(VIZ_N);
+const vizHoch = new Float32Array(VIZ_BAND), vizWelle = new Float32Array(VIZ), vizRe = new Float32Array(VIZ_N), vizIm = new Float32Array(VIZ_N);
 const vizFenster = Float32Array.from({ length: VIZ_N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / VIZ_N)), vizRand = Array.from({ length: VIZ_BAND + 1 }, (_, i) => Math.round(4 * (460 / 4) ** (i / VIZ_BAND)) + i * .5 | 0);
 const vizRgb = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;     // so liegen die Farben im Speicher
 /** Zerlegt vizRe und vizIm in Tonhöhen. */
@@ -16511,7 +16510,7 @@ function vizFft() {
     for (let k = 0; k < h; k++) { const c = Math.cos(w * k), s = Math.sin(w * k); for (let i = k; i < n; i += len) { const j = i + h, a = re[j] * c - im[j] * s, b = re[j] * s + im[j] * c; re[j] = re[i] - a; im[j] = im[i] - b; re[i] += a; im[i] += b; } }
   }
 }
-/** Liest die Töne an der Stelle, die gerade zu hören ist: vizHoch bekommt die Balken von 0 bis 1, vizWelle die Schwingung. */
+/** Liest die Töne an der Stelle, die gerade zu hören ist: vizHoch bekommt die Tonhöhen von 0 bis 1, vizWelle die Schwingung. */
 function vizMessen(dt) {
   vizKraft += ((audio.paused ? 0 : 1) - vizKraft) * Math.min(1, dt * (audio.paused ? 1.1 : 4)); vizZeit += dt * vizKraft;     // bei Pause wird alles langsamer und dunkler
   const x = !audio.paused && vizTon?.id === now()?.id && vizTon?.x, ziel = new Float32Array(VIZ_BAND);
@@ -16531,33 +16530,11 @@ function vizMessen(dt) {
     for (let b = 0; b < VIZ_BAND; b++) ziel[b] = (.2 + .12 * Math.sin(s * 1.1 + b * .5) + .06 * Math.sin(s * .7 - b));
     for (let i = 0; i < VIZ; i++) vizWelle[i] = .22 * Math.sin(i * .13 + s * 1.6) * Math.cos(s * .5);
   }
-  for (let b = 0; b < VIZ_BAND; b++) {
-    vizHoch[b] = Math.max(ziel[b], vizHoch[b] - (audio.paused ? .75 : 1.9) * dt);
-    if (vizHoch[b] >= vizSpitze[b]) { vizSpitze[b] = vizHoch[b]; vizFall[b] = -.25; } else { vizFall[b] += 1.5 * dt; vizSpitze[b] = Math.max(vizHoch[b], vizSpitze[b] - Math.max(0, vizFall[b]) * dt); }
-  }
+  for (let b = 0; b < VIZ_BAND; b++) vizHoch[b] = Math.max(ziel[b], vizHoch[b] - (audio.paused ? .75 : 1.9) * dt);
   const bass = (ziel[0] + ziel[1] + ziel[2]) / 3; vizBass = Math.max(bass, vizBass - 1.6 * dt);
 }
-function vizBalken() {
-  for (let i = 0; i < 256; i++) vizFarbe[i] = vizRgb(0, 0, 0);
-  for (let i = 0; i < 32; i++) { vizFarbe[1 + i] = i < 16 ? vizRgb(20 + i * 14, 190 + i * 3, 30) : vizRgb(250, 235 - (i - 16) * 13, 30); vizFarbe[40 + i] = vizRgb(10, 22 + i / 4, 16); }
-  vizFarbe[80] = vizRgb(205, 215, 235); vizP.fill(0);
-  for (let b = 0; b < VIZ_BAND; b++) {
-    const h = Math.round(vizHoch[b] * 31), s = Math.min(31, Math.round(vizSpitze[b] * 31));
-    for (let r = 0; r < 32; r++) { const c = r === s && s ? 80 : r < h ? 1 + r : 40 + r, y = (VIZ - 2 - r * 4) * VIZ; for (let k = b * 8; k < b * 8 + 7; k++) { vizP[y + k] = vizP[y - VIZ + k] = c; if (c !== 80) vizP[y - 2 * VIZ + k] = c; } }
-  }
-}
-/** Zieht eine Linie, zwei Punkte dick. */
-function vizLinie(x0, y0, x1, y1, c) {
-  const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
-  for (let i = 0; i <= n; i++) { const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n); if (x >= 0 && y >= 0 && x < VIZ - 1 && y < VIZ - 1) { const p = y * VIZ + x; vizP[p] = vizP[p + 1] = vizP[p + VIZ] = c; } }
-}
-function vizLeuchten() {
-  for (let i = 0; i < 256; i++) vizFarbe[i] = i > 200 ? vizRgb((i - 200) * 4, 255, 120 + (i - 200) * 2) : vizRgb(0, i * 1.15, 10 + i * .45);
-  for (let i = 0; i < vizP.length; i++) vizP[i] = vizP[i] * .72;
-  for (let i = 1; i < VIZ; i++) vizLinie(i - 1, 63 - vizWelle[i - 1] * 54, i, 63 - vizWelle[i] * 54, 255);
-}
 /* Fließende Bilder nach dem Vorbild des alten Windows Media Players: Jedes Bild entsteht aus dem vorigen, das ein Weg langsam verschiebt, und dazu kommen neue Linien aus der Schwingung.
-   Weg, Linien und Farben wechseln einzeln und nie mit einem Schnitt. Neues beginnt möglichst auf einem kräftigen Bass. */
+   Es ist ein einziges Bild, das sich ständig langsam verwandelt: Alle Formen bestehen aus denselben zwölf Fäden, und bei einer Verwandlung wandert jeder Punkt eines Fadens von der alten zur neuen Stelle. Bewegung und Farbtöne wandern mit. Nichts wird überblendet. */
 const VIZ_M = (VIZ - 1) / 2, vizZahl = (von, bis) => von + Math.random() * (bis - von), vizAus1 = l => l[Math.random() * l.length | 0], vizSeite = () => Math.random() < .5 ? -1 : 1;
 /** Wege: Woher kommt der Punkt x, y (von der Mitte aus) im nächsten Bild? */
 const vizWege = {
@@ -16569,15 +16546,14 @@ const vizWege = {
   wellen() { const f = vizZahl(.42, .62), z = vizZahl(.955, .97); return (x, y, r) => { const q = z + Math.sin(r * f) * .8 / (r + 4); return [x * q, y * q]; }; },
   schweif() { const w = vizZahl(0, 6.28), v = vizZahl(1.2, 1.9), d = vizSeite() * .025; return (x, y) => [x * .985 - y * d + Math.cos(w) * v, y * .985 + x * d + Math.sin(w) * v]; },
   kacheln() { const g = vizAus1([10, 12, 16]), z = vizZahl(.84, .92); return (x, y) => { const mx = (Math.floor(x / g) + .5) * g, my = (Math.floor(y / g) + .5) * g; return [mx * .97 + (x - mx) * z, my * .97 + (y - my) * z]; }; },
+  /** Fast ruhig, für die Wellenlinie. */
+  ruhe() { return (x, y) => [x * .995, y * .955]; },
   streifen() { const l = Array.from({ length: 64 }, () => vizZahl(.6, 3)), g = vizAus1([3, 4, 6]); return (x, y) => [x - Math.sign(x) * l[Math.floor(y / g) + 32], y * .985]; }
 };
-/** Ein Weg als Tabelle: je Punkt die Stelle und in Sechzehnteln, wie weit sie zwischen zwei Punkten liegt. */
+/** Ein Weg als Tabelle: je Punkt, aus welcher Spalte und Zeile er kommt, in Sechzehnteln eines Punkts. So lassen sich zwei Wege mischen. */
 function vizTabelle(name) {
-  const f = vizWege[name](), w = new Uint16Array(VIZ * VIZ * 3), eng = v => Math.max(0, Math.min(VIZ - 1.01, v));
-  for (let y = 0, i = 0; y < VIZ; y++) for (let x = 0; x < VIZ; x++) {
-    const dx = x - VIZ_M, dy = y - VIZ_M, [a, b] = f(dx, dy, Math.hypot(dx, dy), Math.atan2(dy, dx)), u = eng(VIZ_M + a), v = eng(VIZ_M + b);
-    w[i++] = (v | 0) * VIZ + (u | 0); w[i++] = (u % 1) * 16; w[i++] = (v % 1) * 16;
-  }
+  const f = vizWege[name](), w = new Int16Array(VIZ * VIZ * 2), eng = v => Math.max(0, Math.min(VIZ * 16 - 17, v * 16));
+  for (let y = 0, i = 0; y < VIZ; y++) for (let x = 0; x < VIZ; x++) { const dx = x - VIZ_M, dy = y - VIZ_M, [a, b] = f(dx, dy, Math.hypot(dx, dy), Math.atan2(dy, dx)); w[i++] = eng(VIZ_M + a); w[i++] = eng(VIZ_M + b); }
   return w;
 }
 /** Eine dünne Linie. Sie macht Punkte nur heller, nie dunkler. */
@@ -16585,74 +16561,95 @@ function vizFaden(x0, y0, x1, y1, c) {
   const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)))), sx = (x1 - x0) / n, sy = (y1 - y0) / n;
   for (let i = 0; i < n; i++, x0 += sx, y0 += sy) { const x = x0 + .5 | 0, y = y0 + .5 | 0; if (x0 >= 0 && y0 >= 0 && x < VIZ && y < VIZ) { const p = y * VIZ + x; if (vizP[p] < c) vizP[p] = c; } }
 }
-/* Linien. e: Stellung (dreh), Anzahl (n), Bogen, gedämpfte Kraft der Musik (laut). */
-const vizLinien = {
+/** Die Schwingung an der Stelle v von 0 bis 1, am Anfang und Ende ruhig. */
+const vizSchwung = v => { const i = v * 95, a = i | 0; return (vizWelle[a] + (vizWelle[a + 1] - vizWelle[a]) * (i - a)) * Math.min(1, v * 9, (1 - v) * 9); };
+/* Formen aus zwölf Fäden mit je 24 Punkten. s: Faden, u: Stelle im Faden, v: Stelle in der ganzen Form, je von 0 bis 1. d: Drehung, l: gedämpfte Kraft der Musik. Ergebnis in vizX und vizY, von der Mitte aus. */
+const VIZ_F = 12, VIZ_P = 24; let vizX = 0, vizY = 0;
+const vizPolar = (w, r) => { vizX = Math.cos(w) * r; vizY = Math.sin(w) * r; }, vizQuer = (w, x, y) => { const c = Math.cos(w), s = Math.sin(w); vizX = c * x - s * y; vizY = s * x + c * y; };
+const vizFormen = {
   /** Strahlen aus der Mitte, jeder eine Schwingung. */
-  arme(e, c) {
-    for (let k = 0; k < e.n; k++) for (let d = 0; d < e.doppelt; d++) {
-      const a = e.dreh + k / e.n * 2 * Math.PI, wo = k * 11 % 40; let ax = VIZ_M, ay = VIZ_M;
-      for (let i = 1; i < 24; i++) { const r = i * 3.4 * (.55 + .6 * e.laut), s = vizWelle[wo + i * 3] * (d ? -1 : 1) * Math.min(9, r * .32) * (.5 + e.laut), w = a + e.bogen * r / 60, x = VIZ_M + Math.cos(w) * r - Math.sin(w) * s, y = VIZ_M + Math.sin(w) * r + Math.cos(w) * s; vizFaden(ax, ay, x, y, c * (1 - i * .018)); ax = x; ay = y; }
-    }
-  },
+  arme(e, s, u, v, d, l) { const m = VIZ_F / e.n, k = s / m | 0, r = u * 78 * (.55 + .6 * l); vizQuer(d + k / e.n * 2 * Math.PI + e.bogen * r / 60, r, vizWelle[s * 11 % 40 + (u * 69 | 0)] * (s % m & 1 ? -1 : 1) * Math.min(9, r * .32) * (.5 + l)); },
   /** Ein Ring, der mit der Schwingung zittert und mit dem Bass wächst. */
-  ring(e, c) {
-    const r = 9 + e.laut * 9 + vizBass * 12; let ax, ay;
-    for (let i = 0; i <= 96; i++) { const k = i % 96, a = k / 96 * 2 * Math.PI + e.dreh, q = r + vizWelle[k] * Math.min(1, k / 12, (96 - k) / 12) * 13, x = VIZ_M + Math.cos(a) * q, y = VIZ_M + Math.sin(a) * q; if (i) vizFaden(ax, ay, x, y, c); ax = x; ay = y; }
-  },
+  ring(e, s, u, v, d, l) { vizPolar(v * 2 * Math.PI + d, 9 + l * 9 + vizBass * 12 + vizSchwung(v) * 13); },
+  /** Eine Blüte: Der Umriss zeigt die Tonhöhen. */
+  bluete(e, s, u, v, d) { const b = Math.min(VIZ_BAND - 1.001, (1 - Math.abs(1 - v * 4 % 2)) * (VIZ_BAND - 1)), i = b | 0; vizPolar(v * 2 * Math.PI + d, 10 + 34 * (vizHoch[i] + (vizHoch[i + 1] - vizHoch[i]) * (b - i))); },
   /** Schleifen wie mit einem Spirografen. */
-  schleifen(e, c) {
-    const r = 12 + vizBass * 10, k = 4 + e.laut * 12, n = e.n * 2 + 1; let ax, ay;
-    for (let i = 0; i <= 150; i++) { const a = i / 150 * 2 * Math.PI, x = VIZ_M + Math.cos(a + e.dreh) * r + Math.cos(a * n - e.dreh * 2) * k, y = VIZ_M + Math.sin(a + e.dreh) * r + Math.sin(a * n - e.dreh * 2) * k; if (i) vizFaden(ax, ay, x, y, c * .85); ax = x; ay = y; }
-  },
-  /** Zwei Kreise aus Punkten, der äußere zeigt die Tonhöhen. */
-  punkte(e, c) {
-    for (let i = 0; i < 64; i++) { const a = i / 64 * 2 * Math.PI, h = vizHoch[i < 32 ? i >> 1 : 63 - i >> 1]; for (const [r, d] of [[16 + h * 26, 1], [10 + vizBass * 14, -1.6]]) { const w = a + e.dreh * d, p = (VIZ_M + Math.sin(w) * r + .5 | 0) * VIZ + (VIZ_M + Math.cos(w) * r + .5 | 0); vizP[p] = vizP[p + 1] = c; } }
-  },
+  schleifen(e, s, u, v, d, l) { const a = v * 2 * Math.PI, r = 12 + vizBass * 10, k = 4 + l * 12, w = a * (e.n * 2 + 1) - d * 2; vizX = Math.cos(a + d) * r + Math.cos(w) * k; vizY = Math.sin(a + d) * r + Math.sin(w) * k; },
+  /** Die Wellenlinie: eine kräftige Schwingung von Rand zu Rand. */
+  linie(e, s, u, v) { vizX = (v - .5) * VIZ; vizY = -vizWelle[v * 127 | 0] * 54; },
   /** Eine Schwingung quer durchs Bild, die sich langsam dreht. */
-  welle(e, c) {
-    const x = Math.cos(e.dreh), y = Math.sin(e.dreh); let ax, ay;
-    for (let i = 0; i < 96; i++) { const l = (i - 47.5) * (.5 + .55 * e.laut), s = vizWelle[i] * 24 * Math.min(1, i / 10, (95 - i) / 10), px = VIZ_M + x * l - y * s, py = VIZ_M + y * l + x * s; if (i) vizFaden(ax, ay, px, py, c); ax = px; ay = py; }
-  }
+  welle(e, s, u, v, d, l) { vizQuer(d, (v - .5) * 95 * (.5 + .55 * l), vizSchwung(v) * 24); }
 };
-/* Farben: Grund, Schleier, Linien, dazu ein Ton zwischen Grund und Schleier. Auch helle Gründe sind dabei. */
-const vizToene = ['12021c 5a3aa0 b79bf0 ffffff', '050a1c 5a1a86 5fd49a e6fff0', '100c1e 4a5a8c c9b8a0 ffffff', '06150c 1f7d3f 4fd58c f07ae8', '1c0f24 6b5538 b6e93a f4ffb0', '16003a 6a24e0 ff7f94 ffd9a8', '0a1a2c 2d6a8c ff8f2e ffe58a', '2a0408 a01224 5a3aa8 f7dc3c', '180c04 a8541c ffa76b fff1dc', 'dfe6f7 9db8f2 5b87ea 2b4fb8', 'e2f4e6 a9c4b0 6e8a7a 1c2a24', '1a0420 7a1590 cf7be6 fff0ff', '04141a 117a86 6fe3d2 f2ffd8', '1c0408 c2202e ff6f61 ffd6cc']
-  .map(z => z.split(' ').flatMap(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16))));
-/** Was in welchem Bild vorkommt. Das erste mischt alles. */
-const vizArten = [
-  { wege: ['spirale', 'strudel', 'strahlen', 'raute', 'marmor', 'wellen', 'schweif', 'kacheln', 'streifen'], linien: ['arme', 'arme', 'arme', 'ring', 'schleifen', 'punkte', 'welle'] },
-  { wege: ['spirale', 'strudel', 'strahlen', 'raute'], linien: ['arme'] },
-  { wege: ['wellen', 'marmor', 'strudel'], linien: ['ring', 'punkte', 'schleifen'] },
-  { wege: ['kacheln', 'kacheln', 'streifen'], linien: ['arme', 'welle', 'schleifen'] }
+/** Zeichnet die Fäden. Zwischen zwei Formen a und b liegt jeder Punkt auf dem Weg von der einen zur anderen, die Fäden brechen nacheinander auf. */
+function vizFaeden(a, b, k, d, l, c) {
+  for (let s = 0; s < VIZ_F; s++) {
+    let q = Math.max(0, Math.min(1, k * 1.6 - s * 7 % VIZ_F / VIZ_F * .6)), ax, ay; q = q * q * (3 - 2 * q); const dick = a.dick + ((b ? b.dick : a.dick) - a.dick) * q;
+    for (let i = 0; i < VIZ_P; i++) {
+      const u = i / (VIZ_P - 1), v = (s + u) / VIZ_F; let x = 0, y = 0;
+      if (q < 1) { vizFormen[a.form](a, s, u, v, d, l); x = vizX * (1 - q); y = vizY * (1 - q); }
+      if (q > 0) { vizFormen[b.form](b, s, u, v, d, l); x += vizX * q; y += vizY * q; }
+      x += VIZ_M; y += VIZ_M; if (i) { vizFaden(ax, ay, x, y, c); if (dick > .05) vizFaden(ax, ay + 1, x, y + 1, c * dick); } ax = x; ay = y;
+    }
+  }
+}
+/* Farben: Grund, Schleier, Linien, dazu ein Ton zwischen Grund und Schleier. Der Grund ist immer dunkel, sonst verschwänden die Linien auf dem Weg von hell nach dunkel. */
+const vizToene = ['12021c 5a3aa0 b79bf0 ffffff', '050a1c 5a1a86 5fd49a e6fff0', '100c1e 4a5a8c c9b8a0 ffffff', '06150c 1f7d3f 4fd58c f07ae8', '1c0f24 6b5538 b6e93a f4ffb0', '16003a 6a24e0 ff7f94 ffd9a8', '0a1a2c 2d6a8c ff8f2e ffe58a', '2a0408 a01224 5a3aa8 f7dc3c', '180c04 a8541c ffa76b fff1dc', '1a0420 7a1590 cf7be6 fff0ff', '04141a 117a86 6fe3d2 f2ffd8', '1c0408 c2202e ff6f61 ffd6cc']
+  .map(vizHsv);
+/** Vier Farben als Farbton, Sättigung und Helligkeit. So wandert Rot über Violett nach Blau und nicht über Grau. */
+function vizHsv(z) {
+  return z.split(' ').flatMap(f => { const [r, g, b] = [0, 2, 4].map(i => parseInt(f.slice(i, i + 2), 16) / 255), m = Math.max(r, g, b), c = m - Math.min(r, g, b); return [c ? (m === r ? (g - b) / c + 6 : m === g ? (b - r) / c + 2 : (r - g) / c + 4) % 6 : -1, m ? c / m : 0, m]; });
+}
+/** Farbton h von 0 bis 6, Ergebnis ab Stelle o in vizTon3. */
+function vizTonRgb(o, h, s, v) { for (let i = 0; i < 3; i++) { const k = (h + 5 - i * 2 + 6) % 6; vizTon3[o + i] = 255 * v * (1 - s * Math.max(0, Math.min(1, k, 4 - k))); } }
+/** Die Szenen. rest: wie viel vom vorigen Bild bleibt, von 256. */
+const vizSzenen = [
+  { wege: ['spirale', 'strudel', 'strahlen', 'raute'], formen: ['arme'] },
+  { wege: ['wellen', 'marmor', 'strudel', 'schweif'], formen: ['ring', 'bluete', 'schleifen'] },
+  { wege: ['kacheln'], formen: ['arme', 'welle', 'schleifen'] },
+  { wege: ['streifen'], formen: ['arme', 'welle', 'schleifen'] },
+  { wege: ['ruhe'], formen: ['linie'], rest: 226, dick: 1, ton: vizHsv('00000a 005a20 00d25a e4ffe8') }
 ];
-let vizSzene = null; const vizTon3 = new Float32Array(12);
-function vizFliessen(dt, nr) {
-  const art = vizArten[nr], t = vizZeit; let e = vizSzene;
-  if (e?.nr !== nr) { e = vizSzene = { nr, sinn: 1, dreh: vizZahl(0, 6), laut: .3, bassMittel: .3, wegBis: 0, linieBis: 0, farbBis: 0 }; }
+const VIZ_WANDEL = 14; let vizSzene = null, vizFolge = [];     // VIZ_WANDEL: Sekunden für eine Verwandlung
+/** Sucht die nächste Szene aus. Erst wenn alle an der Reihe waren, kommt eine wieder. */
+function vizNaechste(alt) {
+  if (!vizFolge.length) { vizFolge = mix([...vizSzenen]); if (vizFolge[0] === alt?.art) vizFolge.push(vizFolge.shift()); }
+  const art = vizFolge.shift();
+  return { art, weg: vizTabelle(vizAus1(art.wege)), rest: art.rest || 248, ton: art.ton || vizAus1(vizToene.filter(t => t !== alt?.ton)), form: vizAus1(art.formen), dick: art.dick || 0, n: vizAus1([4, 6]), bogen: vizSeite() * vizZahl(.2, 1.5), sinn: vizSeite() };
+}
+function vizFliessen(dt) {
+  const z = vizSzene ||= { jetzt: vizNaechste(), dann: null, k: 0, bis: vizZeit + 7, dreh: 0, eilig: false, laut: .3, mittel: .3, schlag: 0, schub: 0 }, t = vizZeit;
   // Lautheit und Schläge
   let l = 0; for (let b = 0; b < VIZ_BAND; b++) l += vizHoch[b]; l /= VIZ_BAND;
-  e.laut += (l - e.laut) * Math.min(1, dt * (l > e.laut ? 9 : 2.5)); const schlag = vizBass > e.bassMittel + .16 && t - (e.schlag || 0) > .25; e.bassMittel += (vizBass - e.bassMittel) * Math.min(1, dt * 2.5); if (schlag) { e.schlag = t; e.schub = 1; }
-  e.schub = Math.max(0, (e.schub || 0) - dt * 3.5);
-  const faellig = bis => t > bis && (schlag || t > bis + 3);
-  const neu = (liste, alt) => { const x = nr === 3 && Math.random() < .5 ? liste : liste.filter(n => n !== alt); return vizAus1(x.length ? x : liste); };
-  if (!e.weg || faellig(e.wegBis)) { e.wegName = neu(art.wege, e.wegName); e.weg = vizTabelle(e.wegName); e.wegBis = t + vizZahl(8, 14); }
-  else if (!e.linie || faellig(e.linieBis)) { e.linie = neu(art.linien, e.linie); e.n = vizAus1([4, 5, 6, 8]); e.doppelt = e.n < 6 ? 2 : 1; e.bogen = vizSeite() * vizZahl(.2, 1.5); e.sinn = vizSeite(); e.linieBis = t + vizZahl(9, 16); }
-  if (!e.ziel || faellig(e.farbBis)) { e.ziel = neu(vizToene, e.ziel); if (!e.farbBis) vizTon3.set(e.ziel); e.farbBis = t + vizZahl(9, 15); }
+  z.laut += (l - z.laut) * Math.min(1, dt * (l > z.laut ? 9 : 2.5)); const schlag = vizBass > z.mittel + .16 && t - z.schlag > .25; z.mittel += (vizBass - z.mittel) * Math.min(1, dt * 2.5);
+  z.schub = schlag ? 1 : Math.max(0, z.schub - dt * 3.5); if (schlag) z.schlag = t;
+  // Verwandeln: beginnt möglichst auf einem kräftigen Bass, nach einem Tippen sofort und dreimal so schnell
+  if (z.weiter) z.eilig = true;
+  if (!z.dann && (z.weiter || t > z.bis && (schlag || t > z.bis + 3))) { z.dann = vizNaechste(z.jetzt); z.k = 0; }
+  z.weiter = false;
+  if (z.dann && (z.k += dt / VIZ_WANDEL * (z.eilig ? 3 : 1)) >= 1) { z.jetzt = z.dann; z.dann = null; z.k = 0; z.eilig = false; z.bis = t + vizZahl(4, 8); }
+  const { jetzt: a, dann: b } = z, k = z.k * z.k * (3 - 2 * z.k);     // langsam anfangen und langsam ankommen
   // Das vorige Bild verschieben, etwas dunkler
-  const w = e.weg, p = vizP, q = vizQ, rest = 248;
-  for (let i = 0, k = 0; i < q.length; i++, k += 3) { const o = w[k], u = w[k + 1], v = w[k + 2]; q[i] = ((p[o] * (16 - u) + p[o + 1] * u) * (16 - v) + (p[o + VIZ] * (16 - u) + p[o + VIZ + 1] * u) * v) * rest >> 16; }
+  const v = a.weg, w = b?.weg, m = Math.round(k * 256), p = vizP, q = vizQ, rest = b ? a.rest + (b.rest - a.rest) * k | 0 : a.rest;
+  for (let i = 0, j = 0; i < q.length; i++, j += 2) {
+    let x = v[j], y = v[j + 1]; if (w) { x += (w[j] - x) * m >> 8; y += (w[j + 1] - y) * m >> 8; }
+    const o = (y >> 4) * VIZ + (x >> 4); x &= 15; y &= 15; q[i] = ((p[o] * (16 - x) + p[o + 1] * x) * (16 - y) + (p[o + VIZ] * (16 - x) + p[o + VIZ + 1] * x) * y) * rest >> 16;
+  }
   vizP = q; vizQ = p;
-  e.dreh += dt * vizKraft * e.sinn * (.35 + e.laut * .9 + e.schub * 1.6);
-  if (e.linie) vizLinien[e.linie](e, (.3 + .7 * vizKraft) * (185 + 40 * e.laut + 30 * e.schub));
-  // Farben wandern weich zur nächsten Zusammenstellung
-  for (let i = 0; i < 12; i++) vizTon3[i] += (e.ziel[i] - vizTon3[i]) * Math.min(1, dt * .9);
-  const f = vizTon3, mehr = 1 + e.schub * .12;
-  for (let i = 0; i < 256; i++) { const x = Math.min(2.999, (i / 255) ** 1.35 * mehr * 3), s = x | 0, g = x - s, a = s * 3; vizFarbe[i] = vizRgb(f[a] + (f[a + 3] - f[a]) * g, f[a + 1] + (f[a + 4] - f[a + 1]) * g, f[a + 2] + (f[a + 5] - f[a + 2]) * g); }
+  const hell = (.3 + .7 * vizKraft) * (185 + 40 * z.laut + 30 * z.schub);
+  z.dreh += dt * vizKraft * (b ? a.sinn + (b.sinn - a.sinn) * k : a.sinn) * (.35 + z.laut * .9 + z.schub * 1.6);
+  vizFaeden(a, b, z.k, z.dreh, z.laut, hell);
+  const mehr = 1 + z.schub * .12;
+  for (let i = 0; i < 12; i += 3) {
+    let [h, s, v] = a.ton.slice(i, i + 3);
+    if (b) { let [g, u, w] = b.ton.slice(i, i + 3); if (h < 0) h = g; if (g < 0) g = h; const d = (g - h + 9) % 6 - 3; h += d * k; s += (u - s) * k; v += (w - v) * k; }
+    vizTonRgb(i, (h + 12) % 6, s, v);
+  }
+  for (let i = 0, f = vizTon3; i < 256; i++) { const x = Math.min(2.999, (i / 255) ** 1.35 * mehr * 3), s = x | 0, g = x - s, o = s * 3; vizFarbe[i] = vizRgb(f[o] + (f[o + 3] - f[o]) * g, f[o + 1] + (f[o + 4] - f[o + 1]) * g, f[o + 2] + (f[o + 5] - f[o + 2]) * g); }
 }
-/* Die Reihenfolge beim Antippen: Mischung, Strahlen, Ringe, Kacheln, Balken, Wellenlinie. */
-const vizMaler = [...vizArten.map((_, i) => dt => vizFliessen(dt, i)), vizBalken, vizLeuchten];
+const vizTon3 = new Float32Array(12);
 function vizMalen() {
   const c = vizFlaeche, jetzt = performance.now(), dt = Math.min(.1, (jetzt - vizZuletzt) / 1000); if (!c?.isConnected) return; vizZuletzt = jetzt;
-  vizMessen(dt); vizMaler[vizArt() - 1](dt);
+  vizMessen(dt); vizFliessen(dt);
   for (let i = 0; i < vizP.length; i++) vizAus[i] = vizFarbe[vizP[i]];
   c.getContext('2d', { alpha: false }).putImageData(vizBild, 0, 0);
 }
@@ -17125,7 +17122,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.44', ['Der Visualizer sieht jetzt mehr nach dem alten Windows Media Player aus: drehende Strahlen, Ringe und Kacheln, die ineinanderfließen und ständig die Farbe wechseln. Tippe auf das Bild, dann kommt das nächste. Balken und Wellenlinie gibt es weiter.']],
+  ['1.45', ['Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.']],
   ['1.42', ['Wenn du Navidrome auf Version 0.64 oder neuer bringst, bleiben deine Herzen, Playlists und Downloads mit Songs von deinem Server in Musiktunnel erhalten.']],
   ['1.41', ['Die App lädt jetzt von Anfang an fünf Songs im Voraus. Wie viele es sein sollen, wählst du in den Einstellungen unter „Puffer“.', 'Welche Version du hast, steht jetzt ganz unten in den Einstellungen.']],
   ['1.39', ['Die Suche zeigt jetzt gleich deine Musik: zuletzt gehörte und meistgespielte Alben. „Smart Shuffle“ mischt deine ganze Bibliothek.', 'Deine automatischen Playlists heißen jetzt „Rückblick“ und haben eigene Cover. In der Suche blätterst du durch alle Monate und Jahre.']],
@@ -18256,7 +18253,7 @@ const A = {
   setklein: () => { me.noKlein = !me.noKlein; keep(); route(); }, setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setplatte: () => { me.noPlatte = !me.noPlatte; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   wikija: () => { if (!me.wiki) A.setwiki(); }, wikinein: () => { me.wikiNein = true; keep(); route(); }, lrcja: () => { me.lrc = true; textForget(); keep(); textNow = null; textDraw(); }, lrcnein: () => { me.lrcNein = true; keep(); if (textNow?.d) textLines(textNow.d); },
   setwiki: () => { me.wiki = !me.wiki; me.wikiNein = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
-  viz: () => { me.vizAn = !me.vizAn; if (!me.vizAn) vizFrei(); keep(); route(); }, vizbild: () => { me.vizBild = vizArt() % vizMaler.length + 1; if (vizArt() > vizArten.length) vizP.fill(0); vizKraft = Math.max(vizKraft, .35); vizPause = 0; keep(); vizMalen(); vizLos(); }, vizmobil: () => { vizMobil = true; vizFrei(); vizHinweis(); },
+  viz: () => { me.vizAn = !me.vizAn; if (!me.vizAn) vizFrei(); keep(); route(); }, vizbild: () => { if (vizSzene) vizSzene.weiter = true; vizKraft = Math.max(vizKraft, .35); vizPause = 0; vizLos(); }, vizmobil: () => { vizMobil = true; vizFrei(); vizHinweis(); },
   text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings'; },
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) springen(s); me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
   setbib: () => { me.noBib = !me.noBib; keep(); route(); }, bibcover: () => { me.bibCover = !me.bibCover; keep(); route(); }, bibload: () => { bibError = ''; bibPaint(); bibLoad(); }, bibadd: (d, b) => bibAdd(d.id, b), bibagain: d => { bibBad.delete(d.id); route(); },
