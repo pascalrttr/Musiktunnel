@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-fN5QxzKaIJbbEU0iHaN8IJQJMRNbrx1I2SK64aFh92w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-mHOBO3A7I9gvP4wtblffRsnIcURYKe76aJGEuf8ZuzA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -15620,7 +15620,7 @@ new MutationObserver(() => { for (const i of document.querySelectorAll('img[data
    covKopien: Kennung des Covers -> { b: Bild, at: wann geholt, url }. Am Computer holt die App alle Cover der Bibliothek vorab, am Handy nur die, die man gesehen hat.
    Songs gehen vor: Startet einer, bricht das Laden hier ab und wartet. Lässt ein Server keine Kopie zu, lädt das Cover wie ohne Vorrat. */
 const VOR_PX = 480, VOR_ALT = 30 * 864e5, VOR_FRISCH = 7 * 864e5, vorBox = box('musik-app-cover');
-const covKopien = new Map(), vorOffen = new Set(), vorNein = new Set(); const vorHalt = new Set(); let vorLauf = false, vorVoll = false;
+const covKopien = new Map(), vorOffen = new Set(), vorNein = new Set(); const vorHalt = new Set(); let vorLauf = false, vorVoll = false, vorRuhe = 0;
 const vorKey = src => /^server:/.test(src || '') ? src.replace(/^(server:[\w-]+)\/[go]\//, '$1/b/') : /^https?:/.test(src || '') && src.length < 1000 && !src.startsWith(SAMPLE) ? src : '';
 /** Adresse der Kopie. Adressen anzulegen kostet am Handy spürbar Zeit, deshalb beim Zeichnen höchstens 40 neue auf einmal. Den Rest legt die App kurz nach dem Start in kleinen Portionen an
     oder vorEye, sobald das Bild in die Nähe kommt (data-vor). */
@@ -15640,7 +15640,7 @@ async function vorLos() {
   if (vorLauf) return; vorLauf = true; const warte = ms => new Promise(ok => setTimeout(ok, ms));
   const gehen = async () => {
     while (vorOffen.size && !vorVoll && navigator.onLine && (amComputer || !document.hidden)) {
-      if (songKommt() || !audio.paused && vorrat() < 8) { await warte(400); continue; }
+      if (songKommt() || performance.now() < vorRuhe || !audio.paused && vorrat() < 8) { await warte(400); continue; }
       const [k] = vorOffen; vorOffen.delete(k); await vorHolen(k); await warte(amComputer ? 20 : 100);
     }
   };
@@ -15654,7 +15654,7 @@ async function vorHolen(k) {
     const o = { credentials: 'omit', signal: halt.signal, priority: 'low', ...(covKopien.has(k) && !nah ? { cache: 'no-cache' } : {}), ...srvOpt(k) };
     // Hat der Browser das Bild schon ohne Leseerlaubnis im Speicher, fragt der zweite Versuch frisch nach.
     const r = await fetch(u, o).catch(e => { if (halt.signal.aborted || nah || !(amComputer || vomSrv)) throw e; return fetch(u, { ...o, cache: 'reload' }); });
-    const p = r.ok && await readMax(r, MAX_COVER, ''), b = p && await vorKlein(p); if (!b) return void vorNein.add(k);
+    const p = r.ok && await readMax(r, MAX_COVER, ''); while (performance.now() < vorRuhe) await new Promise(ok => setTimeout(ok, 300)); halt.signal.throwIfAborted(); const b = p && await vorKlein(p); if (!b) return void vorNein.add(k);
     const v = { b, at: Date.now() }; try { await vorBox.put(k, { k, ...v }); } catch { vorVoll = true; return; }
     const alt = covKopien.get(k); covKopien.set(k, v); if (alt?.url) setTimeout(() => URL.revokeObjectURL(alt.url), 60e3);
   } catch { if (halt.signal.aborted && halt.signal.reason !== 'spaet') vorOffen.add(k); else if (navigator.onLine) { vorNein.add(k); if (!vomSrv && !nah && !covKopien.has(k)) vorBox.put(k, { k, at: Date.now() }).catch(() => {}); } }   // ohne Bild: Dieser Server erlaubt keine Kopie, eine Woche lang nicht mehr fragen
@@ -15682,6 +15682,7 @@ async function vorScharf(i) {
   if (i.isConnected && i.dataset.scharf === src) { i.decoding = 'sync'; i.src = t.src; }
 }
 document.addEventListener('load', e => { const i = e.target; const k = i.dataset?.cov; if (k && i.naturalWidth > 1) vorMerken(k, i.src === covKopien.get(k)?.url ? VOR_ALT : VOR_FRISCH); }, true);
+document.addEventListener('click', () => { vorRuhe = performance.now() + 1500; }, true);      // nach jedem Tippen kurz still, falls gleich ein Song startet
 audio.addEventListener('loadstart', () => { for (const h of vorHalt) h.abort(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && vorOffen.size) vorLos(); }); addEventListener('online', () => { vorNein.clear(); if (vorOffen.size) vorLos(); });
 if (!window.GESTALTEN) { setTimeout(vorAnlegen, 1e3); setTimeout(vorVorab, 5e3); setInterval(vorVorab, 60e3); setTimeout(vorPutzen, 30e3); }
