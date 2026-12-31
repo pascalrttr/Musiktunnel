@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-UGeBP5I89aIfYyzhbGHV8FFvMnLG8asVmGqxfsdspzA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-2XY5P1fwlUjTx8wTxvS/0tVgBv7Fgttysr8nPuYQ8iI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -71,6 +71,10 @@ input::placeholder{color:var(--soft);opacity:1}
 .shelf::-webkit-scrollbar{display:none}.shelf>*{flex:0 0 min(42vw,180px);scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,42vw),1fr));gap:22px 14px}
 .card{display:block;min-width:0}.card b{display:block;overflow-wrap:anywhere;font-weight:600;margin-top:8px;line-height:1.25}.card span{font-size:14.5px;color:var(--soft);display:block}
+.gb{overflow-x:auto;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 8px;scrollbar-width:thin}.gb>div{position:relative}.gb svg{overflow:visible}.gb>div>svg{position:absolute;inset:0}.gb path{vector-effect:non-scaling-stroke}.gb>div>svg path{fill:none;stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:2}
+.gp{position:absolute;display:flex;align-items:center;height:52px}.gp .go{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:12px;text-align:left;font-size:17px;font-weight:500}.gp i{flex:none;width:16px;height:16px;margin:0 2px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}.gp .mehr i{background:var(--hot)}.gp.auf i{background:var(--ink)}.gp.auf .cut{font-weight:700}.gp small{color:var(--soft);font-size:14px;font-weight:400}
+@media(min-width:860px){.gp{height:40px;margin-top:5px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:20px;padding-left:8px;background:var(--bg)}.gp .go{font-size:16px}.gp.auf{border-color:var(--ink)}}
+@media(prefers-reduced-motion:no-preference){.gp.neu{animation:gp .22s ease-out}@keyframes gp{from{opacity:0;transform:translateX(-14px)}}}
 .links{display:grid}.links a{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
 .links a span:nth-of-type(2){margin-left:auto;font-size:15px;font-weight:400;color:var(--soft)}
 
@@ -13276,7 +13280,18 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ohne Genre": "No genre",
    "Genres durchsuchen": "Search genres",
    "Bei deinen Songs ist kein Genre eingetragen.": "None of your songs have a genre.",
-   "Neu in der Bibliothek: Genres. Jedes Genre ist auch eine Playlist, die sich von selbst füllt. Du findest sie auch bei den Playlists im Ordner „Genres“.": "New in the library: genres. Each genre is also a playlist that fills itself. You’ll also find them under Playlists, in the “Genres” folder.",
+   "Neu in der Bibliothek: Genres als Baum. Tippe auf ein grobes Genre, dann klappen die feineren auf. Jeden Punkt kannst du direkt abspielen.": "New in the library: genres as a tree. Tap a broad genre to unfold the finer ones. You can play every point directly.",
+   "Die groben Genres findest du auch als Playlists im Ordner „Genres“. Sie füllen sich von selbst.": "You’ll also find the broad genres as playlists in the “Genres” folder. They fill themselves.",
+   "Elektronisch": "Electronic",
+   "Klassik": "Classical",
+   "Folk und Country": "Folk and country",
+   "R&B und Soul": "R&B and soul",
+   "Reggae und Ska": "Reggae and ska",
+   "Weltmusik": "World music",
+   "Film und Spiele": "Film and games",
+   "Gesprochenes": "Spoken word",
+   "Weitere": "Other",
+   "Alle Songs": "All songs",
    "Am Handy stehen die Jahreszeiten nicht mehr in der Bibliothek. Du findest sie in den Einstellungen.": "On your phone, seasons are no longer in the library. You’ll find them in the settings.",
    "Welche Playlists sollen hinein?": "Which playlists should go in?",
    "Noch leer. Zieh Playlists hierher oder tippe auf den Stift.": "Nothing here yet. Drag playlists here or tap the pencil.",
@@ -14402,31 +14417,103 @@ function index() {
   for (const p of me.playlists) p.tracks = fill(p.tracks);
 }
 /* ---------- Genres ----------
-   Jeder Song bringt seine Genres mit (t.genre), aus der Datei, dem Feed oder vom eigenen Server. Jedes Genre ist zugleich eine automatische Playlist. Gespeichert wird davon nichts.
-   genreListe() sammelt sie erst, wenn eine Seite sie braucht, und dann einmal je Stand der Bibliothek. Beim Abspielen wird nichts gerechnet.
-   „Hip-Hop“, „Hip Hop“ und „HipHop“ sind ein Genre, „R&B“ und „R'n'B“ auch. Es heißt so, wie es am häufigsten geschrieben ist. */
-const OHNE_GENRE = 'ohne';
+   Jeder Song bringt seine Genres mit (t.genre), aus der Datei, dem Feed oder vom eigenen Server. Die App ordnet sie zu einem Baum: oben grobe Genres, darunter immer feinere.
+   Zu jedem Punkt gehören alle Songs, die darunter liegen. Er ist zugleich eine automatische Playlist. Gespeichert wird davon nichts.
+   genreListe() sammelt erst, wenn eine Seite es braucht, und dann einmal je Stand der Bibliothek. Beim Abspielen wird nichts gerechnet.
+   „Hip-Hop“, „Hip Hop“ und „HipHop“ sind ein Genre, „R&B“ und „R'n'B“ auch. Es heißt so, wie es am häufigsten geschrieben ist.
+   GENRE_BAUM: Name=andere Schreibweise{feinere Genres}. Was nicht darin steht, wird nach seinen Wörtern eingeordnet („Norwegian Black Metal“ zu Black Metal), sonst steht es unter „Weitere“. */
+const OHNE_GENRE = 'ohne', WEITERE = 'weitere';
+const GENRE_OBEN = { elektronisch: merk`Elektronisch`, klassik: merk`Klassik`, folkncountry: merk`Folk und Country`, rnbnsoul: merk`R&B und Soul`, reggaenska: merk`Reggae und Ska`, weltmusik: merk`Weltmusik`, filmnspiele: merk`Film und Spiele`, gesprochenes: merk`Gesprochenes`, [WEITERE]: merk`Weitere` };
+const GENRE_BAUM = `Rock=Pop/Rock=Rock/Pop=Rock & Pop{Alternative Rock=Alternative=Alternativ=Alt Rock=Alternativ und Indie=Alternative & Indie{Grunge{Post-Grunge},Britpop,Noise Rock,Shoegaze=Shoegazing,Slowcore,College Rock,Funk Rock},Indie Rock=Indie=Indie Alternative{Math Rock,Midwest Emo,Garage Rock Revival,Post-Punk Revival,Lo-Fi Indie},Classic Rock,Hard Rock{Glam Rock,Glam Metal=Hair Metal,Stoner Rock{Desert Rock},Arena Rock=AOR},Psychedelic Rock=Psychedelic=Psych Rock=Psychedelia{Krautrock,Space Rock,Acid Rock,Neo-Psychedelia},Progressive Rock=Prog Rock=Prog{Art Rock,Canterbury Scene},Post-Rock,Punk=Punk Rock{Post-Punk=Postpunk{Gothic Rock=Goth=Goth Rock=Gothic{Darkwave=Dark Wave,Deathrock},No Wave,Coldwave=Cold Wave},Pop Punk=Punk-Pop,Hardcore Punk=Hardcore{Post-Hardcore,Melodic Hardcore,Crust Punk=Crust,Screamo},Emo,Skate Punk,Ska Punk,Folk Punk,Riot Grrrl,Oi!,Deutschpunk},New Wave{Neue Deutsche Welle=NDW},Rock & Roll=Rockabilly=Rock and Roll=Rock'n'Roll,Garage Rock=Garage,Folk Rock,Blues Rock,Country Rock,Southern Rock,Surf Rock=Surf,Soft Rock,Pop Rock,Heartland Rock,Industrial Rock,Experimental Rock,Deutschrock=German Rock,Rap Rock,Yacht Rock},
+Metal=Heavy Metal{Black Metal{Atmospheric Black Metal,Blackgaze},Death Metal{Melodic Death Metal=Melodeath,Technical Death Metal,Deathcore},Thrash Metal=Thrash{Speed Metal},Doom Metal=Doom{Sludge Metal=Sludge,Stoner Metal,Drone Metal},Power Metal{Symphonic Metal},Progressive Metal=Prog Metal{Djent},Metalcore,Nu Metal=Nu-Metal,Alternative Metal,Folk Metal{Viking Metal,Pagan Metal},Gothic Metal,Industrial Metal{Neue Deutsche Härte=NDH},Post-Metal,Groove Metal,Grindcore,Rap Metal},
+Pop=Popmusik{Indie Pop{Bedroom Pop,Twee Pop},Dream Pop,Synthpop=Synth-Pop=Electropop=Electro-Pop=Technopop,Dance Pop,Art Pop{Baroque Pop=Chamber Pop},Power Pop,Hyperpop,K-Pop=KPop,J-Pop=JPop,C-Pop=Mandopop=Cantopop,Teen Pop,Singer/Songwriter=Singer-Songwriter=Liedermacher=Liedermaching,Schlager=Volkstümlich,Deutschpop=German Pop,Chanson=French Pop,Europop=Eurodance,Italo Pop,Latin Pop,Sophisti-Pop,Traditional Pop=Vocal Pop=Easy Listening=Vocal{Christmas=Weihnachten=Holiday=Weihnachtsmusik},Alternative Pop=Alt-Pop},
+Hip-Hop=Rap=Hip-Hop/Rap=Rap/Hip-Hop=Hip Hop & Rap{Deutschrap=German Hip Hop=German Rap=Deutscher Hip-Hop,Trap{Drill,Cloud Rap,Phonk},Boom Bap,Conscious Hip Hop=Conscious Rap=Political Hip Hop,Alternative Hip Hop=Alternative Rap=Indie Hip Hop,Gangsta Rap=Gangsta=Gangster Rap{G-Funk},East Coast Hip Hop=East Coast Rap,West Coast Hip Hop=West Coast Rap,Southern Hip Hop=Dirty South=Southern Rap{Crunk},Old School Hip Hop=Old School Rap,Jazz Rap,Underground Hip Hop=Underground Rap,Pop Rap,Emo Rap,Instrumental Hip Hop{Lo-Fi Hip Hop=Lofi=Lo-Fi=Chillhop,Turntablism},Grime,Abstract Hip Hop},
+R&B und Soul=R&B/Soul=Soul/R&B=Soul and R&B{R&B=Rhythm & Blues=RnB{Contemporary R&B,Alternative R&B=PBR&B,New Jack Swing},Soul{Neo-Soul=Neosoul=Nu Soul,Motown,Northern Soul,Southern Soul,Psychedelic Soul,Smooth Soul},Funk{P-Funk,Electro-Funk},Disco{Nu-Disco=Nu Disco,Italo Disco=Italo-Disco},Gospel=Christian & Gospel,Doo-Wop=Doo Wop},
+Elektronisch=Electronic=Electronica=Elektronik=Elektronische Musik=Dance/Electronic=Electronic/Dance=Electro=Elektro=Elektronische=EDM=Dance=Club=Dance & EDM{House{Deep House,Tech House,Progressive House,Acid House=Acid,Chicago House,French House=Filter House,Minimal House,Electro House{Big Room,Dutch House},Tropical House,Future House,Afro House{Amapiano},UK Garage=UKG=2-Step{Future Garage,Bassline}},Techno{Minimal Techno=Minimal,Detroit Techno,Dub Techno,Melodic Techno,Hard Techno,Acid Techno,Industrial Techno},Trance{Psytrance=Psychedelic Trance=Goa=Goa Trance,Progressive Trance,Uplifting Trance,Vocal Trance},Drum & Bass=DnB=D&B=Drum'n'Bass{Jungle,Liquid Funk=Liquid Drum & Bass,Neurofunk},Dubstep{Brostep},Ambient{Dark Ambient,Drone,New Age=Meditation,Space Ambient,Ambient Techno},Downtempo=Chillout=Chill-Out=Chill=Lounge{Trip-Hop=Trip Hop,Chillwave},IDM=Intelligent Dance Music{Glitch},Breakbeat=Breaks{Big Beat},Synthwave=Retrowave=Outrun{Vaporwave},Industrial{EBM=Electronic Body Music,Electro-Industrial,Aggrotech},Hardstyle,Hardcore Techno=Gabber=Happy Hardcore,Electroclash,Electro Swing,Indietronica=Indie Electronic=Indietronic,Folktronica,Experimental Electronic,Bass Music=Future Bass,Footwork=Juke,Leftfield,Chiptune=8-Bit=Bitpop},
+Jazz{Bebop{Hard Bop},Swing{Big Band},Cool Jazz,Free Jazz{Avant-Garde Jazz},Modal Jazz,Fusion=Jazz Fusion=Jazz-Funk=Jazz Funk,Smooth Jazz,Vocal Jazz,Latin Jazz{Bossa Nova},Acid Jazz=Nu Jazz=Nu-Jazz,Spiritual Jazz,Gypsy Jazz=Jazz Manouche,Contemporary Jazz=Modern Jazz,Dixieland=Traditional Jazz=New Orleans Jazz,Soul Jazz,Ragtime},
+Blues{Delta Blues=Country Blues,Chicago Blues,Electric Blues,Acoustic Blues,Soul Blues,Boogie-Woogie=Boogie},
+Klassik=Classical=Classical Music=Klassische Musik=Classic{Baroque=Barock,Romantic=Romantik=Romantic Classical,Renaissance=Early Music=Alte Musik,Classical Period=Wiener Klassik,Modern Classical=Neoklassik=Neoclassical=Neo-Classical=Contemporary Classical=Zeitgenössische Klassik{Minimalism=Minimal Music},Opera=Oper{Operetta=Operette},Chamber Music=Kammermusik,Orchestral=Orchestra=Orchester{Symphony=Sinfonie=Symphonie},Choral=Chor=Chormusik=Choir{Gregorian Chant=Gregorianik},Piano=Klavier=Solo Piano,Impressionism=Impressionismus,Avant-Garde=Avantgarde},
+Folk und Country{Folk=Folklore=Volksmusik=Folk Music{Indie Folk{Freak Folk},Contemporary Folk,Traditional Folk,Folk Pop,Psychedelic Folk,Celtic=Keltisch=Irish Folk=Celtic Folk,Neofolk=Neo-Folk,Acoustic=Akustik},Country=Country & Western{Alternative Country=Alt-Country=Alt Country,Outlaw Country,Honky Tonk,Bluegrass,Country Pop,Contemporary Country},Americana},
+Reggae und Ska{Reggae{Roots Reggae=Roots,Dub,Dancehall=Ragga,Lovers Rock},Ska{Rocksteady}},
+Latin=Latino=Latin Music=Lateinamerikanische Musik{Salsa,Reggaeton=Reggaetón,Cumbia,Bachata,Merengue,Samba,Tango,Mambo,Son Cubano,MPB=Música Popular Brasileira,Tropicália,Latin Rock,Flamenco,Mariachi},
+Weltmusik=World=World Music=Weltmusik=Worldbeat=Folk, World & Country=International{Afrobeat=Afrobeats=Afro-Pop=Afropop,African=Highlife=Afrikanische Musik,Balkan=Balkan Brass,Klezmer,Fado,Raï=Rai,Arabic=Arabische Musik,Indian=Bollywood=Indian Classical,Turkish=Anatolian Rock,Hawaiian,Polka},
+Film und Spiele=Soundtracks{Soundtrack=OST=Original Soundtrack=Filmmusik=Film Score=Score=Film=Movie Soundtrack,Video Game Music=Game=Games=Game Soundtrack=VGM=Video Game,Musical=Show Tunes=Musicals=Broadway,Anime},
+Gesprochenes=Spoken Word=Spoken{Hörbuch=Audiobook=Audiobooks=Hörbücher,Hörspiel=Audio Drama,Comedy=Humor=Kabarett,Speech,Poetry=Lyrik,Kindermusik=Children's Music=Children=Kinder=Kids=Kinderlieder=Kindermusik und Hörspiele}`;
 const genreKey = g => { const s = g.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/&|\band\b|\bund\b/g, 'n').replace(/[^\p{L}\p{N}]+/gu, ''); return s === 'rb' ? 'rnb' : s || g; };
+let genrePlan = null;
+/** Liest GENRE_BAUM. orte: Kennung -> { name, up }, auch: andere Schreibweise -> Kennung. */
+function genreBaum() {
+  if (genrePlan) return genrePlan;
+  const orte = new Map(), auch = new Map(), oben = []; let k = '';
+  for (const [w] of GENRE_BAUM.replace(/, World/g, ' World').matchAll(/[{},]|[^{},]+/g)) {
+    if (w === '{') oben.push(k); else if (w === '}') oben.pop(); else if (w !== ',' && w.trim()) {
+      const [name, ...mehr] = w.trim().split('='); k = genreKey(name); if (!orte.has(k)) orte.set(k, { name, up: oben[oben.length - 1] || '' });
+      for (const x of [name, ...mehr]) if (!auch.has(genreKey(x))) auch.set(genreKey(x), k);
+    }
+  }
+  return genrePlan = { orte, auch };
+}
+/** Wohin ein Genre gehört, das nicht im Baum steht: nach seinen letzten Wörtern, dann nach irgendeinem, dann nach der Endung. */
+function genreOrt(name) {
+  const { auch } = genreBaum(), w = name.split(/[^\p{L}\p{N}&'’]+/u).filter(Boolean), n = w.length;
+  for (let len = n; len; len--) for (let i = n - len; i >= 0; i--) { const k = auch.get(genreKey(w.slice(i, i + len).join(' '))); if (k) return k; }
+  const e = /(metal|punk|rock|rap|techno|house|trance|jazz|blues|folk|pop|soul|funk|wave)$/.exec(genreKey(name)); return e && auch.get(e[1] === 'wave' ? 'newwave' : e[1]) || WEITERE;
+}
 function genreListe() {
   if (lib.genres) return lib.genres;
-  const keys = new Map(), by = new Map(), ohne = [];
-  const teile = new Map(), von = g => { let k = teile.get(g); if (!k) teile.set(g, k = String(g).split(';').map(x => x.trim()).filter(Boolean)); return k; };
+  const { orte, auch } = genreBaum(), keys = new Map(), teile = new Map(), kn = new Map(), ohne = [];
+  const von = g => { let k = teile.get(g); if (!k) teile.set(g, k = String(g).split(';').map(x => x.trim()).filter(Boolean)); return k; };
+  const knoten = (k, name) => {
+    let x = kn.get(k); if (x) return x; const o = orte.get(k);
+    kn.set(k, x = { k, id: hash(k), name: GENRE_OBEN[k] ? tr(GENRE_OBEN[k]) : o?.name || name, fest: !!GENRE_OBEN[k] || o?.up === '', namen: new Map(), songs: [], kinder: [] });
+    x.up = k === WEITERE ? '' : o ? o.up : genreOrt(name); if (x.up) knoten(x.up).kinder.push(x); return x;
+  };
   for (const t of lib.tracks.values()) {
     const da = new Set();
     for (const g of t.genre || []) for (const n of von(g)) {
-      let k = keys.get(n); if (!k) keys.set(n, k = genreKey(n));
-      let x = by.get(k); if (!x) by.set(k, x = { id: hash(k), namen: new Map(), songs: [] });
-      if (da.has(k)) continue; da.add(k); x.namen.set(n, (x.namen.get(n) || 0) + 1); x.songs.push(t);
+      let x = keys.get(n); if (!x) { const k = genreKey(n); keys.set(n, x = knoten(auch.get(k) || k, n)); }
+      if (da.has(x)) continue; da.add(x); x.namen.set(n, (x.namen.get(n) || 0) + 1); x.songs.push(t);
     }
     if (!da.size) ohne.push(t);
   }
-  const l = [...by.values()].map(x => ({ id: x.id, name: [...x.namen].sort(([a, m], [b, n]) => n - m || (a < b ? -1 : 1))[0][0], songs: x.songs }));
+  const alle = [], fertig = x => {
+    if (!x.fest && x.namen.size) x.name = [...x.namen].sort(([a, m], [b, n]) => n - m || (a < b ? -1 : 1))[0][0];
+    // Eine Zwischenstufe ohne eigene Songs, unter der nur ein Genre liegt, macht den Weg nur länger.
+    x.kinder = x.kinder.map(fertig).map(c => c.kinder.length === 1 && !c.eigen ? c.kinder[0] : c).sort(byName); x.eigen = x.songs.length;
+    if (x.kinder.length) x.songs = [...new Set([...x.songs, ...x.kinder.flatMap(c => c.songs)])];
+    return x;
+  };
+  const l = [...kn.values()].filter(x => !x.up).map(fertig).sort((a, b) => (a.k === WEITERE) - (b.k === WEITERE) || byName(a, b));
+  const sammeln = x => { alle.push(x); x.kinder.forEach(sammeln); }; l.forEach(sammeln);
   // Jedes Genre soll möglichst ein eigenes Cover zeigen. Wer wenig Auswahl hat, darf zuerst.
-  const weg = new Set(); for (const x of [...l].sort((a, b) => a.songs.length - b.songs.length)) { x.image = (x.songs.find(t => t.image && !weg.has(t.image)) || x.songs.find(t => t.image))?.image || ''; weg.add(x.image); }
-  return lib.genres = { l: l.sort(byName), ohne, map: new Map(l.map(x => [x.id, x])) };
+  const weg = new Set(); for (const x of [...alle].sort((a, b) => a.songs.length - b.songs.length)) { x.image = (x.songs.find(t => t.image && !weg.has(t.image)) || x.songs.find(t => t.image))?.image || ''; weg.add(x.image); }
+  return lib.genres = { l, alle, ohne, map: new Map(alle.map(x => [x.id, x])) };
 }
 /** Ein Genre nach Kennung. Songs ohne Angabe haben eine eigene Seite, aber keine Playlist. */
-const genreVon = id => id === OHNE_GENRE ? { id, name: tr`Ohne Genre`, songs: genreListe().ohne, image: genreListe().ohne.find(t => t.image)?.image || '' } : genreListe().map.get(id);
+const genreVon = id => id === OHNE_GENRE ? { id, name: tr`Ohne Genre`, songs: genreListe().ohne, kinder: [], image: genreListe().ohne.find(t => t.image)?.image || '' } : genreListe().map.get(id);
+/* Der Baum auf der Seite „Genres“: verbundene Punkte. Am Computer öffnen sich die feineren Genres nach rechts, am Handy darunter.
+   Alle Plätze sind vorher berechnet, die Seite muss dafür nichts ausmessen. genreAuf merkt sich, was aufgeklappt ist, bis man die App schließt. */
+const genreAuf = new Set(); let genreNeu = '';
+function genreZeichnen() {
+  const breit = dzWide.matches, H = breit ? 50 : 52, W = 300, B = 236, I = 30, punkte = [], linien = []; let tief = 0;
+  const y0 = z => z * H + H / 2, linie = (t, z, u) => {
+    if (breit) { const a = t * W + B, b = (t + 1) * W + 2, m = (a + b) / 2; linien.push(`M${a} ${y0(z)}C${m} ${y0(z)} ${m} ${y0(u)} ${b} ${y0(u)}`); }
+    else { const a = t * I + 10, b = (t + 1) * I + 3, y = y0(u); linien.push(`M${a} ${y0(z) + 8}V${y - 16}Q${a} ${y} ${b} ${y}`); }
+  };
+  const punkt = (x, t, z, neu, alle) => {
+    const auf = !alle && x.kinder.length && genreAuf.has(x.id), name = alle ? tr`Alle Songs` : esc(x.name), innen = `<i></i><span class="cut">${name}</span><small>${x.songs.length.toLocaleString(lang)}</small>`; tief = Math.max(tief, t);
+    punkte.push(`<div class="gp${auf ? ' auf' : ''}${neu ? ' neu' : ''}" style="top:${z * H}px;left:${t * (breit ? W : I)}px;${breit ? `width:${B}px` : 'right:0'}">${!alle && x.kinder.length ? `<button class="go mehr" data-act="genreauf" data-id="${x.id}" aria-expanded="${!!auf}">${innen}</button>` : `<a class="go" href="#genre-${x.id}">${innen}</a>`}<button class="ic" data-act="genrespielen" data-id="${x.id}" aria-label="${tr`${esc(x.name)} abspielen`}" title="${tr`${esc(x.name)} abspielen`}">${ic('play')}</button></div>`);
+    if (!auf) return z + 1;
+    let u = breit ? z : z + 1; const jung = genreNeu === x.id;
+    linie(t, z, u); u = punkt(x, t + 1, u, jung, true);
+    for (const c of x.kinder) { linie(t, z, u); u = punkt(c, t + 1, u, jung); }
+    return u;
+  };
+  const { l, ohne } = genreListe(); let z = 0; for (const x of ohne.length ? [...l, genreVon(OHNE_GENRE)] : l) z = punkt(x, 0, z);
+  const w = tief * W + B; genreNeu = '';
+  return `<div class="gb"><div style="height:${z * H}px;${breit ? `width:${w}px` : ''}"><svg aria-hidden="true" width="${breit ? w : '100%'}" height="${z * H}"><path d="${linien.join('')}"/></svg>${punkte.join('')}</div></div>`;
+}
+dzWide.addEventListener('change', () => { if (screen === 'genres' && !dlg.open && !drag) route(); });
 /* ---------- Mitwirkende ----------
    t.cr = [{ name, was, url }] steht im Feed. was ist eine Aufgabe aus ROLLEN oder ein eigenes Wort.
    leute() sammelt daraus alle Personen. Das geschieht erst, wenn eine Seite sie braucht, und dann einmal je Stand der Bibliothek. Beim Abspielen wird nichts gerechnet.
@@ -16785,7 +16872,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.38', ['Neu in der Bibliothek: Genres. Jedes Genre ist auch eine Playlist, die sich von selbst füllt. Du findest sie auch bei den Playlists im Ordner „Genres“.', 'Am Handy stehen die Jahreszeiten nicht mehr in der Bibliothek. Du findest sie in den Einstellungen.']],
+  ['1.38', ['Neu in der Bibliothek: Genres als Baum. Tippe auf ein grobes Genre, dann klappen die feineren auf. Jeden Punkt kannst du direkt abspielen.', 'Die groben Genres findest du auch als Playlists im Ordner „Genres“. Sie füllen sich von selbst.', 'Am Handy stehen die Jahreszeiten nicht mehr in der Bibliothek. Du findest sie in den Einstellungen.']],
   ['1.35', ['Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.']],
   ['1.32.1', ['Die App spricht jetzt alle an: Statt „Künstler“ steht überall „Künstler*innen“.']],
   ['1.32', ['Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.', 'Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.']],
@@ -17016,8 +17103,9 @@ const listKopf = (k, l) => l.length < 2 ? '' : `<div class="such" data-w>${listF
 /** Inhalt der Liste. leer: was ohne Suche dort steht, wenn es nichts gibt. */
 function listDraw(view, leer) {
   if (view.includes('-')) { const l = listHits(view), n = listName(view); return rows(n, l, listSeite.o) + (l.length ? '' : listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer); }
+  if (view === 'genres' && listAll.length && !listText.genres.trim()) return genreZeichnen();
   const l = listHits(view), nix = listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer;
-  return view === 'songs' ? (l.length ? rows('songs', l, { limit: songLimit, plays: zahlBei('songs') }) : (lists.songs = [], nix)) : l.map(view === 'albums' ? card : view === 'genres' ? genreCard : face).join('') || nix;
+  return view === 'genres' ? l.length ? `<div class="grid">${l.map(genreCard).join('')}</div>` : nix : view === 'songs' ? (l.length ? rows('songs', l, { limit: songLimit, plays: zahlBei('songs') }) : (lists.songs = [], nix)) : l.map(view === 'albums' ? card : face).join('') || nix;
 }
 const zeitHint = (k, n) => n || zeitOffen === k ? `<p class="soft zeithin">${n ? plural(n, '{n} Song passt gerade nicht zur Jahreszeit.', '{n} Songs passen gerade nicht zur Jahreszeit.') : tr`Du siehst auch Songs für andere Jahreszeiten.`} <button data-act="zeitalle" data-id="${n ? k : ''}"><u>${n ? tr`Alle zeigen` : tr`Wieder verstecken`}</u></button></p>` : '';
 
@@ -17202,8 +17290,8 @@ const V = {
     return head(tr`Songs`, listField('songs', tr`Songs durchsuchen`) + (listAll.length ? playBtns('songs') : '')) + `<div class="body" data-w>${sortBtn('songs', listAll, songPlays)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${body}</div><button${E('n', 'mehr', 'Knopf „Mehr anzeigen“', 1)} class="btn line" data-act="more"${n > songLimit ? '' : ' hidden'}>${tr`Mehr anzeigen`}</button></div>`;
   },
   genres() {
-    const { l, ohne } = genreListe(); listAll = ohne.length && l.length ? [...l, genreVon(OHNE_GENRE)] : l;
-    return head(tr`Genres`, listField('genres', tr`Genres durchsuchen`)) + `<div class="body" data-w><div class="grid" id="lhits"${E('a', 'liste', 'Alle Genres')}>${listDraw('genres', ohne.length ? `<p>${tr`Bei deinen Songs ist kein Genre eingetragen.`}</p>` : empty())}</div></div>`;
+    const { alle, ohne } = genreListe(); listAll = ohne.length && alle.length ? [...alle, genreVon(OHNE_GENRE)] : alle;
+    return head(tr`Genres`, listField('genres', tr`Genres durchsuchen`)) + `<div class="body" data-w><div id="lhits"${E('a', 'liste', 'Alle Genres')}>${listDraw('genres', ohne.length ? `<p>${tr`Bei deinen Songs ist kein Genre eingetragen.`}</p>` : empty())}</div></div>`;
   },
   /** Automatische Playlist: alle Songs eines Genres. */
   genre(id) {
@@ -17852,6 +17940,10 @@ const demo = async () => { await Promise.all(DEMO.filter(u => !$('#beispiele') |
 /* ---------- Eingaben ---------- */
 const A = {
   play: d => { if (d.list === 'queue') { me.at += Number(d.i) + 1; start(); } else playList(lists[d.list], Number(d.i)); },
+  genreauf: d => {
+    if (genreAuf.has(d.id)) genreAuf.delete(d.id); else { genreAuf.add(d.id); genreNeu = d.id; }
+    const x = $('.gb')?.scrollLeft || 0; $('#lhits').innerHTML = listDraw('genres', ''); $('.gb').scrollLeft = x; $(`.gb [data-act=genreauf][data-id="${d.id}"]`)?.focus({ preventScroll: true }); },
+  genrespielen: d => playList(genreVon(d.id).songs, -1, true),
   all: d => playList(lists[d.list], 0, false), mix: d => playList(lists[d.list], -1, true),
   menu: d => songMenu(lists[d.list][d.i], d.list, Number(d.i)), nowmenu: () => songMenu(live(now()), '', 0),
   toggle, next: skip, prev, shuffle: setShuffle,
