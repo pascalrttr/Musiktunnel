@@ -128,10 +128,10 @@ const one = v => Math.round(v * 10) / 10;
 const frame = $('#frame'), overlay = $('#overlay'), stage = $('#stage'), viewport = $('#viewport'), insp = $('#insp'), side = $('#side');
 
 const SCREENS = [
-  ['Bildschirme', [['home', 'Start'], ['welcome', 'Start ohne Feeds'], ['search', 'Suche'], ['library', 'Bibliothek'], ['playing', 'Player'], ['album', 'Album'], ['artist', 'Künstler'], ['playlist', 'Playlist'],
-    ['albums', 'Alle Alben'], ['artists', 'Alle Künstler'], ['songs', 'Alle Songs'], ['likes', 'Lieblingssongs'], ['offline', 'Offline'], ['playlists', 'Alle Playlists'], ['feeds', 'Feeds'], ['sync', 'Geräte abgleichen'], ['stats', 'Statistik'], ['top', 'Meistgespielt'], ['settings', 'Einstellungen']]],
+  ['Bildschirme', [['home', 'Start'], ['welcome', 'Start ohne Feeds'], ['search', 'Suche'], ['library', 'Bibliothek'], ['playing', 'Player'], ['album', 'Album'], ['artist', 'Künstler*innen'], ['playlist', 'Playlist'],
+    ['albums', 'Alle Alben'], ['artists', 'Alle Künstler*innen'], ['songs', 'Alle Songs'], ['likes', 'Lieblingssongs'], ['offline', 'Offline'], ['playlists', 'Alle Playlists'], ['feeds', 'Feeds'], ['sync', 'Geräte abgleichen'], ['stats', 'Statistik'], ['top', 'Meistgespielt'], ['settings', 'Einstellungen']]],
   ['Immer sichtbar', [['nav', 'Menü'], ['bar', 'Mini-Player']]],
-  ['Bausteine in Listen', [['row', 'Songzeile'], ['rown', 'Songzeile im Album'], ['card', 'Karte für Alben und Playlists'], ['face', 'Karte für Künstler']]],
+  ['Bausteine in Listen', [['row', 'Songzeile'], ['rown', 'Songzeile im Album'], ['card', 'Karte für Alben und Playlists'], ['face', 'Karte für Künstler*innen']]],
 ];
 const NAME = Object.fromEntries(SCREENS.flatMap(g => g[1]));
 const isTpl = s => ['row', 'rown', 'card', 'face'].includes(s), isBox = s => s === 'nav' || s === 'bar';
