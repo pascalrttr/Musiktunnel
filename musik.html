@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-by2Cc30Nw9iiRbVm6vk6WE3trpJdDy2/BLsINHyzSFY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-gZCaqYDqVw+OcaDgPiLKlx3Po16MzUPFNc0gzr05kTg='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -16174,7 +16174,7 @@ TON.timeupdate = () => {
 TON.loadedmetadata = () => { if (current.mp3) { const l = audio.seekable; current.offen = !Number.isFinite(audio.duration) || !l.length || l.end(l.length - 1) < audio.duration - 1; } tick(); };
 /* Wächter: Kommt vom Server mitten im Song nichts mehr, spielt Safari und damit auch das Mac-Programm bis zu mehrere Sekunden stumm weiter, und die Zeit läuft. Oft hängt nur diese eine Verbindung.
    Dann holt die App den Song ab der letzten hörbaren Stelle neu, erst mit einem Sprung, danach mit einem frischen Aufruf. Kommen noch Daten, wenn auch langsam, greift er nicht ein. Ohne Störung läuft kein Zeitgeber. */
-const WACH = 3000;     // so lange kam nichts mehr, in ms
+const WACH = 1500, STUMM = 1.2;     // so lange kam nichts mehr, in ms. Der Ton hört schon etwa 1 s vor dem Ende des Geladenen auf (auf dem Mac gemessen)
 let wache = null, daten = 0, abHier = 0;     // wache: { id, mal: Versuche, ab: frühestens der nächste, stelle, uhr }. daten: Wann kam zuletzt etwas. abHier: Ziel des letzten Sprungs
 TON.progress = () => { daten = performance.now(); };
 TON.loadstart = TON.seeking = () => { daten = performance.now(); abHier = audio.currentTime; };
@@ -16184,10 +16184,10 @@ function wachen() {
   const t = now(), hier = audio.currentTime, bis = geladenBis(), um = performance.now();
   clearTimeout(wache?.uhr); if (wache?.id !== t?.id) wache = null;
   if (!t || audio.paused || audio.ended || current.url || !audio.getAttribute('src') || audio.error || hier < .5 && !wache) { wache = null; return; }
-  if (bis - hier > .3 || total() && bis > total() - 1) { if (bis - hier > 3) wache = null; return; }     // erst mit Vorrat gilt die Störung als vorbei
+  if (bis - hier > STUMM + .2 || total() && bis > total() - 1) { if (bis - hier > 3) wache = null; return; }     // erst mit Vorrat gilt die Störung als vorbei
   wache ||= { id: t.id, mal: 0, ab: 0, uhr: 0 }; wache.uhr = setTimeout(wachen, 500);
   if (um - daten < WACH || um < wache.ab || audio.networkState !== 2 || !navigator.onLine) return;
-  const ab = wache.stelle = hier < .5 ? wache.stelle || hier : hier > bis && bis > 0 ? Math.max(abHier, bis - .1) : hier; wache.ab = um + 4000 * 2 ** Math.min(3, wache.mal);
+  const ab = wache.stelle = hier < .5 ? wache.stelle || hier : bis > 0 ? Math.max(abHier, Math.min(hier, bis - STUMM)) : hier; wache.ab = um + 4000 * 2 ** Math.min(3, wache.mal);
   if (wache.mal++ || current.offen) neuLaden(ab, true); else { audio.currentTime = ab; me.pos = ab; }
 }
 addEventListener('online', () => { if (wache) { wache.ab = 0; wachen(); } });
