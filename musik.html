@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-DUnLCqM505IWLhfhARPfr3s7mnroQPV3IjU3SPY9lgQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-SqNdKnYN77+yM9JZYAlEfz9KkhZ1d3v6rn/0E2CQloM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13268,6 +13268,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Die Suche zeigt jetzt gleich deine Musik: zuletzt gehörte und meistgespielte Alben. „Smart Shuffle“ mischt deine ganze Bibliothek.": "Search now shows your music right away: recently played and most played albums. “Smart Shuffle” shuffles your whole library.",
    "Deine automatischen Playlists heißen jetzt „Rückblick“ und haben eigene Cover. In der Suche blätterst du durch alle Monate und Jahre.": "Your automatic playlists are now called “Recap” and have their own covers. In Search you can flick through every month and year.",
    "Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.": "On a computer, every name now takes you straight to the artist’s page: in the bar at the bottom, below albums and in all song lists.",
+   "Cover sind jetzt sofort da, auch nach einem Neustart. Die App hebt dafür kleine Kopien auf deinem Gerät auf.": "Covers now appear right away, even after a restart. The app keeps small copies on your device for this.",
+   "Beim Blättern und Abspielen laden Cover nicht mehr neu und flackern nicht mehr.": "Covers no longer reload or flicker while you browse and play music.",
    "Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.": "You can now put playlists into folders: on a computer just drag them there, on a phone use the folder icon in the playlist.",
    "Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.": "Your automatic playlists are ready in the “Automatic” folder, on a computer also in the menu on the left.",
    "Neuer Ordner": "New folder",
@@ -13873,7 +13875,7 @@ const box = name => {
       tx.onabort = tx.onerror = () => no(tx.error || r.error);
     });
   };
-  return { put: (key, blob) => request('readwrite', s => s.put(blob, key)), get: key => request('readonly', s => s.get(key)), drop: key => request('readwrite', s => s.delete(key)), keys: () => request('readonly', s => s.getAllKeys()) };
+  return { put: (key, blob) => request('readwrite', s => s.put(blob, key)), get: key => request('readonly', s => s.get(key)), drop: key => request('readwrite', s => s.delete(key)), keys: () => request('readonly', s => s.getAllKeys()), all: () => request('readonly', s => s.getAll()) };
 };
 const { put: putFile, get: getFile, drop: dropFile, keys: fileKeys } = box('musik-app-dateien');
 
@@ -15402,7 +15404,7 @@ function bnTausch() {
 function bnMalen() {
   const alt = $('.hero'), a = lib.artists.get(bnFest.id); if (!alt || !a || shown !== 'artist-' + a.id) return; if (main.classList.contains('frei')) return void route(); const merke = lists, neu = document.createElement('template'), unten = document.documentElement.scrollHeight - scrollY, weg = bnZu();
   neu.innerHTML = V.artist(a.id); lists = merke; const q = $('.quellen'), p = neu.content.querySelector('.quellen');
-  alt.replaceWith(neu.content.querySelector('.hero')); if (q && p) q.replaceWith(p);
+  const kopf = neu.content.querySelector('.hero'), stehen = halten(alt, kopf); alt.replaceWith(kopf); stehen(); if (q && p) q.replaceWith(p);
   dropLinks(main); mark(); tick(); dzLayout(main, screen, ic);
   const y = document.documentElement.scrollHeight - unten; if (weg && !document.hidden && Math.abs(y - scrollY) > 1) scrollTo(0, y);
 }
@@ -15515,12 +15517,104 @@ async function srvPic(img) {
     }
     img.src = srvPics.get(src);
   } catch {
+    if (vorUrl(img.dataset.cov)) return;                                 // die kleine Kopie bleibt stehen
     const statt = img.dataset.statt; delete img.dataset.statt;           // kein Bild von der Person: das Cover
     if (!statt || !hasPic(statt)) img.src = 'data:,'; else if (srvWait(statt)) { img.dataset.srv = statt; srvPic(img); } else img.src = media(statt);
     const f = img.closest('.face[data-leute]'), a = f && srvNone.has(src) && lib.artists.get(f.dataset.leute); if (a) wikiLook(a, f);
   }                                                     // ohne Cover: der Anfangsbuchstabe
 }
-new MutationObserver(() => { for (const i of document.querySelectorAll('img[data-srv]:not([data-da])')) { i.dataset.da = ''; srvEye.observe(i); } for (const f of document.querySelectorAll('.face[data-leute]:not([data-da])')) { f.dataset.da = ''; wikiEye.observe(f); } const h = $('.hero:not([data-da])'); if (h) { h.dataset.da = ''; bnEye.observe(h); } }).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(() => { for (const i of document.querySelectorAll('img[data-srv]:not([data-da])')) { i.dataset.da = ''; srvEye.observe(i); } for (const i of document.querySelectorAll('img[data-scharf]:not([data-da])')) { i.dataset.da = ''; vorScharf(i); } for (const i of document.querySelectorAll('img[data-vor]:not([data-da])')) { i.dataset.da = ''; vorEye.observe(i); } for (const f of document.querySelectorAll('.face[data-leute]:not([data-da])')) { f.dataset.da = ''; wikiEye.observe(f); } const h = $('.hero:not([data-da])'); if (h) { h.dataset.da = ''; bnEye.observe(h); } }).observe(document.body, { childList: true, subtree: true });
+
+/* ---------- Cover-Vorrat ----------
+   Von jedem Cover hebt die App eine kleine Kopie auf dem Gerät auf (VOR_PX Bildpunkte, eigene Datenbank). Die steht sofort da, auch nach einem Neustart und ohne Netz.
+   covKopien: Kennung des Covers -> { b: Bild, at: wann geholt, url }. Am Computer holt die App alle Cover der Bibliothek vorab, am Handy nur die, die man gesehen hat.
+   Songs gehen vor: Startet einer, bricht das Laden hier ab und wartet. Lässt ein Server keine Kopie zu, lädt das Cover wie ohne Vorrat. */
+const VOR_PX = 480, VOR_ALT = 30 * 864e5, VOR_FRISCH = 7 * 864e5, vorBox = box('musik-app-cover');
+const covKopien = new Map(), vorOffen = new Set(), vorNein = new Set(); const vorHalt = new Set(); let vorLauf = false, vorVoll = false;
+const vorKey = src => /^server:/.test(src || '') ? src.replace(/^(server:[\w-]+)\/[go]\//, '$1/b/') : /^https?:/.test(src || '') && src.length < 1000 && !src.startsWith(SAMPLE) ? src : '';
+/** Adresse der Kopie. Adressen anzulegen kostet am Handy spürbar Zeit, deshalb beim Zeichnen höchstens 40 neue auf einmal. Den Rest legt die App kurz nach dem Start in kleinen Portionen an
+    oder vorEye, sobald das Bild in die Nähe kommt (data-vor). */
+let vorNeu = 0;
+const vorUrl = (k, sofort = true) => { const v = k && !window.GESTALTEN && covKopien.get(k); if (!v) return ''; if (!v.url && (sofort || vorNeu < 40)) { v.url = URL.createObjectURL(v.b); vorNeu++; } return v.url || ''; };
+const vorEye = new IntersectionObserver(l => { for (const { isIntersecting, target: i } of l) if (isIntersecting) { vorEye.unobserve(i); const u = vorUrl(i.dataset.cov); delete i.dataset.vor; i.src = u || media(i.dataset.cov); } }, { rootMargin: '1500px' });
+function vorAnlegen() { let n = 0; for (const [k, v] of covKopien) if (!v.url) { vorUrl(k); if (++n === 15) return void setTimeout(vorAnlegen, 60); } }
+function vorWeg(k) { const v = covKopien.get(k); if (!v) return; covKopien.delete(k); if (v.url) setTimeout(() => URL.revokeObjectURL(v.url), 60e3); vorBox.drop(k).catch(() => {}); }
+/** Liest den Vorrat beim Start. Dauert das ungewöhnlich lange, wartet die App nicht darauf. */
+const vorLaden = () => window.GESTALTEN ? null : Promise.race([new Promise(ok => setTimeout(ok, 400)), vorBox.all().then(l => { for (const { k, b, at } of l) if (b?.size) { if (!covKopien.has(k)) covKopien.set(k, { b, at }); } else if (Date.now() - at < VOR_FRISCH) vorNein.add(k); else vorBox.drop(k).catch(() => {}); }).catch(() => { vorVoll = true; })]);
+/** Merkt ein Cover vor, wenn die Kopie fehlt oder zu alt ist. */
+function vorMerken(k, alt = VOR_ALT) {
+  if (!k || vorVoll || window.GESTALTEN || vorNein.has(k) || Date.now() - (covKopien.get(k)?.at || 0) < alt) return;
+  vorOffen.add(k); vorLos();
+}
+async function vorLos() {
+  if (vorLauf) return; vorLauf = true; const warte = ms => new Promise(ok => setTimeout(ok, ms));
+  const gehen = async () => {
+    while (vorOffen.size && !vorVoll && navigator.onLine && (amComputer || !document.hidden)) {
+      if (songKommt() || !audio.paused && vorrat() < 8) { await warte(400); continue; }
+      const [k] = vorOffen; vorOffen.delete(k); await vorHolen(k); await warte(amComputer ? 20 : 100);
+    }
+  };
+  try { await warte(500); await Promise.all(amComputer ? [gehen(), gehen(), gehen()] : [gehen()]); } finally { vorLauf = false; }
+}
+async function vorHolen(k) {
+  const u = media(k), nah = /^blob:/.test(u), vomSrv = k.startsWith(SRV);
+  if (!u || vomSrv && !srvOf(k) || !nah && (srvDown.has(srvId(k)) || farbSparen() && !vomSrv)) return;
+  const halt = new AbortController(), uhr = setTimeout(() => halt.abort('spaet'), 30e3); vorHalt.add(halt);
+  try {
+    const o = { credentials: 'omit', signal: halt.signal, priority: 'low', ...(covKopien.has(k) && !nah ? { cache: 'no-cache' } : {}), ...srvOpt(k) };
+    // Hat der Browser das Bild schon ohne Leseerlaubnis im Speicher, fragt der zweite Versuch frisch nach.
+    const r = await fetch(u, o).catch(e => { if (halt.signal.aborted || nah || !(amComputer || vomSrv)) throw e; return fetch(u, { ...o, cache: 'reload' }); });
+    const p = r.ok && await readMax(r, MAX_COVER, ''), b = p && await vorKlein(p); if (!b) return void vorNein.add(k);
+    const v = { b, at: Date.now() }; try { await vorBox.put(k, { k, ...v }); } catch { vorVoll = true; return; }
+    const alt = covKopien.get(k); covKopien.set(k, v); if (alt?.url) setTimeout(() => URL.revokeObjectURL(alt.url), 60e3);
+  } catch { if (halt.signal.aborted && halt.signal.reason !== 'spaet') vorOffen.add(k); else if (navigator.onLine) { vorNein.add(k); if (!vomSrv && !nah && !covKopien.has(k)) vorBox.put(k, { k, at: Date.now() }).catch(() => {}); } }   // ohne Bild: Dieser Server erlaubt keine Kopie, eine Woche lang nicht mehr fragen
+  finally { clearTimeout(uhr); vorHalt.delete(halt); }
+}
+/** Verkleinert ein Bild auf ein Quadrat, so wie es in den Listen steht. */
+async function vorKlein(p) {
+  if (!/^image\/(jpeg|png|webp|avif)/.test(p.type)) return null; if (p.size < 5e4) return p;
+  const i = await createImageBitmap(p, { resizeWidth: VOR_PX, resizeQuality: 'high' }), n = Math.min(i.width, i.height), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = n;
+  g.drawImage(i, (i.width - n) / 2, (i.height - n) / 2, n, n, 0, 0, n, n); i.close(); let art = 'image/jpeg';
+  if (!/jpeg/.test(p.type)) { const d = g.getImageData(0, 0, n, n).data; for (let x = 3; x < d.length; x += 148) if (d[x] < 250) { art = 'image/png'; break; } }
+  return new Promise(ok => c.toBlob(ok, art, .82));
+}
+/** Am Computer: holt, was in der Bibliothek noch fehlt. */
+function vorVorab() { if (amComputer && navigator.onLine && !farbSparen()) for (const x of [...lib.albums, ...allTracks()]) vorMerken(vorKey(x.image)); }
+/** Kopien, die nirgends mehr vorkommen. Frische bleiben, vielleicht sieht man sich gerade etwas Neues an. */
+function vorPutzen() {
+  if (!lib.tracks.size) return; const da = new Set(), dazu = s => da.add(vorKey(s));
+  for (const x of [...lib.albums, ...allTracks(), ...me.likes, ...me.queue, ...me.playlists, ...me.playlists.flatMap(p => p.tracks)]) dazu(x.cover || x.image); for (const a of lib.artists.values()) { dazu(a.image); dazu(facePic(a)); }
+  for (const [k, v] of [...covKopien]) if (!da.has(k) && Date.now() - v.at > VOR_FRISCH) vorWeg(k);
+}
+/** Tauscht die kleine Kopie gegen die große Fassung, sobald die ganz geladen ist. */
+async function vorScharf(i) {
+  const src = i.dataset.scharf, t = new Image(); t.src = media(src); try { await t.decode(); } catch { if (!t.naturalWidth) return; }
+  if (i.isConnected && i.dataset.scharf === src) { i.decoding = 'sync'; i.src = t.src; }
+}
+document.addEventListener('load', e => { const i = e.target; const k = i.dataset?.cov; if (k && i.naturalWidth > 1) vorMerken(k, i.src === covKopien.get(k)?.url ? VOR_ALT : VOR_FRISCH); }, true);
+audio.addEventListener('loadstart', () => { for (const h of vorHalt) h.abort(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && vorOffen.size) vorLos(); }); addEventListener('online', () => { vorNein.clear(); if (vorOffen.size) vorLos(); });
+if (!window.GESTALTEN) { setTimeout(vorAnlegen, 1e3); setTimeout(vorVorab, 5e3); setInterval(vorVorab, 60e3); setTimeout(vorPutzen, 30e3); }
+
+/** Cover, die schon zu sehen sind, bleiben beim Neuzeichnen dieselben Bilder. So laden sie nicht neu und flackern nicht.
+    neu ist das Neue, noch nicht eingesetzt. Zurück kommt, was nach dem Einsetzen zu tun ist. */
+function halten(alt, neu) {
+  const id = i => i.dataset.cov || i.getAttribute('src'), da = new Map(), platz = [];
+  for (const i of alt.querySelectorAll('img.art')) if (i.complete ? i.naturalWidth > 1 || i.dataset.srv : true) da.has(id(i)) ? da.get(id(i)).push(i) : da.set(id(i), [i]);
+  let n = 0;
+  for (const i of neu.querySelectorAll('img.art')) {
+    const l = da.get(id(i)), k = l?.findIndex(o => o.complete && o.naturalWidth > 1 || o.getAttribute('src') === i.getAttribute('src')) ?? -1;
+    if (k < 0) { if (n++ < 40 && /^blob:/.test(i.getAttribute('src'))) { i.loading = 'eager'; i.decoding = 'sync'; } continue; }   // was gleich zu sehen ist, wartet nicht
+    const [o] = l.splice(k, 1), p = document.createElement('i'), selbe = o.dataset.srv === i.dataset.srv && o.dataset.scharf === i.dataset.scharf, bleibt = ['src', 'loading', 'decoding', ...(selbe ? ['data-da'] : [])];
+    i.replaceWith(p); platz.push(() => {
+      for (const a of [...o.attributes]) if (!bleibt.includes(a.name) && !i.hasAttribute(a.name)) o.removeAttribute(a.name);
+      for (const a of i.attributes) if (!bleibt.includes(a.name) && o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+      p.replaceWith(o);
+    });
+  }
+  return () => { for (const f of platz) f(); };
+}
+function setz(el, html) { const t = document.createElement('template'); t.innerHTML = html; const fertig = halten(el, t.content); el.replaceChildren(t.content); fertig(); vorNeu = 0; }
 
 /** Abschnitt „Eigener Server“: am Computer in den Einstellungen, am Handy unter „Feeds“. */
 const srvList = () => { const l = Object.values(servers); return l.length ? `<ul class="list">${l.map(s => { const n = (srvMusic[s.id] || []).reduce((x, f) => x + f.tracks.length, 0); return `<li class="row"><div class="go"><span class="t"><b class="cut">${esc(srvName(s))}</b><span class="${s.error && !srvBusy.has(s.id) ? 'err' : 'cut'}">${srvBusy.has(s.id) ? tr`Musik wird geholt …` : esc(s.error || `${s.name}, ${plural(n, '{n} Song', '{n} Songs')}`)}</span></span></div><button class="ic" data-act="srvedit" data-id="${s.id}" aria-label="${tr`Zugang ändern`}" title="${tr`Zugang ändern`}">${ic('edit')}</button><button class="ic" data-act="srvweg" data-id="${s.id}" aria-label="${tr`Server trennen`}" title="${tr`Server trennen`}">${ic('x')}</button></li>`; }).join('')}</ul>` : ''; };
@@ -15562,6 +15656,7 @@ async function srvSubmit(form) {
 function srvDrop(id) {
   const cur = now(), weg = t => srvId(t?.src) === id; if (bereit) ablegen(); if (weg(cur)) { audio.pause(); audio.removeAttribute('src'); current = {}; turn++; }
   delete servers[id]; delete srvMusic[id]; delete srvFaces[id]; delete srvLeer[id]; srvDown.delete(id); for (const [k, u] of srvPics) if (srvId(k) === id) { srvPics.delete(k); URL.revokeObjectURL(u); }
+  for (const k of [...covKopien.keys()]) if (srvId(k) === id) vorWeg(k);
   me.queue = me.queue.filter(t => !weg(t)); me.at = weg(cur) ? -1 : me.queue.indexOf(cur);
   keepServers(); save('servermusik', srvMusic); save('serverleute', srvFaces); index(); done(); toast(tr`Server getrennt.`);
 }
@@ -16601,7 +16696,12 @@ const T = (k, p, n) => ` data-p="${p}" data-k="${k}" data-n="${n}"`;
 const hasPic = src => !!src && (src.startsWith(OWN) ? !!ownPics[src] : !src.startsWith(SRV) || !!srvOf(src) || Object.hasOwn(covers, src));
 /** Bild einer Person, sonst das Cover ihrer Musik. */
 const faceCover = a => (a.albums[0] || a.tracks[0])?.image || '', facePic = a => a.image && !srvNone.has(a.image) ? a.image : wikiOf(a)?.img || faceCover(a);
-const art = (src, name, cls = '', tag = '', statt = '') => hasPic(src) ? `<img${tag} class="art ${cls}" src="${srvWait(src) ? `${NIX}" data-srv="${esc(src)}` : esc(media(src))}"${statt && statt !== src ? ` data-statt="${esc(statt)}"` : ''} alt="" loading="lazy" data-l="${esc((name || '?')[0])}">` : `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
+/** scharf: Erst steht die kleine Kopie da, dann kommt die große Fassung. */
+const art = (src, name, cls = '', tag = '', statt = '', scharf = false) => {
+  if (!hasPic(src)) return `<div${tag} class="art ${cls}" aria-hidden="true">${esc((name || '?')[0].toUpperCase())}</div>`;
+  const k = vorKey(src), v = vorUrl(k, scharf), spaet = !v && !window.GESTALTEN && covKopien.has(k), fern = !spaet && srvWait(src);
+  return `<img${tag} class="art ${cls}" src="${v || (fern || spaet ? NIX : esc(media(src)))}"${spaet ? ' data-vor' : ''}${fern && (!v || scharf) ? ` data-srv="${esc(src)}"` : v && scharf ? ` data-scharf="${esc(src)}"` : ''}${k ? ` data-cov="${esc(k)}"` : ''}${statt && statt !== src ? ` data-statt="${esc(statt)}"` : ''} alt="" loading="lazy" data-l="${esc((name || '?')[0])}">`;
+};
 /** Macht ein Cover antippbar, es öffnet sich dann groß. */
 const zoom = (src, name) => hasPic(src) ? ` data-act="cover"${/^server:/.test(src) ? ` data-gross="${esc(src.replace(/^(server:[\w-]+)\/[bp]\//, '$1/o/'))}"` : ''} data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
@@ -16830,6 +16930,7 @@ const NEWS = [
   ['1.39', ['Die Suche zeigt jetzt gleich deine Musik: zuletzt gehörte und meistgespielte Alben. „Smart Shuffle“ mischt deine ganze Bibliothek.', 'Deine automatischen Playlists heißen jetzt „Rückblick“ und haben eigene Cover. In der Suche blätterst du durch alle Monate und Jahre.']],
   ['1.38', ['Neu in der Bibliothek: Genres. Jedes Genre ist auch eine Playlist, die sich von selbst füllt. Du findest sie auch bei den Playlists im Ordner „Genres“.', 'Am Handy stehen die Jahreszeiten nicht mehr in der Bibliothek. Du findest sie in den Einstellungen.']],
   ['1.37', ['Die Schallplatte im großen Player dreht sich langsamer. Willst du sie nicht sehen, zieh das Cover nach rechts darüber. Zieh es nach links, und sie kommt wieder heraus. Am Handy gibt es sie nicht mehr.']],
+  ['1.36', ['Cover sind jetzt sofort da, auch nach einem Neustart. Die App hebt dafür kleine Kopien auf deinem Gerät auf.', 'Beim Blättern und Abspielen laden Cover nicht mehr neu und flackern nicht mehr.']],
   ['1.35', ['Am Computer führt jetzt jeder Name direkt zur Seite der Künstler*innen: unten in der Leiste, unter den Alben und in allen Songlisten.']],
   ['1.32.1', ['Die App spricht jetzt alle an: Statt „Künstler“ steht überall „Künstler*innen“.']],
   ['1.32', ['Playlists kannst du jetzt in Ordner legen: am Computer einfach daraufziehen, am Handy über das Ordner-Zeichen in der Playlist.', 'Deine automatischen Playlists liegen fertig im Ordner „Automatisch“, am Computer auch links im Menü.']],
@@ -17449,7 +17550,7 @@ function ordnerSave(form) {
 }
 const plCover = p => p.cover || (p.tracks[0] && live(p.tracks[0]).image);
 const plCard = p => `<a class="card" href="#playlist-${p.id}">${art(plCover(p), p.name, '', T('p', 'bild', 'Cover'))}<b${T('t', 'titel', 'Titel')}>${esc(p.name)}</b><span${T('t', 'unter', 'Zweite Zeile')}>${plural(p.tracks.length, '{n} Song', '{n} Songs')}</span></a>`;
-const hero = (img, title, info, cls = '', banner = '', statt = '', weich = false) => `<header class="hero${banner ? ' bn' : ''}${weich ? ' wb' : ''}" data-w>${flaeche}${banner ? `<img${E('p', 'banner', 'Banner')} class="banner${weich ? ' weich' : ''}" src="${srvWait(banner) ? `${NIX}" data-srv="${esc(banner)}` : esc(media(banner))}" alt="">` : ''}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><div class="in" data-w>${img?.[0] === '<' ? img : art(srvBig(img), title, cls, E('p', 'cover', 'Cover') + zoom(img, title), statt || img)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
+const hero = (img, title, info, cls = '', banner = '', statt = '', weich = false) => `<header class="hero${banner ? ' bn' : ''}${weich ? ' wb' : ''}" data-w>${flaeche}${banner ? `<img${E('p', 'banner', 'Banner')} class="banner${weich ? ' weich' : ''}" src="${srvWait(banner) ? `${NIX}" data-srv="${esc(banner)}` : esc(media(banner))}" alt="">` : ''}<button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><div class="in" data-w>${img?.[0] === '<' ? img : art(srvBig(img), title, cls, E('p', 'cover', 'Cover') + zoom(img, title), statt || img, true)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(title)}</h1>${info}</div></div></header>`;
 const hint = () => ios && location.protocol === 'https:' && !installed && me.hint ? `<section${E('a', 'hinweis', 'Hinweis fürs iPhone')} class="note"><b>${tr`Als App aufs iPhone`}</b><p>${tr`Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.`}</p><button class="btn line" data-act="nohint">${tr`Verstanden`}</button></section>` : '';
 const liked = t => me.likes.some(l => l.id === t.id);
 const repBtn = tag => `<button${tag} class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="${{ off: tr`Wiederholen: aus`, all: tr`Wiederholen: alle`, one: tr`Wiederholen: diesen Song` }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
@@ -17477,12 +17578,12 @@ function drawBar() {
   main.querySelectorAll('.full [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
   const an = namenAn();
-  bar.innerHTML = `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
+  setz(bar, `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
     <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button>
     <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
     <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
-    ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`;
+    ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
   dzLayout(bar, 'bar', ic); covDraw(t);
   textDraw(); tick(); paintSound(); vizLos(); platteLos();
 }
@@ -17503,8 +17604,8 @@ function covDraw(t) {
   const da = !!t && dzWide.matches && !dz.edit && !window.GESTALTEN; griff.hidden = gross.hidden = !da;
   if (da) { griff.setAttribute('aria-label', tr`Größe des Covers`); griff.title = tr`Cover größer ziehen`; }
   if (da && (covSoll() || covZug)) {
-    const h = `<button data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title)}</button>`;
-    if (h !== covBild) gross.innerHTML = covBild = h;
+    const h = `<button data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', '', '', true)}</button>`;
+    if (h !== covBild) setz(gross, covBild = h);
   } else if (covBild) gross.innerHTML = covBild = '';
   if (!covZug) covSetz(da ? covSoll() : 0);
 }
@@ -17564,7 +17665,7 @@ function route() {
   // Wer gerade in ein Suchfeld tippt, tippt weiter, auch wenn die Seite dabei neu gezeichnet wird.
   const feld = shown === h && document.activeElement?.type === 'search' && main.contains(document.activeElement) ? document.activeElement : null, von = feld?.selectionStart, bis = feld?.selectionEnd;
   const html = V[screen](id);
-  main.innerHTML = html; dropLinks(main);
+  setz(main, html); dropLinks(main);
   if (feld?.id) { const f = $('#' + feld.id); if (f) { f.focus({ preventScroll: true }); f.setSelectionRange(von, bis); } }
   if (html === missing() || screen === 'vorlage' || (screen === 'playing' && !now())) screen = '';
   dzFrame();
@@ -17930,7 +18031,7 @@ const A = {
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
   allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; artLimit = 100; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
   mehrsongs: () => { artLimit += 300; route(); (main.querySelector('[data-act=mehrsongs]') || main.querySelector('[data-act=allesongs]'))?.focus({ preventScroll: true }); },
-  cover: (d, b) => showCover(b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
+  cover: (d, b) => showCover(d.scharf ? media(d.scharf) : b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
   farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
     const p = { id: 'p' + Date.now().toString(36), name: spanName(d.id), changed: nowSec(), tracks: topTracks(d.id).slice(0, 100).map(x => copy(x.t)) };
@@ -18223,9 +18324,9 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'q') { searchText = t.value; $('#hits').innerHTML = hits(); mark(); dzLayout(main, screen, ic); }
+  if (t.id === 'q') { searchText = t.value; setz($('#hits'), hits()); mark(); dzLayout(main, screen, ic); }
   if (t.id === 'lq') {
-    const v = t.dataset.view; listText[v] = t.value; songLimit = 200; $('#lhits').innerHTML = listDraw(v, '');
+    const v = t.dataset.view; listText[v] = t.value; songLimit = 200; setz($('#lhits'), listDraw(v, ''));
     if (v.includes('-')) for (const b of main.querySelectorAll('.hero [data-list]')) b.dataset.list = listName(v);
     if (v === 'songs' || v.startsWith('genre-')) main.querySelector('[data-act=more]').hidden = lists[v === 'songs' ? v : 'genre'].length <= songLimit;
     dropLinks(main); mark(); dzLayout(main, screen, ic);
@@ -18277,6 +18378,7 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('error', e => {                // Cover nicht erreichbar: Anfangsbuchstabe zeigen
   const i = e.target; if (i.matches?.('img.banner')) { i.closest('.hero').classList.remove('bn'); return i.remove(); } if (!i.matches?.('img.art')) return;
+  if (i.dataset.cov && i.src === covKopien.get(i.dataset.cov)?.url) { const k = i.dataset.cov; vorWeg(k); if (srvWait(k)) { i.dataset.srv = k; srvPic(i); } else i.src = media(k); return; }
   if (i.dataset.statt && !i.dataset.srv) { const s = i.dataset.statt; delete i.dataset.statt; if (hasPic(s)) { if (srvWait(s)) { i.dataset.srv = s; srvPic(i); } else i.src = media(s); return; } }
   const d = document.createElement('div'); d.className = i.className; d.textContent = i.dataset.l; d.style.cssText = i.style.cssText; for (const n of ['e', 'k', 'n', 'p']) if (i.dataset[n]) d.dataset[n] = i.dataset[n]; i.replaceWith(d);
 }, true);
@@ -18308,6 +18410,7 @@ async function loadOwn() {
     if (known) window.ownKeep?.([...new Set(Object.values(own).map(o => o.key).filter(Boolean))])?.catch?.(() => {});
   } catch { own = {}; /* ohne Speicher keine eigenen Dateien */ }
 }
+const vorBereit = vorLaden();
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
 feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; if (!me.vorgabe && !window.GESTALTEN) { me.vorgabe = 1; me.zeitAn = me.noSound = true; me.wavMp3 ||= amComputer; }   // einmal ab 1.26, danach gilt, was man selbst einstellt
@@ -18331,6 +18434,7 @@ try {
 document.title = dz.d.name || tr`Musik aus Feeds`;
 dzTheme();
 if (now()) cue(me.pos, true);
+await vorBereit;                                        // damit schon das erste Bild der App alle Cover hat
 route(); sync();
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
