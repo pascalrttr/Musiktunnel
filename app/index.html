@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-mHOBO3A7I9gvP4wtblffRsnIcURYKe76aJGEuf8ZuzA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-n2IdSg3uZ83gXxBrNuGcG1vGX5nvCSD2Wvu9OCCuAp0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13213,6 +13213,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Puffer": "Buffer",
    "Songs im Voraus laden": "Load songs in advance",
    "Solange du hier nichts wählst, lädt die App von sehr großen Dateien nur die nächste. Erkennt sie mobile Daten, lädt sie nur einen Song.": "Until you choose something here, the app loads only the next one of very large files. If it detects mobile data, it loads just one song.",
+   "Wenn du Navidrome auf Version 0.64 oder neuer bringst, bleiben deine Herzen, Playlists und Downloads mit Songs von deinem Server in Musiktunnel erhalten.": "When you update Navidrome to version 0.64 or later, your favorites, playlists and downloads with songs from your server stay intact in Musiktunnel.",
    "Die App lädt jetzt von Anfang an fünf Songs im Voraus. Wie viele es sein sollen, wählst du in den Einstellungen unter „Puffer“.": "The app now loads five songs in advance by default. Choose how many you want in the settings under “Buffer”.",
    "Welche Version du hast, steht jetzt ganz unten in den Einstellungen.": "You’ll now find your version at the very bottom of the settings.",
    "So viele Songs lädt die App im Voraus, während Musik läuft. Dann geht es auch im Tunnel oder im Funkloch weiter. Mehr Songs brauchen mehr Datenvolumen, wenn du oft weiterspringst.": "The app loads this many songs in advance while music is playing, so it keeps going in a tunnel or without a signal. More songs use more data if you skip a lot.",
@@ -15223,7 +15224,7 @@ async function srvRead(s, force) {
     const people = await srvAll(async (startIndex, limit) => ((await jellyAsk(s, 'Artists', { sortBy: 'SortName', enableUserData: false, startIndex, limit })).Items || []).map(a => ({ id: a.Id, name: a.Name, pic: a.ImageTags?.Primary ? a.Id : '', banner: a.BackdropImageTags?.length ? a.Id : '' }))).catch(() => []);
     return { albums, songs, people, stand: '' };
   }
-  const scan = (await subAsk(s, 'getScanStatus', {}, 15000).catch(e => { if (e.login || !e.klar) throw e; }))?.scanStatus, stand = scan?.lastScan ? scan.lastScan + '|' + scan.count : '';
+  const lage = await subAsk(s, 'getScanStatus', {}, 15000).catch(e => { if (e.login || !e.klar) throw e; }), scan = lage?.scanStatus, stand = scan?.lastScan ? `${scan.lastScan}|${scan.count}|${lage.serverVersion || ''}` : '';   // mit Version: Nach einem Update des Servers können alle Nummern neu sein
   if (!force && s.v === SRV_V && (stand ? stand === s.stand && Date.now() - (s.voll || 0) < 6 * 3600e3 : Date.now() - s.checked < 3600e3)) return null;
   const albums = await srvAll(async (offset, size) => ((await subAsk(s, 'getAlbumList2', { type: 'alphabeticalByName', size, offset }))?.albumList2?.album || []).map(a => ({ id: a.id, title: a.name, artist: a.displayArtist || a.artist, who: names(a.artists), mix: !!a.isCompilation, pic: a.coverArt, since: date(a.created), year: a.year })));
   const song = t => ({ id: t.id, album: t.albumId, title: t.title, artist: t.displayArtist || t.artist, who: names(t.artists), albumTitle: t.album, band: t.displayAlbumArtist, seconds: t.duration, disc: t.discNumber, no: t.track, year: t.year, genres: t.genres?.map(g => g.name) || (t.genre ? [t.genre] : []), end: t.suffix, plays: t.playCount, pic: t.coverArt, bpm: t.bpm });
@@ -15317,15 +15318,41 @@ function srvMerge(albums, songs, who) {
   }
   return out;
 }
+/* Navidrome ab 0.64 gibt den meisten Songs und Alben beim Update eine neue Nummer. Damit Herzen, Playlists, Downloads und Statistik sie wiederfinden, behalten sie in der App ihre alte Kennung.
+   srvAlt[Server] = { s: neue Nummer eines Songs -> Kennung, a: dasselbe für Alben }. Bleibt auch nach dem Trennen, sonst wäre nach dem Verbinden alles wieder fremd. */
+let srvAlt = {};
+const ZIFFERN = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+/** Rechnet eine alte Nummer in die neue um, genau wie Navidrome (canonicalID): 128 Bit, geschrieben mit 62 Ziffern in 22 Stellen. */
+function srvNummer(alt) {
+  let hex = '';
+  if (/^[\da-zA-Z]{22}$/.test(alt)) { let v = 0n; for (const c of alt) v = v * 62n + BigInt(ZIFFERN.indexOf(c)); if (v < 1n << 128n) return alt; hex = md5(alt); }
+  else if (/^[\da-f]{32}$/i.test(alt)) hex = alt; else if (/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(alt)) hex = alt.replaceAll('-', ''); else return alt;
+  let v = BigInt('0x' + hex), out = ''; while (v) { out = ZIFFERN[v % 62n] + out; v /= 62n; } return out.padStart(22, '0');
+}
+/** Sucht Songs, die seit dem letzten Mal eine neue Nummer haben. Umgerechnet wird nur, was auf dem Server fehlt, also fast immer nichts. */
+function srvUmzug(s, songs) {
+  if (s.art === 'jellyfin') return;
+  const roh = t => decodeURIComponent(/^server:[\w-]+\/s\/([^./]*)/.exec(t.src)?.[1] || ''), da = new Set(songs.map(t => t.id)), alben = srvMusic[s.id] || [], vorher = new Map(alben.flatMap(f => f.tracks.map(t => [roh(t), t]))), neu = new Map();
+  // Hat eine ältere Fassung der App die neuen Nummern schon geholt, hilft noch, was in Herzen und Playlists steht. Was dort inzwischen neu dazukam, behält Vorrang.
+  const gemerkt = [...me.likes, ...me.songs, ...me.offline.songs, ...me.playlists.flatMap(p => p.tracks)], fest = new Set(gemerkt.map(t => t.id));
+  for (const t of [...vorher.values(), ...gemerkt]) {
+    if (srvId(t.src) !== s.id) continue; const alt = roh(t); if (!alt || da.has(alt)) continue;
+    const n = srvNummer(alt); if (n !== alt && da.has(n) && !fest.has(vorher.get(n)?.id) && !neu.has(n)) neu.set(n, t);
+  }
+  const m = srvAlt[s.id] || { s: {}, a: {} }; let mehr = false; for (const [n, t] of neu) if (!m.s[n]) { m.s[n] = t.id; mehr = true; } if (!mehr) return;
+  const feeds = new Set(alben.map(f => f.id)), belegt = new Set(Object.values(m.a)), kenn = id => 'srv-' + hash(`${s.id}|a|${id}`); for (const t of songs) belegt.add(kenn(t.album));
+  for (const t of songs) { const f = (vorher.get(t.id) || neu.get(t.id))?.feed; if (f && t.album && !m.a[t.album] && !feeds.has(kenn(t.album)) && feeds.has(f) && !belegt.has(f)) { m.a[t.album] = f; belegt.add(f); } }
+  srvAlt[s.id] = m; return save('servernummern', srvAlt);
+}
 /** Macht daraus Alben, gebaut wie Feeds. Mehrere CDs bleiben ein Album. */
 function srvBuild(s, { albums, songs }) {
   const str = v => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 500), num = v => Number.isFinite(Number(v)) ? Number(v) : 0, pic = p => p ? `${SRV}${s.id}/b/${srvSafe(p)}` : '';
   const who = srvNames({ albums, songs }), by = new Map([...albums.map(a => [a.id, a]), ...srvMerge(albums, songs, who)]), out = new Map();
   for (const t of songs) {
-    const a = by.get(t.album) || { id: t.album || 'ohne-' + t.id, title: t.albumTitle || t.title, artist: t.band || t.artist, pic: t.pic, since: 0, year: t.year }, band = who(t), id = 'srv-' + hash(`${s.id}|a|${a.id}`), end = String(t.end || '').split(',').map(x => x.trim().toLowerCase()).map(x => ({ mp4: 'm4a' }[x] || x)).find((x, i, l) => !l.includes('m4a') || x === 'm4a')?.replace(/\W/g, '') || '';
+    const a = by.get(t.album) || { id: t.album || 'ohne-' + t.id, title: t.albumTitle || t.title, artist: t.band || t.artist, pic: t.pic, since: 0, year: t.year }, band = who(t), id = srvAlt[s.id]?.a[a.id] || 'srv-' + hash(`${s.id}|a|${a.id}`), end = String(t.end || '').split(',').map(x => x.trim().toLowerCase()).map(x => ({ mp4: 'm4a' }[x] || x)).find((x, i, l) => !l.includes('m4a') || x === 'm4a')?.replace(/\W/g, '') || '';
     if (!out.has(id)) out.set(id, { id, medium: 'music', title: str(a.title) || tr`Ohne Titel`, artist: srvLead(a, who), ...srvMit(a, who), image: pic(a.pic || t.pic), about: '', link: '', since: num(a.since), tracks: [] });
     const genre = (Array.isArray(t.genres) ? t.genres : []).map(str).filter(Boolean).slice(0, 5), f = out.get(id), main = band.find(n => n.toLowerCase() === f.artist.toLowerCase()) || band[0] || f.artist, feat = band.filter(n => n !== main).slice(0, 20).map(name => ({ name }));
-    f.tracks.push({ id: 'srv-' + hash(`${s.id}|${t.id}`), feed: id, src: `${SRV}${s.id}/s/${srvSafe(t.id)}${end ? '.' + end : ''}`, title: str(t.title) || tr`Ohne Titel`, artist: main, image: f.image || pic(t.pic), seconds: Math.round(num(t.seconds)), no: num(t.no) ? Math.max(0, num(t.disc) - 1) * 1000 + num(t.no) : null, season: 0, seasonName: '', date: srvYear(num(t.year) || num(a.year)), ...(num(t.plays) > 0 ? { plays: Math.round(num(t.plays)) } : {}), ...(genre.length ? { genre } : {}), ...(feat.length ? { feat } : {}), ...bpmKey(t.bpm) });
+    f.tracks.push({ id: srvAlt[s.id]?.s[t.id] || 'srv-' + hash(`${s.id}|${t.id}`), feed: id, src: `${SRV}${s.id}/s/${srvSafe(t.id)}${end ? '.' + end : ''}`, title: str(t.title) || tr`Ohne Titel`, artist: main, image: f.image || pic(t.pic), seconds: Math.round(num(t.seconds)), no: num(t.no) ? Math.max(0, num(t.disc) - 1) * 1000 + num(t.no) : null, season: 0, seasonName: '', date: srvYear(num(t.year) || num(a.year)), ...(num(t.plays) > 0 ? { plays: Math.round(num(t.plays)) } : {}), ...(genre.length ? { genre } : {}), ...(feat.length ? { feat } : {}), ...bpmKey(t.bpm) });
   }
   // Fehlt irgendwo die Nummer, bleiben die nummerierten Songs vorn.
   for (const f of out.values()) if (f.tracks.some(t => t.no === null)) { f.tracks.sort((a, b) => (a.no ?? 1e9) - (b.no ?? 1e9) || byName(a, b)); f.tracks.forEach((t, i) => { t.no = i + 1; }); }
@@ -15552,7 +15579,7 @@ function srvState(s, up) {
 async function srvLoad(s, force) {
   if (srvBusy.has(s.id)) return; srvBusy.add(s.id); srvPaint();
   try {
-    const d = await srvRead(s, force), neu = d && srvBuild(s, d); if (servers[s.id] !== s) return;
+    const d = await srvRead(s, force); if (servers[s.id] !== s) return; if (d) await srvUmzug(s, d.songs); const neu = d && srvBuild(s, d); if (servers[s.id] !== s) return;
     if (neu && !neu.length && srvMusic[s.id]?.length) throw srvFail(tr`Der Server zeigt gerade keine Musik. Deine Bibliothek bleibt, wie sie war.`);
     s.error = ''; s.checked = d ? Date.now() : s.checked;
     if (neu) { s.stand = d.stand; s.v = SRV_V; s.voll = Date.now(); srvMusic[s.id] = neu; srvKeepFaces(s, d.people); await save('servermusik', srvMusic); index(); if (screen !== 'settings') route(); }
@@ -17024,6 +17051,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.42', ['Wenn du Navidrome auf Version 0.64 oder neuer bringst, bleiben deine Herzen, Playlists und Downloads mit Songs von deinem Server in Musiktunnel erhalten.']],
   ['1.41', ['Die App lädt jetzt von Anfang an fünf Songs im Voraus. Wie viele es sein sollen, wählst du in den Einstellungen unter „Puffer“.', 'Welche Version du hast, steht jetzt ganz unten in den Einstellungen.']],
   ['1.39', ['Die Suche zeigt jetzt gleich deine Musik: zuletzt gehörte und meistgespielte Alben. „Smart Shuffle“ mischt deine ganze Bibliothek.', 'Deine automatischen Playlists heißen jetzt „Rückblick“ und haben eigene Cover. In der Suche blätterst du durch alle Monate und Jahre.']],
   ['1.38', ['Neu in der Bibliothek: Genres als Baum. Tippe auf ein grobes Genre, dann klappen die feineren auf. Jeden Punkt kannst du direkt abspielen.', 'Die groben Genres findest du auch als Playlists im Ordner „Genres“. Sie füllen sich von selbst.', 'Am Handy stehen die Jahreszeiten nicht mehr in der Bibliothek. Du findest sie in den Einstellungen.']],
@@ -18518,7 +18546,7 @@ bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
 feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; if (!me.vorgabe && !window.GESTALTEN) { me.vorgabe = 1; me.zeitAn = me.noSound = true; me.wavMp3 ||= amComputer; }   // einmal ab 1.26, danach gilt, was man selbst einstellt
 if (me.vorgabe === 1) { me.vorgabe = 2; if (me.buffer === 1) me.buffer = null; }   // einmal ab 1.41: Aus dem alten Vorschlag, einem Song, werden fünf
-  if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
+  if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; srvAlt = await load('servernummern') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
   try {
