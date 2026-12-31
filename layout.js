@@ -2440,7 +2440,7 @@ window.LAYOUT = {
     {
      "id": "pv-mac",
      "type": "text",
-     "text": "Version 1.12",
+     "text": "Version 1.32",
      "x": 100,
      "y": 952,
      "w": 330,
@@ -2519,7 +2519,7 @@ window.LAYOUT = {
     {
      "id": "pv-win",
      "type": "text",
-     "text": "Version 1.12",
+     "text": "Version 1.32",
      "x": 590,
      "y": 952,
      "w": 380,
@@ -2598,7 +2598,7 @@ window.LAYOUT = {
     {
      "id": "pv-lin",
      "type": "text",
-     "text": "Version 1.12",
+     "text": "Version 1.32",
      "x": 1080,
      "y": 952,
      "w": 340,
@@ -2698,7 +2698,7 @@ window.LAYOUT = {
     {
      "id": "pv-and",
      "type": "text",
-     "text": "Version 1.12",
+     "text": "Version 1.32",
      "x": 100,
      "y": 1292,
      "w": 380,
@@ -3151,7 +3151,7 @@ window.LAYOUT = {
      {
       "id": "pvm-and",
       "type": "text",
-      "text": "Version 1.12",
+      "text": "Version 1.32",
       "x": 24,
       "y": 534,
       "w": 310,
@@ -3231,7 +3231,7 @@ window.LAYOUT = {
      {
       "id": "pvm-mac",
       "type": "text",
-      "text": "Version 1.12",
+      "text": "Version 1.32",
       "x": 24,
       "y": 734,
       "w": 270,
@@ -3310,7 +3310,7 @@ window.LAYOUT = {
      {
       "id": "pvm-win",
       "type": "text",
-      "text": "Version 1.12",
+      "text": "Version 1.32",
       "x": 24,
       "y": 934,
       "w": 310,
@@ -3389,7 +3389,7 @@ window.LAYOUT = {
      {
       "id": "pvm-lin",
       "type": "text",
-      "text": "Version 1.12",
+      "text": "Version 1.32",
       "x": 24,
       "y": 1133,
       "w": 280,
@@ -11662,11 +11662,11 @@ window.LAYOUT = {
     "Noch keinen Link? So veröffentlichst du deine Musik": "No link yet? Here’s how to publish your music",
     "In der Musikbibliothek findest du Bands nach Genre und Ort. Was dir gefällt, holst du mit einem Klick in deine Sammlung.": "In the music library you’ll find bands by genre and place. If you like something, one click adds it to your collection.",
     "Du hast schon einen RSS-Feed? Dann reich dein Release für unsere Bibliothek ein!": "Already have an RSS feed? Then submit your release to our library!",
-    "Version 1.12": "Version 1.12",
     "Deine Bibliothek, deine Playlists und gespeicherte Musik liegen nur in deinem Browser auf deinem Gerät. Wir bekommen sie nicht. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser löschst. Das Speichern ist nötig, damit die App funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG). Die App zählt auf deinem Gerät, welche Songs du hörst. Das kannst du abschalten und löschen.\n\nWenn du einen Feed abonnierst, lädt dein Browser Feed, Cover und Musik direkt vom Server des jeweiligen Anbieters. Dieser Server erfährt dabei deine IP-Adresse. Für die Verarbeitung dort ist der jeweilige Anbieter verantwortlich.\n\nÖffnest du am Handy in der App die Suche, lädt sie unsere Musikbibliothek von musiktunnel.de. GitHub erhält dabei deine IP-Adresse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist, dir Musik vorzustellen. In den Einstellungen kannst du die Musikbibliothek ausschalten. Die Cover in der Suche sind kleine Kopien und kommen auch von musiktunnel.de. Feeds und Musik kommen von den Servern der Künstler*innen und ihrer Anbieter, ebenso Cover, von denen wir keine Kopie haben. Die App lädt sie erst, wenn du ein Release öffnest oder „Cover zeigen“ wählst. Der Server erfährt dann deine IP-Adresse.\n\nZwei Funktionen sind ausgeschaltet, bis du sie in der App einschaltest. Für Bilder und Biografien schickt die App die Namen der Künstler*innen von deinem eigenen Server an Wikipedia, Wikidata und Wikimedia Commons, Dienste der Wikimedia Foundation in den USA. Für fehlende Songtexte schickt sie Titel, Künstler*in und Länge des Songs an die freie Sammlung LRCLIB (lrclib.net) oder an eine Sammlung, die du selbst einträgst. Diese Dienste erfahren dabei deine IP-Adresse und können die Daten außerhalb der EU verarbeiten. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du widerrufst sie, indem du die Funktion wieder ausschaltest.": "Your library, your playlists and your saved music are stored only in your browser on your device. We do not receive them. You can delete them at any time by deleting the website data in your browser. This storage is necessary for the app to work (§ 25(2) no. 2 TDDDG). The app counts on your device which songs you listen to. You can switch this off and delete the data.\n\nWhen you subscribe to a feed, your browser loads the feed, covers and music directly from the server of the respective provider. That server learns your IP address in the process. The respective provider is responsible for the processing there.\n\nWhen you open Search in the app on your phone, it loads our music library from musiktunnel.de. GitHub receives your IP address when it does. The legal basis is Art. 6(1)(f) GDPR. Our legitimate interest is to introduce you to music. You can turn the music library off in the settings. The covers in Search are small copies and also come from musiktunnel.de. Feeds and music come from the servers of the artists and their providers, and so do covers we have no copy of. The app only loads them when you open a release or choose “Show covers”. That server then learns your IP address.\n\nTwo features are switched off until you turn them on in the app. For pictures and biographies, the app sends the names of the artists on your own server to Wikipedia, Wikidata and Wikimedia Commons, services of the Wikimedia Foundation in the USA. For missing lyrics, it sends the title, artist and length of the song to the free collection LRCLIB (lrclib.net) or to a collection you enter yourself. These services learn your IP address in the process and may process the data outside the EU. The legal basis is your consent (Art. 6(1)(a) GDPR). You withdraw it by turning the feature off again.",
     "Auf der Seite „Musikbibliothek“ zeigen wir kleine Kopien der Cover. Sie liegen auf musiktunnel.de. Alle anderen Cover und die Musik auf den Seiten „Musik hören“ und „Musikbibliothek“ kommen von den Servern der Künstler*innen und ihrer Anbieter. Sie werden erst geladen, wenn du etwas abspielst oder „Cover zeigen“ wählst. Der Server erfährt dann deine IP-Adresse. Er kann außerhalb der EU stehen.\n\nWenn du ein Release einreichst, liest dein Browser zuerst den Feed unter dem Link, den du angibst. Mit dem Klick auf „Einreichen“ gehen Link, Band, Titel, Genre, Ort, Land und deine Zustimmung an unseren Webspace bei lima-city (TrafficPlex GmbH, Bremen). Die Daten werden dort in Deutschland und Finnland verarbeitet. Der Server erfährt dabei deine IP-Adresse. Gegen Spam zählen wir Einreichungen je Anschluss. Dafür speichern wir statt der IP-Adresse eine Prüfsumme, die wir ab dem nächsten Tag bei der nächsten Anfrage löschen. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO. Klappt das direkte Einreichen nicht, erstellt das Formular eine E-Mail auf deinem Gerät. Bei uns kommt sie erst an, wenn du sie abschickst.\n\nNehmen wir das Release auf, veröffentlichen wir diese Angaben, die Links zu Musik und Cover und eine kleine Kopie des Covers. Danach löschen wir die Einreichung, ebenso wenn wir sie ablehnen oder 90 Tage nichts entschieden haben. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail widerrufen, dann nehmen wir den Eintrag und die Kopie des Covers heraus. Auf Wunsch löschen wir auch nur die Kopie. In der öffentlichen Änderungsgeschichte der Website bei GitHub bleiben frühere Fassungen auffindbar.": "On the “Music library” page we show small copies of the covers. They are stored on musiktunnel.de. All other covers and the music on the “Listen” and “Music library” pages come from the servers of the artists and their providers. They are only loaded when you play something or choose “Show covers”. That server then learns your IP address. It may be located outside the EU.\n\nIf you submit a release, your browser first reads the feed at the link you enter. When you click “Submit”, the link, band, title, genre, town, country and your consent go to our web space at lima-city (TrafficPlex GmbH, Bremen, Germany). The data is processed there in Germany and Finland. The server learns your IP address in the process. To prevent spam, we count submissions per connection. For this we store a checksum instead of the IP address, and delete it with the first request from the next day on. The legal basis for this is Art. 6(1)(f) GDPR. If submitting directly doesn’t work, the form creates an email on your device. It only reaches us once you send it.\n\nIf we add the release, we publish these details, the links to the music and cover, and a small copy of the cover. We then delete the submission, and also if we decline it or have not decided within 90 days. The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it by email at any time, and we will remove the entry and the copy of the cover. If you prefer, we can delete only the copy. Earlier versions can still be found in the website’s public change history on GitHub.",
     "Die Cover hier sind kleine Kopien. Die Musik kommt direkt von den Servern der Bands und ihrer Anbieter. Sie wird erst geladen, wenn du etwas abspielst. Fehlt ein Cover, lädt „Cover zeigen“ es von dort. Der Server erfährt dann deine IP-Adresse.": "The covers here are small copies. The music comes straight from the servers of the bands and their providers. It only loads once you play something. If a cover is missing, “Show covers” loads it from there. That server then learns your IP address.",
-    "Hier stehen nur Links und kleine Kopien der Cover. Abgespielt wird direkt von den Servern der Bands. Die Liste ist offen: Jede*r darf sie kopieren und eine eigene Bibliothek aufmachen. {name} läuft auch ganz ohne sie.": "This page only holds links and small copies of the covers. Music plays straight from the bands’ own servers. The list is open: anyone may copy it and start their own library. {name} works without it, too."
+    "Hier stehen nur Links und kleine Kopien der Cover. Abgespielt wird direkt von den Servern der Bands. Die Liste ist offen: Jede*r darf sie kopieren und eine eigene Bibliothek aufmachen. {name} läuft auch ganz ohne sie.": "This page only holds links and small copies of the covers. Music plays straight from the bands’ own servers. The list is open: anyone may copy it and start their own library. {name} works without it, too.",
+    "Version 1.32": "Version 1.32"
    },
    "worte": {
     "Pause": "Pause",
