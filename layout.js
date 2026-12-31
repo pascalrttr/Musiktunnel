@@ -11,7 +11,7 @@ window.LAYOUT = {
  "pages": {
   "index": {
    "title": "{name}",
-   "description": "Ein Musik-Player für RSS-Feeds. Alben abonnieren wie Podcasts und direkt vom Server der Künstler hören.",
+   "description": "Ein Musik-Player für RSS-Feeds. Alben abonnieren wie Podcasts und direkt vom Server der Künstler*innen hören.",
    "background": "#fca6af",
    "navColor": "#0c2233",
    "height": 2660,
@@ -131,7 +131,7 @@ window.LAYOUT = {
     {
      "id": "s15",
      "type": "text",
-     "text": "Füge Links von RSS-Feeds von Artist unter Feed ein und alle Alben der Künstler*in werden automatisch in deine Bibliothek hinzugefügt",
+     "text": "Füge Links von RSS-Feeds von Künstler*innen unter Feed ein und alle Alben werden automatisch in deine Bibliothek hinzugefügt",
      "x": 590,
      "y": 1296,
      "w": 410,
@@ -652,7 +652,7 @@ window.LAYOUT = {
      {
       "id": "s15",
       "type": "text",
-      "text": "Füge Links von RSS-Feeds von Artist unter Feed ein und alle Alben der Künstler*in werden automatisch in deine Bibliothek hinzugefügt",
+      "text": "Füge Links von RSS-Feeds von Künstler*innen unter Feed ein und alle Alben werden automatisch in deine Bibliothek hinzugefügt",
       "x": 49,
       "y": 1877,
       "w": 395,
@@ -11467,13 +11467,13 @@ window.LAYOUT = {
     "2": "2",
     "3": "3",
     "{name}": "{name}",
-    "Ein Musik-Player für RSS-Feeds. Alben abonnieren wie Podcasts und direkt vom Server der Künstler hören.": "A music player for RSS feeds. Subscribe to albums like podcasts and listen straight from the artists’ own servers.",
+    "Ein Musik-Player für RSS-Feeds. Alben abonnieren wie Podcasts und direkt vom Server der Künstler*innen hören.": "A music player for RSS feeds. Subscribe to albums like podcasts and listen straight from the artists’ own servers.",
     "Musikstreaming aber dezentral. Musiktunnel funktioniert über RSS-Feeds. Such Dir deine Musik zusammen, wie deine Plattensammlung und teile deine kostbaren Playlist mit deinen Friends.": "Music streaming, but decentralized. Musiktunnel runs on RSS feeds. Put your music together like a record collection and share your precious playlists with your friends.",
     "So streamst du hier Musik": "How streaming works here",
     "Öffne die App": "Open the app",
     "Öffne die App hier im Browser oder\nlad sie für Computer oder Android": "Open the app here in your browser or download it for computer or Android",
     "RSS-Feed": "RSS feed",
-    "Füge Links von RSS-Feeds von Artist unter Feed ein und alle Alben der Künstler*in werden automatisch in deine Bibliothek hinzugefügt": "Paste the link to an artist’s RSS feed under Feeds and all of their albums are added to your library automatically",
+    "Füge Links von RSS-Feeds von Künstler*innen unter Feed ein und alle Alben werden automatisch in deine Bibliothek hinzugefügt": "Paste the link to an artist’s RSS feed under Feeds and all of their albums are added to your library automatically",
     "Wo finde ich RSS-Feeds": "Where to find RSS feeds",
     "Du machst Musik?": "You make music?",
     "Wenn du noch keinen RSS-Feed für deine Musik hast, kannst du ihn mit Musiktunnel für Mac, Windows oder Linux über GitHub oder deinen Webspace erstellen.": "If you don’t have an RSS feed for your music yet, you can create one with Musiktunnel for Mac, Windows or Linux, using GitHub or your own web space.",
