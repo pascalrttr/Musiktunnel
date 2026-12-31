@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-oIEamV30AvQHjJoc+cJwCPESvZpRl1OhJtEi3T7Ra6w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-aa9drFBHvwDZNz87RI57PMGHWG0mgxrcguZr+3ZRuEE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -14356,7 +14356,7 @@ const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/>
 
 /* ---------- Daten ---------- */
 let feeds = {}, bands = {};                              // bands: Adresse des Band-Feeds -> Name, Foto, Text
-let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], artists: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [], weg: {}, zeit: {}, zeitAn: false, aus: {}, songs: [], follow: null, sort: {}, noSound: false, noCount: false, wavMp3: false, mp3: {}, buffer: 1, fade: 0, naht: {}, ordner: {}, ordnerZu: {} };
+let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], artists: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [], weg: {}, zeit: {}, zeitAn: false, aus: {}, songs: [], follow: null, sort: {}, noSound: false, noCount: false, wavMp3: false, mp3: {}, buffer: null, fade: 0, naht: {}, ordner: {}, ordnerZu: {} };
 let lib = { albums: [], byId: new Map(), artists: new Map(), tracks: new Map(), zu: new Set() };
 let api = false, busy = false, searchText = '', songLimit = 200;
 
@@ -18424,6 +18424,7 @@ const vorBereit = vorLaden();
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
 feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; if (!me.vorgabe && !window.GESTALTEN) { me.vorgabe = 1; me.zeitAn = me.noSound = true; me.wavMp3 ||= amComputer; }   // einmal ab 1.26, danach gilt, was man selbst einstellt
+if (me.vorgabe === 1) { me.vorgabe = 2; if (me.buffer === 1) me.buffer = null; }   // einmal ab 1.41: Aus dem alten Vorschlag, einem Song, werden fünf
   if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
 if (document.querySelector('meta[name=vorschau]') && !Object.keys(feeds).length && !m) {
