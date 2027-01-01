@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-uqTd6O5gCUkcJfU2Xt/ZIm5HNmVB6MwLuwMf0llYV4M='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-aUTJHjGerPJusaVn3cRTKAHND9+0XYNUnEDzIMYxOso='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -227,7 +227,7 @@ img.art[data-act]{cursor:zoom-in}
 #blatt .laut{display:flex;align-items:center;gap:12px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
 #blatt .icons{display:flex;justify-content:space-around}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:27px;height:27px}
 #reihe header{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 40px) var(--g) 10px;touch-action:none}#reihe h2{flex:1}#reihe .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--g) calc(var(--bottom) + 24px);scrollbar-width:none}#reihe .rollt::-webkit-scrollbar{display:none}#reihe [aria-pressed=true]{background:#ffffff33;color:#fff}
-@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov::after{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
+@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov::after{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
 @media(max-width:859.98px){
   /* Mini-Player wie Milchglas. Die Unschärfe kostet nur etwas, wenn sich darunter etwas bewegt, deshalb ruht sie, solange der große Player offen ist. */
   #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 6px 22px #0003,inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);touch-action:pan-y}
@@ -18761,8 +18761,9 @@ wischX(bar, { teil: t => t.closest('#bar .now'), links: () => leisteTat('links',
 let tonFuer = null, tonJetzt = null;
 function farbTon() {
   const t = !dzWide.matches && !dz.edit && !window.GESTALTEN && now(), src = t ? t.image || '' : null; if (src === tonFuer) return; tonFuer = src;
-  if (!src || !hasPic(src)) return farbSetz(null); const da = coverFarbeDa(src); if (da) { farbSetz(da); return farbVor(); }
-  coverFarbe(src).then(f => { if (tonFuer === src) { farbSetz(f); farbVor(); } });
+  // Umfärben zeichnet die ganze Seite neu. Startet gerade ein Song, wartet es, bis er zu hören ist.
+  const dann = f => { if (tonFuer !== src) return; if (songKommt()) return void setTimeout(dann, 120, f); farbSetz(f); farbVor(); };
+  if (!src || !hasPic(src)) return dann(null); const da = coverFarbeDa(src); da && !shown && !blattOffen() ? dann(da) : setTimeout(() => tonFuer === src && (da ? dann(da) : coverFarbe(src).then(dann)), 60);
 }
 /** Rechnet die Farbe des nächsten Covers schon aus, falls seine Kopie da ist. */
 const farbVor = () => setTimeout(() => { const n = me.queue[me.at + 1], k = n && vorKey(live(n).image || ''); if (k && covKopien.has(k)) coverFarbe(n.image); }, 2000);
@@ -18816,7 +18817,7 @@ function cfRechnen(px) {
   if (!alle[0]) return null; let f = alle;
   if (bunt > alle[0] * .12) { const um = i => [fach[(i + 35) % 36], fach[i], fach[(i + 1) % 36]], viel = i => um(i).reduce((x, y) => x + y[0], 0); let top = 0; for (let i = 1; i < 36; i++) if (viel(i) > viel(top)) top = i; f = um(top).reduce((x, y) => x.map((v, n) => v + y[n]), [0, 0, 0, 0]); }
   const L = f[1] / f[0], A = f[2] / f[0], B = f[3] / f[0], C = Math.hypot(A, B), h = Math.atan2(B, A);
-  return [cfHex(Math.max(.2, Math.min(.38, L)), Math.min(C, .13), h), cfHex(.925, Math.min(C * .5, .045), h), cfHex(.21, Math.min(C * .4, .035), h)];
+  return [cfHex(Math.max(.2, Math.min(.38, L)), Math.min(C, .13), h), cfHex(.925, Math.min(C * .4, .035), h), cfHex(.21, Math.min(C * .4, .035), h)];
 }
 /** Helligkeit, Buntheit und Farbton als #rrggbb. Was der Bildschirm nicht zeigen kann, wird blasser. */
 function cfHex(L, C, h) {
