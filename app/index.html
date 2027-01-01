@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-ehl0CChF2KJUkV1dIM2wgX497SWPZRNQgBVR1TTGbYk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-9TjfU0spAx0NuC3cgbn8sWnj9SnOi2iji9eZ1Eq4/u0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -17264,7 +17264,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.48', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
+  ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
   ['1.47', ['Am Handy füllt der Player jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand. Zieh ihn irgendwo nach unten, dann wird er wieder klein.', 'Songtext und Warteschlange öffnest du im Player über die Zeichen unten. Zufall und Wiederholen stehen jetzt in der Warteschlange.', 'Drück am Handy zwei Sekunden auf das Cover, dann erscheint der Visualizer, und genauso wieder das Cover.', 'Wische den kleinen Player nach links für den nächsten Song und nach rechts für den davor.', 'Am Handy nimmt die App die Farben des Covers an, das gerade läuft.']],
   ['1.46', ['Stockt die Verbindung zum Server mitten im Song, geht die Musik jetzt von selbst weiter. Bisher lief manchmal nur noch die Zeit, und zu hören war nichts mehr.', 'Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.', 'Die App erkennt jetzt auch die Tonart deiner Songs. Sortiere eine Liste nach Tonart, dann misst sie am Computer, was noch fehlt, zusammen mit dem Tempo. Das Ergebnis ist geschätzt. Angaben der Artists gehen immer vor.', 'Drückst du auf Pause, fährt die Schallplatte jetzt sofort hinter das Cover.']],
   ['1.45', ['Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.']],
@@ -18672,7 +18672,7 @@ document.addEventListener('click', e => { if (wasDrag) { e.preventDefault(); e.s
    Nach links: als Nächstes oder in die Warteschlange. Nach rechts: zu Playlist oder herunterladen. Der Wisch zeigt nur die Knöpfe, erst ein Tippen löst etwas aus.
    Gerechnet wird nur, solange der Finger zieht, und bewegt wird nur diese eine Zeile. Die Knöpfe entstehen erst beim Wischen, die Listen bleiben so schlank wie vorher.
    Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
-const WISCH_RAND = 24; let wisch = null, wischAuf = null, wischStumm = null;
+const WISCH_RAND = 24; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
 function wischKnoepfe(row, links) {
   const { list, i } = row.querySelector('.go').dataset, t = lists[list]?.[i]; if (!t) return 0;
   const geladen = me.offline.songs.some(x => x.id === t.id), knopf = (act, icon, label) => `<button data-act="wi" data-do="${act}" data-list="${list}" data-i="${i}">${ic(icon)}<span>${label}</span></button>`;
@@ -18686,7 +18686,8 @@ function wischZu(row = wischAuf) {
 }
 document.addEventListener('pointerdown', e => {
   if (wischAuf && !e.target.closest('.wk')) { if (wischAuf.isConnected && wischAuf.contains(e.target)) wischAuf.dataset.zu = ''; else { const weg = e.target.closest('#main .row.song'); wischZu(); if (weg) wischStumm = e.pointerId; } }
-  if (wisch || e.pointerType === 'mouse' || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
+  wisch = null; const k = e.target.closest('.wk button'); wischTipp = k && e.isPrimary && !e.button ? { k, x: e.clientX, y: e.clientY } : null;
+  if (e.pointerType === 'mouse' || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
   const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip,.wk')) return;
   wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, von: wischAuf === row ? parseFloat(row.style.getPropertyValue('--wx')) || 0 : 0, an: false, seite: 0, b: 0, d: 0 };
 });
@@ -18711,7 +18712,11 @@ function wischEnde(e, gilt) {
   if (!offen) return wischZu(w.row);
   if (wischAuf && wischAuf !== w.row) wischZu(); wischAuf = w.row; w.row.classList.add('ruht'); wischSetz(w.row, s * w.b);
 }
-document.addEventListener('pointerup', e => { wischEnde(e, true); if (e.pointerId === wischStumm) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } wischStumm = null; });
+document.addEventListener('pointerup', e => {
+  // Gleich nach einem Wisch verschluckt der Browser manchmal den Klick. Die Knöpfe hören deshalb schon auf das Loslassen.
+  const p = wischTipp; wischTipp = null;
+  if (p && e.pointerType !== 'mouse' && p.k.isConnected && p.k.contains(e.target) && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 12) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 300); A.wi(p.k.dataset); }
+  wischEnde(e, true); if (e.pointerId === wischStumm) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } wischStumm = null; });
 document.addEventListener('pointercancel', e => wischEnde(e));
 /* Ein Bild vom Rechner auf eine offene Playlist gezogen wird ihr Cover. */
 /** Alle Dateien aus dem, was jemand ins Fenster gezogen hat, auch aus Ordnern darin. */
