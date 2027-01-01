@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-uy2Q2aHdOP8WzLk7l/Nd9VTDVGuSuIGY45RJUBOUxJk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-3Y/oYdRRj8ckMa1l0mCEKGDwJjzJzsc5V0ltukvOTko='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -260,13 +260,13 @@ img.art[data-act]{cursor:zoom-in}
 .card .rb+span{margin-top:8px}.art.rb>*{display:block;margin:0 0 0 16px;margin:0 0 0 9cqw;font-style:normal;color:#fff}.art.rb>:last-child{margin-bottom:16px;margin-bottom:9cqw}.art.rb i{position:absolute;top:9%;left:0;font-size:15px;font-size:9cqw;line-height:1;font-weight:600}.art.rb b{font-size:26px;font-size:17.5cqw;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.art.rb b.lang{font-size:22px;font-size:15cqw}.art.rb em{font-size:18px;font-size:12cqw;line-height:1.15;font-weight:500}
 /* Podcasts und Hörplayer */
 .folge .go{align-items:flex-start}.folge .t b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.folge small{display:block;font-size:13.5px;color:var(--soft)}.folge small i{font-style:normal;font-weight:650;color:var(--link)}.folge.ok .t{opacity:.6}.folge .fs{display:block;max-width:180px;height:4px;border-radius:2px;margin-top:6px;background:color-mix(in srgb,currentColor 25%,transparent)}.folge .fs em{display:block;height:100%;border-radius:2px;background:var(--hot)}
-.btn.kl{min-height:36px;padding:0 14px;font-size:15px}.notiz{overflow-wrap:anywhere;max-width:65ch}.notiz a{color:var(--link);text-decoration:underline}.kaps .t b{overflow-wrap:anywhere}#podadd{max-width:640px;grid-template-columns:minmax(0,1fr) auto}#podadd :is(label,.msg){grid-column:1/-1}#podadd .msg:empty{display:none}
+.btn.kl{min-height:36px;padding:0 14px;font-size:15px}.notiz{overflow-wrap:anywhere;max-width:65ch}.notiz a{color:var(--link);text-decoration:underline}.kaps .t b{overflow-wrap:anywhere}.hk{flex:1 1 auto;white-space:nowrap}.podsuche .btn{max-width:100%}.podsuche .msg:empty{display:none}#podfund small{margin-left:auto;color:var(--soft)}input.kz::-webkit-slider-runnable-track{background:none}input.kz::-moz-range-track{background:none}#kapschild{position:fixed;z-index:20;translate:-50% -100%;max-width:min(320px,80vw);padding:6px 12px;border-radius:10px;background:#191718;color:#fff;box-shadow:0 2px 12px #0005;font-size:14px;line-height:1.35;text-align:center;pointer-events:none}#kapschild b{display:block;overflow-wrap:anywhere}#kapschild span{font-variant-numeric:tabular-nums;opacity:.8}
 .spr{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.spr .z{fill:currentColor;stroke:none}.spr text{fill:currentColor;stroke:none;font:700 10.5px Outfit,system-ui,sans-serif;text-anchor:middle}.ic.gr{width:64px;height:64px}.ic.gr .spr{width:46px;height:46px}#bar .spr{width:30px;height:30px}
 .hoerer .deck{gap:16px}.hoerer .deck>.art{max-width:min(100%,38vh)}.hoerer h1{font-size:22px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hoerer .t{display:grid;gap:4px;justify-items:start}.hoerer .t a{color:var(--link);font-weight:600}.kapjetzt{max-width:100%;font-size:15px;color:var(--soft);min-height:28px}.hoerer .ctl{justify-content:center;gap:28px}
-.hks{display:flex;justify-content:space-around;gap:4px}.hk{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;font-size:13px;border-radius:12px}.hk b{font-size:19px;line-height:24px}.hk[aria-pressed=true]{color:var(--link);font-weight:650}.zumusik{font-size:14.5px;color:var(--soft);min-height:40px;max-width:100%;justify-self:center}
+.hks{display:flex;justify-content:space-around;gap:4px}.hk{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;font-size:13px;border-radius:12px}.hk b{font-size:19px;line-height:24px}.hk[aria-pressed=true]{color:var(--link);font-weight:650}
 #texte.mit .zeilen>:is(button,p){font-size:18px;font-weight:400;line-height:1.5;padding:8px 0}#texte.mit .zeilen>button{opacity:.65}#texte.mit .zeilen>button.an{opacity:1;font-weight:500}
 #blatt .hoer h1{font-size:21px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#blatt .hoer .ctl{justify-content:center;gap:26px}#blatt .hoer .ctl .ic.gr{width:68px;height:68px}#blatt .hoer .ctl .spr{width:46px;height:46px}#blatt .hk{color:var(--soft)}#blatt .hk[aria-pressed=true]{color:#fff}#blatt .kapjetzt{display:block;text-align:left}
-#podfund:not(:empty){margin-top:20px}#podfund .go>svg{flex:none;width:22px;height:22px;margin-left:auto}
+
 </style>
 </head>
 <body>
@@ -12970,7 +12970,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Kapitel": "Chapters",
    "Wiedergabe": "Play or pause",
    "Player schließen": "Close player",
-   "Zurück zur Musik: {0}": "Back to music: {0}",
    "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
    "Trotzdem laden": "Load anyway",
    "Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.": "The visualizer can’t read this song, so the picture doesn’t move to the music.",
@@ -13030,15 +13029,22 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Schallplatte im Player zeigen": "Show the record in the player",
    "Beim Abspielen dreht sich hinter dem Cover eine Schallplatte. Zum Verstecken ziehst du das Cover über die Platte, zum Zurückholen ziehst du sie wieder heraus.": "A record spins behind the cover while music plays. To hide it, drag the cover over the record. To bring it back, pull it out again.",
    "Foto der Schallplatte: {0}FML, Wikimedia Commons{1}, {2}CC BY-SA 2.5{3}, verkleinert und Etikett geschwärzt.": "Photo of the record: {0}FML, Wikimedia Commons{1}, {2}CC BY-SA 2.5{3}, resized, label blacked out.",
+   "Podcasts suchst du jetzt in der allgemeinen Suche. Du kannst erst hineinhören und dann entscheiden, ob du sie abonnierst.": "You now find podcasts in the general search. Listen first, then decide whether to subscribe.",
+   "Im Player siehst du die Kapitel als Abschnitte in der Zeitleiste. Fährst du mit der Maus darüber, steht dort, welches Kapitel kommt.": "The player shows chapters as sections in the timeline. Hover over them to see which chapter is there.",
+   "Die Beschreibung einer Folge öffnest du direkt im Player.": "Open an episode’s description right in the player.",
    "Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.": "New in the library: audiobooks. The app recognizes M4B files and albums with the genre “Audiobook”, from this device, from Navidrome and from your Jellyfin book library. You can sort in other albums yourself: tap the three dots and then “This is an audiobook”.",
    "Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.": "The player remembers your place in every book and shows all chapters. One tap sets a bookmark, with a note if you like, so you can jump back later.",
    "Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.": "New in the library: podcasts. Search by name or paste the RSS address, and the app recognizes that it’s a podcast.",
    "Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.": "Podcasts have their own player: it remembers your place in every episode, skips back 15 seconds and forward 30, plays slower or faster, and turns itself off with the sleep timer. It shows chapters and a transcript if the podcast provides them.",
+   "Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.": "On your phone, an album now fills the whole screen, with the cover reaching the edges and a color taken from it.",
+   "Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.": "Pull an album down on your phone to get back to where you were.",
+   "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”.",
    "Am Handy füllt der Player jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand. Zieh ihn irgendwo nach unten, dann wird er wieder klein.": "On your phone, the player now fills the whole screen, with the cover right up to the edges. Drag it down anywhere to make it small again.",
    "Songtext und Warteschlange öffnest du im Player über die Zeichen unten. Zufall und Wiederholen stehen jetzt in der Warteschlange.": "Open lyrics and the queue with the icons at the bottom of the player. Shuffle and repeat are in the queue.",
    "Drück am Handy zwei Sekunden auf das Cover, dann erscheint der Visualizer, und genauso wieder das Cover.": "On your phone, press the cover for two seconds to show the visualizer, and again to bring the cover back.",
    "Wische den kleinen Player nach links für den nächsten Song und nach rechts für den davor.": "Swipe the small player left for the next song and right for the previous one.",
    "Am Handy nimmt die App die Farben des Covers an, das gerade läuft.": "On your phone, the app takes on the colors of the cover that’s playing.",
+   "Tempo und Tonart lassen sich jetzt allein vom Computer aufs Handy übertragen, per QR-Code oder Datei. Deine Bibliothek bleibt dabei, wie sie ist. Du findest das unter „Geräte abgleichen“.": "You can now transfer just tempo and key from your computer to your phone, by QR code or file. Your library stays as it is. You’ll find this under “Sync devices”.",
    "Stockt die Verbindung zum Server mitten im Song, geht die Musik jetzt von selbst weiter. Bisher lief manchmal nur noch die Zeit, und zu hören war nichts mehr.": "If the connection to the server stalls in the middle of a song, the music now carries on by itself. Until now, sometimes only the time kept running and there was nothing to hear.",
    "Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.": "On a computer, double-clicking a cover opens the album, in every song list, in the bar at the bottom and in the full player. In song lists, the cover no longer starts the song. Click the title instead.",
    "Die App erkennt jetzt auch die Tonart deiner Songs. Sortiere eine Liste nach Tonart, dann misst sie am Computer, was noch fehlt, zusammen mit dem Tempo. Das Ergebnis ist geschätzt. Angaben der Artists gehen immer vor.": "The app now detects the key of your songs, too. Sort a list by key and it measures whatever is missing on a computer, together with the tempo. The result is an estimate. Details given by the artists always come first.",
@@ -13161,6 +13167,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dauerhaft lösen": "Fix it for good",
    "Wer den Server betreibt, legt neben den Feed eine Datei {0} mit diesem Inhalt (für Apache-Webspace). Liegen die Songs in einem anderen Ordner, kommt sie auch dorthin, damit man sie offline speichern kann:": "The person running the server puts a file called {0} with this content next to the feed (for Apache web hosting). If the songs are in a different folder, it goes there too, so they can be saved offline:",
    "Text kopieren": "Copy text",
+   "Das sind keine Werte für Tempo und Tonart.": "This isn’t tempo and key data.",
+   "Tempo und Tonart für {n} Songs übernommen.": {
+    "one": "Tempo and key added for {n} song.",
+    "other": "Tempo and key added for {n} songs."
+   },
+   "Auf diesem Gerät ist noch kein Song, zu dem die Werte passen.": "There is no song on this device yet that matches this data.",
+   "Hier sind noch keine Werte. Sortiere am Computer eine Liste nach Tempo oder Tonart, dann misst die App sie.": "There is no data here yet. On a computer, sort a list by tempo or key and the app will measure it.",
    "-Moll": " minor",
    "-Dur": " major",
    "Tonart wird bestimmt: {0} von {1}": "Detecting key: {0} of {1}",
@@ -13179,6 +13192,15 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    },
    "Fehlende Tonarten misst die App nur am Computer.": "The app only detects missing keys on a computer.",
    "Fehlendes Tempo misst die App nur am Computer.": "The app only measures missing tempos on a computer.",
+   "{n} Minuten": {
+    "one": "{n} minute",
+    "other": "{n} minutes"
+   },
+   "Zurück": "Back",
+   "Du folgst": "Following",
+   "Künstler*in folgen": "Follow artist",
+   "Zu Playlist": "Add to playlist",
+   "Teilen": "Share",
    "Lückenlos: an": "Gapless: on",
    "Lückenlos: aus": "Gapless: off",
    "Jahreszeit": "Season",
@@ -13232,32 +13254,33 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.": "Anyone can offer their own music library. Enter the address of their list here. Empty means musiktunnel.de.",
    "Keine neuen Folgen.": "No new episodes.",
    "Neu": "New",
-   "Podcast suchen oder RSS-Adresse einfügen": "Search for a podcast or paste an RSS address",
-   "Suchen": "Search",
    "Die Suche ist gerade nicht erreichbar. Mit der RSS-Adresse geht es weiterhin.": "Search isn’t available right now. You can still add podcasts by RSS address.",
-   "Gefundene Podcasts": "Podcasts found",
+   "Abonniert": "Subscribed",
    "Gefunden über {0}, ein offenes Podcast-Verzeichnis.": "Found through {0}, an open podcast directory.",
-   "Dazu gibt es keinen Podcast. Hast du die RSS-Adresse, füge sie oben ein.": "No podcast found. If you have the RSS address, paste it above.",
+   "Dazu gibt es dort keinen Podcast. Hast du die RSS-Adresse, füge sie oben ins Suchfeld ein.": "No podcast found there. If you have the RSS address, paste it into the search field above.",
+   "Diesen Feed öffnen": "Open this feed",
+   "Podcasts zu „{0}“ suchen": "Search podcasts for “{0}”",
+   "Deine Podcasts": "Your podcasts",
+   "Podcasts": "Podcasts",
+   "Gerade nicht erreichbar": "Not available right now",
    "{n} Feeds in deiner Musik sehen nach Podcasts aus: {0}. Sollen sie hierher umziehen?": {
     "one": "{n} feed in your music looks like a podcast: {0}. Move it here?",
     "other": "{n} feeds in your music look like podcasts: {0}. Move them here?"
    },
    "Ja, umziehen": "Yes, move",
    "Nein, bleibt Musik": "No, keep as music",
-   "Podcasts": "Podcasts",
    "Weiterhören": "Continue listening",
    "Neue Folgen": "New episodes",
-   "Deine Podcasts": "Your podcasts",
-   "Gerade nicht erreichbar": "Not available right now",
    "Wird geprüft …": "Checking …",
    "Jetzt prüfen": "Check now",
-   "Hier erscheinen deine Podcasts. Such oben nach einem Namen, oder füge die RSS-Adresse ein. Die steht meist auf der Website des Podcasts.": "Your podcasts will appear here. Search by name above, or paste the RSS address. You’ll usually find it on the podcast’s website.",
+   "Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie über die Suche.": "The podcasts you subscribe to will appear here. Use search to find them.",
+   "Podcasts suchen": "Search podcasts",
    "{n} Folgen": {
     "one": "{n} episode",
     "other": "{n} episodes"
    },
    "Neueste Folge": "Latest episode",
-   "Podcast entfernen": "Remove podcast",
+   "Abonnieren": "Subscribe",
    "Folgen durchsuchen": "Search episodes",
    "Dazu gibt es keine Folge.": "No matching episodes.",
    "Mehr Folgen zeigen": "Show more episodes",
@@ -13269,27 +13292,29 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Transkript schließen": "Close transcript",
    "Das Transkript wird geladen …": "Loading transcript …",
    "Das Transkript lässt sich nicht laden. Vermutlich erlaubt der Server des Podcasts das im Browser nicht.": "The transcript can’t be loaded. The podcast’s server probably doesn’t allow this in a browser.",
+   "Beschreibung": "Description",
    "Diesen Podcast hast du schon.": "You already have this podcast.",
-   "Als Podcast speichern": "Save as podcast",
+   "Als Podcast abonnieren": "Subscribe as podcast",
    "Als Musik speichern": "Save as music",
    "Die App hat einen Podcast erkannt. Stimmt das?": "The app recognized a podcast. Is that right?",
    "Das sieht nach Musik aus. Stimmt das?": "This looks like music. Is that right?",
-   "Feed wird geladen …": "Loading feed …",
-   "Wird gesucht …": "Searching …",
    "Der Server dieses Podcasts erlaubt Browsern nicht, den Feed zu lesen. In den Programmen für Computer und in der Android-App klappt es.": "This podcast’s server doesn’t let browsers read the feed. It works in the desktop apps and the Android app.",
    "Von vorn hören": "Play from the start",
    "Download entfernen": "Remove download",
    "Als ungehört markieren": "Mark as unplayed",
    "Als gehört markieren": "Mark as played",
+   "Wird gesucht …": "Searching …",
+   "Feed wird geladen …": "Loading feed …",
+   "Podcast wird geladen …": "Loading podcast …",
    "Gilt für alle Folgen von „{0}“.": "Applies to all episodes of “{0}”.",
    "Danach geht der Player aus. Die Stelle bleibt gemerkt.": "The player then turns off. Your place is saved.",
    "Aus": "Off",
    "Bis zum Ende des Buchs": "Until the book ends",
    "Bis zum Ende der Folge": "Until the episode ends",
-   "„{0}“ gespeichert.": "“{0}” saved.",
-   "Podcast entfernen?": "Remove podcast?",
-   "Auch seine Downloads und gemerkten Stellen verschwinden.": "Its downloads and saved places will be removed too.",
-   "Entfernen": "Remove",
+   "„{0}“ abonniert.": "Subscribed to “{0}”.",
+   "Nicht mehr abonnieren?": "Unsubscribe?",
+   "Auch die Downloads und gemerkten Stellen dieses Podcasts verschwinden.": "This podcast’s downloads and saved places will be removed too.",
+   "Nicht mehr abonnieren": "Unsubscribe",
    "{n} Podcasts umgezogen.": {
     "one": "{n} podcast moved.",
     "other": "{n} podcasts moved."
@@ -13352,7 +13377,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Deine Playlists": "Your playlists",
    "Alle Künstler*innen": "All artists",
    "Suche": "Search",
-   "Song, Album oder Künstler*in": "Song, album or artist",
+   "Song, Album, Künstler*in oder Podcast": "Song, album, artist or podcast",
    "Bibliothek": "Library",
    "Statistik": "Stats",
    "Offline": "Offline",
@@ -13365,10 +13390,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Auf deinem Server fehlen Bilder von Artists. Soll die App bei Wikipedia, Wikidata und Wikimedia Commons danach suchen, auch nach Biografien? Dafür schickt sie die Namen dorthin. Diese Dienste sehen auch deine IP-Adresse. Ausschalten kannst du es beim eigenen Server.": "Some artist pictures are missing on your server. Should the app look for them on Wikipedia, Wikidata and Wikimedia Commons, along with biographies? It sends the names there. These services also see your IP address. You can turn this off under your own server.",
    "Genres durchsuchen": "Search genres",
    "Bei deinen Songs ist kein Genre eingetragen.": "None of your songs have a genre.",
-   "{n} Minuten": {
-    "one": "{n} minute",
-    "other": "{n} minutes"
-   },
    "Die Jahreszeiten sind ausgeschaltet. Einschalten kannst du sie in den {0}Einstellungen{1}.": "Seasons are off. You can turn them on in the {0}settings{1}.",
    "Gerade: {0}": "Right now: {0}",
    "Tippe bei einem Song oder Album auf die drei Punkte und wähle eine Jahreszeit. Außerhalb dieser Zeit ist die Musik in deiner Bibliothek versteckt. Suche und Playlists zeigen sie weiter.": "Tap the three dots on a song or album and choose a season. Outside that time, the music is hidden in your library. Search and playlists still show it.",
@@ -13445,10 +13466,14 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Code zeigen": "Show code",
    "Code scannen": "Scan code",
    "Nichts wird überschrieben: Beide Bibliotheken werden zusammengeführt, bei Widersprüchen gilt die neuere Änderung. Heruntergeladene Musik lädt jedes Gerät selbst.": "Nothing gets overwritten: both libraries are merged, and if they differ, the newer change wins. Each device downloads its own offline music.",
-   "Ohne Kamera": "Without a camera",
-   "Speichere den Abgleich als Datei, schick sie zum Beispiel per AirDrop auf das andere Gerät und lade sie dort.": "Save the sync data as a file, send it to the other device, for example with AirDrop, and load it there.",
+   "Nur Tempo und Tonart": "Tempo and key only",
+   "Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.": "Transfers only what the app has measured on a computer. Your library, playlists and liked songs stay as they are on both devices.",
+   "Auf dem anderen Gerät öffnest du dieselbe Seite und tippst auf „Code scannen“ oder „Datei laden“.": "On the other device, open this same page and tap “Scan code” or “Load file”.",
+   "Am Computer öffnest du dieselbe Seite und klickst dort auf „Code zeigen“ oder „Datei speichern“.": "On your computer, open this same page and click “Show code” or “Save file”.",
    "Datei speichern": "Save file",
    "Datei laden": "Load file",
+   "Ohne Kamera": "Without a camera",
+   "Speichere den Abgleich als Datei, schick sie zum Beispiel per AirDrop auf das andere Gerät und lade sie dort.": "Save the sync data as a file, send it to the other device, for example with AirDrop, and load it there.",
    "Visualizer, nächstes Bild": "Visualizer, next visual",
    "Nächstes Bild": "Next visual",
    "Lieblingssong": "Liked song",
@@ -13458,7 +13483,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Visualizer": "Visualizer",
    "Als Nächstes": "Up next",
    "Die Warteschlange ist leer.": "The queue is empty.",
-   "Künstler*in folgen": "Follow artist",
    "Album zu einer Playlist hinzufügen": "Add album to a playlist",
    "Mitwirkende": "Credits",
    "Über dieses Album": "About this album",
@@ -13487,14 +13511,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Deine Musik gehört gerade zu anderen Jahreszeiten.": "Your music belongs to other seasons right now.",
    "Hier erscheint Musik, sobald du unter {0}Feeds{1} etwas hinzugefügt hast.": "Music will appear here once you’ve added something under {0}Feeds{1}.",
    "Folgen": "Follow",
-   "Du folgst": "Following",
-   "Teilen": "Share",
    "Nicht gefunden": "Not found",
    "Das gibt es in deiner Bibliothek nicht mehr.": "This is no longer in your library.",
    "Zum Anfang": "Back to start",
    "Welche Playlists sollen hinein?": "Which playlists should go in?",
    "„{0}“ angelegt.": "“{0}” created.",
-   "Zurück": "Back",
    "Als App aufs iPhone": "Install on your iPhone",
    "Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.": "In Safari, tap Share, then “Add to Home Screen”.",
    "Verstanden": "Got it",
@@ -13502,6 +13523,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Wiederholen: alle": "Repeat: all",
    "Wiederholen: diesen Song": "Repeat: this song",
    "Aus der Musikbibliothek": "From the music library",
+   "Nichts in deiner Musik gefunden.": "Nothing found in your music.",
    "Normal": "Normal",
    "Größe des Covers": "Cover size",
    "Cover größer ziehen": "Drag to enlarge the cover",
@@ -13510,7 +13532,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "In die Warteschlange": "Add to queue",
    "Aus Lieblingssongs entfernen": "Remove from liked songs",
    "Zu Lieblingssongs": "Add to liked songs",
-   "Zu Playlist": "Add to playlist",
    "Nach oben": "Move up",
    "Nach unten": "Move down",
    "Aus Playlist entfernen": "Remove from playlist",
@@ -13520,7 +13541,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Song speichern": "Save song",
    "Wie beim Album: {0}": "Same as the album: {0}",
    "Du kannst mehrere wählen. Weihnachten geht vom 1. bis 28. Dezember, gleichzeitig mit dem Winter.": "You can choose more than one. Christmas runs from December 1 to 28, at the same time as winter.",
-   "Beschreibung": "Description",
    "Worum geht es in dieser Playlist?": "What’s this playlist about?",
    "Eigenes Bild wählen": "Choose your own image",
    "Dieses Bild lässt sich hier nicht öffnen. Nimm ein JPG oder PNG.": "This image can’t be opened here. Use a JPG or PNG.",
@@ -13536,6 +13556,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Zu Lieblingssongs hinzugefügt.": "Added to liked songs.",
    "Musik-Feeds": "Music feeds",
    "Du folgst {0}. Neues kommt jetzt von selbst.": "You’re following {0}. New releases will be added automatically.",
+   "„{0}“ gespeichert.": "“{0}” saved.",
    "{n} Alben gespeichert.": {
     "one": "{n} album saved.",
     "other": "{n} albums saved."
@@ -13597,6 +13618,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Öffne auf dem anderen Gerät in der App „Geräte abgleichen“ und tippe auf „Code scannen“.": "On the other device, open “Sync devices” in the app and tap “Scan code”.",
    "QR-Code zum Abgleichen": "QR code for syncing",
    "{0} Codes wechseln sich ab. Halte die Kamera ruhig, bis das andere Gerät fertig ist.": "{0} codes take turns. Hold the camera steady until the other device is done.",
+   "Das dauert hier ein paar Minuten, mit der Datei geht es schneller.": "This will take a few minutes. Using a file is faster.",
    "Kamera nicht verfügbar": "Camera not available",
    "Der Abgleich geht auch über eine Datei. Beide Knöpfe dafür stehen unter „Ohne Kamera“.": "You can also sync with a file. Both buttons for this are under “Without a camera”.",
    "Dieser Browser gibt die Kamera hier nicht frei. Das passiert vor allem, wenn die App als lokale Datei geöffnet ist.": "This browser doesn’t allow camera access here. This mostly happens when the app is opened as a local file.",
@@ -13608,6 +13630,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dieser Code gehört nicht zur App.": "This code doesn’t belong to the app.",
    "{0} von {1} gelesen": "{0} of {1} read",
    "Gelesen": "Read",
+   "Übertragen": "Transferred",
    "Abgeglichen": "Synced",
    "Damit das andere Gerät auch deine Änderungen bekommt, zeig ihm jetzt diesen Code.": "To send your changes to the other device too, show it this code now.",
    "{n} Feeds werden geladen …": {
@@ -13623,6 +13646,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Ist kein Hörbuch": "Not an audiobook",
    "Hörbuch entfernen?": "Remove audiobook?",
    "„{0}“ verschwindet aus der App, mit allen Lesezeichen. Deine Dateien bleiben, wie sie sind.": "“{0}” will disappear from the app, along with its bookmarks. Your files stay as they are.",
+   "Entfernen": "Remove",
    "Alle eigenen Dateien entfernen?": "Remove all your own files?",
    "Die Songs verschwinden aus der App.": "The songs disappear from the app.",
    "In deinen Playlists verschwinden sie auch. Deine Originale auf dem Gerät bleiben.": "They also disappear from your playlists. Your originals on the device stay.",
@@ -13667,6 +13691,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Adresse kopiert.": "Address copied.",
    "Text kopiert.": "Text copied.",
    "musik-sicherung": "music-backup",
+   "musik-tempo-tonart": "music-tempo-key",
    "musik-abgleich": "music-sync",
    "Sicherung geladen.": "Backup loaded.",
    "musik-feeds": "music-feeds",
@@ -13676,12 +13701,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Füge zuerst Musik hinzu.": "Add some music first.",
    "Gespeichert. Bis dahin ist es in deiner Bibliothek versteckt.": "Saved. Until then it’s hidden in your library.",
    "Hier ablegen": "Drop here",
+   "Als Nächstes¦spielen": "Play next",
+   "Warteschlange¦hinzufügen": "Add to queue",
    "Neues Cover gespeichert.": "New cover saved.",
    "Hier lässt sich gerade nichts abspielen.": "Nothing here can be played right now.",
    "Du bist offline, und nichts davon ist heruntergeladen.": "You’re offline, and none of this is downloaded.",
    "Ausgabegerät wählen": "Choose output device",
    "Warteschlange": "Queue",
-   "Warteschlange¦hinzufügen": "Add to queue",
    "Warteschlange schließen": "Close queue",
    "Das Album zu diesem Song ist nicht in deiner Bibliothek.": "The album this song belongs to is not in your library.",
    "Diese Datei ist zu groß. Die App liest höchstens 15 MB.": "This file is too large. The app reads up to 15 MB.",
@@ -13696,26 +13722,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    },
    "Das ist keine Sicherung dieser App.": "This isn’t a backup from this app.",
    "In der Datei stehen keine Feeds.": "There are no feeds in this file.",
-   "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing.",
-   "Als Nächstes¦spielen": "Play next",
-   "Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.": "On your phone, an album now fills the whole screen, with the cover reaching the edges and a color taken from it.",
-   "Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.": "Pull an album down on your phone to get back to where you were.",
-   "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”.",
-   "Nur Tempo und Tonart": "Tempo and key only",
-   "Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.": "Transfers only what the app has measured on a computer. Your library, playlists and liked songs stay as they are on both devices.",
-   "Auf dem anderen Gerät öffnest du dieselbe Seite und tippst auf „Code scannen“ oder „Datei laden“.": "On the other device, open this same page and tap “Scan code” or “Load file”.",
-   "Am Computer öffnest du dieselbe Seite und klickst dort auf „Code zeigen“ oder „Datei speichern“.": "On your computer, open this same page and click “Show code” or “Save file”.",
-   "Das sind keine Werte für Tempo und Tonart.": "This isn’t tempo and key data.",
-   "Auf diesem Gerät ist noch kein Song, zu dem die Werte passen.": "There is no song on this device yet that matches this data.",
-   "Hier sind noch keine Werte. Sortiere am Computer eine Liste nach Tempo oder Tonart, dann misst die App sie.": "There is no data here yet. On a computer, sort a list by tempo or key and the app will measure it.",
-   "Das dauert hier ein paar Minuten, mit der Datei geht es schneller.": "This will take a few minutes. Using a file is faster.",
-   "Übertragen": "Transferred",
-   "musik-tempo-tonart": "music-tempo-key",
-   "Tempo und Tonart lassen sich jetzt allein vom Computer aufs Handy übertragen, per QR-Code oder Datei. Deine Bibliothek bleibt dabei, wie sie ist. Du findest das unter „Geräte abgleichen“.": "You can now transfer just tempo and key from your computer to your phone, by QR code or file. Your library stays as it is. You’ll find this under “Sync devices”.",
-   "Tempo und Tonart für {n} Songs übernommen.": {
-    "one": "Tempo and key added for {n} song.",
-    "other": "Tempo and key added for {n} songs."
-   }
+   "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing."
   }
  }
 }</script>
@@ -14564,6 +14571,7 @@ const P = {
   grip: 'M4 6.500h16v2.200H4zm0 4.400h16v2.200H4zm0 4.400h16v2.200H4z',
   pod: 'M12 2.500a4 4 0 0 1 4 4V11a4 4 0 0 1-8 0V6.500a4 4 0 0 1 4-4M4.800 11H7a5 5 0 0 0 10 0h2.200a7.200 7.200 0 0 1-6.100 7.100v1.200H16v2.200H8v-2.200h2.900v-1.200A7.200 7.200 0 0 1 4.800 11',
   mond: 'M10.200 3A9.300 9.300 0 1 0 21 13.800 7.600 7.600 0 0 1 10.200 3',
+  notiz: 'M5 2.500h9.500L19.500 7.500V21.500H5zM13.300 4.500V8.700H17.500zM8 11.500v1.800h8v-1.800zM8 15v1.800h8V15z',
   genre: 'M3 3h8.500l9.500 9.500-8.500 8.500L3 11.500zm4.500 2.700a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600',
   check: 'M9.500 18.300 3.600 12.400l1.700-1.700 4.200 4.200 9.200-9.200 1.700 1.700z',
   share: 'M12 2.500 7.300 7.200l1.600 1.600 2-2V15h2.200V6.800l2 2 1.600-1.600zM4.500 11h3.300v2.200H6.700v6.600h10.600v-6.600h-1.100V11h3.300v11h-15z',
@@ -16840,7 +16848,7 @@ function hoerSetz(w, i, s) {
 }
 /** Zurück zur Musik. Ruft cue(), bevor ein Song kommt. */
 function hoerWeg() {
-  if (!hoer) return; if (!hoer.warte) hoer.s = audio.currentTime; hoerMerk(); hoer = null; schlafWeg(); save('hoerjetzt', null);
+  if (!hoer) return; kapWeg(); if (!hoer.warte) hoer.s = audio.currentTime; hoerMerk(); hoer = null; schlafWeg(); save('hoerjetzt', null);
   for (const a of [audio, zweit]) if (a) a.defaultPlaybackRate = a.playbackRate = 1;
   if (textBox.open && textBox.classList.contains('mit')) textBox.close(); msMusik(); if (hoerDa()) setTimeout(() => { if (hoerDa() && !hoer) { history.replaceState(history.state, '', '#playing'); route(); } });
 }
@@ -16880,8 +16888,8 @@ function hoerTempo(n) { hoerTempi[hoer.w.gruppe] = n; save('hoertempo', hoerTemp
 Object.assign(HTON, {
   play() { if (schlaf) schlaf.t = performance.now(); drawBar(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; },
   pause() { hoerMerk(); drawBar(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; },
-  playing() { fails = 0; },
-  loadedmetadata() { const t = hoerTeile()[hoer.i]; if (Number.isFinite(audio.duration) && Math.abs((t.seconds || 0) - audio.duration) > 1) t.seconds = audio.duration; hoerTick(); },   // die Angabe im Feed stimmt oft nur ungefähr
+  playing() { fails = 0; const h = hoer; if (!h.kap && !h.sucht) setTimeout(async () => { await vortritt(); if (hoer === h && !audio.paused) hoerKapHolen(); }, 3000); },
+  loadedmetadata() { const t = hoerTeile()[hoer.i]; if (Number.isFinite(audio.duration) && Math.abs((t.seconds || 0) - audio.duration) > 1) t.seconds = audio.duration; kapZeichne(); hoerTick(); },   // die Angabe im Feed stimmt oft nur ungefähr
   ended() {
     if (hoer.i < hoerTeile().length - 1) { hoer.i++; hoer.s = 0; return hoerLaden(true); }
     hoer.s = audio.currentTime; hoerMerk(true, true); schlafWeg(); drawBar();
@@ -16945,13 +16953,44 @@ function hoerBar() {
     <button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button>
     <span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); farbTon(); covDraw({ image: w.bild, title: w.titel }); hoerTick(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
+  dzLayout(bar, 'bar', ic); farbTon(); covDraw(covWas()); kapZeichne(); hoerTick(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
 }
-/** Kapitel holt die App erst, wenn jemand den Player ansieht. */
+/** Kapitel holt die App einmal je Werk: wenn jemand den Player ansieht, oder sobald es läuft und genug Vorrat da ist. Gefundene merkt sie sich im Werk. */
 function hoerKapHolen() {
   const h = hoer; if (!h || h.kap || h.sucht) return; h.sucht = true;
-  (async () => { for (const q of hoerQuellen) { const l = await q(h.w).catch(() => null); if (l?.length) return l; } return []; })().then(l => { h.kap = l; if (hoer === h && hoerDa() && !dlg.open && l.length) route(); });
+  (async () => { for (const q of hoerQuellen) { const l = await q(h.w).catch(() => null); if (l?.length) return l; } return []; })().then(l => { h.kap = l; if (l.length) h.w.kapitel = l; if (hoer !== h || !l.length) return; if (hoerDa() && !dlg.open) route(); else kapZeichne(); });
 }
+/* Kapitel in der Zeitleiste: kleine Lücken trennen die Abschnitte. Gezeichnet wird nur neu, wenn sich die Kapitel ändern, danach wandert allein --p. Der Knopf des Reglers läuft von 10 Punkten nach dem Anfang bis 10 vor das Ende, daran richten sich die Lücken. */
+const KAP_MAX = 80;
+function kapZeichne() {
+  const n = hoer && (hoerGanz() || audio.duration) || 0, ab = !n ? [] : [...new Set((hoer.kap || []).map(k => kapGanz(k) / n).filter(x => x > .002 && x < .998))], da = ab.length && ab.length < KAP_MAX ? [0, ...ab, 1] : [], z = x => Math.round(x * 1e3) / 1e3;
+  let lage = '', bild = '';
+  if (da.length) {
+    lage = da.slice(0, -1).map((L, i) => { const R = da[i + 1], W = R - L, l = i ? 11 - 20 * L : 0, w = (i + 2 === da.length ? 0 : 9 - 20 * R)  - l, q = L / (1 - W); return `linear-gradient(90deg,var(--hot) calc((var(--p) - ${z(L * 100)}%) * ${z(1 / W)}),color-mix(in srgb,currentColor 25%,transparent) 0) calc(${z(q * 100)}% + ${z(l + q * w)}px) 50%/calc(${z(W * 100)}% + ${z(w)}px) 6px no-repeat`; }).join(',');
+    bild = `linear-gradient(90deg,${da.slice(1, -1).map(x => `#000 calc(${z(x * 100)}% - 1px),#0000 0 calc(${z(x * 100)}% + 1px),#000 0`).join(',')})`;
+  }
+  const eng = e => e.offsetWidth / da.length < 6;      // zu viele Kapitel für diese Breite, etwa bei Büchern: dann bleibt die Linie ganz
+  document.querySelectorAll('[data-seek]').forEach(r => { const neu = lage && !eng(r) ? lage : ''; if ((r.kapLage || '') === neu) return; r.kapLage = neu; r.classList.toggle('kz', !!neu); r.style.background = neu; });
+  const t = bar.querySelector('.track'); if (t && eng(t)) bild = ''; if (t && (t.kapBild || '') !== bild) { t.kapBild = bild; t.style.maskImage = t.style.webkitMaskImage = bild; }
+}
+/** Stelle unter dem Zeiger. Nah an einem Kapitelanfang rastet sie dort ein. */
+function kapStelle(r, x) {
+  const b = r.getBoundingClientRect(), n = hoerGanz() || audio.duration || 0, breit = Math.max(1, b.width - 20); let g = Math.max(0, Math.min(1, (x - b.left - 10) / breit)) * n;
+  const k = (hoer.kap || []).map(kapGanz).reduce((a, c) => Math.abs(c - g) < Math.abs(a - g) ? c : a, Infinity); if (Math.abs(k - g) / n * breit < 6) g = k;
+  const l = hoer.kap || []; let i = -1; while (i + 1 < l.length && kapGanz(l[i + 1]) <= g + .01) i++; return { g, name: i < 0 ? '' : l[i].titel };
+}
+/** Schild über der Zeitleiste: Kapitel und Zeit, beim Darüberfahren mit der Maus und beim Ziehen mit dem Finger. */
+let kapSchild = null;
+const kapWeg = () => { kapSchild?.remove(); kapSchild = null; };
+document.addEventListener('pointermove', e => {
+  const r = hoer && e.target.closest?.('[data-seek]'); if (!r || e.pointerType !== 'mouse' && !r.dragging) return kapSchild && kapWeg(); if (!(hoerGanz() || audio.duration)) return;
+  const { g, name } = kapStelle(r, e.clientX), wo = r.closest('dialog') || document.body; if (!kapSchild || kapSchild.parentElement !== wo) { kapWeg(); kapSchild = document.createElement('div'); kapSchild.id = 'kapschild'; kapSchild.setAttribute('aria-hidden', 'true'); kapSchild.append(document.createElement('b'), document.createElement('span')); wo.append(kapSchild); }
+  const [b, t] = kapSchild.children; if (b.textContent !== name) b.textContent = name; b.hidden = !name; t.textContent = clock(g);
+  const q = r.getBoundingClientRect(), halb = kapSchild.offsetWidth / 2; kapSchild.style.left = Math.max(8 + halb, Math.min(innerWidth - 8 - halb, e.clientX)) + 'px'; kapSchild.style.top = q.top - 6 + 'px';
+}, { passive: true });
+document.addEventListener('pointerdown', e => { const r = e.target.closest?.('[data-seek]'); if (r) r.zeiger = e.clientX; }, { passive: true });
+document.addEventListener('pointerup', e => { const r = e.target.closest?.('[data-seek]'); if (r) { r.zeiger = e.clientX; setTimeout(() => { r.zeiger = null; }, 50); } if (e.pointerType !== 'mouse') kapWeg(); }, { passive: true });
+document.addEventListener('pointercancel', kapWeg); document.addEventListener('pointerleave', kapWeg);
 const hoerHk = (w, knopf) => `<div class="hks"><button class="hk" data-act="htempo" aria-label="${tr`Geschwindigkeit`}"><b id="htempo">${hoerTempoText(tempoVon(w))}</b><span>${tr`Tempo`}</span></button>${knopf('hschlaf', ic('mond'), schlafText(), 'hschlaf')}${hoer.kap?.length ? knopf('hkap', ic('list'), tr`Kapitel`) : ''}${hoerKnoepfe.map(f => f(w, knopf)).join('')}</div>`;
 const hoerTasten = () => `<div class="ctl"><button class="ic gr" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic gr" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button></div>`;
 /** Der Inhalt der Ebene am Handy (#blatt), Aufbau wie blattHtml() bei der Musik. */
@@ -16960,7 +16999,7 @@ const hoerBlatt = () => {
   return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov">${art(srvBig(w.bild), w.titel, '', zoom(w.bild, w.titel), w.bild, true)}</div>
     <div class="unten hoer"><div class="titel"><div class="t"><h1>${esc(w.titel)}</h1><a class="cut" style="display:block" href="#${esc(w.zu)}">${esc(w.von)}</a>${hoer.kap?.length ? `<button class="kapjetzt cut" data-act="hkap" data-kap aria-label="${tr`Kapitel`}"></button>` : ''}</div></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
-    ${hoerTasten()}${hoerHk(w, hoerKnopf)}${now() ? `<button class="zumusik cut" data-act="hmusik">${tr`Zurück zur Musik: ${esc(now().title)}`}</button>` : ''}</div>`;
+    ${hoerTasten()}${hoerHk(w, hoerKnopf)}</div>`;
 };
 const hoerKnopf = (act, icon, text, id = '') => `<button class="hk" data-act="${act}"${id === 'hschlaf' ? ` aria-pressed="${!!schlaf}"` : ''}>${icon}<span${id ? ` id="${id}"` : ''}>${text}</span></button>`;
 const hoerSeite = () => {
@@ -16969,8 +17008,7 @@ const hoerSeite = () => {
     <div class="t"><h1>${esc(w.titel)}</h1><a href="#${esc(w.zu)}">${esc(w.von)}</a>${hoer.kap?.length ? `<button class="kapjetzt cut" data-act="hkap" data-kap aria-label="${tr`Kapitel`}"></button>` : ''}</div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
     ${hoerTasten()}
-    ${hoerHk(w, hoerKnopf)}
-    ${now() ? `<button class="zumusik cut" data-act="hmusik">${tr`Zurück zur Musik: ${esc(now().title)}`}</button>` : ''}</div></div>`;
+    ${hoerHk(w, hoerKnopf)}</div></div>`;
 };
 const wahlDlg = (titel, text, list) => ask(`<h2>${titel}</h2>${text ? `<p class="soft">${text}</p>` : ''}<div class="chips" role="group" aria-label="${titel}">${list.map(([act, id, name, an]) => `<button class="btn line" data-act="${act}" data-id="${id}" aria-pressed="${!!an}">${name}</button>`).join('')}</div><button class="btn line" data-act="close">${tr`Schließen`}</button>`);
 
@@ -17655,6 +17693,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.53', ['Podcasts suchst du jetzt in der allgemeinen Suche. Du kannst erst hineinhören und dann entscheiden, ob du sie abonnierst.', 'Im Player siehst du die Kapitel als Abschnitte in der Zeitleiste. Fährst du mit der Maus darüber, steht dort, welches Kapitel kommt.', 'Die Beschreibung einer Folge öffnest du direkt im Player.']],
   ['1.51', ['Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.', 'Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.']],
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
   ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
@@ -18050,7 +18089,8 @@ async function bibAdd(id, b) {
    Ein Podcast: { id, url, title, artist, image, n, neu: [Folgen], added, checked, error, sig }. Eine Folge: { id, src, title, at, seconds, image, notiz (HTML aus dem Feed), kap (Adresse), psc, trans: { url, art } }. */
 const POD_MAX = 1000, POD_TEIL = 3e6, POD_GROSS = 8e6, POD_NEU = 5;
 let pods = {}, podDa = false, podRoh = null; const podInhalt = new Map();
-const podListe = () => Object.values(pods).sort(byName), podKeep = () => save('podcasts', pods);
+/** Nur abonnierte Podcasts. Ein angesehener liegt mit abo: false daneben, damit man erst hineinhören kann. */
+const podListe = () => Object.values(pods).filter(p => p.abo !== false).sort(byName), podKeep = () => save('podcasts', pods);
 async function podAlles(id) { if (!podInhalt.has(id)) podInhalt.set(id, await load('pod:' + id) || { folgen: [] }); return podInhalt.get(id); }
 /** Ist das ein Podcast? Manche Feeds sagen es selbst (podcast:medium). Sonst zählt die Kategorie. Ohne jede Angabe gilt ein Feed wie bisher als Musik. */
 function istPodcast(ch) {
@@ -18079,7 +18119,7 @@ function podLesen(xml, url, seed = url) {
     const bild = cover(it, url), kap = kids(it, 'podcast:chapters').map(c => link(c.getAttribute('url'), url)).find(Boolean), psc = kids(it, 'psc:chapters').flatMap(c => kids(c, 'psc:chapter')).slice(0, 500).map(c => [seconds(c.getAttribute('start')), (c.getAttribute('title') || '').slice(0, 200)]);
     const trans = kids(it, 'podcast:transcript').map(x => { const u = link(x.getAttribute('url'), url), s = `${x.getAttribute('type') || ''} ${/\.(\w+)(?:[?#]|$)/.exec(u)?.[1] || ''}`.toLowerCase(); return { url: u, n: TRANS.findIndex(([r]) => r.test(s)) }; }).filter(x => x.url && x.n >= 0).sort((a, b) => a.n - b.n)[0];
     folgen.push({ id: fid, src, title: (text(it, 'title', 'itunes:title') || tr`Ohne Titel`).slice(0, 300), at: date(text(it, 'pubDate', 'pubdate')), seconds: seconds(text(it, 'itunes:duration')), ...(bild && bild !== image ? { image: bild } : {}),
-      notiz: (text(it, 'content:encoded') || text(it, 'description', 'itunes:summary')).slice(0, 8000), ...(kap ? { kap } : {}), ...(psc.length > 1 ? { psc } : {}), ...(trans ? { trans: { url: trans.url, art: TRANS[trans.n][1] } } : {}) });
+      notiz: (text(it, 'content:encoded') || text(it, 'description', 'itunes:summary')).slice(0, 20000), ...(kap ? { kap } : {}), ...(psc.length > 1 ? { psc } : {}), ...(trans ? { trans: { url: trans.url, art: TRANS[trans.n][1] } } : {}) });
   }
   const auf = folgen.length > 1 && folgen[0].at && folgen[0].at < folgen[folgen.length - 1].at;      // älteste zuerst
   folgen.sort((a, b) => b.at - a.at);
@@ -18087,22 +18127,22 @@ function podLesen(xml, url, seed = url) {
 }
 const podSig = t => t.length + ' ' + hash(t.slice(0, 20000));
 /** Legt einen gelesenen Podcast ab. Bekannte ältere Folgen bleiben, auch wenn der Feed sie nicht mehr nennt oder nur sein Anfang gelesen wurde. */
-async function podAblegen(f, sig, alt) {
+async function podAblegen(f, sig, alt, abo = alt?.abo !== false) {
   const { folgen, about, link: l, auf, moved, ...kopf } = f, id = alt?.id || f.id, war = alt ? (await podAlles(id)).folgen : [], da = new Set(folgen.map(x => x.id));
   const alle = [...folgen, ...war.filter(x => !da.has(x.id))].sort((a, b) => b.at - a.at).slice(0, POD_MAX), inhalt = { about, link: l, folgen: alle };
   podInhalt.set(id, inhalt); save('pod:' + id, inhalt);
-  pods[id] = { ...kopf, id, url: alt?.url || f.url, n: alle.length, neu: alle.slice(0, POD_NEU).map(({ notiz, psc, ...x }) => x), added: alt?.added || Date.now(), checked: Date.now(), error: '', sig }; podKeep(); return pods[id];
+  pods[id] = { ...kopf, id, url: alt?.url || f.url, n: alle.length, neu: alle.slice(0, POD_NEU).map(({ notiz, psc, ...x }) => x), added: alt?.added || Date.now(), checked: Date.now(), error: '', sig, abo }; podKeep(); return pods[id];
 }
-async function podNeu(url) {
+async function podNeu(url, abo = true) {
   const d = podRoh?.at === url ? podRoh : await podText(url, POD_GROSS); podRoh = null;
   const f = podLesen(d.text, d.url, url); if (!f.folgen.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`);
-  const p = await podAblegen(f, '', pods[f.id]); navigator.storage?.persist?.().catch(() => {}); return p;
+  const p = await podAblegen(f, '', pods[f.id], abo || pods[f.id] && pods[f.id].abo !== false || false); navigator.storage?.persist?.().catch(() => {}); return p;
 }
 /** Sucht neue Folgen: beim Öffnen der App, höchstens einmal in der Stunde. Im Hintergrund nie, und erst, wenn die laufende Musik genug Vorrat hat. */
 let podLaeuft = false;
 async function podPruefen(jetzt) {
   if (podLaeuft || !podDa || !navigator.onLine || window.GESTALTEN) return;
-  const l = Object.values(pods).filter(p => jetzt || Date.now() - p.checked > 3600e3); if (!l.length) return;
+  const l = podListe().filter(p => jetzt || Date.now() - p.checked > 3600e3); if (!l.length) return;
   podLaeuft = true; if (jetzt) podZeichne(); let neu = 0;
   for (const p of l) {
     if (document.hidden && !jetzt) break;
@@ -18116,10 +18156,13 @@ async function podPruefen(jetzt) {
   }
   podKeep(); podLaeuft = false; if (jetzt && !neu) toast(tr`Keine neuen Folgen.`); if (neu || jetzt) podZeichne();
 }
-const podZeichne = () => { if (['podcasts', 'podcast', 'library'].includes(screen) && !dlg.open && !drag && document.activeElement?.id !== 'podurl') route(); };
+const podZeichne = () => { if (['podcasts', 'podcast', 'library'].includes(screen) && !dlg.open && !drag && document.activeElement?.id !== 'podq') route(); };
 async function podStart() {
   if (window.GESTALTEN) return; [pods, stellen, hoerTempi] = await Promise.all([load('podcasts'), load('hoerstellen'), load('hoertempo')]).then(l => l.map(x => x || {}));
   if (hoer) hoerMerk();
+  // Nur angesehene Podcasts räumt die App nach einem Tag weg, außer man hört dort gerade etwas oder hat etwas heruntergeladen.
+  const halt = new Set([...Object.entries(stellen).filter(([id]) => angefangen(id)).map(([, e]) => e.w?.gruppe), hoer?.w.gruppe, ...(me.offline.folgen || []).map(t => t.feed)]); let weg = 0;
+  for (const p of Object.values(pods)) if (p.abo === false && !halt.has(p.id) && Date.now() - p.added > 864e5) { delete pods[p.id]; save('pod:' + p.id, null); weg++; } if (weg) podKeep();
   podDa = true;
 }
 /** Beim Öffnen der App: Lief zuletzt ein Podcast oder ein Buch, steht er wieder in der Leiste. Geladen wird noch nichts. */
@@ -18136,11 +18179,11 @@ function folgeZeile(p, f, mitPod) {
   const e = stelleVon(f.id), los = angefangen(f.id), stand = e?.ok ? tr`Gehört` : los && e.n ? tr`Noch ${minText(e.n - e.g)}` : f.seconds ? minText(f.seconds) : '', neu = !e && f.at > Date.now() - 7 * 864e5;
   return `<li class="row folge${e?.ok ? ' ok' : ''}${hoer?.w.id === f.id ? ' on' : ''}" data-werk="${f.id}"><button class="go" data-act="folge" data-pod="${p.id}" data-id="${f.id}">${mitPod ? art(podBild(p, f), p.title) : ''}<span class="t"><small>${neu ? `<i>${tr`Neu`}</i> ` : ''}${esc([mitPod ? p.title : '', tagText(f.at)].filter(Boolean).join(' · '))}</small><b>${esc(f.title)}</b><span>${stand}${los && e.n ? `<em class="fs"><em style="width:${Math.min(100, e.g / e.n * 100)}%"></em></em>` : ''}</span></span><span data-off="${f.id}">${offMark(f.id)}</span></button><button class="ic" data-act="folgemehr" data-pod="${p.id}" data-id="${f.id}" aria-label="${tr`Mehr zu ${esc(f.title)}`}">${ic('more')}</button></li>`;
 }
-const podForm = () => `<form id="podadd" class="sec" novalidate><label for="podurl"><b>${tr`Podcast suchen oder RSS-Adresse einfügen`}</b></label><input type="search" id="podurl" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(podFund.q)}" required><button class="btn hot">${tr`Suchen`}</button><p class="msg" id="podmsg" role="status"></p></form><div id="podfund">${podTreffer()}</div>`;
-/* Suche nach Podcasts: erst wenn jemand „Suchen“ antippt, nie beim Tippen. Gefragt wird fyyd, ein offenes Verzeichnis aus Deutschland, ohne Konto und ohne Schlüssel. Fällt es aus, geht es mit der RSS-Adresse weiter.
+/* Suche nach Podcasts, auf der allgemeinen Suchseite: erst wenn jemand den Knopf antippt, nie beim Tippen. Gefragt wird fyyd, ein offenes Verzeichnis aus Deutschland, ohne Konto und ohne Schlüssel. Fällt es aus, geht es mit der RSS-Adresse weiter.
    Weitere Verzeichnisse lassen sich in podQuellen ergänzen: Funktion Suchtext -> [{ titel, von, url, bild }]. Die Treffer werden gemischt, doppelte fallen weg. Apple Podcasts fehlt mit Absicht: Dessen Treffer darf man nur nutzen, um für Apples Angebot zu werben.
    Aus dem Verzeichnis kommt nur, wo der Feed liegt. Alles Weitere liest die App danach beim Podcast selbst. */
-let podFund = { q: '', l: null }, podSuchNr = 0;
+let podFund = { q: '', l: null, msg: '' }, podSuchNr = 0;
+const podAdresse = q => /^[a-z]+:\/\//i.test(q) || /^[^\s]+\.[a-z]{2,}\/\S*$/i.test(q);
 const podQuellen = [
   async q => { const r = await fetch('https://api.fyyd.de/0.2/search/podcast?count=20&term=' + encodeURIComponent(q), { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; return ((await r.json()).data || []).map(x => ({ titel: x.title, von: x.author, url: x.xmlURL, bild: x.smallImageURL || x.thumbImageURL })); },
 ];
@@ -18150,9 +18193,17 @@ async function podSuchen(q) {
   const nr = ++podSuchNr, r = await Promise.allSettled(podQuellen.map(f => f(q))); if (nr !== podSuchNr) return; if (r.every(x => x.status === 'rejected')) throw new Error(navigator.onLine ? tr`Die Suche ist gerade nicht erreichbar. Mit der RSS-Adresse geht es weiterhin.` : tr`Keine Verbindung.`);
   const da = new Set(), l = [], n = podNorm(q), zahl = Math.max(...r.map(x => x.value?.length || 0));
   for (let i = 0; i < zahl; i++) for (const x of r) { const t = x.value?.[i], u = t && link(String(t.url || ''), 'https://x.invalid/'), titel = String(t?.titel || '').trim().slice(0, 200), k = u && podUrlKey(u), k2 = podNorm(titel) + '|' + podNorm(String(t?.von || '')); if (!u || !titel || u.startsWith('https://x.invalid') || da.has(k) || da.has(k2)) continue; da.add(k).add(k2); l.push({ titel, von: String(t.von || '').slice(0, 200), url: u, bild: link(String(t.bild || ''), u) }); }
-  const gut = t => { const x = podNorm(t.titel); return x === n ? 0 : x.startsWith(n) ? 1 : x.includes(n) ? 2 : 3; }; podFund = { q, l: l.map((t, i) => [gut(t), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 30).map(x => x[2]) };
+  const gut = t => { const x = podNorm(t.titel); return x === n ? 0 : x.startsWith(n) ? 1 : x.includes(n) ? 2 : 3; }; podFund = { q, msg: '', l: l.map((t, i) => [gut(t), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 30).map(x => x[2]) };
 }
-const podTreffer = () => !podFund.l ? '' : podFund.l.length ? `<ol class="list" aria-label="${tr`Gefundene Podcasts`}">${podFund.l.map((t, i) => { const p = Object.values(pods).find(p => podUrlKey(p.url) === podUrlKey(t.url)); return `<li class="row"><button class="go" data-act="podtreffer" data-i="${i}">${hasPic(t.bild) ? `<img class="art" src="${esc(t.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${esc(t.titel[0])}">` : art('', t.titel)}<span class="t"><b>${esc(t.titel)}</b><span>${esc(t.von)}</span></span>${ic(p ? 'check' : 'plus')}</button></li>`; }).join('')}</ol><p class="soft">${tr`Gefunden über ${'<a href="https://fyyd.de/" target="_blank" rel="noopener noreferrer"><u>fyyd.de</u></a>'}, ein offenes Podcast-Verzeichnis.`}</p>` : `<p>${tr`Dazu gibt es keinen Podcast. Hast du die RSS-Adresse, füge sie oben ein.`}</p>`;
+/** Der Podcast-Teil der Suchseite: eigene Podcasts, die passen, dann der Knopf für das Verzeichnis oder dessen Treffer. */
+function podHits(q) {
+  const roh = searchText.trim(), mein = podListe().filter(p => q.split(/\s+/).every(w => (p.title + ' ' + p.artist).toLowerCase().includes(w))), fund = podFund.q === roh, l = fund && podFund.l;
+  const treffer = !l ? '' : l.length ? `<ol class="list" id="podfund">${l.map((t, i) => { const p = podListe().find(p => podUrlKey(p.url) === podUrlKey(t.url)); return `<li class="row"><button class="go" data-act="podtreffer" data-i="${i}">${hasPic(t.bild) ? `<img class="art" src="${esc(t.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${esc(t.titel[0])}">` : art('', t.titel)}<span class="t"><b>${esc(t.titel)}</b><span>${esc(t.von)}</span></span>${p ? `<small>${tr`Abonniert`}</small>` : ''}</button></li>`; }).join('')}</ol><p class="soft">${tr`Gefunden über ${'<a href="https://fyyd.de/" target="_blank" rel="noopener noreferrer"><u>fyyd.de</u></a>'}, ein offenes Podcast-Verzeichnis.`}</p>` : `<p>${tr`Dazu gibt es dort keinen Podcast. Hast du die RSS-Adresse, füge sie oben ins Suchfeld ein.`}</p>`;
+  const knopf = podAdresse(roh) ? `<button class="btn line" data-act="podfeed">${ic('feed')}${tr`Diesen Feed öffnen`}</button>` : !l ? `<button class="btn line" data-act="podsuch">${ic('pod')}${tr`Podcasts zu „${esc(roh.slice(0, 60))}“ suchen`}</button>` : '';
+  return (knopf ? `<div class="podsuche">${knopf}<p class="msg" id="podmsg" role="status">${esc(fund ? podFund.msg || '' : '')}</p></div>` : '') + (mein.length ? sec(merk`Deine Podcasts`, `<div class="shelf">${mein.slice(0, 30).map(podCard).join('')}</div>`) : '') + (treffer ? sec(merk`Podcasts`, treffer) : '');
+}
+const podCard = p => `<a class="card" href="#podcast-${p.id}">${art(p.image, p.title)}<b>${esc(p.title)}</b><span class="cut">${esc(p.error ? tr`Gerade nicht erreichbar` : p.artist)}</span></a>`;
+const podMalen = () => { if (screen !== 'search' || !$('#hits')) return; setz($('#hits'), hits()); mark(); dzLayout(main, screen, ic); };
 /** Podcasts, die noch zwischen der Musik liegen. Umziehen dürfen sie nur mit Ja. */
 const podKandidaten = () => Object.values(feeds).filter(f => f.pod && !f.manual && !me.podNein?.[f.id]);
 const podUmzug = () => { const l = podKandidaten(); return l.length ? `<div class="note"><p>${plural(l.length, '{n} Feed in deiner Musik sieht nach einem Podcast aus: {0}. Soll er hierher umziehen?', '{n} Feeds in deiner Musik sehen nach Podcasts aus: {0}. Sollen sie hierher umziehen?', esc(l.slice(0, 5).map(f => f.title).join(', ') + (l.length > 5 ? ' …' : '')))}</p><div class="btns"><button class="btn hot" data-act="podum">${tr`Ja, umziehen`}</button><button class="btn line" data-act="podnein">${tr`Nein, bleibt Musik`}</button></div></div>` : ''; };
@@ -18161,16 +18212,16 @@ const podAnsichten = {
   podcasts() {
     if (!podDa) return head(tr`Podcasts`) + `<div class="body"><p role="status">${tr`Wird geladen …`}</p></div>`;
     const l = podListe(), offen = weiterHoeren('podcast'), da = new Set(offen.map(([id]) => id)), neu = l.flatMap(p => p.neu.map(f => ({ p, f }))).filter(x => !stellen[x.f.id]?.ok && !da.has(x.f.id) && x.f.at > Date.now() - 30 * 864e5).sort((a, b) => b.f.at - a.f.at).slice(0, 12);
-    return head(tr`Podcasts`) + `<div class="body">${podUmzug()}${podForm()}
+    return head(tr`Podcasts`) + `<div class="body">${podUmzug()}
       ${offen.length ? sec(merk`Weiterhören`, `<ol class="list">${offen.map(([id, e]) => { const t = e.w.teile[0], p = { id: e.w.gruppe, title: e.w.von, image: e.w.bild }; return folgeZeile(p, { ...t, title: e.w.titel, at: t.date }, true); }).join('')}</ol>`) : ''}
       ${neu.length ? sec(merk`Neue Folgen`, `<ol class="list">${neu.map(({ p, f }) => folgeZeile(p, f, true)).join('')}</ol>`) : ''}
-      ${l.length ? sec(merk`Deine Podcasts`, `<div class="grid">${l.map(p => `<a class="card" href="#podcast-${p.id}">${art(p.image, p.title)}<b>${esc(p.title)}</b><span class="cut">${esc(p.error ? tr`Gerade nicht erreichbar` : p.artist)}</span></a>`).join('')}</div>`, `<button class="btn line kl" data-act="podpruefen"${podLaeuft ? ' disabled' : ''}>${podLaeuft ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`) : `<p>${tr`Hier erscheinen deine Podcasts. Such oben nach einem Namen, oder füge die RSS-Adresse ein. Die steht meist auf der Website des Podcasts.`}</p>`}</div>`;
+      ${l.length ? sec(merk`Deine Podcasts`, `<div class="grid">${l.map(podCard).join('')}</div>`, `<button class="btn line kl" data-act="podpruefen"${podLaeuft ? ' disabled' : ''}>${podLaeuft ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`) : `<p>${tr`Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie über die Suche.`}</p><div class="btns"><a class="btn hot" href="#search">${ic('search')}${tr`Podcasts suchen`}</a></div>`}</div>`;
   },
   podcast(id) {
     const p = pods[id]; if (!p) return podDa ? missing() : head(tr`Podcasts`) + `<div class="body"><p role="status">${tr`Wird geladen …`}</p></div>`;
     const x = podInhalt.get(id); if (!x) podAlles(id).then(() => { if (location.hash === '#podcast-' + id) route(); });
     const l = x?.folgen || [], q = (podSuche.id === id ? podSuche.q : '').toLowerCase(), da = q ? l.filter(f => f.title.toLowerCase().includes(q)) : l, n = podSuche.id === id ? podSuche.n : 50, erste = l.find(f => angefangen(f.id)) || l.find(f => !stellen[f.id]?.ok);
-    return hero(p.image, p.title, `<p>${esc(p.artist)}</p><p>${plural(p.n, '{n} Folge', '{n} Folgen')}</p><div class="btns">${erste ? `<button class="btn hot" data-act="folge" data-pod="${id}" data-id="${erste.id}">${ic('play')}${angefangen(erste.id) ? tr`Weiterhören` : tr`Neueste Folge`}</button>` : ''}<button class="ic" data-act="poddel" data-id="${id}" aria-label="${tr`Podcast entfernen`}">${ic('trash')}</button></div>`)
+    return hero(p.image, p.title, `<p>${esc(p.artist)}</p><p>${plural(p.n, '{n} Folge', '{n} Folgen')}</p><div class="btns">${erste ? `<button class="btn hot" data-act="folge" data-pod="${id}" data-id="${erste.id}">${ic('play')}${angefangen(erste.id) ? tr`Weiterhören` : tr`Neueste Folge`}</button>` : ''}${p.abo === false ? `<button class="btn ${erste ? 'line' : 'hot'}" data-act="podabo" data-id="${id}">${ic('plus')}${tr`Abonnieren`}</button>` : `<button class="btn line" data-act="poddel" data-id="${id}">${ic('check')}${tr`Abonniert`}</button>`}</div>`)
       + `<div class="body">${p.error ? `<p class="soft">${tr`Gerade nicht erreichbar`}: ${esc(p.error)}</p>` : ''}<div class="folgen">${l.length > 10 ? `<div class="such"><input type="search" id="podq" aria-label="${tr`Folgen durchsuchen`}" placeholder="${tr`Folgen durchsuchen`}" autocomplete="off" value="${esc(podSuche.id === id ? podSuche.q : '')}"></div>` : ''}<ol class="list">${da.slice(0, n).map(f => folgeZeile(p, f)).join('')}</ol>${x && !da.length ? `<p>${tr`Dazu gibt es keine Folge.`}</p>` : ''}${da.length > n ? `<button class="btn line" data-act="podmehr" data-id="${id}">${tr`Mehr Folgen zeigen`}</button>` : ''}</div>${l.length >= POD_MAX ? `<p class="soft">${tr`Die App zeigt die neuesten ${POD_MAX} Folgen.`}</p>` : ''}
       ${x?.about ? `<details class="about"><summary>${tr`Über diesen Podcast`}</summary><div class="notiz">${notizHtml(x.about)}</div>${x.link ? `<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Zur Website`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
@@ -18218,7 +18269,7 @@ hoerQuellen.push(async w => {
   const merken = l => { if (l) save(mem, l); return l; };
   if (f.kap) try { const r = await fetch(f.kap, { credentials: 'omit', signal: AbortSignal.timeout(15000) }); if (r.ok) { const d = JSON.parse(await (await readMax(r, 2e6, '')).text()), l = kapListe(w, (Array.isArray(d.chapters) ? d.chapters : []).filter(c => c && c.toc !== false).map(c => [Number(c.startTime), String(c.title || '')])); if (l) return merken(l); } } catch { /* nicht freigegeben */ }
   const n = kapListe(w, kapNotiz(notizText(f.notiz || ''), w.teile[0].seconds)); if (n) return n;
-  return /\.mp3(\?|#|$)/i.test(w.teile[0].src) ? merken(kapListe(w, await kapDatei(w.teile[0]))) : null;
+  return /\.mp3(\?|#|$)/i.test(w.teile[0].src) ? merken(kapListe(w, await kapDatei(w.teile[0])) || []) : null;
 });
 
 /* ---------- Transkript ----------
@@ -18244,7 +18295,7 @@ function transAuf() {
   const w = hoer?.w, t = w?.folge?.trans; if (!t) return; transZ = null; transAn = -1; textHold = 0; textBox.classList.add('mit');
   textBox.innerHTML = `<header><div><b class="cut">${esc(w.titel)}</b><span class="cut">${tr`Transkript`}</span></div><button class="ic" data-act="textzu" aria-label="${tr`Transkript schließen`}">${ic('x')}</button></header><div class="zeilen" tabindex="-1"><div class="leer" role="status">${tr`Das Transkript wird geladen …`}</div></div>
     <footer><div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div><div class="ctl"><button class="ic gr" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button class="play" data-act="toggle" autofocus aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic gr" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button></div></footer>`;
-  if (!textBox.open) textBox.showModal(); hoerTick(); const box = textBox.querySelector('.zeilen');
+  if (!textBox.open) textBox.showModal(); kapZeichne(); hoerTick(); const box = textBox.querySelector('.zeilen');
   transHolen(w.id, t).then(z => { if (!box.isConnected) return; transZ = z; box.innerHTML = z.map(([s, x], i) => s == null ? `<p>${esc(x)}</p>` : `<button data-act="transzu" data-i="${i}">${esc(x)}</button>`).join(''); if (z[0][0] != null) { transTick(); clearInterval(transUhr); transUhr = setInterval(transTick, 500); } },
     () => { if (box.isConnected) box.innerHTML = `<div class="leer" role="status"><p>${navigator.onLine ? tr`Das Transkript lässt sich nicht laden. Vermutlich erlaubt der Server des Podcasts das im Browser nicht.` : tr`Keine Verbindung.`}</p></div>`; });
 }
@@ -18254,19 +18305,16 @@ function transTick() {
   const el = textBox.querySelector('.zeilen'), b = el.children[i]; el.children[transAn]?.classList.remove('an'); transAn = i; if (!b) return; b.classList.add('an');
   if (Date.now() > textHold) el.scrollTo({ top: b.offsetTop - el.clientHeight * .25, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
+hoerKnoepfe.push((w, knopf) => w.folge?.notiz ? knopf('hnotiz', ic('notiz'), tr`Beschreibung`) : '');
 hoerKnoepfe.push((w, knopf) => w.folge?.trans ? knopf('htrans', ic('text'), tr`Transkript`) : '');
 
 /* Hinzufügen und Menüs */
 let podWahl = null;
 /** Zeigt vor dem Speichern, was die App erkannt hat. Ein Tippen ändert es. */
 function podFrage(f) {
-  const da = Object.values(pods).find(p => p.id === f.id || p.url === f.url); if (da) { dlg.close(); location.hash = 'podcast-' + da.id; return toast(tr`Diesen Podcast hast du schon.`); }
-  podWahl = { url: f.url, pod: !!f.pod }; const ja = `<button class="btn ${f.pod ? 'hot' : 'line'}" data-act="podja">${tr`Als Podcast speichern`}</button>`, nein = `<button class="btn ${f.pod ? 'line' : 'hot'}" data-act="podmusik">${tr`Als Musik speichern`}</button>`;
+  const da = podListe().find(p => p.id === f.id || p.url === f.url); if (da) { dlg.close(); location.hash = 'podcast-' + da.id; return toast(tr`Diesen Podcast hast du schon.`); }
+  podWahl = { url: f.url, pod: !!f.pod }; const ja = `<button class="btn ${f.pod ? 'hot' : 'line'}" data-act="podja">${tr`Als Podcast abonnieren`}</button>`, nein = `<button class="btn ${f.pod ? 'line' : 'hot'}" data-act="podmusik">${tr`Als Musik speichern`}</button>`;
   ask(`<div class="row"><div class="go">${art(f.image, f.title)}<span class="t"><b>${esc(f.title)}</b><span>${esc(f.artist)}, ${plural(f.tracks.length, '{n} Folge', '{n} Folgen')}</span></span></div></div><p>${f.pod ? tr`Die App hat einen Podcast erkannt. Stimmt das?` : tr`Das sieht nach Musik aus. Stimmt das?`}</p>${f.pod ? ja + nein : nein + ja}<button class="btn line" data-act="close">${tr`Abbrechen`}</button>`);
-}
-async function podHinzu(input, msg, btn) {
-  const q = input.value.trim(), adresse = /^[a-z]+:\/\//i.test(q) || /^[^\s]+\.[a-z]{2,}\/\S*$/i.test(q); if (!q) return input.focus(); btn.disabled = true; msg.textContent = adresse ? tr`Feed wird geladen …` : tr`Wird gesucht …`;
-  try { if (adresse) { podFund = { q: '', l: null }; if (await podOeffnen(q, msg)) input.value = ''; } else { await podSuchen(q); msg.textContent = ''; $('#podfund').innerHTML = podTreffer(); } } catch (e) { msg.textContent = e.message; } finally { btn.disabled = false; }
 }
 /** Liest einen Feed und fragt dann, ob er als Podcast oder als Musik gespeichert wird. */
 async function podOeffnen(url, msg) {
@@ -18281,21 +18329,28 @@ async function folgeMenu(pid, fid) {
   ask(`<div><h2>${esc(f.title)}</h2><p class="soft">${esc([p.title, tagText(f.at), f.seconds ? minText(f.seconds) : ''].filter(Boolean).join(' · '))}</p></div><div class="menu">${item('folge', 'play', angefangen(fid) ? tr`Weiterhören` : tr`Abspielen`)}${angefangen(fid) ? item('folgevorn', 'prev', tr`Von vorn hören`) : ''}${me.offline.folgen?.some(t => t.id === fid) ? item('folgeweg', 'x', tr`Download entfernen`) : item('folgelad', 'save', tr`Herunterladen`)}${e?.ok ? item('folgeoffen', 'x', tr`Als ungehört markieren`) : item('folgeok', 'check', tr`Als gehört markieren`)}</div>${failed.get(fid) ? `<p class="msg">${esc(failed.get(fid).message)}</p>` : ''}${f.notiz ? `<div class="notiz">${notizHtml(f.notiz)}</div>` : ''}<button class="btn line" data-act="close">${tr`Schließen`}</button>`);
 }
 const podAktionen = {
-  podtreffer: async (d, b) => { const t = podFund.l?.[d.i], p = t && Object.values(pods).find(p => podUrlKey(p.url) === podUrlKey(t.url)), msg = $('#podmsg'); if (!t) return; if (p) return void (location.hash = 'podcast-' + p.id); b.disabled = true; msg.textContent = tr`Feed wird geladen …`; if (!await podOeffnen(t.url, msg)) msg.scrollIntoView({ block: 'center' }); b.disabled = false; },
-  hzurueck: () => hoer && hoerSprung(-ZURUECK), hvor: () => hoer && hoerSprung(VOR), hmusik: () => { if (now()) start(me.pos); },
+  podsuch: async (d, b) => { const q = searchText.trim(), msg = $('#podmsg'); if (!q) return; b.disabled = true; msg.textContent = tr`Wird gesucht …`; try { await podSuchen(q); } catch (e) { podFund = { q, l: null, msg: e.message }; } if (searchText.trim() === q) podMalen(); },
+  podfeed: async (d, b) => { const msg = $('#podmsg'); b.disabled = true; msg.textContent = tr`Feed wird geladen …`; await podOeffnen(searchText.trim(), msg); b.disabled = false; },
+  podtreffer: async (d, b) => {
+    const t = podFund.l?.[d.i], p = t && Object.values(pods).find(p => podUrlKey(p.url) === podUrlKey(t.url)), von = location.hash; if (!t) return; if (p) return void (location.hash = 'podcast-' + p.id); b.disabled = true; toast(tr`Podcast wird geladen …`);
+    try { const neu = await podNeu(t.url, false); if (location.hash === von) location.hash = 'podcast-' + neu.id; } catch (e) { toast(e.blocked ? tr`Der Server dieses Podcasts erlaubt Browsern nicht, den Feed zu lesen. In den Programmen für Computer und in der Android-App klappt es.` : e.message); } finally { b.disabled = false; }
+  },
+  hzurueck: () => hoer && hoerSprung(-ZURUECK), hvor: () => hoer && hoerSprung(VOR),
+  hnotiz: () => { const w = hoer?.w; if (w?.folge?.notiz) ask(`<div><h2>${esc(w.titel)}</h2><p class="soft">${esc([w.von, tagText(w.teile[0].date)].filter(Boolean).join(' · '))}</p></div><div class="notiz">${notizHtml(w.folge.notiz)}</div><button class="btn line" data-act="close">${tr`Schließen`}</button>`); },
   htempo: () => wahlDlg(tr`Geschwindigkeit`, hoer.w.art === 'podcast' ? tr`Gilt für alle Folgen von „${esc(hoer.w.von)}“.` : '', TEMPI.map(n => ['htempo2', n, hoerTempoText(n), n === tempoVon(hoer.w)])), htempo2: d => { if (hoer) hoerTempo(+d.id); dlg.close(); },
   hschlaf: () => wahlDlg(tr`Sleep-Timer`, tr`Danach geht der Player aus. Die Stelle bleibt gemerkt.`, [['hschlaf2', 0, tr`Aus`, !schlaf], ...SCHLAF.map(n => ['hschlaf2', n, tr`${n} Min.`]), ...(hoer.kap?.length && hoerKapitel() < hoer.kap.length - 1 ? [['hschlaf2', 'kapitel', tr`Bis Kapitelende`, schlaf?.art === 'kapitel']] : []), ['hschlaf2', 'ende', hoer.w.art === 'buch' ? tr`Bis zum Ende des Buchs` : tr`Bis zum Ende der Folge`, schlaf?.art === 'ende']]),
   hschlaf2: d => { schlafWeg(); if (hoer && d.id !== '0') schlaf = d.id === 'kapitel' ? { art: 'kapitel', i: hoerKapitel() } : d.id === 'ende' ? { art: 'ende' } : { art: 'zeit', rest: d.id * 60, t: performance.now() }; dlg.close(); hoerKnopfText(); },
   hkap: () => { if (!hoer?.kap?.length) return; const an = hoerKapitel(); ask(`<h2>${tr`Kapitel`}</h2><ol class="list kaps">${hoer.kap.map((k, i) => `<li class="row${i === an ? ' on' : ''}"><button class="go" data-act="hkap2" data-i="${i}"><span class="t"><b>${esc(k.titel)}</b></span><time>${clock(kapGanz(k))}</time></button></li>`).join('')}</ol><button class="btn line" data-act="close">${tr`Schließen`}</button>`); dlg.querySelector('.on')?.scrollIntoView({ block: 'center' }); },
   hkap2: d => { dlg.close(); if (hoer?.kap?.[d.i]) hoerGehe(kapGanz(hoer.kap[d.i]), true); }, htrans: transAuf, transzu: d => { const s = transZ?.[d.i]?.[0]; if (s == null || !hoer) return; textHold = 0; hoerGehe(hoerVor(hoer.i) + s, true); transTick(); },
-  folge: async d => { dlg.close(); if (hoer?.w.id === d.id) return location.hash === '#hoerer' ? hoerToggle() : audio.paused ? hoerToggle() : void (location.hash = 'hoerer'); const p = pods[d.pod], f = podInhalt.get(d.pod)?.folgen.find(x => x.id === d.id), e = stellen[d.id]; if (e?.w && !f) return hoerAn(e.w); if (f) return hoerAn(podWerk(p, f)); const x = p?.neu.find(x => x.id === d.id); if (!x) return; hoerAn(podWerk(p, x)); const v = await folgeVon(d.pod, d.id); if (v && hoer?.w.id === d.id) { hoer.w.folge = podWerk(v.p, v.f).folge; hoerMerk(false); } },
+  folge: async d => { dlg.close(); if (hoer?.w.id === d.id) return location.hash === '#hoerer' ? hoerToggle() : audio.paused ? hoerToggle() : void (location.hash = 'hoerer'); const p = pods[d.pod], f = podInhalt.get(d.pod)?.folgen.find(x => x.id === d.id), e = stellen[d.id]; if (e?.w && !f) return hoerAn(e.w); if (f) return hoerAn(podWerk(p, f)); const x = p?.neu.find(x => x.id === d.id); if (!x) return; hoerAn(podWerk(p, x)); const v = await folgeVon(d.pod, d.id); if (v && hoer?.w.id === d.id) { hoer.w.folge = podWerk(v.p, v.f).folge; if (!hoer.kap?.length) hoer.kap = hoer.sucht = null; hoerMerk(false); if (hoerDa() && !dlg.open) route(); } },
   folgemehr: d => folgeMenu(d.pod, d.id), folgevorn: async d => { const x = await folgeVon(d.pod, d.id), w = x ? podWerk(x.p, x.f) : stellen[d.id]?.w; dlg.close(); if (w) hoerAn(w, 0); },
   folgelad: async d => { const x = await folgeVon(d.pod, d.id); dlg.close(); if (x) podLad(x.p, x.f, true); }, folgeweg: d => { dlg.close(); podLad({}, { id: d.id }, false); },
   folgeok: d => { stellen[d.id] = { d: d.id, s: 0, g: 0, n: 0, at: nowSec(), ok: 1 }; save('hoerstellen', stellen); dlg.close(); podZeichne(); }, folgeoffen: d => { delete stellen[d.id]; save('hoerstellen', stellen); dlg.close(); podZeichne(); },
-  podja: async (d, b) => { b.disabled = true; try { const p = await podNeu(podWahl.url), alt = feeds[p.id]; if (alt) { dropFeed(alt); index(); keepFeeds(); keep(); sync(); } dlg.close(); location.hash = 'podcast-' + p.id; toast(tr`„${p.title}“ gespeichert.`); } catch (e) { b.disabled = false; toast(e.message); } },
+  podja: async (d, b) => { b.disabled = true; try { const p = await podNeu(podWahl.url), alt = feeds[p.id]; if (alt) { dropFeed(alt); index(); keepFeeds(); keep(); sync(); } dlg.close(); location.hash = 'podcast-' + p.id; toast(tr`„${p.title}“ abonniert.`); } catch (e) { b.disabled = false; toast(e.message); } },
+  podabo: async (d, b) => { const p = pods[d.id]; if (!p) return; p.abo = true; p.added = Date.now(); podKeep(); navigator.storage?.persist?.().catch(() => {}); route(); toast(tr`„${p.title}“ abonniert.`); },
   podmusik: async (d, b) => { b.disabled = true; podRoh = null; try { const got = await subscribe(podWahl.url); (me.podNein ||= {})[got[0].id] = 1; keep(); dlg.close(); toast(savedText(got)); location.hash = 'album-' + albumsOf(got[0])[0].id; } catch (e) { b.disabled = false; toast(e.message); } },
   podmehr: d => { podSuche = { id: d.id, q: podSuche.id === d.id ? podSuche.q : '', n: (podSuche.id === d.id ? podSuche.n : 50) + 100 }; route(); }, podpruefen: () => podPruefen(true),
-  poddel: d => confirmDo(tr`Podcast entfernen?`, tr`Auch seine Downloads und gemerkten Stellen verschwinden.`, tr`Entfernen`, 'poddel2', d.id),
+  poddel: d => confirmDo(tr`Nicht mehr abonnieren?`, tr`Auch die Downloads und gemerkten Stellen dieses Podcasts verschwinden.`, tr`Nicht mehr abonnieren`, 'poddel2', d.id),
   poddel2: async d => { const { folgen } = await podAlles(d.id), weg = new Set(folgen.map(f => f.id)); for (const id of weg) { if (stellen[id]) delete stellen[id]; } if (hoer && weg.has(hoer.w.id)) hoerEnde(); me.offline.folgen = (me.offline.folgen || []).filter(t => !weg.has(t.id)); delete pods[d.id]; podInhalt.delete(d.id); save('pod:' + d.id, null); save('hoerstellen', stellen); podKeep(); dlg.close(); sync(); location.hash = 'podcasts'; route(); },
   podum: async (d, b) => { b.disabled = true; let n = 0; for (const f of podKandidaten()) try { await podNeu(f.url); dropFeed(f); n++; } catch { /* bleibt, wo es ist */ } index(); keepFeeds(); keep(); sync(); route(); toast(n ? plural(n, '{n} Podcast umgezogen.', '{n} Podcasts umgezogen.') : tr`Das hat nicht geklappt. Versuch es später noch einmal.`); },
   podnein: () => { for (const f of podKandidaten()) (me.podNein ||= {})[f.id] = 1; keep(); route(); },
@@ -18309,7 +18364,7 @@ function hoerPruef(d) {
 async function hoerDazu(h) {
   if (!h) return; for (const [i, e] of Object.entries(h.stellen)) if (!(stellen[i]?.at > e.at)) stellen[i] = { ...(stellen[i]?.w && !e.ok ? { w: stellen[i].w } : {}), ...e }; Object.assign(hoerTempi, h.tempo); save('hoerstellen', stellen); save('hoertempo', hoerTempi);
   me.buch = { ...h.buch, ...me.buch }; for (const [i, l] of Object.entries(h.marken)) { const da = marken[i] ||= []; for (const m of l) if (!da.some(x => x.at === m.at)) da.push(m); } save('lesezeichen', marken); index(); keep();
-  for (const u of h.urls) if (!Object.values(pods).some(p => p.url === u)) await podNeu(u).catch(() => {}); podZeichne();
+  for (const u of h.urls) if (!podListe().some(p => p.url === u)) await podNeu(u).catch(() => {}); podZeichne();
 }
 
 /* ---------- Ansichten ---------- */
@@ -18403,7 +18458,7 @@ const V = {
   },
   search() {
     if (bibOn()) bibLoad();
-    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album oder Künstler*in`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
+    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album, Künstler*in oder Podcast`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
   },
   library() {
     return head(tr`Bibliothek`, `<a${E('n', 'einstellungen', 'Zahnrad für die Einstellungen')} class="ic zahn" href="#settings" aria-label="${tr`Einstellungen`}">${ic('zahn')}</a>` + (dzWide.matches ? '' : `<a${E('n', 'statistik', 'Statistik-Zeichen')} class="ic zahn stat" href="#stats" aria-label="${tr`Statistik`}" title="${tr`Statistik`}">${ic('chart')}</a>`)) + `<div class="body" data-w><nav class="links" data-w aria-label="${tr`Bibliothek`}">
@@ -18628,7 +18683,7 @@ function hits() {
   if (!q) return sucheLeer() + (bibOn() ? `<div class="treffer" id="bibteil">${bibView()}</div>` : '');
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
   const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), cr = [...leute().map.values()].filter(p => !lib.artists.has(p.id) && has(p.name)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
-  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
+  return podHits(q) + ((so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || (podFund.q === searchText.trim() && podFund.l?.length ? '' : `<p>${tr`Nichts in deiner Musik gefunden.`}</p>`));
 }
 
 /* ---------- Zeichnen ---------- */
@@ -18679,14 +18734,16 @@ function covDraw(t) {
   } else if (covBild) gross.innerHTML = covBild = '';
   if (!covZug) covSetz(da ? covSoll() : 0);
 }
-function covFest(n) { me.cover = n < COV_AB ? 0 : Math.min(n, COV_MAX); covDraw(now()); keep(); }
+/** Was gerade dran ist: Folge, Buch oder Song. */
+const covWas = () => hoer ? { image: hoer.w.bild, title: hoer.w.titel } : now();
+function covFest(n) { me.cover = n < COV_AB ? 0 : Math.min(n, COV_MAX); covDraw(covWas()); keep(); }
 document.addEventListener('pointerdown', e => {
   if (e.button || !e.isPrimary || covZug || griff.hidden || dlg.open || !e.target.closest('#griff,#gross .art,#bar .now .art')) return;
   covZug = { pid: e.pointerId, y: e.clientY, von: covSoll() && Math.min(covSoll(), covPlatz()), n: null };
 });
 document.addEventListener('pointermove', e => {
   const z = covZug; if (!z || e.pointerId !== z.pid) return;
-  if (z.n === null) { if (Math.abs(e.clientY - z.y) < 5) return; z.n = z.von; document.documentElement.classList.add('covzieht'); covDraw(now()); }
+  if (z.n === null) { if (Math.abs(e.clientY - z.y) < 5) return; z.n = z.von; document.documentElement.classList.add('covzieht'); covDraw(covWas()); }
   const n = (z.von || 50) + z.y - e.clientY; z.n = n < COV_AB ? 0 : Math.min(n, covPlatz()); covSetz(z.n);
 });
 function covEnde(e, gilt) {
@@ -19254,7 +19311,7 @@ const A = {
   cors: () => navigator.clipboard.writeText(CORS).then(() => toast(tr`Text kopiert.`), () => toast(tr`Kopieren wurde nicht erlaubt.`)),
   async backup() {
     await tempoLaden(); await taktLaden(); const d = new Date();
-    saveFile(JSON.stringify({ art: 'musik-sicherung', version: 1, feeds, playlists: me.playlists, ordner: me.ordner, likes: me.likes, weg: me.weg, zeit: me.zeit, zeitAn: !!me.zeitAn, aus: me.aus, naht: me.naht, songs: me.songs, follow: me.follow, podcasts: Object.values(pods).map(p => p.url), hoerstellen: stellen, hoertempo: hoerTempi, lesezeichen: marken, buch: me.buch, stat, tempo: tempi || {}, tonart: tonarten || {}, takt: takte || {} }),
+    saveFile(JSON.stringify({ art: 'musik-sicherung', version: 1, feeds, playlists: me.playlists, ordner: me.ordner, likes: me.likes, weg: me.weg, zeit: me.zeit, zeitAn: !!me.zeitAn, aus: me.aus, naht: me.naht, songs: me.songs, follow: me.follow, podcasts: podListe().map(p => p.url), hoerstellen: stellen, hoertempo: hoerTempi, lesezeichen: marken, buch: me.buch, stat, tempo: tempi || {}, tonart: tonarten || {}, takt: takte || {} }),
       tr`musik-sicherung` + `-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, 'application/json');
   },
   synshow: showCode, synscan: scanCode,
@@ -19725,7 +19782,6 @@ document.addEventListener('submit', async e => {
       location.hash = got.length > 1 ? 'artist-' + key(got[0].artist) : 'album-' + albumsOf(got[0])[0].id;
     } catch (err) { btn.disabled = false; if (err.pod) { $('#addmsg').textContent = ''; return podFrage(err.pod); } if (err.blocked && $('#help')) $('#help').innerHTML = helpFor(err.blocked); $('#addmsg') ? $('#addmsg').textContent = err.message : toast(err.message); }
   }
-  if (e.target.id === 'podadd') return podHinzu($('#podurl'), $('#podmsg'), e.target.querySelector('button'));
   if (e.target.id === 'ownform') return saveOwn(); if (e.target.id === 'markeform') return markeText(e.target);
   if (e.target.id === 'bibform') return bibSave($('#biburl').value);
   if (e.target.id === 'lrcform') return lrcSave($('#lrcurl').value);
@@ -19759,7 +19815,7 @@ document.addEventListener('change', async e => {
     const k = t.dataset.sort, w = t.value; if (w === sortIn(k)[0]) delete me.sort[k]; else me.sort[k] = w === 'oft' ? true : w;
     if (w === 'farbe') farbNein.clear(); songLimit = 200; keep(); route(); main.querySelector('[data-sort]')?.focus({ preventScroll: true });
   }
-  if (t.matches('[data-seek]')) { t.dragging = false; if (hoer) return hoerGehe((hoerGanz() || audio.duration || 0) * t.value / 1000); const s = total() * t.value / 1000; if (audio.readyState) springen(s); me.pos = s; tick(); }
+  if (t.matches('[data-seek]')) { t.dragging = false; if (hoer) return hoerGehe(t.zeiger != null ? kapStelle(t, t.zeiger).g : (hoerGanz() || audio.duration || 0) * t.value / 1000); const s = total() * t.value / 1000; if (audio.readyState) springen(s); me.pos = s; tick(); }
   if (t.id === 'feedfile' && t.files[0]) {
     try {
       const url = t.dataset.url; if (t.files[0].size > MAX_FEED) throw new Error(tr`Diese Datei ist zu groß. Die App liest höchstens 15 MB.`);
@@ -19811,7 +19867,7 @@ addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
   if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { reihe.hidden = blatt.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
-  if (/^#(playing|hoerer)$/.test(location.hash)) drawBar(); else dzLayout(bar, 'bar', ic);
+  if (/^#(playing|hoerer)$/.test(location.hash)) drawBar(); else dzLayout(bar, 'bar', ic); if (hoer) kapZeichne();
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
 addEventListener('pagehide', () => { hoerMerk(); fillUp?.(); keep(); saveSkips(); });
