@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-Ph16GcNtwStz/wIk/vc+Th9PLWyKjzNayfZ9F6MaHPA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-mKpwZbb576mPni26RWasYcFRcZt1BN+CDYDgTrFw3A4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -215,6 +215,22 @@ img.art[data-act]{cursor:zoom-in}
 /* Was nichts tut, fängt auch keine Berührung ab. Sonst läge ein Knopf unter einem breiten Text still. */
 .frei [data-e]:is(h1,h2,p,time,span,.bg,.art:not([data-act]),[data-x]:not([data-act])):not([data-e] *,.now *){pointer-events:none}.frei p :is(a,button){pointer-events:auto}
 .smart{width:100%;min-height:56px;border-radius:28px;font-size:18px}@media(min-width:860px){.smart{width:auto;justify-self:start;padding:0 34px}}
+/* Albumseite am Handy: Das Cover füllt die Breite bis ganz nach oben und läuft in die Grundfarbe aus. */
+@media(max-width:859.98px){
+  .row.song:not([data-q]){touch-action:pan-y}
+  .albzug{background:var(--bg)}.albzug #main{position:relative;overflow:clip;z-index:1;min-height:100dvh;background:var(--bg);border-radius:26px 26px 0 0}#drunter{position:fixed;inset:0;overflow:hidden;background:var(--bg)}#drunter>div{min-height:100%;position:relative}
+  .gefaerbt{background:var(--bg);color:var(--ink)}
+  .wi{position:relative;overflow:hidden;overflow:clip}.wi>:not(.wk){transform:translateX(var(--wx,0px))}.wi.ruht>*{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+  .wk{position:absolute;inset:0 auto 0 100%;display:flex;transform:translateX(var(--wx,0px))}.wk.li{inset:0 100% 0 auto}
+  .wk button{width:92px;padding:0 4px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;line-height:1.1;font-weight:600;text-align:center;background:var(--hot);color:var(--on-hot)}.wk button+button{background:var(--ink);color:var(--bg)}.wk svg{width:22px;height:22px}
+  .hero.alb{padding:0 0 18px;background:none;gap:0;position:relative}.alb .in{gap:0}
+  .alb .in>.art{width:100%;border-radius:0!important;box-shadow:none;font-size:96px;background:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.alb .in>div.art{background:var(--hover)}
+  .alb>.ic{position:absolute;z-index:1;top:calc(var(--top) + 10px);left:var(--g);margin:0;background:#0009;color:#fff}.alb>.ic.mehr{left:auto;right:var(--g)}
+  .alb .tx{padding:8px var(--g) 0;text-align:center;justify-items:center;gap:6px}.alb h1{font-size:clamp(26px,8vw,34px)}
+  .alb .reihe{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;margin-top:10px}.alb .reihe .btn{flex:1;min-height:52px;border-radius:26px;font-size:17px}
+  .alb .reihe .ic{width:52px;height:52px;background:color-mix(in srgb,currentColor 15%,transparent)}.alb .lad{display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;overflow:hidden}.alb .ladestand:empty{display:none}
+  .hero.alb+.body{padding-top:8px;gap:14px}.hero.alb+.body .row+.row{border-top:1px solid var(--line)}.hero.alb+.body .row{border-radius:0}
+}
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
 #blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;transition:background-color .5s;will-change:transform;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
@@ -13665,6 +13681,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Du bist offline, und nichts davon ist heruntergeladen.": "You’re offline, and none of this is downloaded.",
    "Ausgabegerät wählen": "Choose output device",
    "Warteschlange": "Queue",
+   "Warteschlange¦hinzufügen": "Add to queue",
    "Warteschlange schließen": "Close queue",
    "Das Album zu diesem Song ist nicht in deiner Bibliothek.": "The album this song belongs to is not in your library.",
    "Diese Datei ist zu groß. Die App liest höchstens 15 MB.": "This file is too large. The app reads up to 15 MB.",
@@ -13679,7 +13696,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    },
    "Das ist keine Sicherung dieser App.": "This isn’t a backup from this app.",
    "In der Datei stehen keine Feeds.": "There are no feeds in this file.",
-   "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing."
+   "Du bist offline. Heruntergeladene Musik läuft weiter.": "You’re offline. Downloaded music keeps playing.",
+   "Als Nächstes¦spielen": "Play next",
+   "Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.": "On your phone, an album now fills the whole screen, with the cover reaching the edges and a color taken from it.",
+   "Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.": "Pull an album down on your phone to get back to where you were.",
+   "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”."
   }
  }
 }</script>
@@ -17621,6 +17642,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 const NEWS = [
   ['1.51', ['Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.', 'Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.']],
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
+  ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
   ['1.48', ['Am Handy füllt der Player jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand. Zieh ihn irgendwo nach unten, dann wird er wieder klein.', 'Songtext und Warteschlange öffnest du im Player über die Zeichen unten. Zufall und Wiederholen stehen jetzt in der Warteschlange.', 'Drück am Handy zwei Sekunden auf das Cover, dann erscheint der Visualizer, und genauso wieder das Cover.', 'Wische den kleinen Player nach links für den nächsten Song und nach rechts für den davor.', 'Am Handy nimmt die App die Farben des Covers an, das gerade läuft.']],
   ['1.46', ['Stockt die Verbindung zum Server mitten im Song, geht die Musik jetzt von selbst weiter. Bisher lief manchmal nur noch die Zeit, und zu hören war nichts mehr.', 'Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.', 'Die App erkennt jetzt auch die Tonart deiner Songs. Sortiere eine Liste nach Tonart, dann misst sie am Computer, was noch fehlt, zusammen mit dem Tempo. Das Ergebnis ist geschätzt. Angaben der Artists gehen immer vor.', 'Drückst du auf Pause, fährt die Schallplatte jetzt sofort hinter das Cover.']],
   ['1.45', ['Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.']],
@@ -17811,10 +17833,24 @@ const allTracks = () => [...nachTitel()];
 /* Die Bibliothek, wie sie gerade aussieht, ohne Musik für andere Jahreszeiten. */
 const zeitTracks = () => lib.zu.size ? nachTitel().filter(zeitSong) : allTracks(), zeitAlben = () => lib.zu.size ? lib.albums.filter(zeitAlbum) : lib.albums, zeitArtists = () => mainArtists().filter(zeitArtist);
 /** Drei Punkte auf der Albumseite. */
+/** Kopf der Albumseite am Handy. „Folgen“, „Zu Playlist“ und „Teilen“ stehen dort im Menü hinter den drei Punkten. */
+function albKopf(a, da, secs) {
+  const viele = a.mit || (a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? [...new Set(a.tracks.map(t => t.artist))].slice(0, 30) : []), g = a.tracks.find(t => t.genre?.length)?.genre[0];
+  const info = [a.date && new Date(a.date).getFullYear(), g && esc(g), plural(da.length, '{n} Song', '{n} Songs'), secs && plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')].filter(Boolean).join(' · ');
+  return `<header class="hero alb" data-w><button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><button${E('n', 'mehr', 'Drei Punkte')} class="ic mehr" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}">${ic('more')}</button>
+    <div class="in" data-w>${art(srvBig(a.image), a.title, '', E('p', 'cover', 'Cover') + zoom(a.image, a.title), a.image, true)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(a.title)}</h1><a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${viele.length ? `<p class="feat">${viele.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')} class="soft">${info}</p>
+    <div class="reihe" data-w><button${E('n', 'zufaellig', 'Knopf „Zufällig“')} class="ic" data-act="mix" data-list="album" aria-label="${tr`Zufällig`}">${ic('shuffle')}</button><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="album">${ic('play')}${tr`Abspielen`}</button>${a.tracks.every(isOwn) ? '' : `<button${E('n', 'laden', 'Knopf „Herunterladen“')} class="ic lad" data-act="off" data-kind="albums" data-id="${a.id}" data-coll>${offLabel('albums', a.id)}</button>`}</div>${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}</div></div></header>`;
+}
+/** Grundfarbe aus dem Cover für die Albumseite am Handy. Fehlt sie, bleiben die Farben der App. */
+function albFarbe(id) {
+  const setzen = f => { for (const [k, v] of Object.entries({ '--bg': f?.grund, '--ink': f?.schrift, '--soft': f && `color-mix(in srgb,${f.schrift} 74%,${f.grund})`, '--line': f && `color-mix(in srgb,${f.schrift} 14%,transparent)`, '--hover': f && `color-mix(in srgb,${f.schrift} 10%,transparent)`, '--link': f?.schrift })) v ? main.style.setProperty(k, v) : main.style.removeProperty(k); main.classList.toggle('gefaerbt', !!f); }; document.documentElement.classList.toggle('randlos', screen === 'album' && !dzWide.matches);
+  const src = screen === 'album' && !dzWide.matches && lib.byId.get(id)?.image, da = src ? coverFarbeDa(src) : null; setzen(da);
+  if (src && !da) { const h = location.hash; coverFarbe(src).then(f => { if (f && location.hash === h && screen === 'album' && !dzWide.matches) setzen(f); }); }
+}
 function albumMenu(id) {
   const a = lib.byId.get(id); if (!a) return;
   const item = (act, icon, label, mehr = '') => `<button data-act="${act}" data-id="${a.id}"${mehr}>${ic(icon)}${label}</button>`;
-  ask(`<div><h2>${esc(a.title)}</h2><p class="soft">${esc(a.artist)}</p></div><div class="menu">${a.tracks.every(isOwn) ? '' : `<button data-act="albumoff" data-kind="albums" data-id="${a.id}" data-coll>${offLabel('albums', a.id)}</button>`}${ios || a.tracks.length < 2 ? '' : item('naht', 'naht', istNaht(a) ? tr`Lückenlos: an` : tr`Lückenlos: aus`)}${zeitAn() ? item('zeit', 'zeit', tr`Jahreszeit`, ' data-kind="a"') : ''}${item('buchan', 'buch', tr`Ist ein Hörbuch`)}${item('aus', isAus(a.id) ? 'zu' : 'auge', isAus(a.id) ? tr`Wieder in der Albumübersicht zeigen` : tr`Aus der Albumübersicht nehmen`)}${canExport ? item('export', 'folder', tr`Als Dateien speichern`, ' data-kind="albums"') : ''}${feeds[a.feed] || a.id.startsWith('srv-') ? '' : item('ownalbum', 'edit', tr`Angaben ändern`)}${item('delalbum', 'trash', tr`Aus der Bibliothek entfernen`)}${item('close', 'x', tr`Schließen`)}</div>`);
+  ask(`<div><h2>${esc(a.title)}</h2><p class="soft">${esc(a.artist)}</p></div><div class="menu">${dzWide.matches ? '' : `${feeds[a.feed]?.publisher ? `<button data-act="albfolg" data-id="${esc(feeds[a.feed].publisher)}">${follows(feeds[a.feed].publisher) ? ic('check') + tr`Du folgst` : ic('plus') + tr`Künstler*in folgen`}</button>` : ''}${item('albumpl', 'list', tr`Zu Playlist`)}${feeds[a.feed] ? item('share', 'share', tr`Teilen`, ' data-kind="album"') : ''}`}${a.tracks.every(isOwn) ? '' : `<button data-act="albumoff" data-kind="albums" data-id="${a.id}" data-coll>${offLabel('albums', a.id)}</button>`}${ios || a.tracks.length < 2 ? '' : item('naht', 'naht', istNaht(a) ? tr`Lückenlos: an` : tr`Lückenlos: aus`)}${zeitAn() ? item('zeit', 'zeit', tr`Jahreszeit`, ' data-kind="a"') : ''}${item('buchan', 'buch', tr`Ist ein Hörbuch`)}${item('aus', isAus(a.id) ? 'zu' : 'auge', isAus(a.id) ? tr`Wieder in der Albumübersicht zeigen` : tr`Aus der Albumübersicht nehmen`)}${canExport ? item('export', 'folder', tr`Als Dateien speichern`, ' data-kind="albums"') : ''}${feeds[a.feed] || a.id.startsWith('srv-') ? '' : item('ownalbum', 'edit', tr`Angaben ändern`)}${item('delalbum', 'trash', tr`Aus der Bibliothek entfernen`)}${item('close', 'x', tr`Schließen`)}</div>`);
 }
 const zeigAlben = () => zeitAlben().filter(a => !isAus(a.id));
 /** Unter der Albumübersicht: was man herausgenommen hat. */
@@ -17830,7 +17866,7 @@ function neueste() {
 }
 const neuMehr = () => neuZahl < neuListe.length ? '<div id="neumehr" aria-hidden="true"></div>' : '';
 function neuSec() {
-  if (shown !== 'library') neuZahl = NEUE; neuListe = neueste();
+  if (shown !== 'library' && albY == null) neuZahl = NEUE; neuListe = neueste();
   return `<section${E('a', 'neueste', 'Zuletzt hinzugefügte Alben')} class="neueste"><h2>${tr`Zuletzt hinzugefügt`}</h2>${neuListe.length ? `<div class="grid">${neuListe.slice(0, neuZahl).map(card).join('')}</div>${neuMehr()}` : empty()}</section>`;
 }
 const neuEye = new IntersectionObserver(l => {
@@ -18452,7 +18488,8 @@ const V = {
   album(id) {
     const a = lib.byId.get(id); if (!a) return missing();
     const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = listAll = sorted(k, da, songPlays); listSeite = { name: 'album', o: { numbers: true, nr: listNr(l), artist: a.artist, plays: zahlBei(k) } };
-    return hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', followBtn(feeds[a.feed]?.publisher, tr`Künstler*in folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${feeds[a.feed] ? shareBtn('album', a.id) : ''}<button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}" title="${tr`Mehr`}">${ic('more')}</button></div>`)}${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}`)
+    const kopf = dzWide.matches ? '' : albKopf(a, da, secs);
+    return (kopf || hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', followBtn(feeds[a.feed]?.publisher, tr`Künstler*in folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${feeds[a.feed] ? shareBtn('album', a.id) : ''}<button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}" title="${tr`Mehr`}">${ic('more')}</button></div>`)}${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}`))
       + `<div class="body" data-w>${listKopf(k, l)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${listDraw(k, '')}</div>${zeitHint(k, a.tracks.length - da.length)}${a.tracks.some(t => t.cr) ? `<details${E('a', 'mitwirkende', 'Mitwirkende')} class="about" open><summary>${tr`Mitwirkende`}</summary>${crListe(a.tracks)}</details>` : ''}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite der Künstler*in`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
   buecher() {
@@ -18626,6 +18663,50 @@ griff.addEventListener('keydown', e => {
 });
 const mark = () => { const id = hoer ? hoer.w.id : now()?.id; document.querySelectorAll('.row[data-id]').forEach(r => r.classList.toggle('on', r.dataset.id === id && !r.dataset.q)); };
 let shown = '', screen = '';
+/* ---------- Album über der vorherigen Ansicht, nur am Handy ----------
+   Das Album bleibt ganz normal in #main. Was vorher dort stand, wird aufgehoben (drunter) und kommt erst beim Ziehen als stilles Bild unter das Album.
+   Jeder Eintrag im Verlauf bekommt eine Nummer, damit „Zurück“ vom Album wieder an der alten Stelle landet. */
+let albNr = 0, albY = null, albSprung = null; const drunter = new Map();      // Nummer des Albums im Verlauf -> { inhalt, klasse, stil, y }
+/** Vor dem Zeichnen: merkt sich die Ansicht unter dem Album und findet beim Zurückgehen ihre Stelle. */
+function albVor(h) {
+  albY = albSprung; albSprung = null; if (shown === h || dz.edit || window.GESTALTEN) return false;
+  const nr = history.state?.nr, alt = albNr, sprung = albY, zurueck = nr != null && nr < alt; albNr = nr ?? alt + 1;
+  if (nr == null) { history.replaceState({ ...history.state, nr: albNr }, ''); for (const k of drunter.keys()) if (k >= albNr) drunter.delete(k); }
+  if (dzWide.matches) return false;
+  if (sprung == null && zurueck && shown.startsWith('album-') && drunter.get(alt)?.nach === h) albY = drunter.get(alt).y;
+  if (nr != null || !h.startsWith('album-') || !shown && !main.childElementCount) return false;
+  const inhalt = document.createDocumentFragment(), y = scrollY; inhalt.append(...main.childNodes);
+  drunter.set(albNr, { inhalt, klasse: main.className, stil: main.style.cssText, y, nach: shown, ueber: blattOffen() });
+  while (drunter.size > 3) drunter.delete(drunter.keys().next().value);
+  return true;
+}
+/** Legt die vorherige Ansicht unter das Album. Sie ist nur ein Bild: ohne Kennungen, damit die App dort nichts sucht oder ändert. */
+function albDrunter() {
+  if ($('#drunter')) return; const d = drunter.get(albNr), e = document.createElement('div'), i = document.createElement('div'); e.id = 'drunter'; e.inert = true; e.append(i);
+  if (d) {
+    i.append(d.inhalt); i.className = d.klasse; i.style.cssText = d.stil; i.style.transform = `translateY(${-d.y}px)`;
+    for (const x of i.querySelectorAll('[id],[data-id],[data-list],[data-off],[data-coll],[data-srv],[data-vor],[data-leute],[name]')) for (const a of ['id', 'data-id', 'data-list', 'data-off', 'data-coll', 'data-srv', 'data-vor', 'data-leute', 'name']) x.removeAttribute(a);
+  }
+  main.after(e); document.documentElement.classList.add('albzug');
+}
+function albWeg() {
+  const e = $('#drunter'); document.documentElement.classList.remove('albzug'); main.style.transform = ''; if (!e) return;
+  const d = drunter.get(albNr); if (d && screen === 'album') d.inhalt.append(...e.firstChild.childNodes); e.remove();
+}
+/** Ein neu geöffnetes Album schiebt sich von unten herein. */
+function albAuf() {
+  if (plRuhig.matches || blattOffen()) return; albDrunter();
+  const a = main.animate([{ transform: 'translateY(60%)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' }); a.onfinish = a.oncancel = () => { if (!albZieht) albWeg(); };
+}
+let albZieht = false;
+ziehZu(main, {
+  nicht: '.wk,.grip,input,select', oben: () => screen === 'album' && !dzWide.matches && !dz.edit && scrollY <= 0 && !wisch?.an && !drag?.on,
+  los: () => { albZieht = true; wischZu(); main.getAnimations().forEach(a => a.cancel()); albDrunter(); }, zurueck: () => { albZieht = false; albWeg(); }, zu: () => {
+    albZieht = false; const d = drunter.get(albNr);
+    // Kam das Album aus dem großen Player, führt „Zurück“ wieder dorthin. Beim Herunterziehen soll aber erscheinen, was zu sehen war.
+    if (d?.ueber) { albSprung = d.y; location.replace('#' + d.nach); } else A.back();
+  },
+});
 /* Im App-Editor entfernte Bildschirme (dz.d.off). Feeds bleibt immer, sonst käme niemand mehr an neue Musik. */
 const CAN_OFF = ['home', 'search', 'library', 'albums', 'artists', 'songs', 'likes', 'offline', 'playlists', 'sync', 'stats'];
 const isGone = v => CAN_OFF.includes(v) && Array.isArray(dz.d.off) && dz.d.off.includes(v);
@@ -18656,14 +18737,14 @@ function seite(h) {
   if (screen !== 'playing') for (const k in listText) if (k.includes('-') && k !== h) delete listText[k];
   // Wer gerade in ein Suchfeld tippt, tippt weiter, auch wenn die Seite dabei neu gezeichnet wird.
   const feld = shown === h && document.activeElement?.type === 'search' && main.contains(document.activeElement) ? document.activeElement : null, von = feld?.selectionStart, bis = feld?.selectionEnd;
-  const html = V[screen](id);
-  setz(main, html); dropLinks(main);
+  const auf = albVor(h), html = V[screen](id);
+  setz(main, html); albFarbe(id); dropLinks(main);
   if (feld?.id) { const f = $('#' + feld.id); if (f) { f.focus({ preventScroll: true }); f.setSelectionRange(von, bis); } }
   if (html === missing() || screen === 'vorlage' || (screen === 'playing' && !now())) screen = '';
   dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
   drawNav(view); drawBar(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
-  if (shown !== h) { scrollTo(0, 0); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
+  if (shown !== h) { albWeg(); scrollTo(0, albY || 0); if (auf && screen === 'album') albAuf(); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
   shown = h;
 }
 let toastTimer;
@@ -19020,6 +19101,7 @@ const A = {
     const x = $('.gb')?.scrollLeft || 0; $('#lhits').innerHTML = listDraw('genres', ''); $('.gb').scrollLeft = x; $(`.gb [data-act=genreauf][data-id="${d.id}"]`)?.focus({ preventScroll: true }); },
   genrespielen: d => playList(genreVon(d.id).songs, -1, true),
   all: d => playList(lists[d.list], 0, false), mix: d => playList(lists[d.list], -1, true),
+  wi: d => { const t = lists[d.list]?.[d.i]; wischZu(); if (t) { picked = { t, from: d.list, i: Number(d.i) }; A[d.do](); } },
   menu: d => songMenu(lists[d.list][d.i], d.list, Number(d.i)), nowmenu: () => songMenu(live(now()), '', 0),
   toggle, next: skip, prev, shuffle: setShuffle,
   repeat: () => { me.repeat = { off: 'all', all: 'one', one: 'off' }[me.repeat]; keep(); prepare(); drawBar(); if (location.hash === '#playing') route(); },
@@ -19047,7 +19129,7 @@ const A = {
   ownclear2: () => { dropOwn(Object.keys(own)); index(); done(); toast(tr`Aus der Bibliothek entfernt.`); },
   settakt: () => { me.takt = !me.takt; if (!me.takt) ablegen(); else taktLaden(); keep(); route(); },
   setzeit: () => { me.zeitAn = !me.zeitAn; zeitRechnen(); keep(); route(); },
-  albummenu: d => albumMenu(d.id), albumoff: d => { if (isOff('albums', d.id)) return A.off(d); dlg.close(); setOff('albums', d.id, true); route(); },
+  albummenu: d => albumMenu(d.id), albfolg: (d, b) => { dlg.close(); A.follow(d, b); }, albumoff: d => { if (isOff('albums', d.id)) return A.off(d); dlg.close(); setOff('albums', d.id, true); route(); },
   naht: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !istNaht(a); if (on === !!a.naht) delete me.naht[a.id]; else me.naht[a.id] = on; keep(); route(); toast(on ? tr`„${a.title}“ läuft der Reihe nach ohne Pause und ohne Crossfade.` : tr`„${a.title}“ läuft wie andere Alben.`); },
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
   setklein: () => { me.noKlein = !me.noKlein; keep(); route(); }, setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setplatte: () => { me.noPlatte = !me.noPlatte; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
@@ -19237,7 +19319,7 @@ function dragEnd(drop) {
 document.addEventListener('pointerdown', e => {
   if (drag || dz.edit || e.button || !e.isPrimary || dlg.open || e.target.closest('[data-act=menu]')) return;
   const src = dragSource(e.target); if (!src) return;
-  const touch = e.pointerType !== 'mouse', grip = !!e.target.closest('.grip');
+  const touch = e.pointerType !== 'mouse' || !dzWide.matches, grip = !!e.target.closest('.grip');
   drag = { ...src, touch, grip, pid: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY };
   if (touch && !grip) drag.hold = setTimeout(() => drag && !drag.on && dragStart(), 450);
 });
@@ -19254,6 +19336,56 @@ document.addEventListener('contextmenu', e => { if (drag?.touch) e.preventDefaul
 document.addEventListener('dragstart', e => { if (dragSource(e.target)) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag) dragEnd(); });
 document.addEventListener('click', e => { if (wasDrag) { e.preventDefault(); e.stopPropagation(); wasDrag = false; } }, true);
+/* ---------- Songs in Listen wischen, nur in der Handy-Ansicht ----------
+   Im schmalen Fenster am Computer geht es auch mit der Maus. Nach links: als Nächstes oder in die Warteschlange. Nach rechts: zu Playlist oder herunterladen. Der Wisch zeigt nur die Knöpfe, erst ein Tippen löst etwas aus.
+   Gerechnet wird nur, solange der Finger zieht, und bewegt wird nur diese eine Zeile. Die Knöpfe entstehen erst beim Wischen, die Listen bleiben so schlank wie vorher.
+   Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
+const WISCH_RAND = 24; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
+function wischKnoepfe(row, links) {
+  const { list, i } = row.querySelector('.go').dataset, t = lists[list]?.[i]; if (!t) return 0;
+  const geladen = me.offline.songs.some(x => x.id === t.id), knopf = (act, icon, label) => `<button data-act="wi" data-do="${act}" data-list="${list}" data-i="${i}">${ic(icon)}<span>${label}</span></button>`;
+  const k = links ? [knopf('m-next', 'next', tr`Als Nächstes¦spielen`), knopf('m-queue', 'list', tr`Warteschlange¦hinzufügen`)] : [knopf('m-pl', 'plus', tr`Zu Playlist`), geladen ? knopf('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : knopf('m-save', 'save', tr`Herunterladen`.replace('Herunterl', 'Herunter&shy;l'))].filter(Boolean);
+  row.querySelector('.wk')?.remove(); row.insertAdjacentHTML('beforeend', `<div class="wk${links ? '' : ' li'}">${k.join('')}</div>`); return k.length * 92;
+}
+const wischSetz = (row, x) => row.style.setProperty('--wx', x + 'px');
+function wischZu(row = wischAuf) {
+  if (!row) return; if (row === wischAuf) wischAuf = null; if (!row.isConnected) return;
+  row.classList.add('ruht'); wischSetz(row, 0); setTimeout(() => { if (wischAuf === row || wisch?.row === row) return; row.classList.remove('wi', 'ruht'); row.style.removeProperty('--wx'); row.querySelector('.wk')?.remove(); }, 240);
+}
+document.addEventListener('pointerdown', e => {
+  if (wischAuf && !e.target.closest('.wk')) { if (wischAuf.isConnected && wischAuf.contains(e.target)) wischAuf.dataset.zu = ''; else { const weg = e.target.closest('#main .row.song'); wischZu(); if (weg) wischStumm = e.pointerId; } }
+  wisch = null; const k = e.target.closest('.wk button'); wischTipp = k && e.isPrimary && !e.button ? { k, x: e.clientX, y: e.clientY } : null;
+  if (e.button || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
+  const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip,.wk')) return;
+  wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, von: wischAuf === row ? parseFloat(row.style.getPropertyValue('--wx')) || 0 : 0, an: false, seite: 0, b: 0, d: 0 };
+});
+document.addEventListener('pointermove', e => {
+  const w = wisch; if (!w || e.pointerId !== w.pid) return;
+  if (drag?.on || !w.row.isConnected) return void (wisch = null);
+  const dx = e.clientX - w.x, dy = e.clientY - w.y;
+  if (!w.an) {
+    if (Math.hypot(dx, dy) < 10) return; if (Math.abs(dx) < Math.abs(dy) * 1.3) return void (wisch = null);
+    w.an = true; w.x = e.clientX; w.row.classList.remove('ruht'); w.row.classList.add('wi'); if (w.von) { w.seite = Math.sign(w.von); w.b = Math.abs(w.von); } return;
+  }
+  let d = w.von + dx; const s = Math.sign(d);
+  if (s && s !== w.seite) { w.seite = s; w.b = wischKnoepfe(w.row, s < 0); }
+  if (Math.abs(d) > w.b) d = s * (w.b + (Math.abs(d) - w.b) * .2);
+  w.v = (d - w.d) / Math.max(1, e.timeStamp - (w.t || e.timeStamp - 16)); w.t = e.timeStamp; w.d = d; wischSetz(w.row, d);
+});
+function wischEnde(e, gilt) {
+  const w = wisch; if (!w || e.pointerId !== w.pid) return; wisch = null; const zu = w.row.dataset.zu != null; delete w.row.dataset.zu;
+  if (!w.an) { if (zu) { wischZu(w.row); if (gilt) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } } return; }
+  wasDrag = true; setTimeout(() => { wasDrag = false; }, 50);
+  const s = w.seite, offen = gilt && w.b && Math.abs(w.d) > 12 && (w.v * s > .3 || Math.abs(w.d) > w.b * .45 && w.v * s > -.3);
+  if (!offen) return wischZu(w.row);
+  if (wischAuf && wischAuf !== w.row) wischZu(); wischAuf = w.row; w.row.classList.add('ruht'); wischSetz(w.row, s * w.b);
+}
+document.addEventListener('pointerup', e => {
+  // Gleich nach einem Wisch verschluckt der Browser manchmal den Klick. Die Knöpfe hören deshalb schon auf das Loslassen.
+  const p = wischTipp; wischTipp = null;
+  if (p && e.pointerType !== 'mouse' && p.k.isConnected && p.k.contains(e.target) && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 12) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 300); A.wi(p.k.dataset); }
+  wischEnde(e, true); if (e.pointerId === wischStumm) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } wischStumm = null; });
+document.addEventListener('pointercancel', e => wischEnde(e));
 /* Ein Bild vom Rechner auf eine offene Playlist gezogen wird ihr Cover. */
 /** Alle Dateien aus dem, was jemand ins Fenster gezogen hat, auch aus Ordnern darin. */
 async function dropped(entries, files) {
@@ -19342,7 +19474,7 @@ function ziehZu(el, { oben = () => true, los, zu, zurueck, nicht = '' }) {
   greifen(el, {
     start: t => !t.closest('input,select,textarea' + (nicht && ',' + nicht)) && oben(t), passt: (dx, dy) => dy > 0 && dy > Math.abs(dx), los,
     zug: (dx, dy) => { el.style.transform = `translate3d(0,${Math.max(0, dy)}px,0)`; },
-    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > el.offsetHeight * .25 && vy > -.2 || vy > .5)) { await gleiten(el, 'translate3d(0,100%,0)', 220); zu(); } else heim(); },
+    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > Math.min(el.offsetHeight, innerHeight) * .25 && vy > -.2 || vy > .5)) { await gleiten(el, 'translate3d(0,100%,0)', 220); zu(); } else heim(); },
     halt: heim
   });
 }
