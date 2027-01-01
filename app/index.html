@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-teUY7MHUCM/1JpuTJw5hJPHE57npRWhaFCIfh07Gp58='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-uy2Q2aHdOP8WzLk7l/Nd9VTDVGuSuIGY45RJUBOUxJk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -16707,7 +16707,7 @@ function setShuffle() {
 }
 function enqueue(t, soon) {
   fillUp?.();
-  if (!now()) { me.queue = [{ ...t, order: 0 }]; me.at = 0; return start(); }
+  if (!now()) { me.queue = [{ ...t, order: 0 }]; me.at = 0; me.pos = 0; if (!hoer || audio.paused) return start(); keep(); return toast(soon ? tr`Kommt als Nächstes.` : tr`In der Warteschlange.`); }     // Läuft ein Podcast oder Hörbuch, unterbricht ihn die Warteschlange nicht
   const spot = soon ? me.at + 1 : me.queue.length;
   me.queue.splice(spot, 0, { ...t });
   me.queue.forEach((q, i) => { if (!me.shuffle) q.order = i; else q.order ??= me.queue.length; });
