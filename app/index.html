@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-o9ZVohDm3zKDzVywtvlkhWEiL6pvYdu5C2caGKqiHBA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-uqTd6O5gCUkcJfU2Xt/ZIm5HNmVB6MwLuwMf0llYV4M='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#12324a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Tunnel">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="icon" href="data:image/png;base64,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">
@@ -214,6 +215,30 @@ img.art[data-act]{cursor:zoom-in}
 /* Was nichts tut, fängt auch keine Berührung ab. Sonst läge ein Knopf unter einem breiten Text still. */
 .frei [data-e]:is(h1,h2,p,time,span,.bg,.art:not([data-act]),[data-x]:not([data-act])):not([data-e] *,.now *){pointer-events:none}.frei p :is(a,button){pointer-events:auto}
 .smart{width:100%;min-height:56px;border-radius:28px;font-size:18px}@media(min-width:860px){.smart{width:auto;justify-self:start;padding:0 34px}}
+/* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
+#blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;transition:background-color .5s;will-change:transform;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
+.zieher{position:absolute;z-index:3;top:calc(var(--top) + 2px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:40px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 4px #0005}
+#blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden}#blatt .cov>.art{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff;transition:transform .25s}#blatt .cov.halt>.art{transform:scale(1.05);transition:transform 2s}#blatt .cov::after{content:"";position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}#blatt img.art[data-act]{cursor:pointer}
+#blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 14px;text-shadow:0 1px 4px #000}
+#blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;width:100%;max-width:520px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right,0px)) calc(var(--bottom) + 8px) max(22px,env(safe-area-inset-left,0px))}
+#blatt .titel{display:flex;align-items:center;gap:10px}#blatt .titel .t{flex:1}#blatt h1{font-size:25px;line-height:1.2;text-wrap:initial}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .ic{background:#ffffff24}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:2}
+#blatt .ctl{display:flex;justify-content:space-around;align-items:center}#blatt .ctl .ic{width:64px;height:64px}#blatt .ctl .ic svg{width:40px;height:40px}#blatt .play.big{background:none;color:#fff;width:76px;height:76px}#blatt .play.big svg{width:58px;height:58px}
+#blatt .laut{display:flex;align-items:center;gap:12px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
+#blatt .icons{display:flex;justify-content:space-around}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:27px;height:27px}
+#reihe header{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 40px) var(--g) 10px;touch-action:none}#reihe h2{flex:1}#reihe .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--g) calc(var(--bottom) + 24px);scrollbar-width:none}#reihe .rollt::-webkit-scrollbar{display:none}#reihe [aria-pressed=true]{background:#ffffff33;color:#fff}
+@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov::after{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
+@media(max-width:859.98px){
+  /* Mini-Player wie Milchglas. Die Unschärfe kostet nur etwas, wenn sich darunter etwas bewegt, deshalb ruht sie, solange der große Player offen ist. */
+  #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 6px 22px #0003,inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);touch-action:pan-y}
+  html.blattzu #bar{-webkit-backdrop-filter:none;backdrop-filter:none}
+  body,#nav,.head,.hero,.hero .bg,.head .bg{transition:background-color .5s}
+  /* Songtext in derselben Farbe wie der Player */
+  #texte{--ink:#fff;--bg:var(--pf,#2a2627);--sky:var(--pf,#2a2627);--hot:#fff;--on-hot:#191718;color-scheme:dark}
+  /* Als App auf dem iPhone liegt die Uhr über der Seite und ist immer weiß. Bei hellen Seiten bekommt sie einen dunklen Streifen. Seiten mit Cover bis ganz oben setzen html.randlos. */
+  html.oben:not(.randlos) body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:var(--top);background:light-dark(var(--pf,#2a2627),transparent)}
+}
+@media(prefers-reduced-transparency:reduce){#bar{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* Cover vom Rückblick */
 .art.rb{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:#fff;text-align:left;background:radial-gradient(circle at 100% 15%,var(--b),transparent 70%),linear-gradient(160deg,var(--a),var(--c) 85%)}
 .card .rb+span{margin-top:8px}.art.rb>*{display:block;margin:0 0 0 16px;margin:0 0 0 9cqw;font-style:normal;color:#fff}.art.rb>:last-child{margin-bottom:16px;margin-bottom:9cqw}.art.rb i{position:absolute;top:9%;left:0;font-size:15px;font-size:9cqw;line-height:1;font-weight:600}.art.rb b{font-size:26px;font-size:17.5cqw;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.art.rb b.lang{font-size:22px;font-size:15cqw}.art.rb em{font-size:18px;font-size:12cqw;line-height:1.15;font-weight:500}
@@ -226,6 +251,8 @@ img.art[data-act]{cursor:zoom-in}
 <section id="gross" hidden></section>
 <div id="griff" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" hidden></div>
 <div id="toast" role="status"></div>
+<section id="blatt" role="dialog" tabindex="-1" hidden></section>
+<section id="reihe" role="dialog" tabindex="-1" hidden></section>
 <dialog id="dlg"></dialog>
 <dialog id="bild"></dialog>
 <dialog id="texte"></dialog>
@@ -12638,6 +12665,14 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
  "en": {
   "name": "English",
   "texte": {
+   "Warteschlange": "Queue",
+   "Warteschlange schließen": "Close queue",
+   "Ausgabegerät wählen": "Choose output device",
+   "Am Handy füllt der Player jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand. Zieh ihn irgendwo nach unten, dann wird er wieder klein.": "On your phone, the player now fills the whole screen, with the cover right up to the edges. Drag it down anywhere to make it small again.",
+   "Songtext und Warteschlange öffnest du im Player über die Zeichen unten. Zufall und Wiederholen stehen jetzt in der Warteschlange.": "Open lyrics and the queue with the icons at the bottom of the player. Shuffle and repeat are in the queue.",
+   "Drück am Handy zwei Sekunden auf das Cover, dann erscheint der Visualizer, und genauso wieder das Cover.": "On your phone, press the cover for two seconds to show the visualizer, and again to bring the cover back.",
+   "Wische den kleinen Player nach links für den nächsten Song und nach rechts für den davor.": "Swipe the small player left for the next song and right for the previous one.",
+   "Am Handy nimmt die App die Farben des Covers an, das gerade läuft.": "On your phone, the app takes on the colors of the cover that’s playing.",
    "Unter dieser Adresse liegt kein lesbarer RSS-Feed.": "There’s no readable RSS feed at this address.",
    "Ohne Titel": "Untitled",
    "{0}, Teil {1}": "{0}, part {1}",
@@ -17208,6 +17243,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.47', ['Am Handy füllt der Player jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand. Zieh ihn irgendwo nach unten, dann wird er wieder klein.', 'Songtext und Warteschlange öffnest du im Player über die Zeichen unten. Zufall und Wiederholen stehen jetzt in der Warteschlange.', 'Drück am Handy zwei Sekunden auf das Cover, dann erscheint der Visualizer, und genauso wieder das Cover.', 'Wische den kleinen Player nach links für den nächsten Song und nach rechts für den davor.', 'Am Handy nimmt die App die Farben des Covers an, das gerade läuft.']],
   ['1.46', ['Stockt die Verbindung zum Server mitten im Song, geht die Musik jetzt von selbst weiter. Bisher lief manchmal nur noch die Zeit, und zu hören war nichts mehr.', 'Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.', 'Die App erkennt jetzt auch die Tonart deiner Songs. Sortiere eine Liste nach Tonart, dann misst sie am Computer, was noch fehlt, zusammen mit dem Tempo. Das Ergebnis ist geschätzt. Angaben der Artists gehen immer vor.', 'Drückst du auf Pause, fährt die Schallplatte jetzt sofort hinter das Cover.']],
   ['1.45', ['Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.']],
   ['1.42', ['Wenn du Navidrome auf Version 0.64 oder neuer bringst, bleiben deine Herzen, Playlists und Downloads mit Songs von deinem Server in Musiktunnel erhalten.']],
@@ -17862,10 +17898,10 @@ function drawNav(view) {
   dropLinks($('#nav')); dzLayout($('#nav'), 'nav', ic);
 }
 function drawBar() {
-  const t = now(), full = location.hash === '#playing' && innerWidth < 860;
-  bar.hidden = !t || full; if (!t) covDraw();
-  const big = main.querySelector('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
-  main.querySelectorAll('.full [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
+  const t = now(), full = location.hash === '#playing' && innerWidth < 860 && !blattAn();
+  bar.hidden = !t || full; if (!t) { covDraw(); farbTon(); }
+  const big = $('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
+  document.querySelectorAll('.full [data-act=shuffle],#reihe [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
   const an = namenAn();
   setz(bar, `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
@@ -17875,7 +17911,7 @@ function drawBar() {
     <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
   dzLayout(bar, 'bar', ic); covDraw(t);
-  textDraw(); tick(); paintSound(); vizLos(); platteLos();
+  textDraw(); tick(); paintSound(); vizLos(); platteLos(); farbTon();
 }
 /* ---------- Großes Cover ----------
    Am Computer lässt sich das Cover unten links größer ziehen. Es steht dann am unteren Rand des Menüs, die Leiste bleibt, wie sie ist.
@@ -17944,6 +17980,11 @@ function route() {
   let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { history.replaceState(null, '', '#'); route(); return void (dz.edit || badLink()); }
   if (h.startsWith('abo-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void askAbo(h.slice(4)); }
   if (h.startsWith('teilen-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void openGift(h.slice(7)); }
+  if (h === 'playing' && now() && blattAn()) return blattRoute();
+  seite(h); blattWeg();
+}
+/** Zeichnet die Seite zu einer Adresse in #main. */
+function seite(h) {
   let [, view, id] = /^([a-z]+)(?:-(.+))?$/.exec(h) || [, ''];
   // Ohne Feeds zeigt die Startseite, wie man einen abonniert. Das bleibt auch, wenn „Start“ entfernt ist.
   if (!dz.edit && (!Object.hasOwn(V, view) || view === 'vorlage' || isGone(view))) view = lib.tracks.size ? landing() : 'home';
@@ -17977,7 +18018,7 @@ function songMenu(t, from, i) {
   const item = (act, icon, label) => `<button data-act="${act}">${ic(icon)}${label}</button>`;
   ask(`<div><h2>${esc(t.title)}</h2><p class="soft">${esc(byline(live(t)))}</p>${me.noSound ? '' : `<p class="klang" id="mklang">${esc(soundText(soundKnown(live(t))))}</p>`}</div><div class="menu">
     ${from === 'queue' ? item('m-unqueue', 'x', tr`Aus der Warteschlange nehmen`) : item('m-next', 'next', tr`Als Nächstes spielen`) + item('m-queue', 'list', tr`In die Warteschlange`)}
-    ${item('m-like', 'heart', liked(t) ? tr`Aus Lieblingssongs entfernen` : tr`Zu Lieblingssongs`)}${item('m-pl', 'plus', tr`Zu Playlist`)}${zeitAn() && lib.tracks.has(t.id) ? item('m-zeit', 'zeit', tr`Jahreszeit`) : ''}
+    ${!from && blattOffen() ? item('m-viz', me.vizAn ? 'album' : 'chart', me.vizAn ? tr`Cover zeigen` : tr`Visualizer`) : ''}${item('m-like', 'heart', liked(t) ? tr`Aus Lieblingssongs entfernen` : tr`Zu Lieblingssongs`)}${item('m-pl', 'plus', tr`Zu Playlist`)}${zeitAn() && lib.tracks.has(t.id) ? item('m-zeit', 'zeit', tr`Jahreszeit`) : ''}
     ${me.offline.songs.some(x => x.id === t.id) ? item('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : item('m-save', 'save', tr`Herunterladen`)}
     ${pl ? (own && i > 0 ? item('m-up', 'up', tr`Nach oben`) : '') + (own && i < last ? item('m-down', 'down', tr`Nach unten`) : '') + item('m-rm', 'x', tr`Aus Playlist entfernen`) : ''}
     ${lib.byId.has(t.album) ? item('m-album', 'album', tr`Zum Album`) : ''}${isSrv(live(t)) && live(t).feat?.length ? [live(t).artist, ...live(t).feat.map(g => g.name)].filter(n => lib.artists.has(key(n))).slice(0, 6).map(n => `<button data-act="m-artist" data-id="${key(n)}">${ic('artist')}${tr`Zu ${esc(n)}`}</button>`).join('') : lib.artists.has(key(t.artist)) ? item('m-artist', 'artist', tr`Zur Künstler*in`) : ''}${live(t).cr ? item('m-cr', 'artist', tr`Mitwirkende`) : ''}${t.src && !isSrv(t) && !lib.tracks.has(t.id) ? item('m-keep', 'plus', tr`Song speichern`) : ''}${isOwn(live(t)) ? own[t.id] ? item('m-own', 'edit', tr`Angaben ändern`) : '' : t.src && !isSrv(live(t)) ? item('m-share', 'share', tr`Teilen`) : ''}${lib.tracks.has(t.id) ? item('m-del', 'trash', tr`Aus der Bibliothek entfernen`) : ''}${item('close', 'x', tr`Schließen`)}</div>`);
@@ -18321,7 +18362,7 @@ const A = {
   toggle, next: skip, prev, shuffle: setShuffle,
   repeat: () => { me.repeat = { off: 'all', all: 'one', one: 'off' }[me.repeat]; keep(); prepare(); drawBar(); if (location.hash === '#playing') route(); },
   open: () => { location.hash === '#playing' ? history.back() : location.hash = 'playing'; },
-  back: () => { history.length > 1 ? history.back() : location.hash = ''; },
+  back: () => { if (blattOffen()) return blattZurueck(); history.length > 1 ? history.back() : location.hash = ''; },
   like: () => { like(now()); keep(); route(); sync(); }, more: () => { songLimit += 300; route(); },
   allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; artLimit = 100; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
   mehrsongs: () => { artLimit += 300; route(); (main.querySelector('[data-act=mehrsongs]') || main.querySelector('[data-act=allesongs]'))?.focus({ preventScroll: true }); },
@@ -18466,6 +18507,8 @@ const A = {
     done(); toast(z === 'i' || !z || zeitOk(z) ? tr`Gespeichert.` : tr`Gespeichert. Bis dahin ist es in deiner Bibliothek versteckt.`);
   },
   retry: () => { failed.clear(); full = false; told = false; sync(); },
+  'm-viz': () => { dlg.close(); A.viz(); }, liste: () => { if (history.state?.liste) return; history.pushState({ ...history.state, liste: true }, ''); reiheSetz(true); }, listezu: () => history.back(),
+  ausgabe: () => audio.webkitShowPlaybackTargetPicker(),
   'm-pl': () => ask(`<h2>${tr`Zu Playlist`}</h2><div class="menu">${[{ id: '' }, ...ordnerListe()].map(o => { const l = ordnerIn(o.id); return l.length ? (o.id ? `<h3 class="grp cut">${esc(o.name)}</h3>` : '') + l.map(p => `<button data-act="topl" data-id="${p.id}">${ic('list')}<span class="cut">${esc(p.name)}</span></button>`).join('') : ''; }).join('')}<button data-act="topl-new">${ic('plus')}${tr`Neue Playlist`}</button><button data-act="close">${ic('x')}${tr`Schließen`}</button></div>`),
   topl: d => { const p = me.playlists.find(x => x.id === d.id); addTo(p, picked.all || [picked.t]); done(); },
   'topl-new': () => nameForm(tr`Neue Playlist`, '', 'new'),
@@ -18482,7 +18525,7 @@ let drag = null, wasDrag = false;
 const dragSource = el => {
   const li = el.closest?.('#main .card[href^="#playlist-"], #nav a[href^="#playlist-"]'), pl = li && me.playlists.find(p => p.id === li.getAttribute('href').slice(10));
   if (pl) return screen === 'playlists' || ordnerListe().length ? { el: li, pl, name: pl.name } : null;
-  const row = el.closest?.('#main .row.song'), card = row ? null : el.closest?.('#main .card[href^="#album-"]');
+  const row = el.closest?.('#main .row.song,#reihe .row.song'), card = row ? null : el.closest?.('#main .card[href^="#album-"]');
   if (row) { const go = row.querySelector('.go'), { list, i } = go.dataset, t = lists[list]?.[i]; return t && { el: row, from: list, i: Number(i), id: t.id, tracks: [t], name: t.title, sort: list === 'pl' || list === 'queue' }; }
   const a = card && lib.byId.get(card.getAttribute('href').slice(7)); return a ? { el: card, tracks: a.tracks, name: a.title } : null;
 };
@@ -18494,7 +18537,7 @@ function dragStart() {
     document.body.append(d.tray);
   }
   if (d.touch) navigator.vibrate?.(10);
-  const roll = () => { if (drag !== d) return; const h = innerHeight - (d.tray?.offsetHeight || (bar.hidden ? 0 : bar.offsetHeight)), v = d.y < 70 ? d.y - 70 : d.y > h - 70 ? d.y - h + 70 : 0; if (v && d.sort) { scrollBy(0, Math.max(-14, Math.min(14, v / 4))); dragOver(); } requestAnimationFrame(roll); };
+  const roll = () => { if (drag !== d) return; const h = innerHeight - (d.tray?.offsetHeight || (bar.hidden ? 0 : bar.offsetHeight)), v = d.y < 70 ? d.y - 70 : d.y > h - 70 ? d.y - h + 70 : 0; if (v && d.sort) { (d.el.closest('#reihe')?.querySelector('.rollt') || window).scrollBy(0, Math.max(-14, Math.min(14, v / 4))); dragOver(); } requestAnimationFrame(roll); };
   roll(); dragOver();
 }
 function dragOver() {
@@ -18503,7 +18546,7 @@ function dragOver() {
   const hit = document.elementFromPoint(d.x, d.y)?.closest(d.pl ? '[data-ordner]' : '[data-drop]');
   if (hit) { hit.classList.add('ziel'); return void (d.to = d.pl ? hit.dataset.ordner : hit.dataset.drop); }
   if (!d.sort) return;
-  const all = [...main.querySelectorAll(`.row.song`)].filter(r => r.querySelector('.go').dataset.list === d.from), box = all[0]?.parentElement.getBoundingClientRect();
+  const all = [...(d.el.closest('#reihe') || main).querySelectorAll(`.row.song`)].filter(r => r.querySelector('.go').dataset.list === d.from), box = all[0]?.parentElement.getBoundingClientRect();
   if (!box || d.x < box.left - 40 || d.x > box.right + 40) return;
   let n = all.findIndex(r => { const b = r.getBoundingClientRect(); return d.y < b.top + b.height / 2; }); if (n < 0) n = all.length;
   d.at = n; n < all.length ? all[n].classList.add('vor') : all[n - 1].classList.add('nach');
@@ -18586,6 +18629,204 @@ $('#nav').addEventListener('click', e => {
   const twice = navLast?.to === to && e.timeStamp - navLast.at < 500; navLast = { to: twice ? '' : to, at: e.timeStamp };
   if (twice) randomPlay(to.slice(1));
 });
+/* ---------- Ziehen und Wischen am Handy ----------
+   Eine gemeinsame Grundlage für alles, was dem Finger folgt: Player und Listen nach unten wegziehen (ziehZu), Mini-Player und Songzeilen zur Seite wischen (wischX).
+   Bewegt wird nur mit transform, das kostet am Handy kaum Strom. Mit der Maus geht es in einem schmalen Fenster genauso. */
+const ruhig = matchMedia('(prefers-reduced-motion:reduce)');
+/** Lässt el von seiner Stelle nach „nach“ gleiten, etwa 'translate3d(0,100%,0)'. */
+async function gleiten(el, nach, ms = 250) {
+  const von = getComputedStyle(el).transform; el.getAnimations().forEach(a => a.id === 'gleiten' && a.cancel()); el.style.transform = nach;
+  if (ruhig.matches || !ms || document.hidden) return; const a = el.animate([{ transform: von }, { transform: nach || 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)', id: 'gleiten' });
+  try { await a.finished; } catch { /* neu gegriffen */ }
+}
+/** Beobachtet Finger und Maus auf el. o: start(Ziel) darf es losgehen, passt(dx, dy) ist die Richtung richtig, los(), zug(dx, dy), ende(dx, dy, vx, vy) mit Tempo in Punkten je Millisekunde, halt() abgebrochen. */
+function greifen(el, o) {
+  let z = null;
+  const an = (x, y, ziel) => { if (!z && !dzWide.matches && !dz.edit && !dlg.open && !window.GESTALTEN && o.start(ziel)) z = { x, y, an: false, l: [] }; };
+  const aus = () => { const w = z; z = null; if (w?.an) o.halt?.(); };
+  const zug = (x, y, e) => {
+    if (!z) return; if (drag?.on) return aus();
+    const dx = x - z.x, dy = y - z.y;
+    if (!z.an) {
+      if (!dx && !dy) return; const ja = o.passt(dx, dy); if (ja && e.cancelable) e.preventDefault();     // sonst beginnt das Rollen der Seite
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return; if (!ja) return void (z = null);
+      z.an = true; z.x = x; z.y = y; if (drag) dragEnd(); o.los?.(); return;
+    }
+    if (e.cancelable) e.preventDefault(); z.l.push([e.timeStamp, x, y]); while (z.l.length > 2 && e.timeStamp - z.l[0][0] > 100) z.l.shift(); o.zug(dx, dy);
+  };
+  const ende = (x, y, e) => { const w = z; z = null; if (!w?.an) return; const a = w.l[0], ms = a ? Math.max(8, e.timeStamp - a[0]) : 1; o.ende(x - w.x, y - w.y, a ? (x - a[1]) / ms : 0, a ? (y - a[2]) / ms : 0); };
+  el.addEventListener('touchstart', e => { if (e.touches.length > 1) return aus(); an(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+  el.addEventListener('touchmove', e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
+  el.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); });
+  el.addEventListener('touchcancel', aus);
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button) return; an(e.clientX, e.clientY, e.target); if (!z) return;
+    const weg = new AbortController(), o2 = { signal: weg.signal };
+    addEventListener('pointermove', m => zug(m.clientX, m.clientY, m), o2);
+    addEventListener('pointerup', u => { weg.abort(); if (z?.an) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } ende(u.clientX, u.clientY, u); }, o2);
+    addEventListener('pointercancel', () => { weg.abort(); aus(); }, o2);
+  });
+  el.addEventListener('dragstart', e => { if (z) e.preventDefault(); });
+}
+/** el lässt sich nach unten wegziehen. oben(): steht der Inhalt ganz oben? los(): es geht los. zu(): el ist unten hinausgeglitten. zurueck(): losgelassen, el ist wieder oben. nicht: darauf beginnt kein Ziehen. */
+function ziehZu(el, { oben = () => true, los, zu, zurueck, nicht = '' }) {
+  const heim = async () => { await gleiten(el, ''); zurueck?.(); };
+  greifen(el, {
+    start: t => !t.closest('input,select,textarea' + (nicht && ',' + nicht)) && oben(t), passt: (dx, dy) => dy > 0 && dy > Math.abs(dx), los,
+    zug: (dx, dy) => { el.style.transform = `translate3d(0,${Math.max(0, dy)}px,0)`; },
+    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > el.offsetHeight * .25 && vy > -.2 || vy > .5)) { await gleiten(el, 'translate3d(0,100%,0)', 220); zu(); } else heim(); },
+    halt: heim
+  });
+}
+/** Wischen zur Seite. teil(Ziel): was sich mitbewegt, null heißt hier nicht. links und rechts laufen gleich beim Loslassen, damit ein Song ohne Warten startet. */
+function wischX(el, { teil, links, rechts }) {
+  let e = null;
+  greifen(el, {
+    start: t => !!(e = teil(t)), passt: (dx, dy) => Math.abs(dx) > Math.abs(dy), zug: dx => { e.style.transform = `translate3d(${dx}px,0,0)`; e.style.opacity = Math.max(.3, 1 - Math.abs(dx) / 260); },
+    ende: (dx, dy, vx) => { const weit = Math.abs(dx) > 64 || Math.abs(vx) > .5 && dx * vx > 0; e.style.opacity = ''; if (weit) { e.style.transform = ''; (dx < 0 ? links : rechts)(); } else gleiten(e, '', 200); },
+    halt: () => { e.style.opacity = ''; gleiten(e, '', 200); }
+  });
+}
+
+/* ---------- Player am Handy ----------
+   Der große Player ist eine eigene Ebene (#blatt) über der App. Die Seite darunter bleibt stehen, samt Scrollstand, und kommt beim Herunterziehen zum Vorschein.
+   Die Adresse ist weiter #playing, damit „Zurück“ ihn schließt. In history.state steht, welche Seite darunter liegt (unten), ob „Zurück“ dorthin führt (vor) und ob die Warteschlange offen ist (liste).
+   Hat der App-Editor dem Bildschirm „playing“ am Handy eine eigene Anordnung gegeben, gilt die, und es bleibt beim Player in der Seite. */
+const blatt = $('#blatt'), reihe = $('#reihe'), blattAn = () => !dzWide.matches && !dz.edit && !window.GESTALTEN && !dzScreen('playing', 'mobile');
+const WEG = 'translate3d(0,100%,0)', KLANG = { leise: 'M4 9h4l5-4v14l-5-4H4z', laut: 'M3 9h4l5-4v14l-5-4H3zm11.500-.8v7.600a4.500 4.500 0 0 0 0-7.600zm0-4.200v2.200a6.500 6.500 0 0 1 0 11.600V20a8.600 8.600 0 0 0 0-16z' };
+const strich = d => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">${d}</svg>`;
+/** Nur Safari auf dem iPhone bietet einer Website die Auswahl von Lautsprecher und Kopfhörer an. */
+const ausgabe = () => ios && typeof audio.webkitShowPlaybackTargetPicker === 'function';
+function blattHtml(t) {
+  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}" data-act="vizbild" role="button" tabindex="0" aria-label="${tr`Visualizer, nächstes Bild`}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', zoom(t.image, t.title), t.image, true)}</div>
+    <div class="unten"><div class="titel"><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
+    <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
+    <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button></div>
+    ${ios ? '' : `<div class="laut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.leise}"/></svg><input type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.laut}"/></svg></div>`}
+    <div class="icons"><button class="ic" data-act="text" aria-label="${tr`Songtext`}">${strich('<path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M8 9h8M8 12.500h5"/>')}</button>${ausgabe() ? `<button class="ic" data-act="ausgabe" aria-label="${tr`Ausgabegerät wählen`}">${strich('<path d="M7 17a8 8 0 1 1 10 0M9.500 13.500a4 4 0 1 1 5 0"/><path d="M12 15l4 6H8z" style="fill:currentColor"/>')}</button>` : ''}<button class="ic" data-act="liste" aria-label="${tr`Warteschlange`}">${strich('<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>')}</button></div></div>`;
+}
+function reiheHtml() {
+  const up = me.queue.slice(me.at + 1, me.at + 101).map(live);
+  return `<button class="zieher" data-act="listezu" aria-label="${tr`Warteschlange schließen`}"></button><header><h2>${tr`Als Nächstes`}</h2><button class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button>${repBtn('')}</header><div class="rollt">${up.length ? rows('queue', up, { queue: me.at + 1 }) : `<p>${tr`Die Warteschlange ist leer.`}</p>`}</div>`;
+}
+const blattOffen = () => !blatt.hidden, blattStand = o => { const w = document.documentElement.classList; w.toggle('blattda', o !== 0); w.toggle('blattzu', o === 2); for (const e of [main, $('#nav'), bar]) e.inert = o !== 0; };     // 0 weg, 1 bewegt sich, 2 deckt alles ab
+/** Zeichnet den Player und öffnet ihn, wenn er noch zu ist. */
+function blattRoute() {
+  const s = history.state || {}, gemerkt = typeof s.unten === 'string', unten = gemerkt ? s.unten : main.childElementCount && shown !== 'playing' ? shown : '';
+  if (!gemerkt) history.replaceState({ unten, vor: !!main.childElementCount && shown !== 'playing' }, '');
+  if (!main.childElementCount || shown !== unten) seite(unten);
+  setz(blatt, blattHtml(now())); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
+  if (!reihe.hidden) reiheDraw(); reiheSetz(!!history.state?.liste);
+  if (blatt.hidden || blatt.dataset.geht) {
+    const neu = blatt.hidden; delete blatt.dataset.geht; blatt.hidden = false; blattStand(1); if (neu) blatt.style.transform = WEG;
+    gleiten(blatt, '', 320).then(() => { if (!blatt.hidden && !blatt.dataset.geht && !blatt.dataset.zug) blattStand(2); }); blatt.focus({ preventScroll: true });
+  }
+  drawBar(); mark(); tick(); paintSound();
+}
+/** Schließt die Ebene, nachdem die Adresse gewechselt hat. Ist sie schon hinausgezogen, verschwindet sie nur noch. */
+async function blattWeg() {
+  if (blatt.hidden || blatt.dataset.geht) return; blatt.dataset.geht = 1; blattStand(1); reiheSetz(false);
+  if (!dzWide.matches) await gleiten(blatt, WEG, blatt.style.transform === WEG ? 0 : 240);
+  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; blatt.hidden = true; blatt.replaceChildren(); blatt.style.transform = ''; blattStand(0); vizLos(); farbMeta();
+}
+/** „Zurück“, aber nie aus der App hinaus. */
+const blattZurueck = () => { history.state?.vor ? history.back() : location.replace('#' + (history.state?.unten || '')); };
+ziehZu(blatt, { los: () => { blatt.dataset.zug = 1; blattHalt(); blattStand(1); }, zu: () => { delete blatt.dataset.zug; blattZurueck(); }, zurueck: () => { delete blatt.dataset.zug; if (blattOffen() && !blatt.dataset.geht) blattStand(2); } });
+/* Warteschlange: Sie bekommt einen eigenen Eintrag im Verlauf, damit „Zurück“ erst sie und dann den Player schließt. */
+function reiheDraw() { const y = reihe.querySelector('.rollt')?.scrollTop || 0; setz(reihe, reiheHtml()); dropLinks(reihe); reihe.setAttribute('aria-label', tr`Warteschlange`); reihe.querySelector('.rollt').scrollTop = y; }
+async function reiheSetz(auf) {
+  if (auf) { if (!reihe.hidden && !reihe.dataset.geht) return; delete reihe.dataset.geht; if (reihe.hidden) { reihe.hidden = false; reihe.style.transform = WEG; } reiheDraw(); blatt.inert = true; await gleiten(reihe, '', 300); return; }
+  blatt.inert = false; if (reihe.hidden || reihe.dataset.geht) return; reihe.dataset.geht = 1; await gleiten(reihe, WEG, reihe.style.transform === WEG ? 0 : 220);
+  if (reihe.dataset.geht) { delete reihe.dataset.geht; reihe.hidden = true; reihe.replaceChildren(); reihe.style.transform = ''; }
+}
+ziehZu(reihe, { oben: t => !t.closest('.rollt') || reihe.querySelector('.rollt').scrollTop <= 0, nicht: '.grip', zu: () => history.back() });
+addEventListener('popstate', () => { if (location.hash === '#playing' && blattOffen()) reiheSetz(!!history.state?.liste); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !blattOffen() || dlg.open || bild.open || textBox.open) return; reihe.hidden ? blattZurueck() : history.back(); });
+/* Zwei Sekunden auf das Cover drücken wechselt zwischen Cover und Visualizer. Kurzes Tippen bleibt, was es war. */
+const HALT = 2000; let haltUhr = 0, haltVon = null;
+function blattHalt() { clearTimeout(haltUhr); haltUhr = 0; haltVon = null; blatt.querySelector('.cov')?.classList.remove('halt'); }
+blatt.addEventListener('pointerdown', e => {
+  blattHalt(); const c = e.target.closest('.cov'); if (!c || e.button || !e.isPrimary || e.target.closest('#vizhin button')) return;
+  haltVon = [e.clientX, e.clientY]; c.classList.add('halt');
+  haltUhr = setTimeout(() => { blattHalt(); navigator.vibrate?.(15); addEventListener('pointerup', () => { wasDrag = true; setTimeout(() => { wasDrag = false; }, 400); }, { once: true }); A.viz(); }, HALT);
+});
+blatt.addEventListener('pointermove', e => { if (haltVon && Math.hypot(e.clientX - haltVon[0], e.clientY - haltVon[1]) > 10) blattHalt(); });
+for (const n of ['pointerup', 'pointercancel', 'pointerleave']) blatt.addEventListener(n, blattHalt);
+blatt.addEventListener('contextmenu', e => { if (e.target.closest('.cov')) e.preventDefault(); });
+/* Mini-Player: nach links wischen spielt den nächsten Song, nach rechts den davor. leisteWisch lässt sich austauschen, etwa für Podcasts. */
+const leisteWisch = { links: skip, rechts: () => { if (me.at > 0) { me.at--; start(); } else { springen(0); hearNew(); } } };
+const leisteTat = (was, von) => { leisteWisch[was](); const e = bar.querySelector('.now'); if (e && !ruhig.matches) e.animate([{ transform: `translate3d(${von}px,0,0)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' }); };
+wischX(bar, { teil: t => t.closest('#bar .now'), links: () => leisteTat('links', 90), rechts: () => leisteTat('rechts', -90) });
+/* Die App nimmt am Handy den sanften Ton des laufenden Covers an, der Player die kräftige Farbe. Ohne lesbares Cover bleibt alles in den Farben der App. */
+let tonFuer = null, tonJetzt = null;
+function farbTon() {
+  const t = !dzWide.matches && !dz.edit && !window.GESTALTEN && now(), src = t ? t.image || '' : null; if (src === tonFuer) return; tonFuer = src;
+  if (!src || !hasPic(src)) return farbSetz(null); const da = coverFarbeDa(src); if (da) { farbSetz(da); return farbVor(); }
+  coverFarbe(src).then(f => { if (tonFuer === src) { farbSetz(f); farbVor(); } });
+}
+/** Rechnet die Farbe des nächsten Covers schon aus, falls seine Kopie da ist. */
+const farbVor = () => setTimeout(() => { const n = me.queue[me.at + 1], k = n && vorKey(live(n).image || ''); if (k && covKopien.has(k)) coverFarbe(n.image); }, 2000);
+function farbSetz(f) {
+  const w = document.documentElement.style; tonJetzt = f; f ? w.setProperty('--pf', f.grund) : w.removeProperty('--pf');
+  for (const v of ['--bg', '--sky']) f ? w.setProperty(v, `light-dark(${f.hell},${f.dunkel})`) : w.removeProperty(v); farbMeta();
+}
+function farbMeta() {
+  const da = blattOffen() && !blatt.dataset.geht; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.dataset.ohne ??= m.content; m.content = da ? tonJetzt?.grund || '#2a2627' : tonJetzt ? i ? tonJetzt.dunkel : tonJetzt.hell : m.dataset.ohne; });
+}
+if (ios && installed) document.documentElement.classList.add('oben');
+
+/* ---------- Farben aus dem Cover ----------
+   coverFarbe(src) liefert { grund, schrift, hell, dunkel } oder null, wenn der Server das Lesen nicht erlaubt. coverFarbeDa(src) liefert dasselbe sofort, falls es schon bekannt ist.
+   grund: kräftig und immer dunkel genug für weiße Schrift. hell und dunkel: sanfte Töne für ganze Seiten, je nach Modus.
+   Gerechnet wird einmal je Cover aus 24 mal 24 Bildpunkten, am liebsten aus der kleinen Kopie (covKopien). Startet gerade ein Song, wartet das Rechnen. */
+const cfMerk = new Map(), cfLauf = new Map(), cfNein = new Set(), cfKey = src => farbKey(vorKey(src) || src); let cfUhr = 0;
+const cfAuf = z => z && { grund: z[0], schrift: '#fff', hell: z[1], dunkel: z[2] };
+const coverFarbeDa = src => src && hasPic(src) ? cfAuf(cfMerk.get(cfKey(src))) || null : null;
+const cfLaden = async () => { for (const [k, z] of Object.entries(await load('coverfarben') || {})) if (Array.isArray(z) && z.every(dzHex)) cfMerk.set(k, z); };
+function coverFarbe(src) {
+  if (!src || !hasPic(src) || window.GESTALTEN) return Promise.resolve(null);
+  const k = cfKey(src); if (cfMerk.has(k)) return Promise.resolve(cfAuf(cfMerk.get(k))); if (cfNein.has(k)) return Promise.resolve(null);
+  if (!cfLauf.has(k)) cfLauf.set(k, cfHolen(src).then(z => {
+    if (!z) { if (navigator.onLine) cfNein.add(k); return null; } cfMerk.set(k, z); clearTimeout(cfUhr);
+    cfUhr = setTimeout(() => { while (cfMerk.size > 2000) cfMerk.delete(cfMerk.keys().next().value); save('coverfarben', Object.fromEntries(cfMerk)); }, 3000); return cfAuf(z);
+  }, () => null).finally(() => cfLauf.delete(k)));
+  return cfLauf.get(k);
+}
+async function cfHolen(src) {
+  const k = vorKey(src), warte = ms => new Promise(ok => setTimeout(ok, ms)), u = media(src), nah = /^(blob|data):/.test(u);
+  while (songKommt()) await warte(150);
+  let b = k && covKopien.get(k)?.b;
+  if (!b && !nah) {     // noch keine Kopie: Meist holt sie die App gerade, sonst einmal selbst, möglichst aus dem Speicher des Browsers
+    for (let n = 0; n < 20 && !b && !(vorNein.has(k) && !songKommt()) && (n < 8 || songKommt() || !audio.paused && vorrat() < 8); n++) { await warte(400); b = covKopien.get(k)?.b; }
+    if (!b && (vorNein.has(k) || navigator.connection?.saveData || srvDown.has(srvId(src)))) return null;
+  }
+  if (!b) { const r = await fetch(u, { credentials: 'omit', cache: nah ? 'default' : 'force-cache', priority: 'low', ...srvOpt(src) }); b = r.ok && await readMax(r, MAX_COVER, ''); if (!b) return null; }
+  let i; if (b.type.startsWith('image/svg')) { if (!nah) return null; i = new Image(); i.src = u; await i.decode(); } else i = await createImageBitmap(b, { resizeWidth: 24, resizeHeight: 24, resizeQuality: 'medium' });
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = 24; g.drawImage(i, 0, 0, 24, 24); i.close?.(); return cfRechnen(g.getImageData(0, 0, 24, 24).data);
+}
+/** Findet den Farbton, der am meisten vorkommt. Die untere Hälfte zählt mehr, denn dort läuft das Cover in die Farbe aus. */
+function cfRechnen(px) {
+  const lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, fach = Array.from({ length: 36 }, () => [0, 0, 0, 0]), alle = [0, 0, 0, 0]; let bunt = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 128) continue; const r = lin(px[i]), g = lin(px[i + 1]), b = lin(px[i + 2]), q = i / px.length > .5 ? 2 : 1;
+    const l = Math.cbrt(.4122 * r + .5363 * g + .0515 * b), m = Math.cbrt(.2119 * r + .6807 * g + .1074 * b), s = Math.cbrt(.0883 * r + .2817 * g + .63 * b);
+    const L = .2105 * l + .7936 * m - .0041 * s, A = 1.978 * l - 2.4286 * m + .4506 * s, B = .0259 * l + .7828 * m - .8087 * s, c = Math.hypot(A, B), dazu = (f, w) => { f[0] += w; f[1] += w * L; f[2] += w * A; f[3] += w * B; };
+    dazu(alle, q); if (c >= .035) { bunt += q; dazu(fach[Math.floor((Math.atan2(B, A) * 180 / Math.PI + 360) % 360 / 10)], q * Math.min(c, .15)); }
+  }
+  if (!alle[0]) return null; let f = alle;
+  if (bunt > alle[0] * .12) { const um = i => [fach[(i + 35) % 36], fach[i], fach[(i + 1) % 36]], viel = i => um(i).reduce((x, y) => x + y[0], 0); let top = 0; for (let i = 1; i < 36; i++) if (viel(i) > viel(top)) top = i; f = um(top).reduce((x, y) => x.map((v, n) => v + y[n]), [0, 0, 0, 0]); }
+  const L = f[1] / f[0], A = f[2] / f[0], B = f[3] / f[0], C = Math.hypot(A, B), h = Math.atan2(B, A);
+  return [cfHex(Math.max(.2, Math.min(.38, L)), Math.min(C, .13), h), cfHex(.925, Math.min(C * .5, .045), h), cfHex(.21, Math.min(C * .4, .035), h)];
+}
+/** Helligkeit, Buntheit und Farbton als #rrggbb. Was der Bildschirm nicht zeigen kann, wird blasser. */
+function cfHex(L, C, h) {
+  for (; ; C *= .92) {
+    const a = C * Math.cos(h), b = C * Math.sin(h), l = (L + .3963 * a + .2158 * b) ** 3, m = (L - .1056 * a - .0639 * b) ** 3, s = (L - .0895 * a - 1.2915 * b) ** 3;
+    const v = [4.0767 * l - 3.3077 * m + .231 * s, -1.2684 * l + 2.6098 * m - .3413 * s, -.0042 * l - .7034 * m + 1.7076 * s];
+    if (C < .002 || v.every(x => x > -.002 && x < 1.002)) return '#' + v.map(x => { x = Math.max(0, Math.min(1, x)); return Math.round((x <= .0031 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055) * 255).toString(16).padStart(2, '0'); }).join('');
+  }
+}
+
 /* ---------- Doppelklick aufs Cover ----------
    Nur mit Maus oder Trackpad: Zwei Klicks auf das Cover eines Songs öffnen sein Album. In Songlisten startet das Cover dafür keinen Song mehr (Wunsch von Biene), Titel und Zeile starten ihn sofort wie immer.
    Auf dem Cover in der Leiste und im großen Player wartet ein Klick kurz (COV_WARTE), ob ein zweiter kommt, sonst blitzt vor dem Album der Player auf (Wunsch von Biene). Titel und Fläche daneben öffnen den Player sofort.
@@ -18711,7 +18952,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
-  if (device !== dzDevice()) { device = dzDevice(); if ($('#hits')) searchText = $('#q').value; return route(); }
+  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { reihe.hidden = blatt.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
   if (location.hash === '#playing') drawBar(); else dzLayout(bar, 'bar', ic);
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
@@ -18732,7 +18973,7 @@ async function loadOwn() {
     if (known) window.ownKeep?.([...new Set(Object.values(own).map(o => o.key).filter(Boolean))])?.catch?.(() => {});
   } catch { own = {}; /* ohne Speicher keine eigenen Dateien */ }
 }
-const vorBereit = vorLaden();
+const vorBereit = vorLaden(), cfBereit = window.GESTALTEN ? null : cfLaden();
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
 feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; if (!me.vorgabe && !window.GESTALTEN) { me.vorgabe = 1; me.zeitAn = me.noSound = true; me.wavMp3 ||= amComputer; }   // einmal ab 1.26, danach gilt, was man selbst einstellt
@@ -18757,7 +18998,7 @@ try {
 document.title = dz.d.name || tr`Musik aus Feeds`;
 dzTheme();
 if (now()) cue(me.pos, true);
-await vorBereit;                                        // damit schon das erste Bild der App alle Cover hat
+await cfBereit; await vorBereit;                                        // damit schon das erste Bild der App alle Cover hat
 route(); sync();
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
