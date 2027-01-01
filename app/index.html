@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-mKpwZbb576mPni26RWasYcFRcZt1BN+CDYDgTrFw3A4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-teUY7MHUCM/1JpuTJw5hJPHE57npRWhaFCIfh07Gp58='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13700,7 +13700,22 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Als Nächstes¦spielen": "Play next",
    "Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.": "On your phone, an album now fills the whole screen, with the cover reaching the edges and a color taken from it.",
    "Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.": "Pull an album down on your phone to get back to where you were.",
-   "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”."
+   "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”.",
+   "Nur Tempo und Tonart": "Tempo and key only",
+   "Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.": "Transfers only what the app has measured on a computer. Your library, playlists and liked songs stay as they are on both devices.",
+   "Auf dem anderen Gerät öffnest du dieselbe Seite und tippst auf „Code scannen“ oder „Datei laden“.": "On the other device, open this same page and tap “Scan code” or “Load file”.",
+   "Am Computer öffnest du dieselbe Seite und klickst dort auf „Code zeigen“ oder „Datei speichern“.": "On your computer, open this same page and click “Show code” or “Save file”.",
+   "Das sind keine Werte für Tempo und Tonart.": "This isn’t tempo and key data.",
+   "Auf diesem Gerät ist noch kein Song, zu dem die Werte passen.": "There is no song on this device yet that matches this data.",
+   "Hier sind noch keine Werte. Sortiere am Computer eine Liste nach Tempo oder Tonart, dann misst die App sie.": "There is no data here yet. On a computer, sort a list by tempo or key and the app will measure it.",
+   "Das dauert hier ein paar Minuten, mit der Datei geht es schneller.": "This will take a few minutes. Using a file is faster.",
+   "Übertragen": "Transferred",
+   "musik-tempo-tonart": "music-tempo-key",
+   "Tempo und Tonart lassen sich jetzt allein vom Computer aufs Handy übertragen, per QR-Code oder Datei. Deine Bibliothek bleibt dabei, wie sie ist. Du findest das unter „Geräte abgleichen“.": "You can now transfer just tempo and key from your computer to your phone, by QR code or file. Your library stays as it is. You’ll find this under “Sync devices”.",
+   "Tempo und Tonart für {n} Songs übernommen.": {
+    "one": "Tempo and key added for {n} song.",
+    "other": "Tempo and key added for {n} songs."
+   }
   }
  }
 }</script>
@@ -17644,6 +17659,7 @@ const NEWS = [
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
   ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
   ['1.48', ['Am Handy füllt der Player jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand. Zieh ihn irgendwo nach unten, dann wird er wieder klein.', 'Songtext und Warteschlange öffnest du im Player über die Zeichen unten. Zufall und Wiederholen stehen jetzt in der Warteschlange.', 'Drück am Handy zwei Sekunden auf das Cover, dann erscheint der Visualizer, und genauso wieder das Cover.', 'Wische den kleinen Player nach links für den nächsten Song und nach rechts für den davor.', 'Am Handy nimmt die App die Farben des Covers an, das gerade läuft.']],
+  ['1.47', ['Tempo und Tonart lassen sich jetzt allein vom Computer aufs Handy übertragen, per QR-Code oder Datei. Deine Bibliothek bleibt dabei, wie sie ist. Du findest das unter „Geräte abgleichen“.']],
   ['1.46', ['Stockt die Verbindung zum Server mitten im Song, geht die Musik jetzt von selbst weiter. Bisher lief manchmal nur noch die Zeit, und zu hören war nichts mehr.', 'Am Computer öffnet ein Doppelklick aufs Cover das Album, in jeder Songliste, in der Leiste unten und im großen Player. In Songlisten startet das Cover dafür keinen Song mehr, klick dazu auf den Titel.', 'Die App erkennt jetzt auch die Tonart deiner Songs. Sortiere eine Liste nach Tonart, dann misst sie am Computer, was noch fehlt, zusammen mit dem Tempo. Das Ergebnis ist geschätzt. Angaben der Artists gehen immer vor.', 'Drückst du auf Pause, fährt die Schallplatte jetzt sofort hinter das Cover.']],
   ['1.45', ['Der Visualizer ist jetzt ein einziges fließendes Bild wie im alten Windows Media Player, das sich ständig langsam verwandelt: Aus Strahlen werden Ringe, Kacheln, Streifen und eine Wellenlinie. Tippst du auf das Bild, verwandelt es sich gleich. Die Balken gibt es nicht mehr.']],
   ['1.42', ['Wenn du Navidrome auf Version 0.64 oder neuer bringst, bleiben deine Herzen, Playlists und Downloads mit Songs von deinem Server in Musiktunnel erhalten.']],
@@ -17739,6 +17755,36 @@ const okTonarten = o => o && typeof o === 'object' ? Object.fromEntries(Object.e
 const tempoLaden = async () => { if (!tempi) { const [alt, ton] = await Promise.all([load('tempo'), load('tonarten')]); if (!tempi) { tonarten = { ...ton }; tempi = { ...alt }; if (tempi._v !== 2) { for (const i in tempi) if (!tempi[i]) delete tempi[i]; tempi._v = 2; } } } };
 const tempoSichern = () => { save('tempo', tempi); save('tonarten', tonarten); };
 const tempoDazu = async (neu, ton) => { if (!Object.keys(neu || {}).length && !Object.keys(ton || {}).length) return; await tempoLaden(); for (const [i, n] of Object.entries(neu || {})) tempi[i] ||= n; for (const [i, x] of Object.entries(ton || {})) tonarten[i] ||= x; tempoSichern(); if (tempoSeite()) route(); };
+/* Nur Tempo und Tonart für ein anderes Gerät, als Datei oder QR-Codes. In Spalten, damit es in wenige Codes passt: i Kennungen, b Tempo mal zehn, k Tonart als Buchstabe (a ist die erste in TONARTEN, - unbekannt),
+   m Merkmal und Länge. Musik vom Server oder vom Gerät kann drüben eine andere Kennung haben, dann zählen Titel, Artist und Länge. */
+const TEMPO_ART = 'musiktunnel-tempo', tempoMerkmal = t => hash(`${t.title}|${t.artist}`.trim().toLowerCase()).slice(-7);
+async function tempoPaket() {
+  await tempoLaden(); const ids = new Set([...Object.keys(tempi), ...Object.keys(tonarten)]), i = [], b = [], m = []; let k = '';
+  for (const t of lib.tracks.values()) if (/^(eigen|srv)-/.test(t.id)) ids.add(t.id);
+  for (const id of [...ids].sort()) {
+    const fremd = /^(eigen|srv)-/.test(id), t = fremd && lib.tracks.get(id) || null, bpm = okBpm(t?.bpm || tempi[id]), ton = TONARTEN.indexOf(okKey(t?.key || tonarten[id])); if (!/^[\w-]{1,40}$/.test(id) || !bpm && ton < 0) continue;
+    i.push(id); b.push(Math.round(bpm * 10)); k += ton < 0 ? '-' : String.fromCharCode(97 + ton); m.push(t ? tempoMerkmal(t) + '.' + Math.round(t.seconds || 0) : '');
+  }
+  return i.length ? { art: TEMPO_ART, v: 1, i: i.join(' '), b: b.join(' '), k, m: m.join(' ').trimEnd() } : null;
+}
+/** Übernimmt Tempo und Tonart von einem anderen Gerät, sonst nichts. Prüft jeden Wert, denn die Daten können von irgendwem stammen. Liefert den Satz für die Anzeige. */
+async function tempoHolen(d) {
+  if (d?.art !== TEMPO_ART || d.v !== 1 || ![d.i, d.b, d.k, d.m].every(x => typeof x === 'string')) throw new Error(tr`Das sind keine Werte für Tempo und Tonart.`);
+  await tempoLaden(); const b = d.b.split(' '), m = d.m.split(' '), da = new Set(), nach = new Map();
+  const setz = (id, w) => { if (w.bpm) tempi[id] = w.bpm; if (w.key) tonarten[id] = w.key; };
+  d.i.split(' ').slice(0, 200000).forEach((id, n) => {
+    const w = { bpm: okBpm(b[n] / 10), key: TONARTEN[(d.k.charCodeAt(n) || 0) - 97] || '' }; if (!/^[\w-]{1,40}$/.test(id) || !w.bpm && !w.key) return;
+    setz(id, w); da.add(id); const [x, sek] = (m[n] || '').split('.'); if (x) { w.sek = Number(sek) || 0; if (nach.has(x)) nach.get(x).push(w); else nach.set(x, [w]); }
+  });
+  let zahl = 0;
+  for (const t of lib.tracks.values()) {
+    if (da.has(t.id)) { zahl++; continue; }
+    const w = nach.size && nach.get(tempoMerkmal(t))?.find(w => Math.abs(w.sek - (t.seconds || 0)) <= 2); if (w) { setz(t.id, w); zahl++; }
+  }
+  tempoSichern(); if (tempoSeite()) route();
+  return zahl ? plural(zahl, 'Tempo und Tonart für {n} Song übernommen.', 'Tempo und Tonart für {n} Songs übernommen.') : tr`Auf diesem Gerät ist noch kein Song, zu dem die Werte passen.`;
+}
+const tempoLeer = () => toast(tr`Hier sind noch keine Werte. Sortiere am Computer eine Liste nach Tempo oder Tonart, dann misst die App sie.`);
 const tempoArt = k => /^(tempo|tonart)$/.test(sortWie(k));
 const tempoZahl = t => songTempo(t), tonartZahl = t => songTonart(t);
 tempoZahl.zeig = n => `<span class="mal">${Math.round(n)} BPM</span>`; tonartZahl.zeig = x => `<span class="mal">${tonartText(x)}</span>`;
@@ -18474,6 +18520,7 @@ const V = {
     <ol${E('a', 'schritte', 'Anleitung')} class="steps"><li>${tr`Öffne die App auf beiden Geräten.`}</li><li>${tr`Tippe auf dem einen auf „Code zeigen“ und auf dem anderen auf „Code scannen“.`}</li><li>${tr`Danach zeigt das zweite Gerät seinen Code, und das erste scannt ihn.`}</li></ol>
     <div class="btns" data-w><button${E('n', 'zeigen', 'Knopf „Code zeigen“', 1)} class="btn hot" data-act="synshow">${tr`Code zeigen`}</button><button${E('n', 'scannen', 'Knopf „Code scannen“', 1)} class="btn line" data-act="synscan">${tr`Code scannen`}</button></div>
     <p${E('t', 'hinweis', 'Hinweis', 1)} class="soft">${tr`Nichts wird überschrieben: Beide Bibliotheken werden zusammengeführt, bei Widersprüchen gilt die neuere Änderung. Heruntergeladene Musik lädt jedes Gerät selbst.`}</p>
+    ${sec(merk`Nur Tempo und Tonart`, `<p${E('t', 'tempo-text', 'Text zu Tempo und Tonart', 1)} class="soft">${tr`Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.`} ${amComputer ? tr`Auf dem anderen Gerät öffnest du dieselbe Seite und tippst auf „Code scannen“ oder „Datei laden“.` : tr`Am Computer öffnest du dieselbe Seite und klickst dort auf „Code zeigen“ oder „Datei speichern“.`}</p><div class="btns" data-w>${amComputer ? `<button${E('n', 'tempo-zeigen', 'Knopf „Code zeigen“ für Tempo und Tonart', 1)} class="btn line" data-act="temposhow">${tr`Code zeigen`}</button><button${E('n', 'tempo-speichern', 'Knopf „Datei speichern“ für Tempo und Tonart', 1)} class="btn line" data-act="temposave">${tr`Datei speichern`}</button>` : `<button${E('n', 'tempo-scannen', 'Knopf „Code scannen“ für Tempo und Tonart', 1)} class="btn line" data-act="synscan">${tr`Code scannen`}</button>`}<label${E('n', 'tempo-laden', 'Knopf „Datei laden“ für Tempo und Tonart', 1)} class="btn line" tabindex="0">${tr`Datei laden`}<input type="file" id="tempofile" hidden></label></div>`, '', 'tempo', true)}
     ${sec(merk`Ohne Kamera`, `<p${E('t', 'datei-text', 'Text zur Datei', 1)} class="soft">${tr`Speichere den Abgleich als Datei, schick sie zum Beispiel per AirDrop auf das andere Gerät und lade sie dort.`}</p><div class="btns" data-w><button${E('n', 'datei-speichern', 'Knopf „Datei speichern“', 1)} class="btn line" data-act="synsave">${tr`Datei speichern`}</button><label${E('n', 'datei-laden', 'Knopf „Datei laden“', 1)} class="btn line" tabindex="0">${tr`Datei laden`}<input type="file" id="synfile" hidden></label></div>`, '', 'datei', true)}</div>`,
   playing() {
     const t = now(); if (!t) return head(tr`Player`) + `<div class="body"><p>${tr`Gerade läuft nichts.`}</p></div>`;
@@ -19022,11 +19069,12 @@ function mergeSync(raw) {
   const news = [[m.wish.filter(w => !had.w.has(w.url)).length, n => plural(n, '{n} Album', '{n} Alben')], [dazu.length, n => plural(n, '{n} Künstler*in', '{n} Künstler*innen')], [m.songs.filter(t => !had.s.has(t.id)).length, n => plural(n, '{n} Song', '{n} Songs')], [m.playlists.filter(p => !had.p.has(p.id)).length, n => plural(n, '{n} Playlist', '{n} Playlists')], [m.likes.filter(t => !had.l.has(t.id)).length, n => plural(n, '{n} Lieblingssong', '{n} Lieblingssongs')]].filter(([n]) => n);
   return news.length ? tr`Neu auf diesem Gerät: ${news.map(([n, text]) => text(n)).join(', ')}.` : tr`Dieses Gerät ist auf dem neuesten Stand.`;
 }
-async function showCode() {
+const showCode = () => zeigCode(syncData());
+async function zeigCode(daten) {
   stopSync();
   let frames;
-  try { frames = await syncFrames(syncData()); } catch (e) { return toast(e.message); }
-  ask(`<h2>${tr`Code zeigen`}</h2><p>${tr`Öffne auf dem anderen Gerät in der App „Geräte abgleichen“ und tippe auf „Code scannen“.`}</p><canvas id="qr" role="img" aria-label="${tr`QR-Code zum Abgleichen`}"></canvas>${frames.length > 1 ? `<p class="soft">${tr`${frames.length} Codes wechseln sich ab. Halte die Kamera ruhig, bis das andere Gerät fertig ist.`}</p>` : ''}<button class="btn line" data-act="close">${tr`Fertig`}</button>`);
+  try { frames = await syncFrames(daten); } catch (e) { return toast(e.message); }
+  ask(`<h2>${tr`Code zeigen`}</h2><p>${tr`Öffne auf dem anderen Gerät in der App „Geräte abgleichen“ und tippe auf „Code scannen“.`}</p><canvas id="qr" role="img" aria-label="${tr`QR-Code zum Abgleichen`}"></canvas>${frames.length > 1 ? `<p class="soft">${tr`${frames.length} Codes wechseln sich ab. Halte die Kamera ruhig, bis das andere Gerät fertig ist.`}${frames.length > 200 ? ' ' + tr`Das dauert hier ein paar Minuten, mit der Datei geht es schneller.` : ''}</p>` : ''}<button class="btn line" data-act="close">${tr`Fertig`}</button>`);
   playCodes(frames);
 }
 /** Zeigt Codes im Wechsel. Lesen kann sie nur der Scanner dieser App. */
@@ -19071,6 +19119,7 @@ async function scanCode() {
       if (got?.done) {
         try {
           const d = await box.read(); if (d?.art === 'musiktunnel-playlist') { const g = checkGift(d); stopSync(); return showGift(g); }
+          if (d?.art === TEMPO_ART) { const text = await tempoHolen(d); stopSync(); return ask(`<h2>${tr`Übertragen`}</h2><p>${text}</p><button class="btn hot" data-act="close">${tr`Fertig`}</button>`); }
           const text = mergeSync(d); stopSync();
           return ask(`<h2>${tr`Abgeglichen`}</h2><p>${text}</p><p>${tr`Damit das andere Gerät auch deine Änderungen bekommt, zeig ihm jetzt diesen Code.`}</p><div class="btns"><button class="btn hot" data-act="synshow">${tr`Code zeigen`}</button><button class="btn line" data-act="close">${tr`Fertig`}</button></div>`);
         } catch (e) { msg.textContent = e.message; }
@@ -19209,6 +19258,8 @@ const A = {
       tr`musik-sicherung` + `-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, 'application/json');
   },
   synshow: showCode, synscan: scanCode,
+  temposhow: async () => { const d = await tempoPaket(); return d ? zeigCode(d) : tempoLeer(); },
+  temposave: async () => { const d = await tempoPaket(); return d ? saveFile(JSON.stringify(d), tr`musik-tempo-tonart` + '.json', 'application/json') : tempoLeer(); },
   synsave: async () => { await tempoLaden(); await taktLaden(); saveFile(JSON.stringify({ ...syncData(true), t: tempi, tonart: tonarten, takt: takte }), tr`musik-abgleich` + '.json', 'application/json'); },
   unwish: d => { const [w] = me.wish.splice(d.i, 1); me.gone.f[w.url] = after(Math.floor((w.added || 0) / 1000)); keep(); route(); },
   wish: d => { $('#feedurl').value = me.wish[d.i].url; $('#add').requestSubmit(); scrollTo(0, 0); },
@@ -19719,8 +19770,12 @@ document.addEventListener('change', async e => {
     } catch (err) { t.value = ''; $('#addmsg').textContent = err.message; }
   }
   if ((t.id === 'ownfiles' || t.id === 'owndir') && t.files.length) { const l = [...t.files].map(file => ({ file, path: file.webkitRelativePath || file.name })); t.value = ''; return addOwn(l); }
+  if (t.id === 'tempofile' && t.files[0]) {
+    try { toast(await tempoHolen(JSON.parse(await t.files[0].text()))); } catch { toast(tr`Das sind keine Werte für Tempo und Tonart.`); }
+    t.value = '';
+  }
   if (t.id === 'synfile' && t.files[0]) {
-    try { toast(mergeSync(JSON.parse(await t.files[0].text()))); } catch { toast(tr`Das ist keine Abgleich-Datei dieser App.`); }
+    try { const d = JSON.parse(await t.files[0].text()); toast(d?.art === TEMPO_ART ? await tempoHolen(d) : mergeSync(d)); } catch { toast(tr`Das ist keine Abgleich-Datei dieser App.`); }
     t.value = '';
   }
   if (t.id === 'plimg' && t.files[0]) {
