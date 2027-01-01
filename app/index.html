@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-qE7KGwnXKm+/1bMQ5uiPpo7FpetWyHnsSyx4x0eDSu0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-fnRMKWfMXGIFGn3GLNyZfZWCUrMIifWU/JdHteIVqbU='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -18651,7 +18651,7 @@ function dragEnd(drop) {
 document.addEventListener('pointerdown', e => {
   if (drag || dz.edit || e.button || !e.isPrimary || dlg.open || e.target.closest('[data-act=menu]')) return;
   const src = dragSource(e.target); if (!src) return;
-  const touch = e.pointerType !== 'mouse', grip = !!e.target.closest('.grip');
+  const touch = e.pointerType !== 'mouse' || !dzWide.matches, grip = !!e.target.closest('.grip');
   drag = { ...src, touch, grip, pid: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY };
   if (touch && !grip) drag.hold = setTimeout(() => drag && !drag.on && dragStart(), 450);
 });
@@ -18669,7 +18669,7 @@ document.addEventListener('dragstart', e => { if (dragSource(e.target)) e.preven
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag) dragEnd(); });
 document.addEventListener('click', e => { if (wasDrag) { e.preventDefault(); e.stopPropagation(); wasDrag = false; } }, true);
 /* ---------- Songs in Listen wischen, nur in der Handy-Ansicht ----------
-   Nach links: als Nächstes oder in die Warteschlange. Nach rechts: zu Playlist oder herunterladen. Der Wisch zeigt nur die Knöpfe, erst ein Tippen löst etwas aus.
+   Im schmalen Fenster am Computer geht es auch mit der Maus. Nach links: als Nächstes oder in die Warteschlange. Nach rechts: zu Playlist oder herunterladen. Der Wisch zeigt nur die Knöpfe, erst ein Tippen löst etwas aus.
    Gerechnet wird nur, solange der Finger zieht, und bewegt wird nur diese eine Zeile. Die Knöpfe entstehen erst beim Wischen, die Listen bleiben so schlank wie vorher.
    Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
 const WISCH_RAND = 24; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
@@ -18687,7 +18687,7 @@ function wischZu(row = wischAuf) {
 document.addEventListener('pointerdown', e => {
   if (wischAuf && !e.target.closest('.wk')) { if (wischAuf.isConnected && wischAuf.contains(e.target)) wischAuf.dataset.zu = ''; else { const weg = e.target.closest('#main .row.song'); wischZu(); if (weg) wischStumm = e.pointerId; } }
   wisch = null; const k = e.target.closest('.wk button'); wischTipp = k && e.isPrimary && !e.button ? { k, x: e.clientX, y: e.clientY } : null;
-  if (e.pointerType === 'mouse' || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
+  if (e.button || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
   const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip,.wk')) return;
   wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, von: wischAuf === row ? parseFloat(row.style.getPropertyValue('--wx')) || 0 : 0, an: false, seite: 0, b: 0, d: 0 };
 });
