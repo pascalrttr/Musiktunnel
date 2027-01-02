@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-pTUXxIYcUho4+4nLO/wKcZL0bMR1GSp0svHMRNMK0NM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-VOyndlX9KLTAyX2FyK+CpFQR4CVWpLuKAFh0fdCsmAQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -276,6 +276,31 @@ html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
   /* Als App auf dem iPhone liegt die Uhr über der Seite und ist immer weiß. Bei hellen Seiten bekommt sie einen dunklen Streifen. Seiten mit Cover bis ganz oben setzen html.randlos. */
   html.oben:not(.randlos) body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:var(--top);background:linear-gradient(light-dark(var(--pf,#2a2627),color-mix(in srgb,var(--bg) 88%,transparent)) 55%,light-dark(var(--pf,#2a2627),transparent));pointer-events:none}
 }
+/* Warteschlange und Suche am Computer: zwei Kästen rechts. Die Warteschlange schiebt die Seite zur Seite, erst im schmalen Fenster liegt sie darüber. */
+#wq,#msuche{display:none}
+@media(min-width:860px){
+  :root{--rb:330px;--rr:24px;--kasten:light-dark(color-mix(in srgb,var(--bg) 72%,#fff),color-mix(in srgb,var(--bg) 92%,#fff))}
+  #wq:not([hidden]){display:flex;flex-direction:column;position:fixed;z-index:6;top:76px;right:var(--rr);bottom:calc(var(--bary,0px) + var(--barh) + 16px);width:var(--rb)}
+  #wq,#mst{background:var(--kasten);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px;box-shadow:0 12px 36px #0000002e;overflow:hidden}
+  #wq>header,#mst header{display:flex;align-items:center;gap:8px;padding:10px 8px 6px 18px}#wq h2,#mst h2{flex:1;font-size:21px}#mst h2{font-size:18px}
+  #wq .rollt,#mst .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 30%,transparent) transparent}#wq .rollt{flex:1}
+  #wq h3{display:flex;align-items:center;min-height:36px;margin:10px 0 2px;padding-left:10px;font-size:15px}#wq h3 span{flex:1}#wq .rollt>p{padding:10px}
+  #wq .list,#mst .list{padding:0}:is(#wq,#mst) .row{border:0;padding:0;border-radius:10px;min-height:58px}:is(#wq,#mst) .go{padding:6px 0 6px 10px;gap:12px}:is(#wq,#mst) .go>.art{width:46px;height:46px;border-radius:5px;font-size:18px}#mst .go>.art.round{border-radius:50%}
+  :is(#wq,#mst) .row>.ic{width:40px;height:40px;color:var(--soft)}:is(#wq,#mst) .row>.ic svg{width:20px;height:20px}:is(#wq,#mst) .leer{min-height:36px;padding:0 10px;font-size:14px;color:var(--soft);border-radius:8px}
+  #wq .war{opacity:.55}#wq .war:hover{opacity:1}#wq .jetzt b{color:var(--link)}
+  #wq.neu{animation:kasten .16s ease-out}
+  #msuche:not([hidden]){display:block;position:fixed;z-index:7;top:16px;right:var(--rr);width:var(--rb);transition:width .14s ease-out}#msuche.offen{width:420px}
+  #msuche>svg{position:absolute;left:14px;top:12px;width:20px;height:20px;color:var(--soft);pointer-events:none}#msq{height:44px;border-radius:22px;padding:0 14px 0 42px;font-size:16px}
+  #mst:not([hidden]){display:flex;flex-direction:column;margin-top:12px;max-height:calc(100dvh - 92px - var(--barh) - var(--bary,0px));animation:kasten .14s ease-out}#mst .rollt{padding-top:8px}#mst header+.rollt{padding-top:0}#mst .rollt>p{padding:6px 10px}
+  #mst .alle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 10px;border-radius:10px;font-weight:600;text-align:left}#mst .alle:hover,:is(#wq,#mst) .leer:hover{background:var(--hover)}
+  .zahn{right:calc(var(--rr) + var(--rb) + 12px)}.zahn.stat{right:calc(var(--rr) + var(--rb) + 60px)}
+  /* Die Leiste unten ist Milchglas. Die Unschärfe rechnet der Browser nur neu, wenn sich darunter etwas bewegt. */
+  #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}#bar .ic[aria-pressed=true]{color:var(--link);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+}
+@media(min-width:860px) and (max-width:1159.98px){#bar .now{flex-basis:200px}#bar .vol{width:80px}}
+@media(min-width:1160px){.wqan body{padding-right:calc(var(--rb) + var(--rr))}.wqan .zahn{right:var(--g)}.wqan .zahn.stat{right:calc(var(--g) + 48px)}.wqan .full .next{display:none}}
+@keyframes kasten{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#wq.neu,#mst:not([hidden]){animation:none}}
 @media(prefers-reduced-transparency:reduce){#bar{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* Cover vom Rückblick */
 .art.rb{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:#fff;text-align:left;background:radial-gradient(circle at 100% 15%,var(--b),transparent 70%),linear-gradient(160deg,var(--a),var(--c) 85%)}
@@ -342,6 +367,8 @@ dialog{z-index:15;overscroll-behavior:contain}
 <nav id="nav" aria-label="Hauptmenü"></nav>
 <main id="main" tabindex="-1"></main>
 <section id="bar" aria-label="Player" hidden></section>
+<aside id="wq" hidden></aside>
+<div id="msuche" role="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"></svg><input type="search" id="msq" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="mst" hidden></div></div>
 <section id="gross" hidden></section>
 <div id="griff" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" hidden></div>
 <div id="toast" role="status"></div>
@@ -13055,6 +13082,17 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Erlaube der App, deine Musikdateien zu lesen. Tippe dafür auf Play.": "Allow the app to read your music files. Tap play to do so.",
    "„{0}“ liegt nicht mehr dort, wo du die Datei ausgewählt hast. Ist die Festplatte angeschlossen? Sonst wähle sie unter „Feeds“ noch einmal aus.": "“{0}” is no longer where you chose the file. Is the drive connected? If so, choose it again under “Feeds”.",
    "Kommt als Nächstes.": "Playing next.",
+   "Verlauf": "History",
+   "Läuft gerade": "Now playing",
+   "Leeren": "Clear",
+   "Zuletzt gesucht": "Recent searches",
+   "Suchen": "Search",
+   "Alle Treffer in Discover": "All results in Discover",
+   "Warteschlange geleert.": "Queue cleared.",
+   "Künstler*in": "Artist",
+   "Am Computer öffnest du die Warteschlange jetzt rechts neben deiner Musik, über den Knopf mit den drei Strichen in der Leiste unten. Dort siehst du auch, was vorher lief.": "On your computer, the queue now opens to the right of your music, using the button with three lines in the bar at the bottom. It also shows what played before.",
+   "Am Computer steht oben rechts auf jeder Seite ein Suchfeld. Ein Klick zeigt, was du zuletzt gesucht hast.": "On your computer, every page now has a search field at the top right. Click it to see your recent searches.",
+   "Die Leiste unten am Computer ist jetzt durchsichtig wie Milchglas.": "On your computer, the bar at the bottom is now see-through like frosted glass.",
    "In der Warteschlange.": "Added to the queue.",
    "„{0}“ lässt sich auf diesem Gerät nicht abspielen.": "“{0}” can’t be played on this device.",
    "„{0}“ lässt sich nicht abspielen. Server: {1}.": "“{0}” can’t be played. Server: {1}.",
@@ -15409,7 +15447,7 @@ function paintOff() {
   document.querySelectorAll('.row[data-id]').forEach(e => e.classList.toggle('gone', !playable(live(rowTrack(e)))));
   if (screen === 'offline' && !dlg.open) route(); else dzLayout(main, screen, ic);
 }
-const rowTrack = e => { const b = e.querySelector('[data-list]').dataset; return lists[b.list][b.i]; };
+const rowTrack = e => { const b = e.querySelector('[data-list]').dataset; return b.q ? me.queue[b.q] : lists[b.list][b.i]; };
 
 /* ---------- Audioqualität ----------
    Format, Abtastrate und Bittiefe stehen am Anfang der Musikdatei. Die App liest nur so viel, bis sie es weiß.
@@ -16745,7 +16783,7 @@ function playList(list, i = 0, shuffle = me.shuffle) {
   if (chosen && !live(chosen).src) return toast(tr`Der Feed zu diesem Song ist auf diesem Gerät noch nicht geladen.`);
   if (chosen && list.length > 300 && navigator.onLine) {                                  // lange Liste: erst die Musik, dann die Warteschlange
     me.shuffle = shuffle; me.queue = [{ ...chosen, order: 0 }]; me.at = 0; start(0, true);
-    const mine = me.queue, go = () => { clearTimeout(timer); audio.removeEventListener('playing', go); if (fillUp === go) fillUp = null; if (me.queue !== mine) return; line(list, chosen, i, shuffle); keepSoon(); prepare(); if (location.hash === '#playing') route(); };
+    const mine = me.queue, go = () => { clearTimeout(timer); audio.removeEventListener('playing', go); if (fillUp === go) fillUp = null; if (me.queue !== mine) return; line(list, chosen, i, shuffle); keepSoon(); prepare(); wqBald(); if (location.hash === '#playing') route(); };
     fillUp?.(); const timer = setTimeout(go, 1500); audio.addEventListener('playing', go); fillUp = go; return;
   }
   list = list.filter(t => usable(live(t)));
@@ -16877,7 +16915,7 @@ function enqueue(t, soon) {
   const spot = soon ? me.at + 1 : me.queue.length;
   me.queue.splice(spot, 0, { ...t });
   me.queue.forEach((q, i) => { if (!me.shuffle) q.order = i; else q.order ??= me.queue.length; });
-  keep(); toast(soon ? tr`Kommt als Nächstes.` : tr`In der Warteschlange.`); if (location.hash === '#playing') route();
+  keep(); wqBald(); toast(soon ? tr`Kommt als Nächstes.` : tr`In der Warteschlange.`); if (location.hash === '#playing') route();
 }
 /* Alle Meldungen gelten nur für den Player, der gerade der aktuelle ist. */
 const TON = {}, HTON = {}, tonAn = a => { for (const n in TON) a.addEventListener(n, () => { if (a === audio) (hoer ? HTON : TON)[n]?.(); }); return a; };
@@ -17111,8 +17149,9 @@ function hoerBar() {
   spur?.remove(); setz(bar, `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(w.bild, w.titel, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(w.titel)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(w.von)}</span></span></button>
     <button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button>
     <span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>
+    <button${E('n', 'warteschlange', 'Warteschlange')} class="ic wide" data-act="wq" aria-pressed="${wqAn()}" aria-label="${tr`Warteschlange`}" title="${tr`Warteschlange`}">${ic('grip')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); spurDa(); farbTon(); covDraw(covWas()); kapZeichne(); hoerTick(); playPuls(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
+  dzLayout(bar, 'bar', ic); spurDa(); farbTon(); covDraw(covWas()); wqBald(); kapZeichne(); hoerTick(); playPuls(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
 }
 /** Kapitel holt die App einmal je Werk: wenn jemand den Player ansieht, oder sobald es läuft und genug Vorrat da ist. Gefundene merkt sie sich im Werk. */
 function hoerKapHolen() {
@@ -17865,6 +17904,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.72', ['Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.', 'Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.', 'Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.']],
+  ['1.71', ['Am Computer öffnest du die Warteschlange jetzt rechts neben deiner Musik, über den Knopf mit den drei Strichen in der Leiste unten. Dort siehst du auch, was vorher lief.', 'Am Computer steht oben rechts auf jeder Seite ein Suchfeld. Ein Klick zeigt, was du zuletzt gesucht hast.', 'Die Leiste unten am Computer ist jetzt durchsichtig wie Milchglas.']],
   ['1.70', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
   ['1.69', ['Ausgepackte Alben sehen jetzt aus wie eine echte Schallplattenhülle: dünn, aus Papier mit weichem Licht und hinten in einer Farbe vom Cover. Die Platte schaut einmal kurz heraus. Tippst du das Album an, kommt sie wieder. Das Zurück-Wischen am iPhone stört beim Aufreißen nicht mehr.']],
   ['1.68', ['Beim Öffnen siehst du jetzt das Logo statt einer leeren Seite, und die App ist schneller bereit.', 'Die Beispielmusik lädt erst, wenn du sie abspielst. Dafür braucht sie jetzt Internet.']],
@@ -18908,7 +18948,7 @@ function drawNav(view) {
 function drawBar() {
   if (hoer) return hoerBar();
   const t = now(), full = location.hash === '#playing' && innerWidth < 860 && !blattAn();
-  bar.hidden = !t || full; if (!t) { covDraw(); farbTon(); }
+  bar.hidden = !t || full; if (!t) { covDraw(); farbTon(); wqBald(); }
   const big = $('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause');
   document.querySelectorAll('.full [data-act=shuffle],#reihe [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
@@ -18917,11 +18957,98 @@ function drawBar() {
     <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button>
     <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
-    <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
+    <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button><button${E('n', 'warteschlange', 'Warteschlange')} class="ic wide" data-act="wq" aria-pressed="${wqAn()}" aria-label="${tr`Warteschlange`}" title="${tr`Warteschlange`}">${ic('grip')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); spurDa(); covDraw(t);
+  dzLayout(bar, 'bar', ic); spurDa(); covDraw(t); wqBald();
   textDraw(); tick(); paintSound(); vizLos(); platteLos(); farbTon(); playPuls();
 }
+/* ---------- Warteschlange am Computer ----------
+   Kasten rechts (#wq), auf und zu über den Knopf in der Leiste. Ob er offen ist, merkt sich nur dieses Gerät (me.wqAuf).
+   Gezeichnet wird nur, solange er offen ist, und nach einem Songwechsel erst, wenn der Song zu hören ist. So bremst er den Start nie. */
+const wqBox = $('#wq'), WQ_WAR = 10, WQ_NEXT = 100;
+const wqAn = () => !!me.wqAuf && dzWide.matches && !dz.edit && !window.GESTALTEN;
+let wqUhr = 0, wqAlt = '', wqAt = null;
+const wqZeile = (t, q, cls, knopf) => `<li class="row song${cls}${playable(live(t)) ? '' : ' gone'}" data-id="${esc(t.id)}" data-q="${q}"><div role="button" tabindex="0" class="go" data-act="wqplay" data-list="${q > me.at ? 'wq' : 'wqv'}" data-i="${q - me.at - 1}" data-q="${q}">${art(t.image, t.title)}<span class="t"><b class="cut">${esc(t.title)}</b><span class="cut">${bylinks(live(t))}</span></span></div>${knopf}</li>`;
+const wqMehr = (t, q) => `<button class="ic" data-act="wqmenu" data-q="${q}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(t.title)}`}">${ic('more')}</button>`;
+function wqHtml() {
+  const q = me.queue, at = me.at, cur = now(), ab = hoer && cur ? at : at + 1, liste = z => `<ol class="list">${z.join('')}</ol>`, war = [], next = [];
+  if (!hoer) for (let i = Math.max(0, at - WQ_WAR); i < at; i++) war.push(wqZeile(q[i], i, ' war', wqMehr(q[i], i)));
+  for (let i = Math.max(0, ab); i < q.length && i <= at + WQ_NEXT; i++) next.push(wqZeile(q[i], i, '', i === at ? wqMehr(q[i], i) : `<button class="ic" data-act="wqweg" data-q="${i}" aria-label="${tr`Aus der Warteschlange nehmen`}" title="${tr`Aus der Warteschlange nehmen`}">${ic('x')}</button>`));
+  return (war.length ? `<h3><span>${tr`Verlauf`}</span></h3>` + liste(war) : '')
+    + (hoer ? `<h3 class="hier"><span>${tr`Läuft gerade`}</span></h3><ol class="list"><li class="row jetzt"><button class="go" data-act="open">${art(hoer.w.bild, hoer.w.titel)}<span class="t"><b class="cut">${esc(hoer.w.titel)}</b><span class="cut">${esc(hoer.w.von)}</span></span></button></li></ol>`
+      : cur ? `<h3 class="hier"><span>${tr`Läuft gerade`}</span></h3>` + liste([wqZeile(cur, at, ' jetzt', wqMehr(cur, at))]) : '')
+    + (next.length ? `<h3><span>${tr`Als Nächstes`}</span>${q.length > at + 1 ? `<button class="leer" data-act="wqleer">${tr`Leeren`}</button>` : ''}</h3>` + liste(next) : `<p class="soft">${tr`Die Warteschlange ist leer.`}</p>`);
+}
+function wqDraw() {
+  clearTimeout(wqUhr); const an = wqAn(); document.documentElement.classList.toggle('wqan', an);
+  if (!an) { if (!wqBox.hidden) { wqBox.hidden = true; wqBox.replaceChildren(); wqAlt = ''; wqAt = null; } return; }
+  if (drag?.on) return void (wqUhr = setTimeout(wqDraw, 300));
+  if (wqBox.hidden) { wqBox.hidden = false; wqBox.setAttribute('aria-label', tr`Warteschlange`); wqBox.innerHTML = `<header><h2>${tr`Warteschlange`}</h2><button class="ic" data-act="wq" aria-label="${tr`Warteschlange schließen`}" title="${tr`Warteschlange schließen`}">${ic('x')}</button></header><div class="rollt"></div>`; }
+  const html = wqHtml(); if (html === wqAlt) return; wqAlt = html;
+  const r = wqBox.querySelector('.rollt'), y = r.scrollTop, hier = hoer ? 'h' : me.at + ' ' + now()?.id, fokus = r.contains(document.activeElement) ? document.activeElement.dataset : null; setz(r, html);
+  // Läuft ein anderer Song, steht er oben, mit dem letzten aus dem Verlauf darüber. Sonst bleibt die Liste, wo sie war.
+  if (wqAt !== hier) { const h = r.querySelector('.hier'); r.scrollTop = h && r.querySelector('.war') ? h.offsetTop - r.offsetTop - 68 : 0; wqAt = hier; } else r.scrollTop = y;
+  if (fokus?.act) r.querySelector(`[data-act="${fokus.act}"][data-q="${fokus.q}"]`)?.focus({ preventScroll: true });
+}
+/** Zeichnet gleich, aber nie zwischen Antippen und Ton. */
+function wqBald(n = 0) {
+  if (!wqAn() && wqBox.hidden) return; clearTimeout(wqUhr);
+  wqUhr = setTimeout(() => !audio.paused && audio.readyState < 3 && n < 15 ? wqBald(n + 1) : wqDraw(), 80);
+}
+/** Der Song zu einem Knopf im Kasten. Hat sich die Liste gerade geändert, lieber nichts tun. */
+function wqSong(d, b) { const q = +d.q, t = me.queue[q]; if (t && t.id === b.closest('.row').dataset.id) return { t, q }; wqDraw(); return null; }
+
+/* ---------- Suche oben rechts am Computer ----------
+   Sie steht auf jeder Seite außer Discover, dort ist das große Feld. me.gesucht = [Art:Kennung, …], das Neueste zuerst, bleibt auf diesem Gerät. */
+const msBox = $('#msuche'), msFeld = $('#msq'), msListe = $('#mst'), MS_MAX = 12; let msUhr = 0;
+function msDa() {
+  const weg = ['search', 'welcome'].includes(screen) || !!dz.edit || !!window.GESTALTEN; if (weg && !msListe.hidden) msZu();
+  msBox.hidden = weg; if (weg || msFeld.placeholder === tr`Suchen`) return;
+  msFeld.placeholder = tr`Suchen`; msFeld.setAttribute('aria-label', tr`Suche`); msBox.querySelector('svg').innerHTML = `<path d="${P.search}"/>`;
+}
+/** Eine Zeile zu einem Treffer, leer, wenn es ihn in der Bibliothek nicht mehr gibt. */
+function msZeile(art_, id, weg = false) {
+  let x, bild, name, unter;
+  if (art_ === 'artist') { x = lib.artists.get(id); if (x) { bild = facePic(x); name = x.name; unter = tr`Künstler*in`; } }
+  else if (art_ === 'album') { x = lib.byId.get(id); if (x) { bild = x.image; name = x.title; unter = tr`Album` + ' · ' + x.artist; } }
+  else if (art_ === 'song') { x = lib.tracks.get(id); if (x) { bild = x.image; name = x.title; unter = tr`Song` + ' · ' + byline(x); } }
+  else if (art_ === 'podcast') { x = podListe().find(p => p.id === id); if (x) { bild = x.image; name = x.title; unter = 'Podcast · ' + x.artist; } }
+  else if (art_ === 'release') { x = bib && bibFind(id); if (x) { bild = x.pic || ''; name = x.title; unter = 'Explore · ' + x.artist; } }
+  if (!x) return ''; const k = esc(art_ + ':' + id), innen = `${art(bild, name, art_ === 'artist' ? 'round' : '')}<span class="t"><b class="cut">${esc(name)}</b><span class="cut">${esc(unter)}</span></span>`;
+  return `<li class="row${art_ === 'song' && !playable(x) ? ' gone' : ''}">${art_ === 'song' ? `<button class="go" data-act="msplay" data-ms="${k}">${innen}</button>` : `<a class="go" data-ms="${k}" href="#${art_}-${esc(id)}">${innen}</a>`}${weg ? `<button class="ic" data-act="msweg" data-k="${k}" aria-label="${tr`${esc(name)} entfernen`}" title="${tr`Entfernen`}">${ic('x')}</button>` : ''}</li>`;
+}
+const msTeil = k => { const i = k.indexOf(':'); return [k.slice(0, i), k.slice(i + 1)]; };
+function msHtml() {
+  const roh = msFeld.value.trim(), q = roh.toLowerCase();
+  if (!q) {
+    const l = (me.gesucht || []).map(k => msZeile(...msTeil(k), true)).filter(Boolean);
+    return l.length ? `<header><h2>${tr`Zuletzt gesucht`}</h2><button class="leer" data-act="msleer">${tr`Leeren`}</button></header><div class="rollt"><ol class="list">${l.join('')}</ol></div>` : `<div class="rollt"><p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p></div>`;
+  }
+  const w = q.split(/\s+/), has = s => { s = s.toLowerCase(); return w.every(x => s.includes(x)); };
+  // Was mit dem Gesuchten beginnt, steht vorn. Mehr als n merkt sich keine Liste.
+  const beste = (l, text, name, n) => { const r = [[], [], []]; for (const x of l) { if (!has(text(x))) continue; const t = name(x).toLowerCase(), i = t.startsWith(q) ? 0 : t.includes(q) ? 1 : 2; if (r[i].length < n) r[i].push(x); } return r.flat().slice(0, n); };
+  const z = [
+    ...beste(lib.artists.values(), a => a.name, a => a.name, 3).map(a => msZeile('artist', a.id)), ...beste(lib.albums, a => a.title + ' ' + a.artist, a => a.title, 4).map(a => msZeile('album', a.id)),
+    ...beste(lib.tracks.values(), t => t.title + ' ' + byline(t) + ' ' + (t.albumTitle || ''), t => t.title, 8).map(t => msZeile('song', t.id)), ...beste(podListe(), p => p.title + ' ' + p.artist, p => p.title, 2).map(p => msZeile('podcast', p.id)),
+    ...(bibOn() && bib ? beste(bib.list, r => r.title + ' ' + r.artist, r => r.title, 3).filter(r => !bibMine(r)).map(r => msZeile('release', r.id)) : [])];
+  return `<div class="rollt">${z.length ? `<ol class="list">${z.join('')}</ol>` : `<p>${tr`Nichts in deiner Musik gefunden.`}</p>`}${isGone('search') ? '' : `<button class="alle" data-act="msalle">${ic('search')}${tr`Alle Treffer in Discover`}</button>`}</div>`;
+}
+function msMalen() { clearTimeout(msUhr); setz(msListe, msHtml()); msListe.hidden = false; msBox.classList.add('offen'); }
+function msZu(leeren = false) { clearTimeout(msUhr); msListe.hidden = true; msListe.replaceChildren(); msBox.classList.remove('offen'); if (leeren) msFeld.value = ''; if (msBox.contains(document.activeElement)) document.activeElement.blur(); }
+const msMerk = k => { me.gesucht = [k, ...(me.gesucht || []).filter(x => x !== k)].slice(0, MS_MAX); keepSoon(); };
+const msAlle = () => { searchText = msFeld.value.trim(); msZu(true); location.hash = 'search'; };
+msFeld.addEventListener('focus', () => { if (msListe.hidden) msMalen(); });
+msFeld.addEventListener('click', () => { if (msListe.hidden) msMalen(); });
+msFeld.addEventListener('input', () => { clearTimeout(msUhr); msUhr = setTimeout(msMalen, 90); });
+msBox.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'Escape') { e.preventDefault(); return msZu(true); }
+  if (e.key === 'Enter' && e.target === msFeld && msFeld.value.trim() && !isGone('search')) { e.preventDefault(); return msAlle(); }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const l = [...msListe.querySelectorAll('.go,.alle')], i = l.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1); e.preventDefault(); (i < 0 ? msFeld : l[Math.min(i, l.length - 1)])?.focus();
+});
+msListe.addEventListener('click', e => { const a = e.target.closest('a[data-ms]'); if (a && !e.metaKey && !e.ctrlKey) { msMerk(a.dataset.ms); setTimeout(() => msZu(true)); } });
+for (const n of ['pointerdown', 'focusin']) document.addEventListener(n, e => { if (!msListe.hidden && !msBox.contains(e.target)) msZu(); });
 /* ---------- Großes Cover ----------
    Am Computer lässt sich das Cover unten links größer ziehen. Es steht dann am unteren Rand des Menüs, die Leiste bleibt, wie sie ist.
    me.cover ist die gewünschte Größe in Punkten, 0 heißt normal. Wie viel davon ins Menü passt, rechnet das CSS (--cg). */
@@ -19122,7 +19249,7 @@ function seite(h) {
   if (html === missing() || screen === 'vorlage' || (screen === 'playing' && !now())) screen = '';
   dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
-  drawNav(view); drawBar(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
+  drawNav(view); drawBar(); msDa(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
   if (shown !== h) { albWeg(); scrollTo(0, albY || 0); if (auf && screen === 'album') albAuf(flug?.auf); else if (flug?.k) flugNach(flug); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
   shown = h; randlos();
 }
@@ -19476,6 +19603,12 @@ const demo = async () => { await Promise.all(DEMO.filter(u => !$('#beispiele') |
 /* ---------- Eingaben ---------- */
 const A = {
   ...podAktionen,
+  wq: () => { me.wqAuf = !me.wqAuf; wqDraw(); if (!wqBox.hidden) { wqBox.classList.add('neu'); setTimeout(() => wqBox.classList.remove('neu'), 200); } keepSoon(); bar.querySelector('[data-act=wq]')?.setAttribute('aria-pressed', wqAn()); dzLayout(main, screen, ic); },
+  wqplay: (d, b) => { const x = wqSong(d, b); if (x) { me.at = x.q; start(); } }, wqmenu: (d, b) => { const x = wqSong(d, b); if (x) songMenu(live(x.t), '', 0); },
+  wqweg: (d, b) => { const x = wqSong(d, b); if (!x || x.q <= me.at) return; me.queue.splice(x.q, 1); keepSoon(); prepare(); wqDraw(); if (location.hash === '#playing') route(); },
+  wqleer: () => { fillUp?.(); me.queue = me.queue.slice(0, me.at + 1); keepSoon(); prepare(); wqDraw(); toast(tr`Warteschlange geleert.`); if (location.hash === '#playing') route(); },
+  msplay: (d, b) => { const t = lib.tracks.get(msTeil(d.ms)[1]); if (!t) return; const l = lib.byId.get(t.album)?.tracks || [], i = l.findIndex(x => x.id === t.id); i < 0 ? playList([t]) : playList(l, i); msMerk(d.ms); msZu(true); },
+  msweg: d => { me.gesucht = (me.gesucht || []).filter(k => k !== d.k); keepSoon(); msMalen(); msFeld.focus(); }, msleer: () => { me.gesucht = []; keepSoon(); msMalen(); msFeld.focus(); }, msalle: msAlle,
   play: d => { if (d.list === 'queue') { me.at += Number(d.i) + 1; start(); } else playList(lists[d.list], Number(d.i)); },
   genreauf: d => {
     if (genreAuf.has(d.id)) genreAuf.delete(d.id); else { genreAuf.add(d.id); genreNeu = d.id; }
@@ -19660,8 +19793,8 @@ let drag = null, wasDrag = false;
 const dragSource = el => {
   const li = el.closest?.('#main .card[href^="#playlist-"], #nav a[href^="#playlist-"]'), pl = li && me.playlists.find(p => p.id === li.getAttribute('href').slice(10));
   if (pl) return screen === 'playlists' || ordnerListe().length ? { el: li, pl, name: pl.name } : null;
-  const row = el.closest?.('#main .row.song,#reihe .row.song'), card = row ? null : el.closest?.('#main .card[href^="#album-"]');
-  if (row) { const go = row.querySelector('.go'), { list, i } = go.dataset, t = lists[list]?.[i]; return t && { el: row, from: list, i: Number(i), id: t.id, tracks: [t], name: t.title, sort: list === 'pl' || list === 'queue' }; }
+  const row = el.closest?.('#main .row.song,#reihe .row.song,#wq .row.song'), card = row ? null : el.closest?.('#main .card[href^="#album-"]');
+  if (row) { const go = row.querySelector('.go'), { list, i } = go.dataset, t = list === 'wq' || list === 'wqv' ? me.queue[me.at + 1 + +i] : lists[list]?.[i]; return t && { el: row, from: list, i: Number(i), id: t.id, tracks: [t], name: t.title, sort: list === 'pl' || list === 'queue' || list === 'wq' }; }
   const a = card && lib.byId.get(card.getAttribute('href').slice(7)); return a ? { el: card, tracks: a.tracks, name: a.title } : null;
 };
 function dragStart() {
@@ -19672,7 +19805,7 @@ function dragStart() {
     document.body.append(d.tray);
   }
   if (d.touch) summ(10);
-  const roll = () => { if (drag !== d) return; const h = innerHeight - (d.tray?.offsetHeight || (bar.hidden ? 0 : bar.offsetHeight)), v = d.y < 70 ? d.y - 70 : d.y > h - 70 ? d.y - h + 70 : 0; if (v && d.sort) { (d.el.closest('#reihe')?.querySelector('.rollt') || window).scrollBy(0, Math.max(-14, Math.min(14, v / 4))); dragOver(); } requestAnimationFrame(roll); };
+  const roll = () => { if (drag !== d) return; const h = innerHeight - (d.tray?.offsetHeight || (bar.hidden ? 0 : bar.offsetHeight)), o = d.el.closest('#wq') ? 190 : 70, v = d.y < o ? d.y - o : d.y > h - 70 ? d.y - h + 70 : 0; if (v && d.sort) { (d.el.closest('#reihe,#wq')?.querySelector('.rollt') || window).scrollBy(0, Math.max(-14, Math.min(14, v / 4))); dragOver(); } requestAnimationFrame(roll); };
   roll(); dragOver();
 }
 function dragOver() {
@@ -19681,7 +19814,7 @@ function dragOver() {
   const hit = document.elementFromPoint(d.x, d.y)?.closest(d.pl ? '[data-ordner]' : '[data-drop]');
   if (hit) { hit.classList.add('ziel'); return void (d.to = d.pl ? hit.dataset.ordner : hit.dataset.drop); }
   if (!d.sort) return;
-  const all = [...(d.el.closest('#reihe') || main).querySelectorAll(`.row.song`)].filter(r => r.querySelector('.go').dataset.list === d.from), box = all[0]?.parentElement.getBoundingClientRect();
+  const all = [...(d.el.closest('#reihe,#wq') || main).querySelectorAll(`.row.song`)].filter(r => r.querySelector('.go').dataset.list === d.from), box = all[0]?.parentElement.getBoundingClientRect();
   if (!box || d.x < box.left - 40 || d.x > box.right + 40) return;
   let n = all.findIndex(r => { const b = r.getBoundingClientRect(); return d.y < b.top + b.height / 2; }); if (n < 0) n = all.length;
   d.at = n; n < all.length ? all[n].classList.add('vor') : all[n - 1].classList.add('nach');
@@ -20616,7 +20749,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
-  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { blattHalt(); blattSetz(null); delete blatt.dataset.geht; reihe.hidden = blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
+  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; msZu(); wqDraw(); if (dzWide.matches && blattOffen()) { blattHalt(); blattSetz(null); delete blatt.dataset.geht; reihe.hidden = blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
   if (/^#(playing|hoerer)$/.test(location.hash)) drawBar(); else dzLayout(bar, 'bar', ic); if (hoer) kapZeichne();
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
@@ -20665,7 +20798,7 @@ document.title = dz.d.name || tr`Musik aus Feeds`;
 dzTheme();
 await hoerStart(); if (!hoer && now()) cue(me.pos, true);
 await cfBereit; await vorBereit;                                        // damit schon das erste Bild der App alle Cover hat
-route(); sync();
+wqDraw(); route(); sync();
 requestAnimationFrame(() => { const s = $('#start'); if (!s) return; s.classList.add('weg'); setTimeout(() => s.remove(), 250); });   // die App ist fertig gezeichnet, Tipps gehen sofort durch
 podStart().then(() => { podZeichne(); podNach(); if (hoer) drawBar(); setTimeout(podPruefen, 8000); });
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
