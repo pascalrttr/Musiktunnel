@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-6D6xDoQ1Qfn8s+oHChF+EcRYCnc9h5wtu2h0xotj1m4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-TW4xprrXPiQuG/XGR1LNZ6F00uJbnTI6GrYVZiD2DYk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -244,10 +244,11 @@ img.art[data-act]{cursor:zoom-in}
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
 #huelle{position:fixed;z-index:10;inset:0;overflow:hidden;pointer-events:none;transform-origin:0 0}#schleier{position:fixed;z-index:9;inset:0;background:#000;opacity:0;pointer-events:none}#schleier[hidden]{display:none}
 #huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}#huelle.durch>#blatt{pointer-events:none}#bar.fort{opacity:0}
-#blatt .mini,#blatt .grund{position:absolute;inset:0;background:var(--bg);pointer-events:none}#huelle.geht>#blatt{background:none}#blatt .zieher,#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
+#blatt .mini,#blatt .grund{position:absolute;inset:0;background:var(--bg);pointer-events:none}#huelle.geht>#blatt{background:none}#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
 #bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
 html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
 #blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+<<<<<<< HEAD
 #blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda :is(#neu,#packneu){display:none}
 .zieher{position:absolute;z-index:3;top:calc(var(--top) + 2px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:40px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 4px #0005}
 #blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}
@@ -257,8 +258,19 @@ html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
 #blatt .ctl{display:flex;justify-content:space-around;align-items:center}#blatt .ctl .ic{width:64px;height:64px}#blatt .ctl .ic svg{width:40px;height:40px}#blatt .play.big{background:none;color:#fff;width:76px;height:76px}#blatt .play.big svg{width:58px;height:58px}
 #blatt .laut{display:flex;align-items:center;gap:12px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
 #blatt .icons{display:flex;justify-content:space-around}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:27px;height:27px}
+=======
+#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
+.zieher{position:absolute;z-index:3;top:calc(var(--top) + 6px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:36px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 5px #0006}
+#blatt .cov{position:relative;flex:0 1 auto;height:min(124vw,56%,100% - 262px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:70% 0 -1px;background:linear-gradient(#0000,color-mix(in srgb,var(--pf,#2a2627) 62%,transparent) 50%,var(--pf,#2a2627) 92%);pointer-events:none}
+#blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 66px;text-shadow:0 1px 4px #000}
+#blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:520px;margin:-47px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) max(15px,var(--bottom) + 15px) max(16px,env(safe-area-inset-left,0px))}#blatt .unten>*{flex:none}
+#blatt .titel{display:flex;align-items:center;gap:8px;min-height:54px}#blatt .titel .t{flex:1;min-width:0;padding-top:4px}#blatt h1{font-size:20px;line-height:28px;text-wrap:initial}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .t>a{font-size:15.5px;line-height:26px}#blatt .titel .ic{width:44px;height:44px;background:#0006}#blatt .titel .ic svg{width:25px;height:25px}#blatt :is([data-seek],[data-vol])::-webkit-slider-runnable-track{height:5px}#blatt :is([data-seek],[data-vol])::-moz-range-track{height:5px}#blatt .seek{margin-top:clamp(4px,1.7vh,16px)}#blatt .seek>div{margin-top:0}#blatt .seek span{font-size:12px;color:var(--soft)}#blatt :is([data-seek],[data-vol]):not(.kz)::-webkit-slider-thumb{background:none}#blatt :is([data-seek],[data-vol]):not(.kz)::-moz-range-thumb{background:none}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:1.6}
+#blatt .ctl{display:flex;justify-content:space-between;align-items:center;margin:auto 0;padding:0 6.3%;position:relative;top:-3px}#blatt .ctl .ic{width:64px;height:64px}#blatt .ctl .ic svg{width:36px;height:36px}#blatt .ctl .ic .doppel{width:38px;height:22px;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#blatt .play.big{background:none;color:#fff;width:76px;height:76px}#blatt .play.big svg{width:54px;height:54px}
+#blatt .laut{margin-bottom:auto;position:relative;top:-4px;padding:0 2px;display:flex;align-items:center;gap:14px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
+#blatt .icons{margin-top:auto;padding:0 16%;display:flex;justify-content:space-between}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:25px;height:25px;stroke-width:1.7!important}
+>>>>>>> origin/a70
 #reihe header{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 40px) var(--g) 10px;touch-action:none}#reihe h2{flex:1}#reihe .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--g) calc(var(--bottom) + 24px);scrollbar-width:none}#reihe .rollt::-webkit-scrollbar{display:none}#reihe [aria-pressed=true]{background:#ffffff33;color:#fff}
-@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov>.vl{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
+@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .unten{margin-top:0;padding-top:12px}#blatt .cov>.vl{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
 @media(max-width:859.98px){
   /* Mini-Player wie Milchglas. Die Unschärfe kostet nur etwas, wenn sich darunter etwas bewegt, deshalb ruht sie, solange der große Player offen ist. */
   #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 6px 22px #0003,inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);touch-action:pan-y}
@@ -267,7 +279,7 @@ html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
   /* Songtext in derselben Farbe wie der Player */
   #texte{--ink:#fff;--bg:var(--pf,#2a2627);--sky:var(--pf,#2a2627);--hot:#fff;--on-hot:#191718;color-scheme:dark}
   /* Als App auf dem iPhone liegt die Uhr über der Seite und ist immer weiß. Bei hellen Seiten bekommt sie einen dunklen Streifen. Seiten mit Cover bis ganz oben setzen html.randlos. */
-  html.oben:not(.randlos) body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:var(--top);background:light-dark(var(--pf,#2a2627),transparent)}
+  html.oben:not(.randlos) body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:var(--top);background:linear-gradient(light-dark(var(--pf,#2a2627),color-mix(in srgb,var(--bg) 88%,transparent)) 55%,light-dark(var(--pf,#2a2627),transparent));pointer-events:none}
 }
 @media(prefers-reduced-transparency:reduce){#bar{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* Cover vom Rückblick */
@@ -13796,6 +13808,14 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "Tempo and key added for {n} song.",
     "other": "Tempo and key added for {n} songs."
    },
+   "Bereich um die Uhrzeit nutzen": "Use the area around the clock",
+   "Dein Symbol stammt von einer älteren Fassung, deshalb bleibt der Bereich um die Uhrzeit leer. So legst du es neu an:": "Your icon comes from an older version, so the area around the clock stays empty. Here is how to add it again:",
+   "Tippe hier in den Einstellungen auf „Sicherung speichern“.": "Tap “Save backup” here in the settings.",
+   "Öffne musiktunnel.de/app in Safari und lade die Seite zweimal neu. Dann ist sicher die neueste Fassung da.": "Open musiktunnel.de/app in Safari and reload the page twice. That makes sure you have the latest version.",
+   "Öffne das neue Symbol und lade dort die Sicherung. Zugänge zu Servern und Downloads richtest du neu ein.": "Open the new icon and load the backup there. You will need to set up server logins and downloads again.",
+   "Lösch das alte Symbol erst, wenn im neuen alles da ist.": "Only delete the old icon once everything is in the new one.",
+   "Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.": "The big player on your phone has a new layout: the cover is larger, and text, sliders and buttons are finer with more room. Nothing flashes any more when it opens.",
+   "Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.": "In the iPhone app, the cover now reaches behind the clock. If that area stays empty for you, the settings under “Version” show you how to add the icon again.",
    "Am Handy wächst der kleine Player jetzt fließend zum großen und schrumpft beim Herunterziehen wieder in sich zusammen. Er federt und nimmt den Schwung deines Fingers mit.": "On your phone, the small player now grows smoothly into the big one and shrinks back into itself when you pull it down. It moves like a spring and picks up the speed of your finger.",
    "Wische den kleinen Player zur Seite, dann fährt der nächste oder vorige Song mit seinem Cover herein.": "Swipe the small player sideways and the next or previous song slides in with its cover.",
    "Tippe im großen Player am Handy auf das Cover, dann erscheint der Visualizer, und mit einem weiteren Tipp wieder das Cover. Die Großansicht der Cover gibt es nur noch am Computer.": "Tap the cover in the big player on your phone to show the visualizer, and tap again to bring back the cover. Viewing covers at full size is now only available on computers.",
@@ -17825,6 +17845,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 const NEWS = [
   ['1.61', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Ein kleiner Hinweis sagt dir Bescheid. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
   ['1.60', ['Die Albumseite am Handy ist neu aufgeteilt: kleinere Knöpfe, engere Zeilen, und unter jedem Song steht, von wem er ist. Der Pfeil zum Sortieren sitzt jetzt neben den Angaben zum Album.']],
+  ['1.59', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
   ['1.58', ['Songs in Listen wischen sich jetzt zäh wie ein Gummiband: Sie kleben kurz, ziehen nach und federn weich in ihre Form.', 'Der Player am Handy schließt sich sanfter. Beim Herunterziehen wird er zur Karte und federt dann in den Mini-Player.', 'Ist am Gerät „Bewegung reduzieren“ an, kannst du die Bewegungen in den Einstellungen nur für Musiktunnel einschalten.']],
   ['1.57', ['In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.']],
   ['1.56', ['Die App fühlt sich beim Antippen lebendiger an: Knöpfe, Cover und Songs geben unter dem Finger nach und federn zurück. Herz, Play und Schalter antworten mit einer kleinen Bewegung.', 'Menüs und Hinweise kommen federnd herein. Am Handy ziehst du sie nach unten weg.', 'Viele Handys geben beim Herz, bei Schaltern und beim Wischen einen kurzen Tick. Ausschalten kannst du das in den Einstellungen.']],
@@ -18560,7 +18581,7 @@ async function updSchau() {
   upd = v; updZeig(); if (await load('updweg') === v || $('#neu')) return;
   $('#toast').insertAdjacentHTML('beforebegin', `<div id="neu" role="status"><span>${esc(updText())}</span><button class="btn hot" data-act="updjetzt">${tr`Aktualisieren`}</button><button class="ic" data-act="updweg" aria-label="${tr`Schließen`}">${ic('x')}</button></div>`);
 }
-const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p>${updKnopf()}<details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
+const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p>${updKnopf()}${uhrHtml()}<details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
 const syncSec = () => sec(merk`Geräte abgleichen`, `<p${E('t', 'sync-text', 'Text zum Abgleich', 1)} class="soft">${tr`Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.`}</p><div class="btns" data-w><a${E('n', 'sync-knopf', 'Knopf „Geräte abgleichen“', 1)} class="btn line" href="#sync">${ic('pair')}${tr`Geräte abgleichen`}</a></div>`, '', 'abgleich', true);
 const fadeText = n => n ? plural(n, '{n} Sekunde', '{n} Sekunden') : tr`Aus`;
 const fadeSec = () => sec(merk`Übergänge`, (ios ? '' : `<div${E('a', 'fade-wahl', 'Regler Crossfade')} class="fade"><label for="fade">${tr`Crossfade`}</label><output id="fadewert">${fadeText(fadeSek())}</output><input type="range" id="fade" data-fade min="0" max="${FADE_MAX}" step="1" value="${fadeSek()}" style="--p:${fadeSek() / FADE_MAX * 100}%" aria-valuetext="${fadeText(fadeSek())}"></div>` + (TAKT ? schalter('settakt', !!me.takt, tr`Musikalisches Crossfade`, 'takt-schalter') + `<p${E('t', 'takt-text', 'Text zum musikalischen Crossfade', 1)} class="soft">${tr`Der nächste Song setzt genau auf der 1 ein, auch wenn das Tempo anders ist. Hat ein Song keinen festen Beat, gilt der Regler für Crossfade.`} ${amComputer ? tr`Den Takt misst die App, während Musik läuft. Dafür lädt sie den ganzen Song.` : tr`Den Takt misst nur der Computer. Aufs Handy kommt er mit einer Sicherung oder dem Abgleich per Datei.`}</p>` : '')) + `<p${E('t', 'fade-text', 'Text zu den Übergängen', 1)} class="soft">${ios ? tr`Auf iPhone und iPad kann eine Website Songs nicht ineinander überblenden. Sie laufen dort nacheinander.` : tr`Der nächste Song beginnt, während der letzte leiser wird. Tippst du selbst auf einen Song, startet er sofort. Lückenlose Alben bleiben, wie sie sind, wenn du sie der Reihe nach hörst.`}</p>`, '', 'uebergaenge', true);
@@ -19011,7 +19032,7 @@ function seite(h) {
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
   drawNav(view); drawBar(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
   if (shown !== h) { albWeg(); scrollTo(0, albY || 0); if (auf && screen === 'album') albAuf(); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
-  shown = h;
+  shown = h; randlos();
 }
 let toastTimer;
 function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3500); }
@@ -19790,10 +19811,14 @@ function greifen(el, o) {
     if (e.cancelable) e.preventDefault(); z.l.push([e.timeStamp, x, y]); while (z.l.length > 2 && e.timeStamp - z.l[0][0] > 100) z.l.shift(); o.zug(dx, dy);
   };
   const ende = (x, y, e) => { const w = z; z = null; if (!w?.an) return; const a = w.l[0], ms = a ? Math.max(8, e.timeStamp - a[0]) : 1; o.ende(x - w.x, y - w.y, a ? (x - a[1]) / ms : 0, a ? (y - a[2]) / ms : 0); };
-  el.addEventListener('touchstart', e => { if (e.touches.length > 1) return aus(); an(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
-  el.addEventListener('touchmove', e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
-  el.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); });
-  el.addEventListener('touchcancel', aus);
+  const tipp = { touchmove: e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, touchend: e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); }, touchcancel: aus };
+  let los = null;
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return aus(); const t = e.target; an(e.touches[0].clientX, e.touches[0].clientY, t); los?.abort(); if (!z) return;
+    // Wird el unter dem Finger neu gezeichnet, meldet sich nur noch das alte, schon entfernte Teil. Ohne das hier ginge der Wisch verloren.
+    los = new AbortController(); for (const k in tipp) t.addEventListener(k, e => { if (!el.contains(t)) tipp[k](e); }, { passive: false, signal: los.signal });
+  }, { passive: true });
+  for (const k in tipp) el.addEventListener(k, tipp[k], { passive: false });
   el.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button) return; an(e.clientX, e.clientY, e.target); if (!z) return;
     const weg = new AbortController(), o2 = { signal: weg.signal };
@@ -19824,11 +19849,12 @@ const WEG = 'translate3d(0,100%,0)', KLANG = { leise: 'M4 9h4l5-4v14l-5-4H4z', l
 const strich = d => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">${d}</svg>`;
 /** Nur Safari auf dem iPhone bietet einer Website die Auswahl von Lautsprecher und Kopfhörer an. */
 const ausgabe = () => ios && typeof audio.webkitShowPlaybackTargetPicker === 'function';
+const DOPPEL = zurueck => `<svg class="doppel" viewBox="0 0 38 22" aria-hidden="true"${zurueck ? ' style="transform:scaleX(-1)"' : ''}><path d="M1.500 1.500v19L18.500 11zM19.500 1.500v19L36.500 11z"/></svg>`;
 function blattHtml(t) {
   return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov" data-act="viz" role="button" tabindex="0" aria-label="${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', '', t.image, true)}</div>
     <div class="unten"><div class="titel"><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}${hap()}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
-    <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button></div>
+    <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${DOPPEL(1)}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${DOPPEL(0)}</button></div>
     ${ios ? '' : `<div class="laut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.leise}"/></svg><input type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.laut}"/></svg></div>`}
     <div class="icons"><button class="ic" data-act="text" aria-label="${tr`Songtext`}">${strich('<path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M8 9h8M8 12.500h5"/>')}</button>${ausgabe() ? `<button class="ic" data-act="ausgabe" aria-label="${tr`Ausgabegerät wählen`}">${strich('<path d="M7 17a8 8 0 1 1 10 0M9.500 13.500a4 4 0 1 1 5 0"/><path d="M12 15l4 6H8z" style="fill:currentColor"/>')}</button>` : ''}<button class="ic" data-act="liste" aria-label="${tr`Warteschlange`}">${strich('<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>')}</button></div></div>`;
 }
@@ -19845,7 +19871,7 @@ function blattRoute() {
   setz(blatt, (hoer ? hoerBlatt() : blattHtml(now())).replace('loading="lazy"', '')); blattVor(); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
   if (!reihe.hidden) reiheDraw(); reiheSetz(!!history.state?.liste);
   const neu = blatt.hidden, auf = neu || blatt.dataset.geht;
-  if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; huel.classList.remove('durch'); if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); } blattStand(1); }
+  if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; huel.classList.remove('durch'); if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); farbMeta(); } blattStand(1); }
   drawBar(); mark(); tick(); paintSound();
   if (auf) { blattKlein(); blattFahrt(VOLL()).then(ok => ok && blattStand(2)); blatt.focus({ preventScroll: true }); }
 }
@@ -19906,6 +19932,7 @@ function blattTeile(z) {
 function blattSetz(z) {
   blattIst = z; huel.classList.toggle('geht', !!z); bar.classList.toggle('fort', !!z);     // der echte Mini-Player ist so lange weg, sonst sähe man ihn doppelt
   if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
+  if (!z) { blatt.style.transition = 'none'; void blatt.offsetWidth; blatt.style.transition = ''; }     // sonst blendet der Grund erst langsam ein, und die Seite schimmert durch
 }
 /** Hält eine laufende Bewegung an, genau dort, wo sie gerade ist. */
 function blattHalt() {
@@ -20277,6 +20304,15 @@ function farbMeta() {
   const da = blattOffen() && !blatt.dataset.geht; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.dataset.ohne ??= m.content; m.content = da ? tonJetzt?.grund || '#2a2627' : tonJetzt ? i ? tonJetzt.dunkel : tonJetzt.hell : m.dataset.ohne; });
 }
 if (ios && installed) document.documentElement.classList.add('oben');
+/** Füllt das Cover die Seite bis ganz oben, bleibt der Streifen hinter der Uhr weg, bis das Cover hinausgerollt ist. */
+let randEye = null;
+function randlos() {
+  const w = document.documentElement.classList; randEye?.disconnect(); w.remove('randlos'); const e = w.contains('oben') && !dzWide.matches && main.querySelector('.alb>.in>.art,.hero.bn .banner'); if (!e) return;
+  w.add('randlos'); randEye = new IntersectionObserver(l => w.toggle('randlos', l.at(-1).isIntersecting), { rootMargin: `0px 0px ${60 - innerHeight}px 0px` }); randEye.observe(e);
+}
+/** Das iPhone merkt sich beim Anlegen des Symbols, ob die App hinter die Uhr reichen darf. Ist oben kein Platz gemeldet, stammt das Symbol von einer alten Fassung. */
+const uhrZu = () => { if (!(ios && navigator.standalone) || innerWidth > innerHeight) return false; const e = document.createElement('div'); e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)'; document.body.append(e); const h = e.offsetHeight; e.remove(); return !h; };
+const uhrHtml = () => uhrZu() ? `<details class="about"><summary>${tr`Bereich um die Uhrzeit nutzen`}</summary><p>${tr`Dein Symbol stammt von einer älteren Fassung, deshalb bleibt der Bereich um die Uhrzeit leer. So legst du es neu an:`}</p><ol style="padding-left:22px"><li>${tr`Tippe hier in den Einstellungen auf „Sicherung speichern“.`}</li><li>${tr`Öffne musiktunnel.de/app in Safari und lade die Seite zweimal neu. Dann ist sicher die neueste Fassung da.`}</li><li>${tr`Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.`}</li><li>${tr`Öffne das neue Symbol und lade dort die Sicherung. Zugänge zu Servern und Downloads richtest du neu ein.`}</li><li>${tr`Lösch das alte Symbol erst, wenn im neuen alles da ist.`}</li></ol></details>` : '';
 
 /* ---------- Farben aus dem Cover ----------
    coverFarbe(src) liefert { grund, schrift, hell, dunkel } oder null, wenn der Server das Lesen nicht erlaubt. coverFarbeDa(src) liefert dasselbe sofort, falls es schon bekannt ist.
