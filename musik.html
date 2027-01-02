@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-DmSrmuGDnHc2Imp+YHwLJZOZEqij1wWwjGE4/oVR2m8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-zxBFIlL5168g2BH7KA95FcuvzaHcFx2td633z3BjZIo='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -258,7 +258,14 @@ html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
 #blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda :is(#neu,#packneu){display:none}
 .zieher{position:absolute;z-index:3;top:calc(var(--top) + 6px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:36px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 5px #0006}
 #blatt .cov{position:relative;flex:0 1 auto;height:min(124vw,56%,100% - 262px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:84% 0 -1px;background:linear-gradient(#0000,color-mix(in srgb,var(--pf,#2a2627) 66%,transparent) 46%,var(--pf,#2a2627) 94%);pointer-events:none}
-#blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 66px;text-shadow:0 1px 4px #000}
+#blatt #vizhin{position:absolute;inset:auto 24px 100%;padding-bottom:14px;text-shadow:0 1px 4px #000}
+/* Visualizer über den ganzen Bildschirm: .vzg liegt hinter allem, ::before dunkelt für die Knöpfe ab, das i darin gibt dem Titel unten Halt. .frei schiebt die Knöpfe weg. */
+#blatt .vzg{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:#000;transition:opacity .35s}#blatt .vzg canvas{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}#blatt .vzg i,#blatt .vzg::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,#000a)}#blatt .vzg::before{z-index:1;background:linear-gradient(#0004,#0005 40%,#000b 72%,#000d);transition:opacity .45s}
+#blatt.vz .vzg{opacity:1}#blatt.frei .vzg::before{opacity:0}#blatt .cov{transition:border-radius .16s,background-color .5s,opacity .35s}#blatt.vz .cov{opacity:0}#huelle.geht>#blatt :is(.cov,.vzg){transition:none}
+#blatt .vzc{flex:none;width:0;height:48px;margin-right:-8px;border-radius:8px;overflow:hidden;opacity:0;visibility:hidden;transition:width .35s,margin .35s,opacity .35s,visibility .35s}#blatt .vzc .art{width:48px;height:48px;border-radius:8px;font-size:22px}#blatt.vz .vzc{width:48px;margin-right:0;opacity:1;visibility:visible}#blatt.vz :is(h1,.titel .t,.seek){text-shadow:0 1px 6px #000a}
+#blatt :is(.titel,.seek,.ctl,.laut,.icons,#vizhin){transition:translate .45s cubic-bezier(.3,.7,.2,1),opacity .3s,visibility .45s}#blatt .zieher,#blatt .seek div{transition:opacity .3s}#blatt.frei :is(.titel,.seek,.ctl,.laut,.icons,#vizhin){translate:0 var(--fw,0px)}#blatt.frei :is(.ctl,.laut,.icons){opacity:0;visibility:hidden}#blatt.frei .seek{pointer-events:none}#blatt.frei :is(.zieher,.seek div){opacity:0}
+#blatt [data-seek]::-webkit-slider-thumb{transition:scale .3s}#blatt [data-seek]::-moz-range-thumb{transition:scale .3s}#blatt.frei [data-seek]::-webkit-slider-thumb{scale:0}#blatt.frei [data-seek]::-moz-range-thumb{scale:0}
+@media(prefers-reduced-motion:reduce){#blatt :is(.titel,.seek,.ctl,.laut,.icons,#vizhin,.vzc){transition:none}}
 #blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:520px;margin:-47px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) max(15px,var(--bottom) + 15px) max(16px,env(safe-area-inset-left,0px))}#blatt .unten>*{flex:none}
 #blatt .titel{display:flex;align-items:center;gap:8px;min-height:54px}#blatt .titel .t{flex:1;min-width:0;padding-top:4px}#blatt h1{font-size:20px;line-height:28px;text-wrap:initial;text-shadow:0 0 10px var(--pf,#2a2627)}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .t>a{font-size:15.5px;line-height:26px}#blatt .titel .ic{width:44px;height:44px;background:#0006}#blatt .titel .ic svg{width:25px;height:25px}#blatt :is([data-seek],[data-vol])::-webkit-slider-runnable-track{height:5px}#blatt :is([data-seek],[data-vol])::-moz-range-track{height:5px}#blatt .seek{margin-top:clamp(4px,1.7vh,16px)}#blatt .seek>div{margin-top:0}#blatt .seek span{font-size:12px;color:var(--soft)}#blatt :is([data-seek],[data-vol]):not(.kz)::-webkit-slider-thumb{background:none}#blatt :is([data-seek],[data-vol]):not(.kz)::-moz-range-thumb{background:none}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:1.6}
 #blatt .ctl{display:flex;justify-content:space-between;align-items:center;margin:auto 0;padding:0 6.3%;position:relative;top:-3px}#blatt .ctl .ic{width:64px;height:64px}#blatt .ctl .ic svg{width:36px;height:36px}#blatt .ctl .ic .doppel{width:38px;height:22px;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#blatt .play.big{background:none;color:#fff;width:76px;height:76px}#blatt .play.big svg{width:54px;height:54px}
@@ -13591,6 +13598,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Lieblingssong": "Liked song",
    "Mehr": "More",
    "Zufällige Reihenfolge": "Shuffle",
+   "Am Handy füllt der Visualizer jetzt den ganzen Bildschirm. Tippst du darauf, rutschen die Knöpfe nach unten weg, und du siehst fast nur noch das Bild. Noch ein Tipp holt sie zurück. Mit dem kleinen Cover neben dem Titel kommst du wieder zum großen Cover.": "On your phone, the visualizer now fills the whole screen. Tap it and the buttons slide away, leaving almost nothing but the picture. Tap again to bring them back. The small cover next to the title takes you back to the big cover.",
+   "Knöpfe ein- und ausblenden": "Show or hide buttons",
    "Songtext": "Lyrics",
    "Visualizer": "Visualizer",
    "Als Nächstes": "Up next",
@@ -17213,7 +17222,7 @@ const hoerSeite = () => {
 const wahlDlg = (titel, text, list) => ask(`<h2>${titel}</h2>${text ? `<p class="soft">${text}</p>` : ''}<div class="chips" role="group" aria-label="${titel}">${list.map(([act, id, name, an]) => `<button class="btn line" data-act="${act}" data-id="${id}" aria-pressed="${!!an}">${name}</button>`).join('')}</div><button class="btn line" data-act="close">${tr`Schließen`}</button>`);
 
 /* ---------- Visualizer ----------
-   Steht im großen Player anstelle des Covers, mit 128 mal 128 groben Bildpunkten und höchstens 20 Bildern pro Sekunde. Er fasst den Player nicht an, sondern liest nur dessen Stelle:
+   Steht im großen Player anstelle des Covers, mit groben Bildpunkten (am Computer 128 mal 128, am Handy im Format des Bildschirms) und höchstens 20 Bildern pro Sekunde. Er fasst den Player nicht an, sondern liest nur dessen Stelle:
    Die App rechnet den Song einmal nebenbei in wenige Töne um (vizTon) und schaut beim Zeichnen dort nach. Das beginnt erst, wenn der Song läuft und genug Vorrat hat.
    Bei Pause klingt das Bild erst aus (vizKraft), dann steht es. Im Hintergrund, unter dem Songtext, aus dem Bild gerollt oder auf anderen Seiten steht alles gleich still. Gibt es keine Töne, bewegt sich das Bild nur ruhig. */
 const VIZ = 128, VIZ_N = 1024, VIZ_HZ = 11025, VIZ_SEK = 1200, VIZ_BYTE = 15e7, VIZ_BAND = 16, VIZ_AUS = 5000;
@@ -17227,6 +17236,7 @@ function vizFrei() { vizTon?.halt.abort(); vizTon = null; }
 function vizLos() {
   if (vizTon && vizTon.id !== now()?.id) vizFrei();
   const c = $('#viz'); if (!c || dz.edit) { if (vizTon && !vizTon.x) vizFrei(); clearTimeout(vizUhr); vizUhr = 0; if (vizFlaeche) { vizSicht.disconnect(); vizFlaeche = null; } return; }
+  if (c.closest('#blatt')) { const [b, h] = vizMasse(); if (Math.abs(c.width - b) > 4) { c.width = b; c.height = h; if (c === vizFlaeche) vizMalen(); } }     // gedreht
   if (c !== vizFlaeche) { vizSicht.disconnect(); vizDa = true; vizFlaeche = c; vizSicht.observe(c); vizHinweis(); vizMalen(); }
   if (!vizUhr) vizTakt();
 }
@@ -17261,8 +17271,12 @@ async function vizHolen() {
   } catch { ton.laedt = false; if (vizTon === ton) { ton.nein = true; vizHinweis(); } }
 }
 /* Zeichnen: Jeder Bildpunkt ist eine Nummer von 0 bis 255 (vizP), die Farbe dazu steht in einer Palette. */
-let vizP = new Uint8Array(VIZ * VIZ), vizQ = new Uint8Array(VIZ * VIZ), vizZuletzt = 0, vizLaut = 1, vizBass = 0, vizKraft = 0, vizZeit = 0;
-const vizBild = new ImageData(VIZ, VIZ), vizAus = new Uint32Array(vizBild.data.buffer), vizFarbe = new Uint32Array(256);
+let vizP, vizQ, vizZuletzt = 0, vizLaut = 1, vizBass = 0, vizKraft = 0, vizZeit = 0;
+let vizB = 0, vizH = 0, vizMx = 0, vizMy = 0, vizBild, vizAus; const vizFarbe = new Uint32Array(256);     // Breite, Höhe und Mitte der Zeichenfläche
+/** Stellt die Zeichenfläche auf ein neues Format um. */
+function vizFormat(b, h) { vizB = b; vizH = h; vizMx = (b - 1) / 2; vizMy = (h - 1) / 2; vizP = new Uint8Array(b * h); vizQ = new Uint8Array(b * h); vizBild = new ImageData(b, h); vizAus = new Uint32Array(vizBild.data.buffer); vizSzene = null; vizKraft = Math.max(vizKraft, .8); for (let i = 0; i < 20; i++) vizFliessen(.05); }     // mit Vorlauf, damit das Bild nicht schwarz beginnt
+/** Das Format für den ganzen Bildschirm am Handy: so viele Punkte wie das Quadrat am Computer, damit der Aufwand gleich bleibt. */
+const vizMasse = () => { const q = Math.sqrt(16384 / (innerWidth * innerHeight)); return [Math.round(innerWidth * q), Math.round(innerHeight * q)]; };
 const vizHoch = new Float32Array(VIZ_BAND), vizWelle = new Float32Array(VIZ), vizRe = new Float32Array(VIZ_N), vizIm = new Float32Array(VIZ_N);
 const vizFenster = Float32Array.from({ length: VIZ_N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / VIZ_N)), vizRand = Array.from({ length: VIZ_BAND + 1 }, (_, i) => Math.round(4 * (460 / 4) ** (i / VIZ_BAND)) + i * .5 | 0);
 const vizRgb = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;     // so liegen die Farben im Speicher
@@ -17300,7 +17314,9 @@ function vizMessen(dt) {
 }
 /* Fließende Bilder nach dem Vorbild des alten Windows Media Players: Jedes Bild entsteht aus dem vorigen, das ein Weg langsam verschiebt, und dazu kommen neue Linien aus der Schwingung.
    Es ist ein einziges Bild, das sich ständig langsam verwandelt: Alle Formen bestehen aus denselben zwölf Fäden, und bei einer Verwandlung wandert jeder Punkt eines Fadens von der alten zur neuen Stelle. Bewegung und Farbtöne wandern mit. Nichts wird überblendet. */
-const VIZ_M = (VIZ - 1) / 2, vizZahl = (von, bis) => von + Math.random() * (bis - von), vizAus1 = l => l[Math.random() * l.length | 0], vizSeite = () => Math.random() < .5 ? -1 : 1;
+const vizZahl = (von, bis) => von + Math.random() * (bis - von), vizAus1 = l => l[Math.random() * l.length | 0], vizSeite = () => Math.random() < .5 ? -1 : 1;
+/** Im Hochformat laufen Streifen und Wellenlinie von oben nach unten, so füllen sie den Bildschirm. */
+const vizHochkant = () => vizH > vizB;
 /** Wege: Woher kommt der Punkt x, y (von der Mitte aus) im nächsten Bild? */
 const vizWege = {
   spirale() { const d = vizSeite() * vizZahl(.02, .055), z = vizZahl(.93, .965); return (x, y) => { const c = Math.cos(d) * z, s = Math.sin(d) * z; return [x * c - y * s, x * s + y * c]; }; },
@@ -17312,19 +17328,19 @@ const vizWege = {
   schweif() { const w = vizZahl(0, 6.28), v = vizZahl(1.2, 1.9), d = vizSeite() * .025; return (x, y) => [x * .985 - y * d + Math.cos(w) * v, y * .985 + x * d + Math.sin(w) * v]; },
   kacheln() { const g = vizAus1([10, 12, 16]), z = vizZahl(.84, .92); return (x, y) => { const mx = (Math.floor(x / g) + .5) * g, my = (Math.floor(y / g) + .5) * g; return [mx * .97 + (x - mx) * z, my * .97 + (y - my) * z]; }; },
   /** Fast ruhig, für die Wellenlinie. */
-  ruhe() { return (x, y) => [x * .995, y * .955]; },
-  streifen() { const l = Array.from({ length: 64 }, () => vizZahl(.6, 3)), g = vizAus1([3, 4, 6]); return (x, y) => [x - Math.sign(x) * l[Math.floor(y / g) + 32], y * .985]; }
+  ruhe() { return vizHochkant() ? (x, y) => [x * .955, y * .995] : (x, y) => [x * .995, y * .955]; },
+  streifen() { const l = Array.from({ length: 160 }, () => vizZahl(.6, 3)), g = vizAus1([3, 4, 6]); return vizHochkant() ? (x, y) => [x * .985, y - Math.sign(y) * l[Math.floor(x / g) + 80]] : (x, y) => [x - Math.sign(x) * l[Math.floor(y / g) + 80], y * .985]; }
 };
 /** Ein Weg als Tabelle: je Punkt, aus welcher Spalte und Zeile er kommt, in Sechzehnteln eines Punkts. So lassen sich zwei Wege mischen. */
 function vizTabelle(name) {
-  const f = vizWege[name](), w = new Int16Array(VIZ * VIZ * 2), eng = v => Math.max(0, Math.min(VIZ * 16 - 17, v * 16));
-  for (let y = 0, i = 0; y < VIZ; y++) for (let x = 0; x < VIZ; x++) { const dx = x - VIZ_M, dy = y - VIZ_M, [a, b] = f(dx, dy, Math.hypot(dx, dy), Math.atan2(dy, dx)); w[i++] = eng(VIZ_M + a); w[i++] = eng(VIZ_M + b); }
+  const f = vizWege[name](), w = new Int16Array(vizB * vizH * 2), eng = (v, n) => Math.max(0, Math.min(n * 16 - 17, v * 16));
+  for (let y = 0, i = 0; y < vizH; y++) for (let x = 0; x < vizB; x++) { const dx = x - vizMx, dy = y - vizMy, [a, b] = f(dx, dy, Math.hypot(dx, dy), Math.atan2(dy, dx)); w[i++] = eng(vizMx + a, vizB); w[i++] = eng(vizMy + b, vizH); }
   return w;
 }
 /** Eine dünne Linie. Sie macht Punkte nur heller, nie dunkler. */
 function vizFaden(x0, y0, x1, y1, c) {
   const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)))), sx = (x1 - x0) / n, sy = (y1 - y0) / n;
-  for (let i = 0; i < n; i++, x0 += sx, y0 += sy) { const x = x0 + .5 | 0, y = y0 + .5 | 0; if (x0 >= 0 && y0 >= 0 && x < VIZ && y < VIZ) { const p = y * VIZ + x; if (vizP[p] < c) vizP[p] = c; } }
+  for (let i = 0; i < n; i++, x0 += sx, y0 += sy) { const x = x0 + .5 | 0, y = y0 + .5 | 0; if (x0 >= 0 && y0 >= 0 && x < vizB && y < vizH) { const p = y * vizB + x; if (vizP[p] < c) vizP[p] = c; } }
 }
 /** Die Schwingung an der Stelle v von 0 bis 1, am Anfang und Ende ruhig. */
 const vizSchwung = v => { const i = v * 95, a = i | 0; return (vizWelle[a] + (vizWelle[a + 1] - vizWelle[a]) * (i - a)) * Math.min(1, v * 9, (1 - v) * 9); };
@@ -17341,7 +17357,7 @@ const vizFormen = {
   /** Schleifen wie mit einem Spirografen. */
   schleifen(e, s, u, v, d, l) { const a = v * 2 * Math.PI, r = 12 + vizBass * 10, k = 4 + l * 12, w = a * (e.n * 2 + 1) - d * 2; vizX = Math.cos(a + d) * r + Math.cos(w) * k; vizY = Math.sin(a + d) * r + Math.sin(w) * k; },
   /** Die Wellenlinie: eine kräftige Schwingung von Rand zu Rand. */
-  linie(e, s, u, v) { vizX = (v - .5) * VIZ; vizY = -vizWelle[v * 127 | 0] * 54; },
+  linie(e, s, u, v) { const w = -vizWelle[v * 127 | 0]; if (vizHochkant()) { vizX = w * 42; vizY = (v - .5) * vizH; } else { vizX = (v - .5) * vizB; vizY = w * 54; } },
   /** Eine Schwingung quer durchs Bild, die sich langsam dreht. */
   welle(e, s, u, v, d, l) { vizQuer(d, (v - .5) * 95 * (.5 + .55 * l), vizSchwung(v) * 24); }
 };
@@ -17353,7 +17369,7 @@ function vizFaeden(a, b, k, d, l, c) {
       const u = i / (VIZ_P - 1), v = (s + u) / VIZ_F; let x = 0, y = 0, q = Math.max(0, Math.min(1, k * 1.6 - (1 - Math.abs(1 - 2 * v)) * .6)); q = q * q * (3 - 2 * q);
       if (q < 1) { vizFormen[a.form](a, s, u, v, d, l); x = vizX * (1 - q); y = vizY * (1 - q); }
       if (q > 0) { vizFormen[b.form](b, s, u, v, d, l); x += vizX * q; y += vizY * q; }
-      const dick = a.dick + ((b ? b.dick : a.dick) - a.dick) * q; x += VIZ_M; y += VIZ_M; if (i) { vizFaden(ax, ay, x, y, c); if (dick > .05) vizFaden(ax, ay + 1, x, y + 1, c * dick); } ax = x; ay = y;
+      const dick = a.dick + ((b ? b.dick : a.dick) - a.dick) * q; x += vizMx; y += vizMy; if (i) { vizFaden(ax, ay, x, y, c); if (dick > .05) vizFaden(ax, ay + 1, x, y + 1, c * dick); } ax = x; ay = y;
     }
   }
 }
@@ -17397,7 +17413,7 @@ function vizFliessen(dt) {
   const v = a.weg, w = b?.weg, m = Math.round(k * 256), p = vizP, q = vizQ, rest = b ? a.rest + (b.rest - a.rest) * k | 0 : a.rest;
   for (let i = 0, j = 0; i < q.length; i++, j += 2) {
     let x = v[j], y = v[j + 1]; if (w) { x += (w[j] - x) * m >> 8; y += (w[j + 1] - y) * m >> 8; }
-    const o = (y >> 4) * VIZ + (x >> 4); x &= 15; y &= 15; q[i] = ((p[o] * (16 - x) + p[o + 1] * x) * (16 - y) + (p[o + VIZ] * (16 - x) + p[o + VIZ + 1] * x) * y) * rest >> 16;
+    const o = (y >> 4) * vizB + (x >> 4); x &= 15; y &= 15; q[i] = ((p[o] * (16 - x) + p[o + 1] * x) * (16 - y) + (p[o + vizB] * (16 - x) + p[o + vizB + 1] * x) * y) * rest >> 16;
   }
   vizP = q; vizQ = p;
   const hell = (.3 + .7 * vizKraft) * (185 + 40 * z.laut + 30 * z.schub);
@@ -17414,6 +17430,7 @@ function vizFliessen(dt) {
 const vizTon3 = new Float32Array(12);
 function vizMalen() {
   const c = vizFlaeche, jetzt = performance.now(), dt = Math.min(.1, (jetzt - vizZuletzt) / 1000); if (!c?.isConnected) return; vizZuletzt = jetzt;
+  if (c.width !== vizB || c.height !== vizH) vizFormat(c.width, c.height);
   vizMessen(dt); vizFliessen(dt);
   for (let i = 0; i < vizP.length; i++) vizAus[i] = vizFarbe[vizP[i]];
   c.getContext('2d', { alpha: false }).putImageData(vizBild, 0, 0);
@@ -17906,6 +17923,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.75', ['Ausgepackte Alben haben jetzt feine Gebrauchsspuren wie eine alte Plattenhülle.']],
+  ['1.73', ['Am Handy füllt der Visualizer jetzt den ganzen Bildschirm. Tippst du darauf, rutschen die Knöpfe nach unten weg, und du siehst fast nur noch das Bild. Noch ein Tipp holt sie zurück. Mit dem kleinen Cover neben dem Titel kommst du wieder zum großen Cover.']],
   ['1.72', ['Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.', 'Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.', 'Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.']],
   ['1.71', ['Am Computer öffnest du die Warteschlange jetzt rechts neben deiner Musik, über den Knopf mit den drei Strichen in der Leiste unten. Dort siehst du auch, was vorher lief.', 'Am Computer steht oben rechts auf jeder Seite ein Suchfeld. Ein Klick zeigt, was du zuletzt gesucht hast.', 'Die Leiste unten am Computer ist jetzt durchsichtig wie Milchglas.']],
   ['1.70', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
@@ -19654,7 +19672,7 @@ const A = {
   setklein: () => { me.noKlein = !me.noKlein; keep(); route(); }, setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setplatte: () => { me.noPlatte = !me.noPlatte; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   wikija: () => { if (!me.wiki) A.setwiki(); }, wikinein: () => { me.wikiNein = true; keep(); route(); }, lrcja: () => { me.lrc = true; textForget(); keep(); textNow = null; textDraw(); }, lrcnein: () => { me.lrcNein = true; keep(); if (textNow?.d) textLines(textNow.d); },
   setwiki: () => { me.wiki = !me.wiki; me.wikiNein = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
-  viz: () => { me.vizAn = !me.vizAn; if (!me.vizAn) vizFrei(); keep(); route(); }, vizbild: () => { if (vizSzene) vizSzene.weiter = true; vizKraft = Math.max(vizKraft, .35); vizPause = 0; vizLos(); }, vizmobil: () => { vizMobil = true; vizFrei(); vizHinweis(); },
+  viz: () => { me.vizAn = !me.vizAn; keep(); if (blattOffen()) return vizWechsel(); if (!me.vizAn) vizFrei(); route(); }, vizfrei: () => { if (!blatt.classList.contains('frei')) vizWeit(); blatt.classList.toggle('frei'); }, vizbild: () => { if (vizSzene) vizSzene.weiter = true; vizKraft = Math.max(vizKraft, .35); vizPause = 0; vizLos(); }, vizmobil: () => { vizMobil = true; vizFrei(); vizHinweis(); },
   text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings'; },
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) springen(s); me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
   setbib: () => { me.noBib = !me.noBib; keep(); route(); }, bibcover: () => { me.bibCover = !me.bibCover; keep(); route(); }, bibload: () => { bibError = ''; bibPaint(); bibLoad(); }, bibadd: (d, b) => bibAdd(d.id, b), bibagain: d => { bibBad.delete(d.id); route(); },
@@ -20078,9 +20096,22 @@ const strich = d => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:non
 /** Nur Safari auf dem iPhone bietet einer Website die Auswahl von Lautsprecher und Kopfhörer an. */
 const ausgabe = () => ios && typeof audio.webkitShowPlaybackTargetPicker === 'function';
 const DOPPEL = zurueck => `<svg class="doppel" viewBox="0 0 38 22" aria-hidden="true"${zurueck ? ' style="transform:scaleX(-1)"' : ''}><path d="M1.500 1.500v19L18.500 11zM19.500 1.500v19L36.500 11z"/></svg>`;
+/** Der Visualizer füllt am Handy den ganzen Player (.vzg). #blatt hat dann die Klasse vz, und mit „frei“ sind die Knöpfe nach unten weggeschoben. */
+const vizLeinwand = () => { const [b, h] = vizMasse(); return `<canvas id="viz" width="${b}" height="${h}"></canvas>`; };
+/** Wie weit Titel und Zeitleiste nach unten rücken, bis sie am unteren Rand stehen. */
+function vizWeit() {
+  const u = blatt.querySelector('.unten'), i = u?.querySelector('[data-seek]'); if (!i) return; let y = 0; for (let e = i; e && e !== blatt; e = e.offsetParent) y += e.offsetTop;
+  blatt.style.setProperty('--fw', Math.max(0, blatt.clientHeight - y - i.offsetHeight - parseFloat(getComputedStyle(u).paddingBottom) - 14) + 'px');
+}
+/** Wechselt am Handy zwischen Cover und Visualizer. Beide liegen übereinander und blenden ineinander, neu gezeichnet wird nichts. */
+function vizWechsel() {
+  const g = blatt.querySelector('.vzg'), c = blatt.querySelector('.cov'), an = me.vizAn; c.dataset.act = an ? 'vizfrei' : 'viz'; c.setAttribute('aria-label', an ? tr`Knöpfe ein- und ausblenden` : tr`Visualizer`);
+  if (an) { if (!$('#viz')) g.insertAdjacentHTML('afterbegin', vizLeinwand()); vizLos(); void g.offsetWidth; blatt.classList.add('vz'); return; }
+  blatt.classList.remove('vz', 'frei'); $('#vizhin').textContent = ''; setTimeout(() => { if (me.vizAn) return; g.querySelector('canvas')?.remove(); vizLos(); vizFrei(); }, 400);
+}
 function blattHtml(t) {
-  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov" data-act="viz" role="button" tabindex="0" aria-label="${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', '', t.image, true)}</div>
-    <div class="unten"><div class="titel"><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}${hap()}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
+  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="vzg">${me.vizAn ? vizLeinwand() : ''}<i></i></div><div class="cov" data-act="${me.vizAn ? 'vizfrei' : 'viz'}" role="button" tabindex="0" aria-label="${me.vizAn ? tr`Knöpfe ein- und ausblenden` : tr`Visualizer`}">${art(srvBig(t.image), t.title, '', '', t.image, true)}</div>
+    <div class="unten"><p id="vizhin"></p><div class="titel"><button class="vzc" data-act="viz" aria-label="${tr`Cover zeigen`}">${art(t.image, t.title)}</button><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}${hap()}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
     <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${DOPPEL(1)}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${DOPPEL(0)}</button></div>
     ${ios ? '' : `<div class="laut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.leise}"/></svg><input type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.laut}"/></svg></div>`}
@@ -20096,11 +20127,11 @@ function blattRoute() {
   const s = history.state || {}, gemerkt = typeof s.unten === 'string', unten = gemerkt ? s.unten : main.childElementCount && shown !== 'playing' && shown !== 'hoerer' ? shown : '';
   if (!gemerkt) history.replaceState({ unten, vor: !!main.childElementCount && shown !== 'playing' && shown !== 'hoerer' }, '');
   if (!main.childElementCount || shown !== unten) seite(unten);
-  setz(blatt, (hoer ? hoerBlatt() : blattHtml(now())).replace('loading="lazy"', '')); blattVor(); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
+  const leinwand = blatt.querySelector('#viz'); setz(blatt, (hoer ? hoerBlatt() : blattHtml(now())).replace('loading="lazy"', '')); if (leinwand) blatt.querySelector('#viz')?.replaceWith(leinwand); blattVor(); blatt.classList.toggle('vz', !!me.vizAn && !hoer); if (!me.vizAn || hoer) blatt.classList.remove('frei'); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
   if (!reihe.hidden) reiheDraw(); reiheSetz(!!history.state?.liste);
   const neu = blatt.hidden, auf = neu || blatt.dataset.geht;
   if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; huel.classList.remove('durch'); if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); farbMeta(); } blattStand(1); }
-  drawBar(); mark(); tick(); paintSound();
+  drawBar(); mark(); tick(); paintSound(); if (blatt.classList.contains('frei')) setTimeout(vizWeit, 700);
   if (auf) { blattKlein(); blattFahrt(VOLL()).then(ok => ok && blattStand(2)); blatt.focus({ preventScroll: true }); }
 }
 /** Schließt die Ebene, nachdem die Adresse gewechselt hat. Ist sie schon hinausgezogen, verschwindet sie nur noch. */
@@ -20114,7 +20145,7 @@ async function blattSchliess() {
     huel.classList.add('durch'); if (blatt.dataset.fort) blattFrei(); else { blattKlein(); blattFahrt(blattMini(), 0, BLATT_ZU); const l = blattLauf; if (l) setTimeout(() => { if (blattLauf === l) blattFrei(); }, BLATT_FREI); }
     await blattLauf?.p;
   }
-  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); huel.classList.remove('durch'); blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
+  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); huel.classList.remove('durch'); blatt.hidden = schleier.hidden = true; blatt.classList.remove('frei'); blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
 }
 /* Die Bewegung des Players: Der Mini-Player wächst zum großen Player und schrumpft beim Schließen wieder in sich zusammen.
    Ein Stand sagt, wo die Fläche gerade steht: o oben und u unten (Punkte am Bildschirm), x links, s Breite, c das Cover [x, y, Größe], f wie offen (1 groß, 0 klein), g wie dunkel die Seite dahinter ist, r und rc die Rundung.
@@ -20133,7 +20164,7 @@ function blattMini() {
 /** Legt das schon geladene kleine Cover unter das große, damit vom ersten Augenblick an ein Bild da ist. */
 function blattVor() {
   const vl = document.createElement('i'); vl.className = 'vl'; blatt.querySelector('.cov')?.append(vl);
-  const i = blatt.querySelector('.cov>img.art'), k = bar.querySelector('.now img.art'); if (!i || !k?.naturalWidth || !(k.dataset.cov ? k.dataset.cov === i.dataset.cov : k.src === i.src)) return;
+  if (me.vizAn) return; const i = blatt.querySelector('.cov>img.art'), k = bar.querySelector('.now img.art'); if (!i || !k?.naturalWidth || !(k.dataset.cov ? k.dataset.cov === i.dataset.cov : k.src === i.src)) return;
   const v = document.createElement('canvas'), m = Math.min(1, 480 / Math.max(k.naturalWidth, k.naturalHeight)); v.className = 'vor'; v.width = k.naturalWidth * m; v.height = k.naturalHeight * m;
   try { v.getContext('2d').drawImage(k, 0, 0, v.width, v.height); i.before(v); } catch { /* dann eben gleich das große */ }
 }
@@ -20153,7 +20184,7 @@ function blattMix(a, b, q) {
 function blattTeile(z) {
   const H = innerHeight, y = z.u - H * z.s, alle = (w, st) => [...blatt.querySelectorAll(w)].map(e => [e, st]), px = n => n.toFixed(2) + 'px';
   return [[huel, { transform: `translate3d(${px(z.x)},${px(y)},0) scale(${z.s.toFixed(5)})` }, { borderRadius: px(z.r) }], [blatt, { transform: `translate3d(0,${px((z.o - y) / z.s)},0)` }, { borderRadius: px(z.r) }],
-    ...alle('.cov', { transform: `translate3d(${px(z.c[0])},${px(z.c[1])},0) scale(${z.c[2].toFixed(5)})` }).map(x => [...x, { borderRadius: px(z.rc) }]),
+    ...alle('.cov', { transform: `translate3d(${px(z.c[0])},${px(z.c[1])},0) scale(${z.c[2].toFixed(5)})` }).map(x => [...x, { borderRadius: px(z.rc) }]), ...(blatt.classList.contains('vz') ? [...alle('.cov', { opacity: (1 - grenz((z.f - .25) / .5)).toFixed(3) }), ...alle('.vzg', { opacity: grenz((z.f - .15) / .5).toFixed(3) })] : []),
     ...alle(':scope>.unten,:scope>.zieher', { opacity: grenz((z.f - .4) / .45).toFixed(3) }), ...alle('.grund,.vl', { opacity: grenz(z.f / .4).toFixed(3) }), ...alle('.mini', { opacity: grenz((.7 - z.f) / .2).toFixed(3) }), [schleier, { opacity: z.g.toFixed(3) }],
     // Der echte Mini-Player ist Milchglas, sein Abbild nicht. Beide gehen ineinander über und federn gemeinsam, sonst blitzt es am Anfang und am Ende oder die Schrift steht doppelt da.
     [bar, { opacity: grenz((.1 - z.f) / .05).toFixed(3), transform: `translate3d(0,${px(barOben == null ? 0 : z.o - barOben)},0)` }], ...alle('.mini>i', { opacity: grenz(z.f / .05).toFixed(3) })];
@@ -20161,7 +20192,7 @@ function blattTeile(z) {
 /** Stellt den Player still hin. Ohne Stand räumt es auf. */
 function blattSetz(z) {
   blattIst = z; huel.classList.toggle('geht', !!z);
-  if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, bar, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
+  if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, bar, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl,.vzg')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
   if (!z) { blatt.style.transition = 'none'; void blatt.offsetWidth; blatt.style.transition = ''; }     // sonst blendet der Grund erst langsam ein, und die Seite schimmert durch
 }
 /** Hält eine laufende Bewegung an, genau dort, wo sie gerade ist. */
@@ -20221,6 +20252,7 @@ async function reiheSetz(auf) {
 ziehZu(reihe, { oben: t => !t.closest('.rollt') || reihe.querySelector('.rollt').scrollTop <= 0, nicht: '.grip', zu: () => history.back() });
 addEventListener('popstate', () => { if (location.hash === '#playing' && blattOffen()) reiheSetz(!!history.state?.liste); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !blattOffen() || dlg.open || bild.open || textBox.open) return; reihe.hidden ? blattZurueck() : history.back(); });
+blatt.addEventListener('click', e => { if (blatt.classList.contains('frei') && !e.target.closest('button,a,.cov')) A.vizfrei(); });     // sind die Knöpfe weg, holt ein Tipp irgendwohin sie zurück
 blatt.addEventListener('contextmenu', e => { if (e.target.closest('.cov')) e.preventDefault(); });
 /* ---------- Bewegungen zum Fühlen ----------
    Was man drückt, bekommt die Klasse .druck, den Rest macht das CSS. :active reicht dafür nicht: Je nach Browser kommt es am Handy spät oder gar nicht. Bei Listen und Covern wartet die Klasse einen Augenblick, damit beim Rollen nichts zuckt.
