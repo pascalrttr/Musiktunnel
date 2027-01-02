@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-yCnSqXghqKKoVcm3dUbZBtD8yw8sh7TpFfz4A4PZi0U='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-lesQR++ZmDmQvN1bvbJKQZEpTqPf4shluw3SL/m9diY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -237,7 +237,7 @@ img.art[data-act]{cursor:zoom-in}
 #huelle{position:fixed;z-index:10;inset:0;overflow:hidden;pointer-events:none;transform-origin:0 0}#schleier{position:fixed;z-index:9;inset:0;background:#000;opacity:0;pointer-events:none}#schleier[hidden]{display:none}
 #huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}
 #blatt .mini,#blatt .grund{position:absolute;inset:0;background:var(--bg);pointer-events:none}#huelle.geht>#blatt{background:none}#blatt .zieher,#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
-#bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
+#bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
 html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
 #blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
@@ -18867,7 +18867,8 @@ function route() {
   if (h === 'playing' && hoer) { history.replaceState(history.state, '', '#hoerer'); return route(); } if (h === 'hoerer' && !hoer && now()) { history.replaceState(history.state, '', '#playing'); return route(); }
   if ((h === 'playing' ? now() : h === 'hoerer' && hoer) && blattAn()) return blattRoute();
   // Liegt die Seite schon richtig darunter, schließt sich erst der Player. Neu gezeichnet wird danach, dann ruckelt nichts.
-  if (blattOffen() && shown === h && !dzWide.matches) return void blattWeg().then(() => { if (!blattOffen() && shown === h && decodeURIComponent(location.hash.slice(1)) === h) seite(h); });
+  // Kommt währenddessen Neues dazu, etwa die Kapitel eines Buchs, steht es danach gleich mit da.
+  if (blattOffen() && shown === h && !dzWide.matches) { const weg = blattWeg(); if (blattDanach) return; blattDanach = true; return void weg.then(() => { blattDanach = false; const h = decodeURIComponent(location.hash.slice(1)); if (!blattOffen() && shown === h) seite(h); }); }
   seite(h); blattWeg();
 }
 /** Zeichnet die Seite zu einer Adresse in #main. */
@@ -19709,8 +19710,10 @@ function blattRoute() {
   if (auf) { blattKlein(); blattFahrt(VOLL()).then(ok => ok && blattStand(2)); blatt.focus({ preventScroll: true }); }
 }
 /** Schließt die Ebene, nachdem die Adresse gewechselt hat. Ist sie schon hinausgezogen, verschwindet sie nur noch. */
-async function blattWeg() {
-  if (blatt.hidden || blatt.dataset.geht) return; blatt.dataset.geht = 1; blattStand(1); reiheSetz(false);
+let blattZu = null, blattDanach = false;
+const blattWeg = () => blatt.hidden ? Promise.resolve() : blatt.dataset.geht ? blattZu : blattZu = blattSchliess();
+async function blattSchliess() {
+  blatt.dataset.geht = 1; blattStand(1); reiheSetz(false);
   if (!dzWide.matches && !blatt.dataset.fort) { blattKlein(); await blattFahrt(blattMini(), 0, .8); }
   if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
   if (!ruhig.matches && !dzWide.matches) bar.animate([{ boxShadow: '0 0 0 #0000', backgroundColor: 'var(--bg)' }, {}], 220);
