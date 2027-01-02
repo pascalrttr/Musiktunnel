@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-L3kzOPuSZEmn/DLRSmwoM5LMFE/u8veZzFDGMi55Ysc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-1MYvL3whA0bVCsVxfX+0S++CrrOZeohRkrMBq4szip8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -13610,6 +13610,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Zufällige Reihenfolge": "Shuffle",
    "Am Handy füllt der Visualizer jetzt den ganzen Bildschirm. Tippst du darauf, rutschen die Knöpfe nach unten weg, und du siehst fast nur noch das Bild. Noch ein Tipp holt sie zurück. Mit dem kleinen Cover neben dem Titel kommst du wieder zum großen Cover.": "On your phone, the visualizer now fills the whole screen. Tap it and the buttons slide away, leaving almost nothing but the picture. Tap again to bring them back. The small cover next to the title takes you back to the big cover.",
    "Knöpfe ein- und ausblenden": "Show or hide buttons",
+   "Der Visualizer nimmt jetzt die Farben aus dem Cover des Songs. Beim nächsten Song gehen sie weich in die neuen Farben über.": "The visualizer now uses the colors of the song's cover. With the next song, they blend softly into the new ones.",
    "Songtext": "Lyrics",
    "Visualizer": "Visualizer",
    "Als Nächstes": "Up next",
@@ -17247,8 +17248,8 @@ function vizLos() {
   if (vizTon && vizTon.id !== now()?.id) vizFrei();
   const c = $('#viz'); if (!c || dz.edit) { if (vizTon && !vizTon.x) vizFrei(); clearTimeout(vizUhr); vizUhr = 0; if (vizFlaeche) { vizSicht.disconnect(); vizFlaeche = null; } return; }
   if (c.closest('#blatt')) { const [b, h] = vizMasse(); if (Math.abs(c.width - b) > 4) { c.width = b; c.height = h; if (c === vizFlaeche) vizMalen(); } }     // gedreht
-  if (c !== vizFlaeche) { vizSicht.disconnect(); vizDa = true; vizFlaeche = c; vizSicht.observe(c); vizHinweis(); vizMalen(); }
-  if (!vizUhr) vizTakt();
+  if (c !== vizFlaeche) { vizFarben(); vizSicht.disconnect(); vizDa = true; vizFlaeche = c; vizSicht.observe(c); vizHinweis(); vizMalen(); }
+  vizFarben(); if (!vizUhr) vizTakt();
 }
 function vizTakt() {
   vizUhr = 0; if (!vizFlaeche?.isConnected || document.hidden) return;
@@ -17390,8 +17391,39 @@ const vizToene = ['12021c 5a3aa0 b79bf0 ffffff', '050a1c 5a1a86 5fd49a e6fff0', 
 function vizHsv(z) {
   return z.split(' ').flatMap(f => { const [r, g, b] = [0, 2, 4].map(i => parseInt(f.slice(i, i + 2), 16) / 255), m = Math.max(r, g, b), c = m - Math.min(r, g, b); return [c ? (m === r ? (g - b) / c + 6 : m === g ? (b - r) / c + 2 : (r - g) / c + 4) % 6 : -1, m ? c / m : 0, m]; });
 }
-/** Farbton h von 0 bis 6, Ergebnis ab Stelle o in vizTon3. */
-function vizTonRgb(o, h, s, v) { for (let i = 0; i < 3; i++) { const k = (h + 5 - i * 2 + 6) % 6; vizTon3[o + i] = 255 * v * (1 - s * Math.max(0, Math.min(1, k, 4 - k))); } }
+/** Farbton h von 0 bis 6 (-1: grau), Ergebnis ab Stelle o in ziel. */
+function vizTonRgb(ziel, o, h, s, v) { for (let i = 0; i < 3; i++) { const k = (h + 5 - i * 2 + 6) % 6; ziel[o + i] = 255 * v * (1 - s * Math.max(0, Math.min(1, k, 4 - k))); } }
+/* Farben aus dem Cover: vizRechnen sucht die wichtigsten Farben des Covers und mischt daraus Töne wie in vizToene. Farbton und Buntheit bleiben, nur die Helligkeit passt sich an, damit die Linien zu sehen sind.
+   Lässt sich ein Cover nicht lesen oder fehlt es, gelten die festen Töne. */
+const vizTonMerk = new Map(); let vizTonFuer = null, vizCoverTon = null;
+/** Aus 24 mal 24 Bildpunkten: bis zu sechs Töne. */
+function vizRechnen(px) {
+  const lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, p = [];
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 128) continue; const r = lin(px[i]), g = lin(px[i + 1]), b = lin(px[i + 2]);
+    const l = Math.cbrt(.4122 * r + .5363 * g + .0515 * b), m = Math.cbrt(.2119 * r + .6807 * g + .1074 * b), s = Math.cbrt(.0883 * r + .2817 * g + .63 * b);
+    p.push([.2105 * l + .7936 * m - .0041 * s, 1.978 * l - 2.4286 * m + .4506 * s, .0259 * l + .7828 * m - .8087 * s]);
+  }
+  if (!p.length) return null;
+  // Ähnliche Punkte sammeln sich um bis zu sechs Farben. Die Helligkeit zählt dabei weniger als der Farbton.
+  const weit = (x, y) => (x[0] - y[0]) ** 2 * .3 + (x[1] - y[1]) ** 2 + (x[2] - y[2]) ** 2, mitte = l => l.reduce((a, x) => a.map((v, i) => v + x[i] / l.length), [0, 0, 0]);
+  let k = [mitte(p)]; while (k.length < 6) { const d = p.map(x => Math.min(...k.map(y => weit(x, y)))), m = Math.max(...d); if (m < .004) break; k.push(p[d.indexOf(m)]); }
+  let g; for (let n = 0; n < 6; n++) { g = k.map(() => []); for (const x of p) { let a = 0; for (let i = 1; i < k.length; i++) if (weit(x, k[i]) < weit(x, k[a])) a = i; g[a].push(x); } g = g.filter(l => l.length); k = g.map(mitte); }
+  const alle = k.map(([L, A, B], i) => ({ L, C: Math.hypot(A, B), h: Math.atan2(B, A), w: g[i].length / p.length })).filter(x => x.w > .02), wert = x => Math.sqrt(x.w) * x.C;
+  const bunt = alle.filter(x => x.C > .04).sort((x, y) => wert(y) - wert(x)).slice(0, 4), wahl = bunt.length ? bunt : [...alle].sort((x, y) => y.w - x.w).slice(0, 2), nach = [...alle].sort((x, y) => x.L - y.L), eng = (v, a, b) => Math.max(a, Math.min(b, v));
+  const dunkel = nach[0], hell = nach.at(-1), grund = cfHex(eng(dunkel.L, .06, .17), Math.min(dunkel.C, .05), dunkel.h), glanz = cfHex(Math.max(hell.L, .9), Math.min(hell.C, .07), hell.h), toene = [];
+  for (let i = 0; i < wahl.length; i++) for (let j = wahl.length > 1 ? i + 1 : i; j < wahl.length; j++) { const [a, b] = [wahl[i], wahl[j]].sort((x, y) => x.L - y.L); toene.push(vizHsv([grund, cfHex(eng(a.L, .3, .48), a.C, a.h), cfHex(eng(b.L, .66, .82), b.C, b.h), glanz].map(x => x.slice(1)).join(' '))); }
+  return toene;
+}
+/** Holt die Farben des laufenden Covers. Bis sie da sind, bleiben die bisherigen, danach gleitet das Bild hinüber. */
+function vizFarben() {
+  const src = now()?.image || ''; if (src === vizTonFuer) return; vizTonFuer = src;
+  const setzen = t => { if (vizTonFuer !== src) return; vizCoverTon = t; for (const e of [vizSzene?.jetzt, vizSzene?.dann]) if (e) e.ton = vizTonWahl(e.art); }, da = vizTonMerk.get(src);
+  if (da || !hasPic(src)) return setzen(da || null);
+  if (!vizCoverTon) { const g = coverFarbeDa(src)?.grund; if (g) vizCoverTon = vizRechnen([0, 2, 4].map(i => parseInt(g.slice(i + 1, i + 3), 16)).concat(255)); }     // die Farbe des Players ist oft schon bekannt
+  cfHolen(src, vizRechnen).then(t => { if (t) { vizTonMerk.set(src, t); if (vizTonMerk.size > 60) vizTonMerk.delete(vizTonMerk.keys().next().value); } setzen(t); }, () => setzen(null));
+}
+const vizTonWahl = (art, alt) => { if (!vizCoverTon && art.ton) return art.ton; const l = vizCoverTon || vizToene, neu = l.filter(t => t !== alt); return vizAus1(neu.length ? neu : l); };
 /** Die Szenen. rest: wie viel vom vorigen Bild bleibt, von 256. */
 const vizSzenen = [
   { wege: ['spirale', 'strudel', 'strahlen', 'raute'], formen: ['arme'] },
@@ -17405,7 +17437,7 @@ const VIZ_WANDEL = 14; let vizSzene = null, vizFolge = [];     // VIZ_WANDEL: Se
 function vizNaechste(alt) {
   if (!vizFolge.length) { vizFolge = mix([...vizSzenen]); if (vizFolge[0] === alt?.art) vizFolge.push(vizFolge.shift()); }
   const art = vizFolge.shift();
-  return { art, weg: vizTabelle(vizAus1(art.wege)), rest: art.rest || 248, ton: art.ton || vizAus1(vizToene.filter(t => t !== alt?.ton)), form: vizAus1(art.formen), dick: art.dick || 0, n: vizAus1([4, 6]), bogen: vizSeite() * vizZahl(.2, 1.5), sinn: vizSeite() };
+  return { art, weg: vizTabelle(vizAus1(art.wege)), rest: art.rest || 248, ton: vizTonWahl(art, alt?.ton), form: vizAus1(art.formen), dick: art.dick || 0, n: vizAus1([4, 6]), bogen: vizSeite() * vizZahl(.2, 1.5), sinn: vizSeite() };
 }
 function vizFliessen(dt) {
   const z = vizSzene ||= { jetzt: vizNaechste(), dann: null, k: 0, bis: vizZeit + 7, dreh: 0, eilig: false, laut: .3, mittel: .3, schlag: 0, schub: 0 }, t = vizZeit;
@@ -17430,14 +17462,15 @@ function vizFliessen(dt) {
   z.dreh += dt * vizKraft * (b ? a.sinn + (b.sinn - a.sinn) * k : a.sinn) * (.35 + z.laut * .9 + z.schub * 1.6);
   vizFaeden(a, b, z.k, z.dreh, z.laut, hell);
   const mehr = 1 + z.schub * .12;
+  // Farben: Beim Verwandeln mischen sich die Töne direkt, so taucht dazwischen kein fremder Farbton auf. Ein neuer Song gleitet in gut einer Sekunde hinüber.
+  const gleich = z.farbe ? Math.min(1, dt * 2.5) : 1; z.farbe = true;
   for (let i = 0; i < 12; i += 3) {
-    let [h, s, v] = a.ton.slice(i, i + 3);
-    if (b) { let [g, u, w] = b.ton.slice(i, i + 3); if (h < 0) h = g; if (g < 0) g = h; const d = (g - h + 9) % 6 - 3; h += d * k; s += (u - s) * k; v += (w - v) * k; }
-    vizTonRgb(i, (h + 12) % 6, s, v);
+    vizTonRgb(vizZiel, i, ...a.ton.slice(i, i + 3)); if (b) { vizTonRgb(vizZiel2, i, ...b.ton.slice(i, i + 3)); for (let j = i; j < i + 3; j++) vizZiel[j] += (vizZiel2[j] - vizZiel[j]) * k; }
+    for (let j = i; j < i + 3; j++) vizTon3[j] += (vizZiel[j] - vizTon3[j]) * gleich;
   }
   for (let i = 0, f = vizTon3; i < 256; i++) { const x = Math.min(2.999, (i / 255) ** 1.35 * mehr * 3), s = x | 0, g = x - s, o = s * 3; vizFarbe[i] = vizRgb(f[o] + (f[o + 3] - f[o]) * g, f[o + 1] + (f[o + 4] - f[o + 1]) * g, f[o + 2] + (f[o + 5] - f[o + 2]) * g); }
 }
-const vizTon3 = new Float32Array(12);
+const vizTon3 = new Float32Array(12), vizZiel = new Float32Array(12), vizZiel2 = new Float32Array(12);
 function vizMalen() {
   const c = vizFlaeche, jetzt = performance.now(), dt = Math.min(.1, (jetzt - vizZuletzt) / 1000); if (!c?.isConnected) return; vizZuletzt = jetzt;
   if (c.width !== vizB || c.height !== vizH) vizFormat(c.width, c.height);
@@ -17932,6 +17965,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.77', ['Der Visualizer nimmt jetzt die Farben aus dem Cover des Songs. Beim nächsten Song gehen sie weich in die neuen Farben über.']],
   ['1.76', ['Die Einstellungen sind aufgeräumt: Alles steckt in wenigen Gruppen, die du zum Öffnen antippst. Version und Updates siehst du sofort. Am Computer findest du dort jetzt auch Sicherung und Sprache.']],
   ['1.75', ['Ausgepackte Alben haben jetzt feine Gebrauchsspuren wie eine alte Plattenhülle.']],
   ['1.73', ['Am Handy füllt der Visualizer jetzt den ganzen Bildschirm. Tippst du darauf, rutschen die Knöpfe nach unten weg, und du siehst fast nur noch das Bild. Noch ein Tipp holt sie zurück. Mit dem kleinen Cover neben dem Titel kommst du wieder zum großen Cover.']],
