@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-6kHNwqjunR5YH0wSBTeONI7BP62HGgV+W1GuAoGWxn0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-HO48cMAeTFLVcZUTEmugdlDvlatGRSFAEM2M54nYSTQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -18995,17 +18995,17 @@ function flugCover(c) { const a = flugBild(c), voll = a && flugBild(c), e = docu
 function flugOrt(c) { const q = c?.isConnected && c.getBoundingClientRect(); return q && q.width && q.top > -q.height * .4 && q.bottom < innerHeight - 60 + q.height * .4 && q.left > -q.width * .4 && q.right < innerWidth + q.width * .4 ? { x: q.left, y: q.top, w: q.width, h: q.height, r: parseFloat(getComputedStyle(c).borderRadius) || 0 } : null; }
 /** Beendet eine laufende Bewegung sofort und räumt auf. */
 function flugEnde() { const f = flugLauf; if (!f) return; flugLauf = null; f.a.forEach(a => a.cancel()); f.weg.forEach(e => e.remove()); f.fertig(); }
-/** Spielt teile ([Element, q => Stil]) ab. q läuft von 0 nach 1, beim Nachfedern kurz darüber. Erst wird einmal gemalt, sonst fehlen am Anfang Bilder. */
+/** Spielt teile ([Element, q => Stil]) ab. q läuft von 0 nach 1, beim Nachfedern kurz darüber. Los geht es erst, wenn die neue Seite gemalt ist und die Bilder wieder gleichmäßig kommen. Sonst ist auf langsamen Handys nur noch das Ende zu sehen. */
 function flugLos(teile, weg, fertig, { w = 15, d = 1, v = 0, ms = 560 } = {}) {
   const f = flugLauf = { a: [], weg, fertig }, n = Math.round(ms / 20), q = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : 1 - feder(1, v, ms * i / n / 1000, w, d));
   for (const [e, stil] of teile) { const a = e.animate(q.map(stil), { duration: ms, fill: 'both' }); a.pause(); f.a.push(a); }
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (flugLauf === f) f.a.forEach(a => a.play()); })); f.a[0].finished.then(() => { if (flugLauf === f) f.ende ? f.ende() : flugEnde(); }, () => {});
+  let um = 0, zahl = 0; requestAnimationFrame(function los(t) { if (flugLauf !== f) return; const weit = t - um; um = t; if (++zahl < 3 || weit > 40 && zahl < 7) return void requestAnimationFrame(los); f.a.forEach(a => a.play()); }); f.a[0].finished.then(() => { if (flugLauf === f) f.ende ? f.ende() : flugEnde(); }, () => {});
   return f;
 }
 const flugKasten = (x, y, s, t = s) => `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)},${t.toFixed(5)})`, flugDiv = (id, ...k) => { const e = document.createElement('div'); e.id = id; e.ariaHidden = 'true'; e.append(...k.filter(Boolean)); document.body.append(e); return e; };
 /** Ein neu geöffnetes Album. tipp: das angetippte Cover samt Ort und Abbild, falls es eins gab. */
 function albAuf(tipp) {
-  if (ruhig.matches || blattOffen()) return; albDrunter(); const W = innerWidth, H = innerHeight, cov = main.querySelector('.alb .in>.art'), fertig = () => { document.documentElement.classList.remove('fliegt'); if (!albZieht) albWeg(); };
+  if (ruhig.matches || blattDeckt()) return; albDrunter(); const W = innerWidth, H = innerHeight, cov = main.querySelector('.alb .in>.art'), fertig = () => { document.documentElement.classList.remove('fliegt'); if (!albZieht) albWeg(); };
   if (!tipp || !cov) return void flugLos([[main, q => ({ transform: `translate3d(0,${((1 - Math.min(1, q)) * H).toFixed(1)}px,0)` })]], [], fertig, { w: 17 });
   const { ort: o, bild } = tipp, schleier = document.createElement('b'), flaeche = document.createElement('i'), b = cov.offsetWidth, hoch = cov.offsetHeight; flaeche.style.background = getComputedStyle(main).getPropertyValue('--bg'); bild.style.cssText = `width:${b}px;height:${hoch}px`;
   const platte = flugDiv('platte', schleier, flaeche), flug = flugDiv('flug', bild), k = q => Math.min(1, q); $('#drunter').after(platte); document.documentElement.classList.add('fliegt');
@@ -19017,8 +19017,9 @@ function albAuf(tipp) {
 }
 /** Merkt sich die alte Ansicht, bevor gezeichnet wird. Ihre Cover wandern zum Teil in die neue Ansicht, an ihrer Stelle bleibt ein Abbild. */
 function flugVor(h) {
+  if (shown === h) return null;     // dieselbe Seite noch einmal, weil Daten nachkamen: Ein laufender Übergang geht einfach weiter
   const um = performance.now(), zur = um - flugZurueck < 900, z = flugVon, t = flugTipp; flugVon = null; if (zur || z) flugZurueck = 0; flugTipp = null; flugEnde();
-  if (shown === h || !shown || !main.childElementCount || dzWide.matches || dz.edit || window.GESTALTEN || ruhig.matches || document.hidden || blattOffen()) return null;
+  if (!shown || !main.childElementCount || dzWide.matches || dz.edit || window.GESTALTEN || ruhig.matches || document.hidden || blattDeckt()) return null;
   const nr = history.state?.nr; if (nr != null && nr < albNr && !zur && !z) return null;     // mit der Wischgeste vom Browser: Der bewegt die Seite schon selbst
   if (h.startsWith('album-')) { const ort = t && t.h === h && um - t.um < 1500 && flugOrt(t.c), bild = ort && flugCover(t.c); return { auf: bild ? { ort, bild, c: t.c } : null }; }
   const alt = { h: shown, y: scrollY, klasse: main.className, stil: main.style.cssText, grund: getComputedStyle(main).getPropertyValue('--bg'), z, k: document.createDocumentFragment(), sicht: new Set([...main.querySelectorAll('img.art')].slice(0, 200).filter(flugOrt)) };
@@ -19921,7 +19922,7 @@ function reiheHtml() {
   const up = me.queue.slice(me.at + 1, me.at + 101).map(live);
   return `<button class="zieher" data-act="listezu" aria-label="${tr`Warteschlange schließen`}"></button><header><h2>${tr`Als Nächstes`}</h2><button class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button>${repBtn('')}</header><div class="rollt">${up.length ? rows('queue', up, { queue: me.at + 1 }) : `<p>${tr`Die Warteschlange ist leer.`}</p>`}</div>`;
 }
-const blattOffen = () => !blatt.hidden, blattStand = o => { const w = document.documentElement.classList; w.toggle('blattda', o !== 0); w.toggle('blattzu', o === 2); for (const e of [main, $('#nav'), bar]) e.inert = o !== 0; };     // 0 weg, 1 bewegt sich, 2 deckt alles ab
+const blattOffen = () => !blatt.hidden, blattDeckt = () => blattOffen() && !huel.classList.contains('durch'), blattStand = o => { const w = document.documentElement.classList; w.toggle('blattda', o !== 0); w.toggle('blattzu', o === 2); for (const e of [main, $('#nav'), bar]) e.inert = o !== 0; };     // 0 weg, 1 bewegt sich, 2 deckt alles ab
 /** Zeichnet den Player und öffnet ihn, wenn er noch zu ist. */
 function blattRoute() {
   const s = history.state || {}, gemerkt = typeof s.unten === 'string', unten = gemerkt ? s.unten : main.childElementCount && shown !== 'playing' && shown !== 'hoerer' ? shown : '';
@@ -19946,7 +19947,6 @@ async function blattSchliess() {
     await blattLauf?.p;
   }
   if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); huel.classList.remove('durch'); blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
-  if (!ruhig.matches && !dzWide.matches) bar.animate([{ boxShadow: '0 0 0 #0000', backgroundColor: 'var(--bg)' }, {}], 220);
 }
 /* Die Bewegung des Players: Der Mini-Player wächst zum großen Player und schrumpft beim Schließen wieder in sich zusammen.
    Ein Stand sagt, wo die Fläche gerade steht: o oben und u unten (Punkte am Bildschirm), x links, s Breite, c das Cover [x, y, Größe], f wie offen (1 groß, 0 klein), g wie dunkel die Seite dahinter ist, r und rc die Rundung.
