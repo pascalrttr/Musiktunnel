@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-XdueoV+ISWCNyDwL8nEltxNVlktJfZ7qtcP+yONYIrg='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-B8e0XeNaRWqAamQocysDvh+ASCQYAV8boikzNh0sj44='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -12740,6 +12740,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
  "en": {
   "name": "English",
   "texte": {
+   "Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.": "The Search page is now called “Discover”. It also shows all albums that are still wrapped.",
+   "Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.": "In the app, the music library is now called “Musiktunnel Explore”. Your recaps are at the very bottom of the page.",
    "{n} neue Releases": {
     "one": "{n} new release",
     "other": "{n} new releases"
@@ -13297,15 +13299,15 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Einzelne Alben": "Single albums",
    "Hier ist gerade nichts gespeichert.": "Nothing saved here right now.",
    "Unter dieser Adresse liegt keine Musikbibliothek.": "There’s no music library at this address.",
-   "Die Musikbibliothek ist gerade nicht erreichbar.": "The music library can’t be reached right now.",
+   "Musiktunnel Explore ist gerade nicht erreichbar.": "Musiktunnel Explore can’t be reached right now.",
    "Erneut versuchen": "Try again",
-   "Musikbibliothek wird geladen …": "Loading the music library …",
+   "Musiktunnel Explore wird geladen …": "Loading Musiktunnel Explore …",
    "Cover kommen direkt von den Servern der Künstler*innen. Diese sehen dann deine IP-Adresse.": "Covers come straight from the artists’ servers. Those servers will see your IP address.",
    "Cover zeigen": "Show covers",
-   "Neu in der Musikbibliothek": "New in the music library",
-   "Musikbibliothek": "Music library",
-   "Musikbibliothek in der Suche zeigen": "Show the music library in Search",
-   "Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler*innen. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.": "Music we picked for you. The app loads the list when you open Search. The music comes straight from the artists’ servers. As with any website, these servers see your IP address.",
+   "Musiktunnel Explore": "Musiktunnel Explore",
+   "Discover": "Discover",
+   "Musiktunnel Explore in Discover zeigen": "Show Musiktunnel Explore in Discover",
+   "Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du Discover öffnest. Die Musik kommt direkt von den Servern der Künstler*innen. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.": "Music we picked for you. The app loads the list when you open Discover. The music comes straight from the artists’ servers. As with any website, these servers see your IP address.",
    "Eine andere Liste benutzen": "Use a different list",
    "Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.": "Anyone can offer their own music library. Enter the address of their list here. Empty means musiktunnel.de.",
    "Keine neuen Folgen.": "No new episodes.",
@@ -13569,7 +13571,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Wiederholen: aus": "Repeat: off",
    "Wiederholen: alle": "Repeat: all",
    "Wiederholen: diesen Song": "Repeat: this song",
-   "Aus der Musikbibliothek": "From the music library",
+   "Aus Musiktunnel Explore": "From Musiktunnel Explore",
    "Normal": "Normal",
    "Größe des Covers": "Cover size",
    "Cover größer ziehen": "Drag to enlarge the cover",
@@ -13810,7 +13812,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Diesen Feed öffnen": "Open this feed",
    "Podcasts zu „{0}“ suchen": "Search podcasts for “{0}”",
    "Zu {0} % gehört": "{0}% played",
-   "Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie über die Suche.": "The podcasts you subscribe to will appear here. Use search to find them.",
+   "Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie unter „Discover“.": "The podcasts you subscribe to will appear here. You can find them under “Discover”.",
    "Podcasts suchen": "Search podcasts",
    "Abonnieren": "Subscribe",
    "Als Podcast abonnieren": "Subscribe as podcast",
@@ -17814,6 +17816,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.62', ['Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.', 'Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.']],
   ['1.61', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Ein kleiner Hinweis sagt dir Bescheid. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
   ['1.58', ['Songs in Listen wischen sich jetzt zäh wie ein Gummiband: Sie kleben kurz, ziehen nach und federn weich in ihre Form.', 'Der Player am Handy schließt sich sanfter. Beim Herunterziehen wird er zur Karte und federt dann in den Mini-Player.', 'Ist am Gerät „Bewegung reduzieren“ an, kannst du die Bewegungen in den Einstellungen nur für Musiktunnel einschalten.']],
   ['1.57', ['In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.']],
@@ -18196,14 +18199,14 @@ const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWa
 const bibEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { bibEye.unobserve(e.target); bibWait.push(e.target); } bibNext(); }, { rootMargin: '200px' });
 new MutationObserver(() => { for (const c of document.querySelectorAll('[data-bib]:not([data-da])')) { c.dataset.da = ''; bibEye.observe(c); } }).observe(main, { childList: true, subtree: true });
 function bibView() {
-  if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Die Musikbibliothek ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musikbibliothek wird geladen …`}</p>`;
+  if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Musiktunnel Explore ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musiktunnel Explore wird geladen …`}</p>`;
   const by = new Map(), shelf = l => `<div class="shelf">${l.map(bibCard).join('')}</div>`, neu = bib.list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => b.since.localeCompare(a.since) || j - i).map(([r]) => r);
   for (const r of neu) for (const g of r.genre) by.set(g, [...by.get(g) || [], r]);
   return (me.bibCover || bib.list.every(r => r.pic) ? '' : `<div class="note"><p>${tr`Cover kommen direkt von den Servern der Künstler*innen. Diese sehen dann deine IP-Adresse.`}</p><button class="btn line" data-act="bibcover">${tr`Cover zeigen`}</button></div>`)
-    + sec(merk`Neu in der Musikbibliothek`, shelf(neu.slice(0, 15)))
+    + sec(merk`Musiktunnel Explore`, shelf(neu.slice(0, 15)))
     + [...by].sort(([a], [b]) => a.localeCompare(b, lang)).map(([g, l]) => `<section class="sec"><header><h2>${esc(g)}</h2></header>${shelf(l)}</section>`).join('');
 }
-const bibSec = () => sec(merk`Musikbibliothek`, schalter('setbib', !me.noBib, tr`Musikbibliothek in der Suche zeigen`, 'bib-schalter') + (me.noBib || !me.bibUrl && !bib?.list.some(r => !r.pic) ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du die Suche öffnest. Die Musik kommt direkt von den Servern der Künstler*innen. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
+const bibSec = () => sec(merk`Musiktunnel Explore`, schalter('setbib', !me.noBib, tr`Musiktunnel Explore in Discover zeigen`, 'bib-schalter') + (me.noBib || !me.bibUrl && !bib?.list.some(r => !r.pic) ? '' : schalter('bibcover', !!me.bibCover, tr`Cover zeigen`, 'bib-cover')) + `<p${E('t', 'bib-text', 'Text zur Musikbibliothek', 1)} class="soft">${tr`Musik, die wir für dich ausgesucht haben. Die App holt die Liste, wenn du Discover öffnest. Die Musik kommt direkt von den Servern der Künstler*innen. Wie bei jeder Internetseite sehen diese Server deine IP-Adresse.`}</p>${me.noBib ? '' : `<details${E('a', 'bib-adresse', 'Andere Musikbibliothek')} class="about"${me.bibUrl ? ' open' : ''}><summary>${tr`Eine andere Liste benutzen`}</summary><form id="bibform" class="sec" novalidate><label for="biburl">${tr`Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.`}</label><input type="url" id="biburl" autocapitalize="off" spellcheck="false" placeholder="${BIB}" value="${esc(me.bibUrl || '')}"><button class="btn line">${tr`Speichern`}</button></form></details>`}`, '', 'bibliothek', true);
 function bibSave(raw) {
   let url = ''; try { if (raw.trim()) url = normal(raw); if (url && !/^https?:/.test(url)) throw 0; } catch { return toast(tr`Das ist keine gültige Adresse.`); }
   me.bibUrl = url === BIB ? '' : url; bib = null; bibError = ''; keep(); route(); toast(tr`Gespeichert.`);
@@ -18360,7 +18363,7 @@ const podAnsichten = {
     return head(tr`Podcasts`) + `<div class="body">${podUmzug()}
       ${offen.length ? sec(merk`Weiterhören`, `<ol class="list">${offen.map(([id, e]) => { const t = e.w.teile[0], p = { id: e.w.gruppe, title: e.w.von, image: e.w.bild }; return folgeZeile(p, { ...t, title: e.w.titel, at: t.date }, true); }).join('')}</ol>`) : ''}
       ${neu.length ? sec(merk`Neue Folgen`, `<ol class="list">${neu.map(({ p, f }) => folgeZeile(p, f, true)).join('')}</ol>`) : ''}
-      ${l.length ? sec(merk`Deine Podcasts`, `<div class="grid">${l.map(podCard).join('')}</div>`, `<button class="btn line kl" data-act="podpruefen"${podLaeuft ? ' disabled' : ''}>${podLaeuft ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`) : `<p>${tr`Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie über die Suche.`}</p><div class="btns"><a class="btn hot" href="#search">${ic('search')}${tr`Podcasts suchen`}</a></div>`}</div>`;
+      ${l.length ? sec(merk`Deine Podcasts`, `<div class="grid">${l.map(podCard).join('')}</div>`, `<button class="btn line kl" data-act="podpruefen"${podLaeuft ? ' disabled' : ''}>${podLaeuft ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`) : `<p>${tr`Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie unter „Discover“.`}</p><div class="btns"><a class="btn hot" href="#search">${ic('search')}${tr`Podcasts suchen`}</a></div>`}</div>`;
   },
   podcast(id) {
     const p = pods[id]; if (!p) return podDa ? missing() : head(tr`Podcasts`) + `<div class="body"><p role="status">${tr`Wird geladen …`}</p></div>`;
@@ -18580,12 +18583,12 @@ function oftAlben() {
   const m = new Map(); for (const [id, n] of playsIn('immer')) { const a = lib.byId.get(lib.tracks.get(id)?.album); if (a && zeitAlbum(a)) m.set(a, (m.get(a) || 0) + n); }
   return [...m].sort(([a, n], [b, k]) => k - n || byName(a, b)).slice(0, 20).map(([a]) => a);
 }
-/** Die Suche, solange nichts eingetippt ist. */
+/** Discover, solange nichts eingetippt ist: Ungeöffnetes, Gehörtes, Musiktunnel Explore, ganz unten der Rückblick. */
 function sucheLeer() {
-  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '', hoeren = regal(merk`Zuletzt gehört`, zuletztListe()) + regal(merk`Deine Podcasts`, podRegal());
-  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>` + hoeren;
+  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '', hoeren = packRegal(lib.packs) + regal(merk`Zuletzt gehört`, zuletztListe()) + regal(merk`Deine Podcasts`, podRegal()), explore = bibOn() ? `<div class="treffer" id="bibteil">${bibView()}</div>` : '';
+  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>` + hoeren + explore;
   return `<button class="btn hot smart" data-act="surprise">${ic('shuffle')}Smart Shuffle</button>`
-    + hoeren + regal(merk`Meistgespielt`, oftAlben().map(card)) + regal(merk`Rückblick`, rbListe().map(topCard));
+    + hoeren + regal(merk`Meistgespielt`, oftAlben().map(card)) + explore + regal(merk`Rückblick`, rbListe().map(topCard));
 }
 const countRule = () => tr`Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.`;
 const V = {
@@ -18603,7 +18606,7 @@ const V = {
   },
   search() {
     if (bibOn()) bibLoad();
-    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album, Künstler*in oder Podcast`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
+    return head(tr`Discover`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album, Künstler*in oder Podcast`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
   },
   library() {
     return head(tr`Bibliothek`, `<a${E('n', 'einstellungen', 'Zahnrad für die Einstellungen')} class="ic zahn" href="#settings" aria-label="${tr`Einstellungen`}">${ic('zahn')}</a>` + (dzWide.matches ? '' : `<a${E('n', 'statistik', 'Statistik-Zeichen')} class="ic zahn stat" href="#stats" aria-label="${tr`Statistik`}" title="${tr`Statistik`}">${ic('chart')}</a>`)) + `<div class="body" data-w><nav class="links" data-w aria-label="${tr`Bibliothek`}">
@@ -18769,7 +18772,7 @@ const V = {
   /** Ein Release aus der Musikbibliothek, das man noch nicht gespeichert hat. */
   release(id) {
     const r = bibFind(id), at = () => location.hash === '#release-' + id;
-    if (!r) { if (bib || bibError || me.noBib) return missing(); bibLoad().then(() => at() && route()); return head(tr`Musikbibliothek`) + `<div class="body"><p class="soft">${tr`Wird geladen …`}</p></div>`; }
+    if (!r) { if (bib || bibError || me.noBib) return missing(); bibLoad().then(() => at() && route()); return head(tr`Musiktunnel Explore`) + `<div class="body"><p class="soft">${tr`Wird geladen …`}</p></div>`; }
     const mine = bibMine(r), f = bib.feeds[r.feed]?.f, bad = bibBad.get(id); if (mine) return V.album(mine.id);
     if (!f && !bad) bibFeed(r).catch(e => { bibBad.set(id, e.message); }).then(() => at() && route()); else if (f) bibFeed(r).catch(() => {});
     const l = f ? albumsOf(f).flatMap(a => a.tracks) : [], secs = l.reduce((s, t) => s + t.seconds, 0);
@@ -18828,16 +18831,16 @@ const liked = t => me.likes.some(l => l.id === t.id);
 const repBtn = tag => `<button${tag} class="ic" data-act="repeat" aria-pressed="${me.repeat !== 'off'}" aria-label="${{ off: tr`Wiederholen: aus`, all: tr`Wiederholen: alle`, one: tr`Wiederholen: diesen Song` }[me.repeat]}">${me.repeat === 'one' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P.repeat + '"/><text x="12" y="15.200" font-size="9" font-weight="800" text-anchor="middle">1</text></svg>' : ic('repeat')}</button>`;
 function hits() {
   const q = searchText.trim().toLowerCase(); lists = {};
-  if (!q) return sucheLeer() + (bibOn() ? `<div class="treffer" id="bibteil">${bibView()}</div>` : '');
+  if (!q) return sucheLeer();
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
   const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), cr = [...leute().map.values()].filter(p => !lib.artists.has(p.id) && has(p.name)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
-  return podHits(q) + ((so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || (podFund.q === searchText.trim() && podFund.l?.length ? '' : `<p>${tr`Nichts in deiner Musik gefunden.`}</p>`));
+  return podHits(q) + ((so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus Musiktunnel Explore`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || (podFund.q === searchText.trim() && podFund.l?.length ? '' : `<p>${tr`Nichts in deiner Musik gefunden.`}</p>`));
 }
 
 /* ---------- Zeichnen ---------- */
 function drawNav(view) {
   const on = (...v) => v.includes(view) ? ' aria-current="page"' : '';
-  $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Suche', 1)} href="#search"${on('search', 'release')}>${ic('search')}${tr`Suche`}</a>
+  $('#nav').innerHTML = `<a${E('n', 'start', 'Start', 1)} href="#home"${on('home')}>${ic('home')}${tr`Start`}</a><a${E('n', 'suche', 'Discover', 1)} href="#search"${on('search', 'release')}>${ic('search')}${tr`Discover`}</a>
     <a${E('n', 'bibliothek', 'Bibliothek', 1)} class="small" href="#library"${on('library', 'albums', 'artists', 'songs', 'genres', 'genre', 'podcasts', 'podcast', 'buecher', 'buch', 'zeiten', 'likes', 'offline', 'playlists', 'playlist', 'top', 'stats', 'skips', 'settings', 'sync')}>${ic('lib')}${tr`Bibliothek`}</a>
     ${[['albums', 'album', merk`Alben`], ['artists', 'artist', merk`Künstler*innen`], ['songs', 'song', merk`Songs`], ['genres', 'genre', merk`Genres`], ['podcasts', 'pod', merk`Podcasts`], ['buecher', 'buch', merk`Hörbücher`], ['likes', 'heart', merk`Lieblingssongs`], ['offline', 'saved', merk`Offline`], ['feeds', 'feed', merk`Feeds`], ['stats', 'chart', merk`Statistik`], ['settings', 'regler', merk`Einstellungen`]].map(([h, i, n]) => `<a${E('n', h, n, 1)} class="wide${h === 'feeds' ? ' schmal' : ''}" href="#${h}"${h === 'stats' ? on(h, 'skips') : h === 'genres' ? on(h, 'genre') : h === 'podcasts' ? on(h, 'podcast') : h === 'buecher' ? on(h, 'buch') : h === 'settings' ? on(h, 'sync', 'zeiten') : on(h)}>${ic(i)}${tr(n)}</a>`).join('')}
     <hr${E('b', 'linie', 'Trennlinie')} class="wide"><a${E('n', 'playlists', 'Playlists', 1)} class="wide" href="#playlists"${on('playlists', 'top')}>${ic('list')}${tr`Playlists`}</a><div${E('a', 'playlist-liste', 'Deine Playlists')} class="wide pls">${navOrdner()}</div>`;
