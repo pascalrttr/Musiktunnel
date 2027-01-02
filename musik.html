@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-yvYhw7MeUTrwa2jhRKVvdYeaRT+koCN3O0h2En0MHYg='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-B8e0XeNaRWqAamQocysDvh+ASCQYAV8boikzNh0sj44='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -113,7 +113,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .zeithin button{min-height:32px}
 .ladestand{display:flex;align-items:center;gap:8px}.note{background:var(--sky);border-radius:14px;padding:16px;display:grid;gap:10px}
 #toast{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:calc(var(--tabs) + var(--barh) + var(--bottom) + 20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}
-#neu{position:fixed;z-index:7;left:50%;translate:-50% 0;bottom:calc(var(--tabs) + var(--barh) + var(--bottom) + 20px);background:var(--ink);color:var(--bg);padding:8px 6px 8px 18px;border-radius:16px;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:10px}#neu .btn{min-height:40px;padding:0 16px}main:has(.full)~#neu{display:none}
+:is(#neu,#packneu){position:fixed;z-index:7;left:50%;translate:-50% 0;bottom:calc(var(--tabs) + var(--barh) + var(--bottom) + 20px);background:var(--ink);color:var(--bg);padding:8px 6px 8px 18px;border-radius:16px;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:10px}:is(#neu,#packneu) .btn{min-height:40px;padding:0 16px}main:has(.full)~:is(#neu,#packneu){display:none}#packneu{padding-left:8px;touch-action:none;will-change:transform}#packneu .art{width:44px;flex:none;border-radius:4px;font-size:16px}#packneu>span{flex:1;min-width:0;line-height:1.25}#packneu b,#packneu span span{display:block}#packneu span span{font-size:14px;opacity:.8}#neu~#packneu,#packneu~#neu{margin-bottom:68px}#packneu~#toast{margin-bottom:72px}
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:86%;overflow:auto}
 dialog::backdrop{background:#04101a99}dialog .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px var(--g) calc(22px + var(--bottom))}
 dialog .menu{display:grid;margin-inline:-8px}dialog .menu button{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 8px;text-align:left;border-radius:10px}
@@ -240,7 +240,7 @@ img.art[data-act]{cursor:zoom-in}
 #bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
 html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
 #blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
+#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda :is(#neu,#packneu){display:none}
 .zieher{position:absolute;z-index:3;top:calc(var(--top) + 2px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:40px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 4px #0005}
 #blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}
 #blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 14px;text-shadow:0 1px 4px #000}
@@ -12742,9 +12742,14 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
   "texte": {
    "Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.": "The Search page is now called “Discover”. It also shows all albums that are still wrapped.",
    "Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.": "In the app, the music library is now called “Musiktunnel Explore”. Your recaps are at the very bottom of the page.",
-   "Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Reiß sie auf, dann kannst du sie hören.": "New albums with 5 or more songs from artists you follow now arrive wrapped in your library. Unwrap them to listen.",
+   "{n} neue Releases": {
+    "one": "{n} new release",
+    "other": "{n} new releases"
+   },
+   "Später öffnen": "Open later",
+   "Neues Release": "New release",
+   "Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Ein kleiner Hinweis sagt dir Bescheid. Reiß sie auf, dann kannst du sie hören.": "New albums with 5 or more songs from artists you follow now arrive wrapped in your library. A small note lets you know. Unwrap them to listen.",
    "Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.": "Unwrapped albums are now 3D: turn them any way you like, read the songs on the back and pull out the record.",
-   "Neu von {0}: „{1}“ liegt verpackt für dich bereit.": "New from {0}: “{1}” is wrapped and waiting for you.",
    "{0} aufreißen": "Unwrap {0}",
    "Neu und noch verpackt": "New and still wrapped",
    "Aufreißen": "Unwrap",
@@ -15158,13 +15163,13 @@ async function follow(list, extra = [], packen = false) {
     try {
       const b = await readFeed(u); if (b.medium !== 'publisher') return;
       if (b.url !== u) { const on = follows(u); moveFollow(u, b.url, b.title); if (on) u = b.url; }
-      bands[u] = { name: b.title, image: b.image, banner: b.banner, about: b.about === b.title ? '' : b.about, ...(bands[u]?.da ? { da: bands[u].da } : {}) };
+      const kannte = !!bands[u]; bands[u] = { name: b.title, image: b.image, banner: b.banner, about: b.about === b.title ? '' : b.about, ...(bands[u]?.da ? { da: bands[u].da } : {}) };
       if (!follows(u)) return;
       const da = new Set(Object.values(feeds).map(f => f.url));
       const all = await readFeeds(b.remotes.slice(0, 200).filter(r => !da.has(r) && !me.gone.f[r]));
-      // da: Alben, die schon einmal in der Liste standen. Nur was später dazukommt, ist neu erschienen. Beim ersten Mal zählt stattdessen das Datum.
-      const war = bands[u].da && new Set(bands[u].da), frisch = f => war ? !war.has(f.url) && !war.has(f.was?.[0]) : Math.max(...f.tracks.map(t => t.date)) > Date.now() - 14 * 86400e3;
-      const fehlt = new Set(war ? b.remotes.filter(r => !da.has(r) && !me.gone.f[r] && !war.has(r)) : []);
+      // da: Alben, die schon einmal in der Liste standen. Nur was später dazukommt, ist neu erschienen. Fehlt da noch (bis 1.60), kannte die App die Band aber schon, ist alles Fehlende neu, denn den Rest hat sie längst geholt.
+      const war = bands[u].da && new Set(bands[u].da), frisch = f => war ? !war.has(f.url) && !war.has(f.was?.[0]) : kannte;
+      const fehlt = new Set(war || kannte ? b.remotes.filter(r => !da.has(r) && !me.gone.f[r] && !war?.has(r)) : []);
       // Nur Alben, die selbst auf diese Band zeigen. So kann niemand fremde Feeds unterschieben.
       for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id] && !removedBefore(f) && follows(u)) { if (packen && frisch(f)) einpacken(albumsOf(f)); store([f]); neu.push(f); fehlt.delete(f.url); }
       bands[u].da = b.remotes.slice(0, 200).filter(r => !fehlt.has(r));
@@ -15220,7 +15225,7 @@ async function loose() {
 }
 async function refresh() {
   if (busy || !navigator.onLine) return;
-  busy = true; route(); const moved = new Set(), away = [];
+  busy = true; route(); const moved = new Set(), away = [], packAlt = { ...me.packs };
   // Vor dem Laden gemerkt: Bricht die App dabei ab, versucht sie es nicht bei jedem Start sofort wieder.
   for (const f of Object.values(feeds)) if (!f.manual) f.checked = Date.now();
   await keepFeeds();
@@ -15238,11 +15243,11 @@ async function refresh() {
   }));
   for (const u of moved) if (!Object.values(feeds).some(f => f.publisher === u)) setFollow(u, false);
   const used = new Set([...Object.values(feeds).map(f => f.publisher), ...followed()]); for (const u of Object.keys(bands)) if (!used.has(u)) delete bands[u];
-  const neu = await follow(Object.values(feeds), followed(), true) || [];
+  let neu = await follow(Object.values(feeds), followed(), true) || [];
   await loose();
-  busy = false; index(); keepFeeds(); if (lib.packs.length) keep(); route(); sync(); loadWish();
+  busy = false; index(); keepFeeds(); const packs = lib.packs.filter(a => !packAlt[a.id]); if (packs.length) { keep(); neu = neu.filter(f => !packs.some(a => a.feed === f.id)); } route(); sync(); loadWish(); packHinweis(packs);
   if (away.length) toast(new Set(away.map(f => f.artist)).size === 1 ? tr`${away[0].artist} ist umgezogen. Die Musik kommt jetzt von ${new URL(away[0].url).host}.` : plural(away.length, '{n} Album ist umgezogen und kommt jetzt von einer neuen Adresse.', '{n} Alben sind umgezogen und kommen jetzt von neuen Adressen.'));
-  else if (neu.length) toast(neu.length === 1 ? neu[0].id && packVon(albumsOf(neu[0])[0].id) ? tr`Neu von ${neu[0].artist}: „${neu[0].title}“ liegt verpackt für dich bereit.` : tr`Neu von ${neu[0].artist}: „${neu[0].title}“` : plural(neu.length, '{n} neues Album in deiner Bibliothek.', '{n} neue Alben in deiner Bibliothek.'));
+  else if (neu.length) toast(neu.length === 1 ? tr`Neu von ${neu[0].artist}: „${neu[0].title}“` : plural(neu.length, '{n} neues Album in deiner Bibliothek.', '{n} neue Alben in deiner Bibliothek.'));
 }
 
 /* ---------- Offline ----------
@@ -17812,7 +17817,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.62', ['Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.', 'Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.']],
-  ['1.61', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
+  ['1.61', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Ein kleiner Hinweis sagt dir Bescheid. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
   ['1.58', ['Songs in Listen wischen sich jetzt zäh wie ein Gummiband: Sie kleben kurz, ziehen nach und federn weich in ihre Form.', 'Der Player am Handy schließt sich sanfter. Beim Herunterziehen wird er zur Karte und federt dann in den Mini-Player.', 'Ist am Gerät „Bewegung reduzieren“ an, kannst du die Bewegungen in den Einstellungen nur für Musiktunnel einschalten.']],
   ['1.57', ['In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.']],
   ['1.56', ['Die App fühlt sich beim Antippen lebendiger an: Knöpfe, Cover und Songs geben unter dem Finger nach und federn zurück. Herz, Play und Schalter antworten mit einer kleinen Bewegung.', 'Menüs und Hinweise kommen federnd herein. Am Handy ziehst du sie nach unten weg.', 'Viele Handys geben beim Herz, bei Schaltern und beim Wischen einen kurzen Tick. Ausschalten kannst du das in den Einstellungen.']],
@@ -19388,7 +19393,7 @@ const A = {
   albummenu: d => albumMenu(d.id), albfolg: (d, b) => { dlg.close(); A.follow(d, b); }, albumoff: d => { if (isOff('albums', d.id)) return A.off(d); dlg.close(); setOff('albums', d.id, true); route(); },
   naht: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !istNaht(a); if (on === !!a.naht) delete me.naht[a.id]; else me.naht[a.id] = on; keep(); route(); toast(on ? tr`„${a.title}“ läuft der Reihe nach ohne Pause und ohne Crossfade.` : tr`„${a.title}“ läuft wie andere Alben.`); },
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
-  packauf: d => { const a = packVon(d.id); if (a) packAuf(a, true); }, setpack: () => { me.noPack = !me.noPack; if (me.noPack) { me.packs = {}; index(); sync(); } keep(); route(); }, packdreh: () => { const z = pk; if (!z || z.phase === 'reissen') return; z.k++; z.vy = 0; z.ruhe = 0; pkWeiter(); }, packalbum: () => { const id = pk.a.id; packBox.close(); location.hash = 'album-' + id; },
+  packspaeter: () => $('#packneu')?.remove(), packauf: d => { const a = packVon(d.id); if (a) packAuf(a, true); }, setpack: () => { me.noPack = !me.noPack; if (me.noPack) { $('#packneu')?.remove(); me.packs = {}; index(); sync(); } keep(); route(); }, packdreh: () => { const z = pk; if (!z || z.phase === 'reissen') return; z.k++; z.vy = 0; z.ruhe = 0; pkWeiter(); }, packalbum: () => { const id = pk.a.id; packBox.close(); location.hash = 'album-' + id; },
   packtest: packTest, packweg: () => pkFertig(), packzu: () => packBox.close(), packplay: () => { const l = pk.a.tracks; packBox.close(); playList(l, 0, false); },
   setklein: () => { me.noKlein = !me.noKlein; keep(); route(); }, setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setplatte: () => { me.noPlatte = !me.noPlatte; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   wikija: () => { if (!me.wiki) A.setwiki(); }, wikinein: () => { me.wikiNein = true; keep(); route(); }, lrcja: () => { me.lrc = true; textForget(); keep(); textNow = null; textDraw(); }, lrcnein: () => { me.lrcNein = true; keep(); if (textNow?.d) textLines(textNow.d); },
@@ -20011,6 +20016,14 @@ const packBox = $('#pack'), PK_KNOPF = 'test-opening'; let pk = null, pkWar = ''
 const pkKlemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), pkTeil = (t, a, b) => pkKlemm((t - a) / (b - a)), pkWeich = t => t * t * (3 - 2 * t), pkMisch = (a, b, t) => a + (b - a) * t;
 const packCard = a => `<button class="card pk" data-act="packauf" data-id="${a.id}" aria-label="${tr`${esc(a.title)} aufreißen`}"><span class="folie">${art(a.image, a.title)}</span><b>${esc(a.title)}</b><span class="cut">${esc(a.artist)}</span></button>`;
 const packRegal = l => l.length ? sec(merk`Neu und noch verpackt`, `<div class="shelf">${l.slice(0, 30).map(packCard).join('')}</div>`, '', 'verpackt') : '';
+/** Kleiner Hinweis auf ein neues Release: gleich öffnen oder wegwischen. Verpackt bleibt es so lange in der Bibliothek. */
+function packHinweis(l) {
+  if (!l.length || window.GESTALTEN) return; $('#packneu')?.remove(); const a = l[0];
+  $('#toast').insertAdjacentHTML('beforebegin', `<div id="packneu" role="status">${art(a.image, a.title)}<span><b>${l.length > 1 ? plural(l.length, '{n} neues Release', '{n} neue Releases') : tr`Neues Release`}</b><span class="cut">${esc(a.title)}, ${esc(a.artist)}</span></span><button class="btn hot" data-act="packauf" data-id="${a.id}">${tr`Öffnen`}</button><button class="ic" data-act="packspaeter" aria-label="${tr`Später öffnen`}" title="${tr`Später öffnen`}">${ic('x')}</button></div>`);
+  const e = $('#packneu'), heim = () => gleiten(e, '', 350, [0, 0]);
+  greifen(e, { start: () => true, passt: () => true, zug: (dx, dy) => { e.style.transform = `translate3d(${dx}px,${Math.max(0, dy)}px,0)`; }, halt: heim,
+    ende: async (dx, dy, vx, vy) => { const quer = Math.abs(dx) > Math.abs(dy), weg = quer ? Math.abs(dx) > 90 || Math.abs(vx) > .5 && dx * vx > 0 : dy > 36 || vy > .5 && dy > 0; if (!weg) return heim(); await gleiten(e, quer ? `translate3d(${Math.sign(dx) * 110}vw,0,0)` : 'translate3d(0,60vh,0)', 260, [0, 0]); e.remove(); } });
+}
 const packSeite = a => hero(a.image, a.title, `<p class="by">${esc(a.artist)}</p><p>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p><div class="btns"><button class="btn hot" data-act="packauf" data-id="${a.id}">${tr`Aufreißen`}</button></div>`) + `<div class="body"><p class="soft">${tr`Dieses Album ist neu und noch verpackt. Reiß es auf, dann gehört es richtig zu deiner Bibliothek.`}</p></div>`;
 const packSec = () => sec(merk`Alben aufreißen`, schalter('setpack', !me.noPack, tr`Neue Alben verpacken`, 'pack-schalter') + `<p${E('t', 'pack-info', 'Text zu verpackten Alben', 1)} class="soft">${tr`Erscheint bei Künstler*innen, denen du folgst, ein neues Album ab 5 Songs, liegt es verpackt in deiner Bibliothek. Du hörst es, sobald du es aufgerissen hast. Schaltest du das aus, sind alle Alben sofort offen.`}</p><p${E('t', 'pack-text', 'Text zum Test-Opening', 1)} class="soft">${tr`Probier aus, wie es ist, eine neue Platte aus der Folie zu reißen. Genommen wird ein zufälliges Album aus deiner Bibliothek. Dort ändert sich nichts.`}</p><div class="btns" data-w><button${E('n', PK_KNOPF, 'Knopf „Test-Opening“', 1)} class="btn line" data-act="packtest">${tr`Test-Opening`}</button></div>`, '', 'pack', true);
 const PK_FORM = `uniform float uS,uSeite,uTeil,uRiss,uRicht,uAuf,uKn;uniform vec2 uB,uO;uniform mat3 uM;uniform vec3 uP;uniform vec4 uF;const float D=7.;
@@ -20167,7 +20180,7 @@ function pkRueck(a) {
   return `<b>${esc(a.title)}</b><p>${esc(a.artist)}</p><ol style="--h:${hoch};grid-template-rows:repeat(${z},auto)">${a.tracks.slice(0, n).map((t, i) => `<li><i>${i + 1}</i><span>${esc(t.title)}</span>${t.seconds ? `<time>${clock(t.seconds)}</time>` : ''}</li>`).join('')}</ol><small>${plural(a.tracks.length, '{n} Song', '{n} Songs')}${s ? `, ${plural(Math.max(1, Math.round(s / 60)), '{n} Minute', '{n} Minuten')}` : ''}</small>`;
 }
 function packAuf(a, echt = false) {
-  const ac = pk?.ac, ton = pk?.ton, laut = pk?.laut; if (pk) pkGlWeg();
+  const ac = pk?.ac, ton = pk?.ton, laut = pk?.laut; if (pk) pkGlWeg(); if (echt) $('#packneu')?.remove();
   const bild = art(srvBig(a.image), a.title, '', '', a.image, true).replace(' loading="lazy"', '');
   packBox.innerHTML = `<div class="licht"></div><div class="karte"><div class="re"></div><div class="scheibe"><i></i><span>${bild}</span></div><div class="hinten">${pkRueck(a)}<u class="glanz"></u></div><div class="vorn">${bild}<u class="glanz"></u></div><div class="li"><span>${esc(a.artist)} · ${esc(a.title)}</span></div><div class="ob"></div><div class="un"></div></div><canvas></canvas>
     <div class="txt"><h2>${esc(a.title)}</h2><p>${esc(a.artist)}, ${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p><div><button class="btn hot" data-act="packplay">${ic('play')}${tr`Abspielen`}</button><button class="btn line" data-act="packdreh">${tr`Umdrehen`}</button>${echt ? `<button class="btn line" data-act="packalbum">${tr`Zum Album`}</button>` : `<button class="btn line" data-act="packtest">${tr`Noch eins`}</button>`}<button class="btn line" data-act="packzu">${tr`Fertig`}</button></div></div>
