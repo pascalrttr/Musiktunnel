@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-SK+z6ZZSb79IO1SUE6nNKlcwpL5gcuqgUbKfoqQSko0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-DmSrmuGDnHc2Imp+YHwLJZOZEqij1wWwjGE4/oVR2m8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -17905,7 +17905,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.74', ['Ausgepackte Alben haben jetzt feine Gebrauchsspuren wie eine alte Plattenhülle.']],
+  ['1.75', ['Ausgepackte Alben haben jetzt feine Gebrauchsspuren wie eine alte Plattenhülle.']],
   ['1.72', ['Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.', 'Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.', 'Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.']],
   ['1.71', ['Am Computer öffnest du die Warteschlange jetzt rechts neben deiner Musik, über den Knopf mit den drei Strichen in der Leiste unten. Dort siehst du auch, was vorher lief.', 'Am Computer steht oben rechts auf jeder Seite ein Suchfeld. Ein Klick zeigt, was du zuletzt gesucht hast.', 'Die Leiste unten am Computer ist jetzt durchsichtig wie Milchglas.']],
   ['1.70', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
