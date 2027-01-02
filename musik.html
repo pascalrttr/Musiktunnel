@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-7DjwP7cBOsOWvpPG4vPYSEpwEZ0CFwHxPI/rlz/7hII='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-sNVgznMl5WYoZSGOt7dfAHT+X8h62I477p67YLSBEdQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -298,14 +298,19 @@ dialog{z-index:15;overscroll-behavior:contain}
 /* Album aufreißen: schwarzer Grund, darüber das Cover als normales Bild und die Folie als Zeichenfläche */
 #pack{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;overflow:hidden;background:#09090b;color:#f3f1ec;touch-action:none;user-select:none;-webkit-user-select:none}
 #pack .licht{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 45%,var(--pt,#3a3550),transparent 75%);opacity:.7;transition:opacity .5s}#pack.dunkel .licht{opacity:.25}
-#pack canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-#pack .karte{position:absolute;will-change:transform}#pack .karte>div{position:absolute;inset:0;overflow:hidden;border-radius:3px}#pack .karte:not(.um)>.hinten,#pack .um>.vorn{visibility:hidden}
-#pack .vorn .art{width:100%;height:100%;border-radius:0;object-fit:cover;font-size:90px;pointer-events:none}#pack .vorn::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,#ffffffb0 50%,transparent 58%);transform:translateX(-110%)}#pack.da .vorn::after{transform:translateX(110%);transition:transform 1s .1s ease-out}
-#pack .hinten{transform:scaleX(-1);padding:9%;background:#17171a;font-size:12px;line-height:1.5}#pack .hinten b{display:block;font-size:16px}#pack .hinten ol{margin:10px 0 0;padding:0 0 0 20px}
+#pack canvas{transition:opacity .2s;position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+#pack .karte{position:absolute;left:0;top:0;width:0;height:0}#pack .karte>div{position:absolute;visibility:hidden;overflow:hidden;will-change:transform}#pack :is(.vorn,.hinten){z-index:3;left:calc(var(--b)/-2);top:calc(var(--b)/-2);width:var(--b);height:var(--b);border-radius:2px}
+#pack .karte .art{width:100%;height:100%;border-radius:0;object-fit:cover;font-size:90px;pointer-events:none}
+#pack .glanz{position:absolute;inset:-10% 0;opacity:0;background:linear-gradient(100deg,transparent 30%,#ffffff12 42%,#ffffff3d 50%,#ffffff12 58%,transparent 70%)}#pack.da .glanz{opacity:1;transition:opacity .6s}
+#pack .hinten{box-sizing:border-box;padding:calc(var(--b)*.065);background:color-mix(in srgb,var(--pt,#333) 45%,#0e0e11);font-size:calc(var(--b)*.036);line-height:1.35}#pack .hinten b{display:block;font-size:calc(var(--b)*.056);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pack .hinten p{opacity:.75}#pack .hinten small{position:absolute;left:calc(var(--b)*.065);bottom:calc(var(--b)*.05);font-size:calc(var(--b)*.032);opacity:.7}
+#pack .hinten ol{list-style:none;margin:calc(var(--b)*.03) 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:5%;font-size:calc(var(--b)*var(--h)*.0072);line-height:calc(var(--b)*var(--h)*.01)}#pack .hinten li{display:flex;gap:.6em}#pack .hinten li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pack .hinten li :is(i,time){font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
+#pack :is(.re,.li){z-index:4;left:calc(var(--d)/-2);top:calc(var(--b)/-2);width:var(--d);height:var(--b)}#pack :is(.ob,.un){z-index:4;left:calc(var(--b)/-2);top:calc(var(--d)/-2);width:var(--b);height:var(--d);background:linear-gradient(#cfcbc2,#f2efe8 50%,#cfcbc2)}
+#pack .re{z-index:1;background:linear-gradient(90deg,#e9e5dc 28%,#08080a 34% 66%,#bdb9b0 72%)}#pack .li{background:color-mix(in srgb,var(--pt,#333) 60%,#17171a)}#pack .li span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;font-size:calc(var(--d)*.62);line-height:1}
+#pack .scheibe{z-index:2;left:calc(var(--b)*-.48);top:calc(var(--b)*-.48);width:calc(var(--b)*.96);height:calc(var(--b)*.96);border-radius:50%}#pack .scheibe i{position:absolute;inset:0;border-radius:50%;background:#0d0d0e center/cover}#pack .scheibe span{position:absolute;inset:33.5%;border-radius:50%;overflow:hidden}#pack .scheibe span::after{content:"";position:absolute;inset:46%;border-radius:50%;background:#09090b}
 #pack .txt{position:absolute;z-index:2;left:20px;right:20px;text-align:center;opacity:0;transform:translateY(14px);visibility:hidden}#pack.da .txt{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .5s .2s}
 #pack .txt h2{font-size:24px;margin:0}#pack .txt p{margin:2px 0 16px;color:#c9c6bf}#pack .txt .warum{margin:16px auto 0;max-width:40ch;font-size:14px}#pack .txt div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pack .btn{background:#ffffff24;color:#fff;border-color:transparent}#pack .btn.hot{background:#f3f1ec;color:#111}
-#pack .tipp{position:absolute;z-index:2;left:20px;right:20px;top:calc(var(--top) + 84px);margin:0;text-align:center;color:#d8d5ce;pointer-events:none}#pack .weg{position:absolute;z-index:2;top:calc(var(--top) + 12px);right:12px}#pack.da :is(.tipp,.weg){visibility:hidden}
-@media(max-height:720px){#pack .tipp{top:calc(var(--top) + 60px)}}@media(min-width:700px){#pack .tipp{top:22px;padding:0 140px}}
+#pack .fuss{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(var(--bottom) + 22px);display:grid;gap:14px;justify-items:center}#pack .tipp{margin:0;max-width:34ch;text-align:center;text-wrap:balance;color:#d8d5ce;pointer-events:none}#pack.dunkel .fuss .btn{visibility:hidden}#pack .weg{position:absolute;z-index:2;top:calc(var(--top) + 12px);right:12px}#pack.da :is(.fuss,.fuss .btn,.weg){visibility:hidden}
+.pk{text-align:left;width:100%}.pk .folie{position:relative;display:block;border-radius:3px;overflow:hidden;box-shadow:0 6px 16px #0003}.pk .folie .art{border-radius:0}.pk .folie::after{content:"";position:absolute;inset:0;background:linear-gradient(#ff3420,#ff3420) 0 8%/100% 3px no-repeat,linear-gradient(90deg,#ffffff80,transparent 4% 96%,#ffffff80),linear-gradient(112deg,transparent 18%,#ffffff73 27%,#ffffff1f 34%,transparent 40% 62%,#ffffff4d 70%,transparent 78%);box-shadow:inset 0 0 0 1px #ffffff80}
 @media(max-width:859.98px){#toast.show{pointer-events:auto;touch-action:none}#dlg .in{position:relative}#dlg .in::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:currentColor;opacity:.3}#texte header{touch-action:none}}
 /* Nur auf dem iPhone, siehe hap() */
 .hap{position:absolute;inset:0;-webkit-tap-highlight-color:transparent}.hap input{position:absolute;width:1px;height:1px;margin:0;visibility:hidden}.ic[data-act=like],.schalter{position:relative}
@@ -12735,6 +12740,17 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
  "en": {
   "name": "English",
   "texte": {
+   "Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Reiß sie auf, dann kannst du sie hören.": "New albums with 5 or more songs from artists you follow now arrive wrapped in your library. Unwrap them to listen.",
+   "Ausgepackte Alben stehen in 3D da: Dreh sie um, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.": "Unwrapped albums are now 3D: turn them over, read the songs on the back and pull out the record.",
+   "Neu von {0}: „{1}“ liegt verpackt für dich bereit.": "New from {0}: “{1}” is wrapped and waiting for you.",
+   "{0} aufreißen": "Unwrap {0}",
+   "Neu und noch verpackt": "New and still wrapped",
+   "Aufreißen": "Unwrap",
+   "Dieses Album ist neu und noch verpackt. Reiß es auf, dann gehört es richtig zu deiner Bibliothek.": "This album is new and still wrapped. Unwrap it to make it a real part of your library.",
+   "Neue Alben verpacken": "Wrap new albums",
+   "Erscheint bei Künstler*innen, denen du folgst, ein neues Album ab 5 Songs, liegt es verpackt in deiner Bibliothek. Du hörst es, sobald du es aufgerissen hast. Schaltest du das aus, sind alle Alben sofort offen.": "When an artist you follow releases a new album with 5 or more songs, it arrives wrapped in your library. You can listen once you’ve unwrapped it. If you turn this off, all albums are open right away.",
+   "Umdrehen": "Turn over",
+   "Dreh das Album mit dem Finger, hinten stehen die Songs. Tippe es an, um es aufzureißen.": "Turn the album with your finger, the songs are on the back. Tap it to start unwrapping.",
    "Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.": "The test opening now also works when your device is set to “Reduce Motion”.",
    "Die Folie lässt sich auf diesem Gerät gerade nicht zeichnen.": "This device can’t draw the wrapping right now.",
    "In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.": "Settings now has a “Test opening”: tear a random album from your library out of its wrapping, with shine, creases and sound.",
@@ -12743,7 +12759,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Test-Opening": "Test opening",
    "Zieh den roten Streifen auf": "Pull the red strip",
    "Noch eins": "Another one",
-   "Dreh die Platte mit dem Finger. Tippe sie an, um sie aufzureißen.": "Turn the record with your finger. Tap it to start unwrapping.",
    "Überspringen": "Skip",
    "Album aufreißen": "Unwrap album",
    "Füge zuerst ein Album hinzu.": "Add an album first.",
@@ -14671,8 +14686,8 @@ const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/>
 
 /* ---------- Daten ---------- */
 let feeds = {}, bands = {};                              // bands: Adresse des Band-Feeds -> Name, Foto, Text
-let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], artists: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [], weg: {}, zeit: {}, zeitAn: false, aus: {}, songs: [], follow: null, sort: {}, noSound: false, noCount: false, wavMp3: false, mp3: {}, buffer: null, fade: 0, naht: {}, ordner: {}, ordnerZu: {}, buch: {} };
-let lib = { albums: [], byId: new Map(), artists: new Map(), tracks: new Map(), zu: new Set(), buecher: new Map() };
+let me = { playlists: [], likes: [], recent: [], queue: [], at: -1, pos: 0, shuffle: false, repeat: 'off', volume: 1, hint: true, offline: { songs: [], albums: [], artists: [], playlists: [], likes: false }, gone: { f: {}, l: {}, p: {} }, wish: [], weg: {}, zeit: {}, zeitAn: false, aus: {}, songs: [], follow: null, sort: {}, noSound: false, noCount: false, wavMp3: false, mp3: {}, buffer: null, fade: 0, naht: {}, ordner: {}, ordnerZu: {}, buch: {}, packs: {} };
+let lib = { albums: [], byId: new Map(), artists: new Map(), tracks: new Map(), zu: new Set(), buecher: new Map(), packs: [] };
 let api = false, busy = false, searchText = '', songLimit = 200;
 
 const key = name => 'k' + hash(name.toLowerCase());
@@ -14697,10 +14712,14 @@ function saveSong(t, back) {
    Songs und Teil-Alben werden nur ausgeblendet, ihr Feed bleibt. Bei Feeds zählt me.gone.f, hier stehen nur die Namen. */
 const isWeg = id => !!me.weg[id]?.on;
 const setWeg = (id, k, on, o = {}) => { me.weg[id] = { ...me.weg[id], ...o, k, on, at: after(me.weg[id]?.at) }; };
+/* Neu erschienene Alben ab 5 Songs liegen verpackt in der Bibliothek, bis man sie aufreißt: me.packs[Album] = Zeitpunkt (nur auf diesem Gerät).
+   index() lässt sie aus Alben, Songs und Künstler*innen heraus und führt sie in lib.packs. So kennen sie auch Suche, Shuffle und automatische Playlists nicht. */
+const packVon = id => lib.packs.find(a => a.id === id), packDa = id => lib.byId.has(id) || !!packVon(id);
+function einpacken(l) { if (me.noPack) return; for (const a of l) if (a.tracks.length >= 5 && !istBuch(a)) me.packs[a.id] = nowSec(); }
 function index() {
   const mine = ownFeeds(), all = [...Object.values(feeds), ...srvFeeds(), ...mine.albums].flatMap(albumsOf), every = new Map([...all.flatMap(a => a.tracks), ...mine.solo].map(t => [t.id, t]));
   const buecher = new Map(all.filter(a => istBuch(a) && !isWeg(a.id)).map(a => [a.id, a]));
-  const albums = all.filter(a => !isWeg(a.id) && !buecher.has(a.id)).map(a => ({ ...a, tracks: a.tracks.filter(t => !isWeg(t.id)) })).filter(a => a.tracks.length).sort((a, b) => b.date - a.date);
+  const albums = all.filter(a => !isWeg(a.id) && !buecher.has(a.id) && !me.packs[a.id]).map(a => ({ ...a, tracks: a.tracks.filter(t => !isWeg(t.id)) })).filter(a => a.tracks.length).sort((a, b) => b.date - a.date);
   const artists = new Map(), tracks = new Map();
   const artist = name => artists.get(key(name)) || artists.set(key(name), { id: key(name), name, albums: [], tracks: [] }).get(key(name));
   for (const a of albums) {
@@ -14724,7 +14743,7 @@ function index() {
     a.neben = (a.gast || a.name === tr`Verschiedene`) && !!a.tracks.length && a.tracks.every(isSrv);
     srvFace(a);
   }
-  sums = {}; lib = { albums, byId: new Map(albums.map(a => [a.id, a])), artists, tracks, zu: new Set(), buecher }; zeitRechnen();
+  sums = {}; lib = { albums, byId: new Map(albums.map(a => [a.id, a])), artists, tracks, zu: new Set(), buecher, packs: all.filter(a => me.packs[a.id] && !isWeg(a.id) && !buecher.has(a.id)).sort((a, b) => me.packs[b.id] - me.packs[a.id] || b.date - a.date) }; zeitRechnen();
   // Platzhalter aus einem Abgleich füllen, sobald ihr Feed da ist. So bleibt der Song auch nach einem Abbestellen erhalten.
   me.likes = fill(me.likes);
   for (const p of me.playlists) p.tracks = fill(p.tracks);
@@ -15117,6 +15136,7 @@ async function subscribe(raw, added = 0, fragen = false) {
   // Wer ein Album ausdrücklich abonniert, bekommt auch zurück, was er daraus entfernt hatte.
   if (!added) for (const f of got) for (const a of albumsOf(f)) for (const id of [a.id, ...a.tracks.map(t => t.id)]) if (isWeg(id)) setWeg(id, me.weg[id].k, false);
   if (got.length || !twice.length) store(got, false, added); else got = twice.map(f => feeds[f.id]);
+  if (!added && !band) { for (const f of got) for (const a of albumsOf(f)) delete me.packs[a.id]; index(); }   // selbst hinzugefügt: nicht verpackt
   if (band) { setFollow(first.url, true, first.title); keep(); }
   follow(got).then(neu => { if (neu) { index(); route(); sync(); } });
   return got;
@@ -15124,18 +15144,22 @@ async function subscribe(raw, added = 0, fragen = false) {
 /** Ein Album kann den Feed seiner Band nennen (podcast:publisher). Dort stehen alle ihre Alben, Foto und Text.
     Foto und Text gibt es immer, die übrigen Alben nur, wenn man der Band folgt. Was entfernt wurde, bleibt weg.
     Liefert neue Alben oder null, wenn es keine Band gibt. */
-async function follow(list, extra = []) {
+async function follow(list, extra = [], packen = false) {
   const urls = [...new Set([...list.filter(f => !f.manual && f.publisher).map(f => f.publisher), ...extra])], neu = [];
   await Promise.all(urls.map(async u => {
     try {
       const b = await readFeed(u); if (b.medium !== 'publisher') return;
       if (b.url !== u) { const on = follows(u); moveFollow(u, b.url, b.title); if (on) u = b.url; }
-      bands[u] = { name: b.title, image: b.image, banner: b.banner, about: b.about === b.title ? '' : b.about };
+      bands[u] = { name: b.title, image: b.image, banner: b.banner, about: b.about === b.title ? '' : b.about, ...(bands[u]?.da ? { da: bands[u].da } : {}) };
       if (!follows(u)) return;
       const da = new Set(Object.values(feeds).map(f => f.url));
       const all = await readFeeds(b.remotes.slice(0, 200).filter(r => !da.has(r) && !me.gone.f[r]));
+      // da: Alben, die schon einmal in der Liste standen. Nur was später dazukommt, ist neu erschienen. Beim ersten Mal zählt stattdessen das Datum.
+      const war = bands[u].da && new Set(bands[u].da), frisch = f => war ? !war.has(f.url) && !war.has(f.was?.[0]) : Math.max(...f.tracks.map(t => t.date)) > Date.now() - 14 * 86400e3;
+      const fehlt = new Set(war ? b.remotes.filter(r => !da.has(r) && !me.gone.f[r] && !war.has(r)) : []);
       // Nur Alben, die selbst auf diese Band zeigen. So kann niemand fremde Feeds unterschieben.
-      for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id] && !removedBefore(f) && follows(u)) { store([f]); neu.push(f); }
+      for (const { value: f } of all) if (f?.tracks.length && f.publisher === u && !feeds[f.id] && !removedBefore(f) && follows(u)) { if (packen && frisch(f)) einpacken(albumsOf(f)); store([f]); neu.push(f); fehlt.delete(f.url); }
+      bands[u].da = b.remotes.slice(0, 200).filter(r => !fehlt.has(r));
     } catch { /* beim nächsten Mal wieder */ }
   }));
   if (urls.length) save('bands', bands);
@@ -15200,16 +15224,17 @@ async function refresh() {
       // Die Band ist umgezogen oder heißt jetzt anders: Das Folgen zieht mit.
       if (f.publisher && f.publisher !== old.publisher && follows(old.publisher) && !follows(f.publisher)) { setFollow(f.publisher, true, f.artist); moved.add(old.publisher); }
       feeds[old.id] = { ...f, ...wasUrls(f, old), id: old.id, tracks: f.tracks.map(t => ({ ...t, feed: old.id })), added: old.added, checked: Date.now(), error: '' };
+      { const war = new Set(old.tracks.map(t => t.id)); if (war.size) einpacken(albumsOf(feeds[old.id]).filter(a => !a.tracks.some(t => war.has(t.id)) && a.tracks.length < f.tracks.length)); }   // ein weiteres Album im selben Feed
       if (f.url !== old.url) { away.push(f); keepCovers(old.tracks, f.tracks); freshen(f.tracks); }
     } catch (e) { if (feeds[old.id]) feeds[old.id] = { ...feeds[old.id], checked: Date.now(), error: e.message }; }
   }));
   for (const u of moved) if (!Object.values(feeds).some(f => f.publisher === u)) setFollow(u, false);
   const used = new Set([...Object.values(feeds).map(f => f.publisher), ...followed()]); for (const u of Object.keys(bands)) if (!used.has(u)) delete bands[u];
-  const neu = await follow(Object.values(feeds), followed()) || [];
+  const neu = await follow(Object.values(feeds), followed(), true) || [];
   await loose();
-  busy = false; index(); keepFeeds(); route(); sync(); loadWish();
+  busy = false; index(); keepFeeds(); if (lib.packs.length) keep(); route(); sync(); loadWish();
   if (away.length) toast(new Set(away.map(f => f.artist)).size === 1 ? tr`${away[0].artist} ist umgezogen. Die Musik kommt jetzt von ${new URL(away[0].url).host}.` : plural(away.length, '{n} Album ist umgezogen und kommt jetzt von einer neuen Adresse.', '{n} Alben sind umgezogen und kommen jetzt von neuen Adressen.'));
-  else if (neu.length) toast(neu.length === 1 ? tr`Neu von ${neu[0].artist}: „${neu[0].title}“` : plural(neu.length, '{n} neues Album in deiner Bibliothek.', '{n} neue Alben in deiner Bibliothek.'));
+  else if (neu.length) toast(neu.length === 1 ? neu[0].id && packVon(albumsOf(neu[0])[0].id) ? tr`Neu von ${neu[0].artist}: „${neu[0].title}“ liegt verpackt für dich bereit.` : tr`Neu von ${neu[0].artist}: „${neu[0].title}“` : plural(neu.length, '{n} neues Album in deiner Bibliothek.', '{n} neue Alben in deiner Bibliothek.'));
 }
 
 /* ---------- Offline ----------
@@ -17766,7 +17791,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.57.1', ['Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
+  ['1.60', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie um, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
   ['1.57', ['In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.']],
   ['1.56', ['Die App fühlt sich beim Antippen lebendiger an: Knöpfe, Cover und Songs geben unter dem Finger nach und federn zurück. Herz, Play und Schalter antworten mit einer kleinen Bewegung.', 'Menüs und Hinweise kommen federnd herein. Am Handy ziehst du sie nach unten weg.', 'Viele Handys geben beim Herz, bei Schaltern und beim Wischen einen kurzen Tick. Ausschalten kannst du das in den Einstellungen.']],
   ['1.55', ['Auf der Suchseite findest du jetzt alle Podcasts, die du abonniert hast.', '„Zuletzt gehört“ zeigt auch Podcasts. Ein schmaler Balken im Cover zeigt, wie weit du in der Folge bist.']],
@@ -18140,7 +18165,7 @@ function bibFeed(r) {
   if (!bibGet.has(r.feed)) bibGet.set(r.feed, readFeed(r.feed).then(f => { if (!f.tracks.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`); bibBad.delete(r.id); if (bib) { bib.feeds[r.feed] = { at: Date.now(), f }; bibKeep(); } return f; }).finally(() => bibGet.delete(r.feed)));
   return bibGet.get(r.feed);
 }
-const bibMine = r => { const f = Object.values(feeds).find(x => x.url === r.feed || x.was?.includes(r.feed)); return f && albumsOf(f).find(a => lib.byId.has(a.id)); };
+const bibMine = r => { const f = Object.values(feeds).find(x => x.url === r.feed || x.was?.includes(r.feed)); return f && albumsOf(f).find(a => packDa(a.id)); };
 const bibCard = r => { const mine = bibMine(r), pic = mine?.image || r.pic || me.bibCover && bib.feeds[r.feed]?.f.image || ''; return `<a class="card bib f${parseInt(r.id.slice(-2), 36) % 4}"${pic || !me.bibCover ? '' : ` data-bib="${r.id}"`} href="#${mine ? 'album-' + mine.id : 'release-' + r.id}">${art(pic, r.title)}<b>${esc(r.title)}</b><span class="cut">${nameIn(r.artist)}</span></a>`; };
 let bibBusy = 0; const bibWait = [];
 const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWait.shift(), r = el.isConnected && bibFind(el.dataset.bib); if (!r || bibBad.has(r.id)) continue; bibBusy++; bibFeed(r).then(f => { for (const c of document.querySelectorAll(`[data-bib="${r.id}"]`)) { c.removeAttribute('data-bib'); if (f.image) c.querySelector('.art').outerHTML = art(f.image, r.title); } }, e => { bibBad.set(r.id, e.message); }).finally(() => { bibBusy--; bibNext(); }); } };
@@ -18545,7 +18570,7 @@ const V = {
       + `<div class="body" data-w>${addForm()}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">${tr`Noch kein Feed zur Hand?`}</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">${tr`Mit Beispielmusik ausprobieren`}</button></section>${hint()}${recht(true)}</div>`;
     const da = zeitAlben(), recent = zuletztListe();
     const artists = [...lib.artists.values()].filter(a => a.albums.length && zeitArtist(a)), since = new Map(srvFeeds().map(f => [f.id, f.since || 1])), at = a => since.get(a.id) ?? a.date, fresh = da.filter(a => feeds[a.feed] || since.has(a.id)).sort((a, b) => at(b) - at(a)), mine = da.filter(a => !feeds[a.feed] && !since.has(a.id));
-    return head(tr`Start`) + `<div class="body" data-w>
+    return head(tr`Start`) + `<div class="body" data-w>${packRegal(lib.packs)}
       ${recent.length ? sec(merk`Zuletzt gehört`, `<div class="shelf zuletzt">${recent.join('')}</div>`, '', 'zuletzt') : ''}
       ${fresh.length ? sec(since.size ? merk`Neu in deiner Bibliothek` : merk`Neu in deinen Feeds`, `<div class="shelf">${fresh.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">${tr`Alle Alben`}</a>`, 'neu') : ''}
       ${mine.length ? sec(merk`Von diesem Gerät`, `<div class="shelf">${mine.slice(0, 15).map(card).join('')}</div>`, '', 'eigene') : ''}
@@ -18571,7 +18596,7 @@ const V = {
       ${dzWide.matches ? `<a${E('n', 'sync', 'Eintrag „Geräte abgleichen“')} href="#sync">${ic('pair')}<span>${tr`Geräte abgleichen`}</span></a>
       <a${E('n', 'stats', 'Eintrag „Statistik“')} href="#stats">${ic('chart')}<span>${tr`Statistik`}</span></a>` : ''}</nav>${dzWide.matches ? '' : neuSec()}${recht()}</div>`;
   },
-  albums: () => (listAll = albListe(), sortWie('albums') === 'farbe' && setTimeout(farbLos, 400), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${albWahl()}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
+  albums: () => (listAll = albListe(), sortWie('albums') === 'farbe' && setTimeout(farbLos, 400), head(tr`Alben`, listField('albums', tr`Alben durchsuchen`))) + `<div class="body" data-w>${packRegal(lib.packs)}${albWahl()}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Alben')}>${listDraw('albums', zeitAlben().length ? `<p>${tr`Du hast alle Alben ausgeblendet.`}</p>` : empty())}</div>${ausListe()}${recht()}</div>`,
   artists: () => (listAll = sorted('artists', zeitArtists().sort(byName), albumPlays), head(tr`Künstler*innen`, listField('artists', tr`Künstler*innen durchsuchen`))) + `<div class="body" data-w>${sortBtn('artists', listAll, albumPlays)}${!me.wiki && !me.wikiNein && !window.GESTALTEN && zeitArtists().some(a => a.songs.some(isSrv) && (!a.image || srvNone.has(a.image))) ? `<div class="note"><p>${tr`Auf deinem Server fehlen Bilder von Artists. Soll die App bei Wikipedia, Wikidata und Wikimedia Commons danach suchen, auch nach Biografien? Dafür schickt sie die Namen dorthin. Diese Dienste sehen auch deine IP-Adresse. Ausschalten kannst du es beim eigenen Server.`}</p><div class="btns"><button class="btn hot" data-act="wikija">${tr`Ja, suchen`}</button><button class="btn line" data-act="wikinein">${tr`Nein`}</button></div></div>` : ''}<div class="grid" id="lhits"${E('a', 'liste', 'Alle Künstler*innen')}>${listDraw('artists', empty())}</div></div>`,
   songs() {
     listAll = sorted('songs', zeitTracks(), songPlays); const body = listDraw('songs', empty()), n = lists.songs.length;
@@ -18686,7 +18711,7 @@ const V = {
       <section class="next" data-w><h2${E('t', 'naechste-titel', 'Überschrift „Als Nächstes“', 1)}>${tr`Als Nächstes`}</h2><div${E('a', 'naechste', 'Warteschlange')}>${up.length ? rows('queue', up, { queue: me.at + 1 }) : `<p>${tr`Die Warteschlange ist leer.`}</p>`}</div></section></div>`;
   },
   album(id) {
-    const a = lib.byId.get(id); if (!a) return missing();
+    const a = lib.byId.get(id); if (!a) return packVon(id) ? packSeite(packVon(id)) : missing();
     const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = listAll = sorted(k, da, songPlays); listSeite = { name: 'album', o: { numbers: true, nr: listNr(l), artist: a.artist, plays: zahlBei(k) } };
     const kopf = dzWide.matches ? '' : albKopf(a, da, secs);
     return (kopf || hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', followBtn(feeds[a.feed]?.publisher, tr`Künstler*in folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${feeds[a.feed] ? shareBtn('album', a.id) : ''}<button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}" title="${tr`Mehr`}">${ic('more')}</button></div>`)}${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}`))
@@ -18707,7 +18732,7 @@ const V = {
     const a = lib.artists.get(id); if (!a) return crSeite(id);
     const k = 'artist-' + id, cr = leute().map.get(id), da = zeitOffen === k ? a.songs : zeitTeil(a.songs), alben = zeitOffen === k || da.length === a.songs.length ? a.albums : a.albums.filter(zeitAlbum), l = sorted(k, da, songPlays), pic = facePic(a), w = wikiOf(a), bn = bnFuer(a), foto = bn.foto, about = a.about || w?.about || ''; srvBio(a); wikiLook(a);
     return hero(pic, a.name, `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(da.length, '{n} Song', '{n} Songs')}</p>${playBtns('artist', offBtn('artists', a.id) + followBtn(a.feed) + `<div class="btns pair" data-w>${expBtn('artists', a.id)}${a.tracks.every(privat) ? '' : shareBtn('artist', a.id)}${a.gast ? '' : `<button${E('n', 'loeschen', 'Künstler*in entfernen')} class="ic" data-act="delartist" data-id="${a.id}" aria-label="${tr`Aus der Bibliothek entfernen`}">${ic('trash')}</button>`}</div>`)}`, 'round', bn.src, faceCover(a), !!bn.weich)
-      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', sortWie(k) === 'frisch' ? zehnZuerst(da) : l, { limit: ZEHN, plays: zahlBei(k) }) : rows('artist', l, { limit: artLimit, plays: zahlBei(k) })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
+      + `<div class="body" data-w>${sortBtn(k, l, songPlays)}${zeitHint(k, a.songs.length - da.length)}${packRegal(lib.packs.filter(p => key(p.artist) === id))}${alben.length ? sec(merk`Alben`, `<div class="shelf">${sorted(k, alben, albumPlays).map(card).join('')}</div>`, '', 'alben') : ''}${l.length ? sec(merk`Songs`, (l.length > ZEHN && alleSongs !== k ? rows('artist', sortWie(k) === 'frisch' ? zehnZuerst(da) : l, { limit: ZEHN, plays: zahlBei(k) }) : rows('artist', l, { limit: artLimit, plays: zahlBei(k) })) + alleBtn(k, l.length), '', 'songs') : ''}${a.guest ? sec(merk`Auch dabei`, rows('guest', a.guest, { limit: 100 }), '', 'dabei') : ''}${cr ? crTeile(cr, x => tr`Mitgewirkt: ${x}`) : ''}${about ? `<details${E('a', 'ueber', 'Über die Band')} class="about" open><summary>${tr`Über ${esc(a.name)}`}</summary><p>${esc(about)}</p></details>` : ''}${w ? `<p class="soft quellen">${[w.about && !a.about ? `<a href="${esc(w.art)}" target="_blank" rel="noopener noreferrer"><u>${tr`Text: Wikipedia, CC BY-SA 4.0`}</u></a>` : '', w.img && pic === w.img ? `<a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer"><u>${w.by ? tr`Foto: ${esc(w.by)}, Wikimedia Commons` : tr`Foto: Wikimedia Commons`}</u></a>` : '', foto ? `<a href="${esc(bn.page)}" target="_blank" rel="noopener noreferrer"><u>${bn.by ? tr`Banner: ${esc(bn.by)}, Wikimedia Commons` : tr`Banner: Wikimedia Commons`}</u></a>${w.wahl ? ` · <button data-act="banner" data-id="${a.id}"><u>${tr`Anderes Banner`}</u></button>` : ''}` : ''].filter(Boolean).join('<br>')}</p>` : ''}</div>`;
   },
   playlist(id) {
     const p = me.playlists.find(x => x.id === id); if (!p) return missing();
@@ -19074,7 +19099,7 @@ dlg.addEventListener('close', () => { aboRun = null; });
 let aboRaw = '';
 function askAbo(raw) {
   let url; try { url = normal(raw); if (!/^https?:/.test(url)) throw 0; } catch { return badLink(); }
-  const have = Object.values(feeds).find(f => f.url === url || f.was?.includes(url)), a = have && albumsOf(have).find(x => lib.byId.has(x.id));
+  const have = Object.values(feeds).find(f => f.url === url || f.was?.includes(url)), a = have && albumsOf(have).find(x => packDa(x.id));
   if (a) { dlg.close(); location.hash = 'album-' + a.id; return toast(tr`Dieses Album hast du schon.`); }
   aboRaw = raw;
   ask(`<h2>${tr`Geteilte Musik öffnen?`}</h2><p style="overflow-wrap:anywhere">${tr`Sie kommt von ${`<b>${esc(new URL(url).host)}</b>`}.`}</p><p class="soft">${tr`Erst wenn du sie öffnest, verbindet sich die App mit diesem Server. Er sieht dann deine IP-Adresse, wie bei jeder Webseite.`}</p>
@@ -19089,7 +19114,7 @@ async function openAbo(raw) {
     if (aboRun !== run) return; if (f.pod && !feeds[f.id]) return podFrage(f);
     const have = Object.values(feeds).find(x => x.id === f.id || x.url === f.url);
     const other = have && have.url !== f.url && clash(f);      // gleiche Kennung, andere Adresse: nach einem Umzug ohne Nachsendeauftrag
-    if (have && !other) { const a = albumsOf(have).find(x => lib.byId.has(x.id)); if (a) { dlg.close(); location.hash = 'album-' + a.id; return toast(tr`Dieses Album hast du schon.`); } }
+    if (have && !other) { const a = albumsOf(have).find(x => packDa(x.id)); if (a) { dlg.close(); location.hash = 'album-' + a.id; return toast(tr`Dieses Album hast du schon.`); } }
     aboBand = f.medium === 'publisher' && !f.tracks.length;
     if (aboBand && follows(aboUrl) && lib.artists.has(key(f.title))) { dlg.close(); location.hash = 'artist-' + key(f.title); return toast(tr`Du folgst ${f.title} schon.`); }
     gift = { k: 'l', name: f.title, tracks: aboBand ? [] : albumsOf(f).flatMap(a => a.tracks), feeds: [] };
@@ -19340,6 +19365,7 @@ const A = {
   albummenu: d => albumMenu(d.id), albfolg: (d, b) => { dlg.close(); A.follow(d, b); }, albumoff: d => { if (isOff('albums', d.id)) return A.off(d); dlg.close(); setOff('albums', d.id, true); route(); },
   naht: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !istNaht(a); if (on === !!a.naht) delete me.naht[a.id]; else me.naht[a.id] = on; keep(); route(); toast(on ? tr`„${a.title}“ läuft der Reihe nach ohne Pause und ohne Crossfade.` : tr`„${a.title}“ läuft wie andere Alben.`); },
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
+  packauf: d => { const a = packVon(d.id); if (a) packAuf(a, true); }, setpack: () => { me.noPack = !me.noPack; if (me.noPack) { me.packs = {}; index(); sync(); } keep(); route(); }, packdreh: () => { const z = pk; if (!z || z.phase === 'reissen') return; z.k++; z.vy = 0; z.ruhe = 0; pkWeiter(); }, packalbum: () => { const id = pk.a.id; packBox.close(); location.hash = 'album-' + id; },
   packtest: packTest, packweg: () => pkFertig(), packzu: () => packBox.close(), packplay: () => { const l = pk.a.tracks; packBox.close(); playList(l, 0, false); },
   setklein: () => { me.noKlein = !me.noKlein; keep(); route(); }, setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setplatte: () => { me.noPlatte = !me.noPlatte; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   wikija: () => { if (!me.wiki) A.setwiki(); }, wikinein: () => { me.wikiNein = true; keep(); route(); }, lrcja: () => { me.lrc = true; textForget(); keep(); textNow = null; textDraw(); }, lrcnein: () => { me.lrcNein = true; keep(); if (textNow?.d) textLines(textNow.d); },
@@ -19913,12 +19939,16 @@ function fuehlNach(b, wo, an) {
   });
 }
 /* ---------- Album aufreißen ----------
-   Ein Album steckt in Klarsichtfolie, und man zieht den roten Streifen auf. Bisher nur zum Ausprobieren über die Einstellungen, in der Bibliothek ist nichts verpackt.
+   Ein Album steckt in Klarsichtfolie, und man zieht den roten Streifen auf. In der Bibliothek gilt das für neu erschienene Alben (me.packs), in den Einstellungen gibt es ein Test-Opening.
    Das Cover ist ein normales Bild, deshalb geht es mit jedem Feed. Darüber liegt eine durchsichtige Zeichenfläche (WebGL) nur mit der Folie.
+   Danach steht das Album in 3D da: sechs flache Seiten und die Platte, jede für sich mit CSS gedreht. Ohne „preserve-3d“, das zeichnet WebKit nicht verlässlich.
    Alles hier entsteht erst beim Öffnen und wird beim Schließen wieder freigegeben. Steht die Packung 12 Sekunden unberührt, wird nichts mehr gezeichnet. */
 const packBox = $('#pack'), PK_KNOPF = 'test-opening'; let pk = null, pkWar = '';
 const pkKlemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), pkTeil = (t, a, b) => pkKlemm((t - a) / (b - a)), pkWeich = t => t * t * (3 - 2 * t), pkMisch = (a, b, t) => a + (b - a) * t;
-const packSec = () => sec(merk`Alben aufreißen`, `<p${E('t', 'pack-text', 'Text zum Test-Opening', 1)} class="soft">${tr`Probier aus, wie es ist, eine neue Platte aus der Folie zu reißen. Genommen wird ein zufälliges Album aus deiner Bibliothek. Dort ändert sich nichts.`}</p><div class="btns" data-w><button${E('n', PK_KNOPF, 'Knopf „Test-Opening“', 1)} class="btn line" data-act="packtest">${tr`Test-Opening`}</button></div>`, '', 'pack', true);
+const packCard = a => `<button class="card pk" data-act="packauf" data-id="${a.id}" aria-label="${tr`${esc(a.title)} aufreißen`}"><span class="folie">${art(a.image, a.title)}</span><b>${esc(a.title)}</b><span class="cut">${esc(a.artist)}</span></button>`;
+const packRegal = l => l.length ? sec(merk`Neu und noch verpackt`, `<div class="shelf">${l.slice(0, 30).map(packCard).join('')}</div>`, '', 'verpackt') : '';
+const packSeite = a => hero(a.image, a.title, `<p class="by">${esc(a.artist)}</p><p>${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p><div class="btns"><button class="btn hot" data-act="packauf" data-id="${a.id}">${tr`Aufreißen`}</button></div>`) + `<div class="body"><p class="soft">${tr`Dieses Album ist neu und noch verpackt. Reiß es auf, dann gehört es richtig zu deiner Bibliothek.`}</p></div>`;
+const packSec = () => sec(merk`Alben aufreißen`, schalter('setpack', !me.noPack, tr`Neue Alben verpacken`, 'pack-schalter') + `<p${E('t', 'pack-info', 'Text zu verpackten Alben', 1)} class="soft">${tr`Erscheint bei Künstler*innen, denen du folgst, ein neues Album ab 5 Songs, liegt es verpackt in deiner Bibliothek. Du hörst es, sobald du es aufgerissen hast. Schaltest du das aus, sind alle Alben sofort offen.`}</p><p${E('t', 'pack-text', 'Text zum Test-Opening', 1)} class="soft">${tr`Probier aus, wie es ist, eine neue Platte aus der Folie zu reißen. Genommen wird ein zufälliges Album aus deiner Bibliothek. Dort ändert sich nichts.`}</p><div class="btns" data-w><button${E('n', PK_KNOPF, 'Knopf „Test-Opening“', 1)} class="btn line" data-act="packtest">${tr`Test-Opening`}</button></div>`, '', 'pack', true);
 const PK_FORM = `uniform float uS,uSeite,uTeil,uRiss,uRicht,uAuf,uKn;uniform vec2 uB,uO;uniform mat3 uM;uniform vec3 uP;uniform vec4 uF;const float D=7.;
 vec3 form(vec2 a){
   float ax=abs(a.x),d=max(0.,uRiss-a.x*uRicht),m=max(ax,abs(a.y)/1.125);vec3 q=vec3(a.x*.955,a.y*.849,uSeite*.045*(1.-pow(m,16.)));
@@ -19992,17 +20022,43 @@ function pkTon() {
 }
 function pkSpiel(n, l = 1, h = 1) { const b = pk?.ton?.[n]; if (!b) return; const q = pk.ac.createBufferSource(), g = pk.ac.createGain(); q.buffer = b; q.playbackRate.value = h; g.gain.value = l; q.connect(g).connect(pk.laut); q.start(); }
 /* Maße: S ist die halbe Breite der Packung in Bildpunkten, y der Abstand der Mitte von der Bildschirmmitte. */
-const pkMass = () => Math.min(pk.w * .37, pk.h * .29), pkRissY = l => pk.h / 2 - l.y - l.S * .777;
+const pkMass = () => Math.min(pk.w * .445, pk.h * .29), pkRissY = l => pk.h / 2 - l.y - l.S * .777;
 function pkLage() {
-  const z = pk, g = pkMass(), n = pkWeich(z.zoom), e = z.ende, l = { S: g * pkMisch(1, 1.1, n), y: z.h * .09 - n * z.h * .02, py: 0, auf: 0, kn: 0, flug: [0, 0, 0, 0] };
-  if (e >= 0) { const d = z.richt, k = pkTeil(e, .28, 1.15), s = pkWeich(pkTeil(e, .5, 1.15)); l.flug = [d * (e * 1.5 + e * e), e * 1.9 - e * e * 1.3, -d * e * 2, e * 2.2]; l.auf = 1 - (1 - pkTeil(e, 0, .4)) ** 3; l.kn = pkWeich(pkTeil(e, .1, .8)); l.py = -k * k * (z.h / l.S * .5 + 2.2); l.S = pkMisch(l.S, g * 1.06, s); l.y = pkMisch(l.y, z.h * .09, s); }
+  const z = pk, g = pkMass(), n = pkWeich(z.zoom), e = z.ende, l = { S: g * pkMisch(1, 1.05, n), y: z.h * .09 - n * z.h * .02, py: 0, auf: 0, kn: 0, flug: [0, 0, 0, 0] };
+  if (e >= 0) { const d = z.richt, k = pkTeil(e, .28, 1.15), s = pkWeich(pkTeil(e, .5, 1.15)); l.flug = [d * (e * 1.5 + e * e), e * 1.9 - e * e * 1.3, -d * e * 2, e * 2.2]; l.auf = 1 - (1 - pkTeil(e, 0, .4)) ** 3; l.kn = pkWeich(pkTeil(e, .1, .8)); l.py = -k * k * (z.h / l.S * .5 + 2.2); l.y = pkMisch(l.y, z.h * .09, s); }
   return l;
 }
+const PK_DICK = .034, PK_RUHE = -.46, PK_KIPP = -.2;
+/** Stellt alle Seiten des Albums. Welche davon zu sehen ist, wird ausgerechnet, denn ein Karton verdeckt sich nie selbst. */
+function pkKarte(S, y, x, M) {
+  const z = pk, B = z.B, s = 1.84 * S / B, P = 7 * S, k = z.teile, D = B * PK_DICK, h = B * s / 2, g = `perspective(${P}px) matrix3d(${M[0]},${-M[1]},${M[2]},0,${-M[3]},${M[4]},${-M[5]},0,${M[6]},${-M[7]},${M[8]},0,0,0,0,1) scale3d(${s},${s},${s}) `;
+  z.karte.style.transform = `translate(${z.w / 2 + x}px,${z.h / 2 - y}px)`;
+  const zeig = (e, n, weit, t) => { const da = P * n > weit; if (e.da !== da) { e.da = da; e.style.visibility = da ? 'visible' : 'hidden'; } if (da) e.style.transform = g + t; };
+  zeig(k.vorn, M[8], D * s / 2, `translateZ(${D / 2}px)`); zeig(k.hinten, -M[8], D * s / 2, `rotateY(180deg) translateZ(${D / 2}px)`);
+  zeig(k.re, M[2], h, `rotateY(90deg) translateZ(${B / 2}px)`); zeig(k.li, -M[2], h, `rotateY(-90deg) translateZ(${B / 2}px)`);
+  zeig(k.ob, M[5], h, `rotateX(90deg) translateZ(${B / 2}px)`); zeig(k.un, -M[5], h, `rotateX(-90deg) translateZ(${B / 2}px)`);
+  const r = z.raus > .004; if (k.scheibe.da !== r) { k.scheibe.da = r; k.scheibe.style.visibility = r ? 'visible' : 'hidden'; } if (r) k.scheibe.style.transform = g + `translateX(${z.raus * B}px)${M[8] < 0 ? ' scaleX(-1)' : ''}`;
+  if (z.phase === 'offen') { const q = (M[2] * (M[8] < 0 ? -1 : 1) * 1.3 - .15) * 100; for (const e of z.glanz) e.style.transform = `translateX(${q}%)`; }
+}
+const pkMatrix = z => { const a = Math.cos(z.ry), b = Math.sin(z.ry), c = Math.cos(z.rx), d = Math.sin(z.rx); return [a, b * d, -b * c, 0, c, d, b, -a * d, a * c]; };
+/** Drehen mit Schwung. Losgelassen kommt immer eine ganze Seite zur Ruhe, vorn oder hinten (z.k zählt die halben Drehungen). */
+function pkDreh(z, dt, ruheY, ruheX) {
+  const naeher = k => Math.min(1, dt * k); if (z.zieht) { z.k = Math.round(z.ry / Math.PI); return; }
+  if (Math.abs(z.vy) > 2.5) { z.ry += z.vy * dt; z.vy *= Math.exp(-dt * 2.6); z.k = Math.round((z.ry + z.vy * .12) / Math.PI); } else { z.vy = 0; z.ry += (z.k * Math.PI + ruheY - z.ry) * naeher(5); }
+  z.rx += (ruheX - z.rx) * naeher(4);
+}
+/** Das ausgepackte Album. Steht es still, wird nichts mehr gezeichnet. */
+function pkOffen(z, dt) {
+  const naeher = k => Math.min(1, dt * k), g = pkMass(), b = z.raus; z.auf += dt; pkDreh(z, dt, PK_RUHE, PK_KIPP);
+  const ziel = z.weit ? .42 : z.auf < .35 ? 0 : z.auf < 1.5 && !ruhig.matches ? .4 : .17; z.rv += ((ziel - z.raus) * 60 - z.rv * 13) * dt; z.raus = Math.max(0, z.raus + z.rv * dt); if (!b && z.raus) pkSpiel('knister', .4, .8);
+  const S = g * .87, y = z.h * .1, x = -z.raus * 1.84 * z.S * .5; z.S += (S - z.S) * naeher(5); z.y += (y - z.y) * naeher(5);
+  pkKarte(z.S, z.y, x, pkMatrix(z));
+  return z.zieht || z.vy || z.auf < 1.6 || Math.abs(z.k * Math.PI + PK_RUHE - z.ry) > .002 || Math.abs(z.rx - PK_KIPP) > .002 || Math.abs(ziel - z.raus) > .001 || Math.abs(z.rv) > .002 || Math.abs(S - z.S) > .2;
+}
 function pkZeichne() {
-  const z = pk, l = pkLage(), { gl, pr: [f, g, p], netz, punkte, n } = z.g, a = Math.cos(z.ry), b = Math.sin(z.ry), c = Math.cos(z.rx), d = Math.sin(z.rx), M = [a, b * d, -b * c, 0, c, d, b, -a * d, a * c];
-  const k = z.karte.style, br = 1.84 * l.S; k.width = k.height = br + 'px'; k.left = (z.w - br) / 2 + 'px'; k.top = z.h / 2 - l.y - br / 2 + 'px';
-  k.transform = `perspective(${7 * l.S}px) matrix3d(${M[0]},${-M[1]},${M[2]},0,${-M[3]},${M[4]},${-M[5]},0,${M[6]},${-M[7]},${M[8]},0,0,0,0,1)`;
-  z.karte.classList.toggle('um', a * c < 0);      // von hinten zu sehen: Rückseite zeigen
+  const z = pk, l = pkLage(), { gl, pr: [f, g, p], netz, punkte, n } = z.g, M = pkMatrix(z); z.S = l.S; z.y = l.y;
+  const hinten = z.phase === 'zeigen' && M[8] < 0; if (z.matt !== hinten) { z.matt = hinten; z.cv.style.opacity = hinten ? .6 : 1; }      // hinten soll man die Songs lesen können
+  pkKarte(l.S, l.y, 0, M);
   gl.viewport(0, 0, z.cv.width, z.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(netz.a); gl.useProgram(f.p);
   for (const [name, v] of [['uS', l.S], ['uRiss', z.riss], ['uRicht', z.richt], ['uAuf', l.auf], ['uKn', l.kn]]) gl.uniform1f(f.u[name], v);
   gl.uniform2f(f.u.uB, z.w, z.h); gl.uniform2f(f.u.uO, 0, l.y); gl.uniformMatrix3fv(f.u.uM, false, M); gl.uniform2fv(f.u.uLicht, z.licht); gl.uniform4fv(f.u.uF, l.flug); gl.uniform1i(f.u.tK, 0); gl.uniform1i(f.u.tR, 1);
@@ -20013,10 +20069,11 @@ function pkZeichne() {
 }
 function pkFunken(x, y, n, k = 1) { if (ruhig.matches) return; while (n-- > 0 && pk.funken.length < 80) { const w = Math.random() * 6.3, v = (40 + Math.random() * 260) * k; pk.funken.push({ x, y, vx: Math.cos(w) * v, vy: Math.sin(w) * v + 90 * k, g: 3 + Math.random() * 9, l: .35 + Math.random() * .7 }); } }
 function pkTakt(jetzt) {
-  const z = pk; if (!z || !z.g || z.phase === 'fertig') return; z.lauf = 0; const dt = Math.min(.05, (jetzt - z.um) / 1000 || .016), naeher = k => Math.min(1, dt * k); z.um = jetzt; z.t += dt; z.ruhe += dt;
+  const z = pk; if (!z || !z.g && z.phase !== 'offen') return; z.lauf = 0; const dt = Math.min(.05, (jetzt - z.um) / 1000 || .016), naeher = k => Math.min(1, dt * k); z.um = jetzt; z.t += dt; z.ruhe += dt;
+  if (z.phase === 'offen') { if (pkOffen(z, dt)) pkWeiter(); return; }
   for (const i of [0, 1]) z.licht[i] += (z.lz[i] - z.licht[i]) * naeher(7);
   const rund = Math.round(z.ry / (2 * Math.PI)) * 2 * Math.PI;
-  if (z.phase === 'zeigen') { if (!z.zieht) { z.ry += z.vy * dt; z.vy *= Math.exp(-dt * 2.2); if (Math.abs(z.vy) < 2.5) z.ry += (rund + (ruhig.matches ? 0 : Math.sin(z.t * .9) * .22) - z.ry) * naeher(2.6); } z.rx = ruhig.matches ? 0 : Math.sin(z.t * .7) * .06; }
+  if (z.phase === 'zeigen') pkDreh(z, dt, ruhig.matches ? 0 : Math.sin(z.t * .9) * .2, ruhig.matches ? 0 : Math.sin(z.t * .7) * .06);
   else {
     z.ry += (rund - z.ry) * naeher(8); z.rx *= Math.exp(-dt * 6); z.zoom = Math.min(1, z.zoom + dt / .55); if (z.selbst && z.ende < 0) z.ziel += dt * 2.4;
     const vor = z.riss; z.riss += (z.ziel - z.riss) * naeher(22); const neu = z.riss - vor; z.glut += ((z.zieht || z.selbst ? 1 : .45) - z.glut) * naeher(8);
@@ -20028,26 +20085,33 @@ function pkTakt(jetzt) {
   for (const q of z.funken) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy -= 420 * dt; q.vx *= 1 - dt; q.l -= dt; } z.funken = z.funken.filter(q => q.l > 0);
   pkZeichne(); if (z.ruhe < 12 || z.ende >= 0) pkWeiter();
 }
-const pkWeiter = () => { if (pk?.g && !pk.lauf && !document.hidden) pk.lauf = requestAnimationFrame(pkTakt); };
-function pkPlatz() { const z = pk, k = z.karte.style, b = pkMass() * 1.95; k.width = k.height = b + 'px'; k.left = (z.w - b) / 2 + 'px'; k.top = z.h * .41 - b / 2 + 'px'; k.transform = ''; z.karte.classList.remove('um'); packBox.querySelector('.txt').style.top = z.h * .41 + b / 2 + 28 + 'px'; }
-function pkGroesse() { pk.w = packBox.clientWidth; pk.h = packBox.clientHeight; pk.dpr = Math.min(devicePixelRatio || 1, 2); pk.cv.width = pk.w * pk.dpr; pk.cv.height = pk.h * pk.dpr; }
+const pkWeiter = () => { if ((pk?.g || pk?.phase === 'offen') && !pk.lauf && !document.hidden) pk.lauf = requestAnimationFrame(pkTakt); };
+function pkPlatz() { const z = pk; packBox.querySelector('.txt').style.top = z.h * .4 + pkMass() * .87 + 34 + 'px'; }
+function pkGroesse() { pk.w = packBox.clientWidth; pk.h = packBox.clientHeight; pk.dpr = Math.min(devicePixelRatio || 1, 2); pk.cv.width = pk.w * pk.dpr; pk.cv.height = pk.h * pk.dpr; pk.B = Math.round(1.84 * pkMass() * 1.05); pk.karte.style.setProperty('--b', pk.B + 'px'); pk.karte.style.setProperty('--d', pk.B * PK_DICK + 'px'); }
 /** Gibt die Grafik sofort frei, das Cover bleibt als normales Bild stehen. */
 function pkGlWeg() { const g = pk.g; cancelAnimationFrame(pk.lauf); pk.lauf = 0; pk.g = null; pk.cv.hidden = true; g?.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 function pkFertig() {
-  const z = pk; if (!z || z.phase === 'fertig') return; z.phase = 'fertig'; pkGlWeg(); pkPlatz(); packBox.classList.remove('dunkel'); packBox.classList.add('da'); packBox.querySelector('.hot').focus({ preventScroll: true });
-  if (!ruhig.matches) z.karte.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
+  const z = pk; if (!z || z.phase === 'offen') return; if (z.echt) { delete me.packs[z.a.id]; keep(); }
+  z.phase = 'offen'; z.ry -= Math.round(z.ry / (2 * Math.PI)) * 2 * Math.PI; z.k = 0; z.vy = 0; z.st = null; z.zieht = false; z.um = performance.now(); pkGlWeg(); pkPlatz(); packBox.classList.remove('dunkel'); packBox.classList.add('da'); packBox.querySelector('.hot').focus({ preventScroll: true }); pkWeiter();
 }
 /** Ohne WebGL gibt es keine Folie, etwa im Blockierungsmodus vom iPhone. Das soll man erfahren, statt nur das fertige Cover zu sehen. */
 function pkHinweis(grund) { const p = document.createElement('p'); p.className = 'warum'; p.textContent = tr`Die Folie lässt sich auf diesem Gerät gerade nicht zeichnen.` + (grund ? ` (${grund.trim().slice(0, 120)})` : ''); packBox.querySelector('.txt').append(p); }
 function pkReissen() { pk.phase = 'reissen'; pk.vy = 0; packBox.classList.add('dunkel'); packBox.querySelector('.tipp').textContent = tr`Zieh den roten Streifen auf`; pkSpiel('knister', .55); }
-function packAuf(a) {
+/** Die Rückseite mit allen Songs. Die Schrift wird kleiner, je mehr es sind. */
+function pkRueck(a) {
+  const n = Math.min(a.tracks.length, 40), sp = n > 12 ? 2 : 1, z = Math.ceil(n / sp), hoch = Math.min(5.2, 66 / z), s = a.tracks.reduce((x, t) => x + t.seconds, 0);
+  return `<b>${esc(a.title)}</b><p>${esc(a.artist)}</p><ol style="--h:${hoch};grid-template-rows:repeat(${z},auto)">${a.tracks.slice(0, n).map((t, i) => `<li><i>${i + 1}</i><span>${esc(t.title)}</span>${t.seconds ? `<time>${clock(t.seconds)}</time>` : ''}</li>`).join('')}</ol><small>${plural(a.tracks.length, '{n} Song', '{n} Songs')}${s ? `, ${plural(Math.max(1, Math.round(s / 60)), '{n} Minute', '{n} Minuten')}` : ''}</small>`;
+}
+function packAuf(a, echt = false) {
   const ac = pk?.ac, ton = pk?.ton, laut = pk?.laut; if (pk) pkGlWeg();
-  packBox.innerHTML = `<div class="licht"></div><div class="karte"><div class="hinten"><b>${esc(a.title)}</b>${esc(a.artist)}<ol>${a.tracks.slice(0, 20).map(t => `<li>${esc(t.title)}</li>`).join('')}</ol></div><div class="vorn">${art(srvBig(a.image), a.title, '', '', a.image, true).replace(' loading="lazy"', '')}</div></div><canvas></canvas>
-    <div class="txt"><h2>${esc(a.title)}</h2><p>${esc(a.artist)}, ${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p><div><button class="btn hot" data-act="packplay">${ic('play')}${tr`Abspielen`}</button><button class="btn line" data-act="packtest">${tr`Noch eins`}</button><button class="btn line" data-act="packzu">${tr`Fertig`}</button></div></div>
-    <p class="tipp" role="status">${tr`Dreh die Platte mit dem Finger. Tippe sie an, um sie aufzureißen.`}</p><button class="btn line weg" data-act="packweg">${tr`Überspringen`}</button>`;
+  const bild = art(srvBig(a.image), a.title, '', '', a.image, true).replace(' loading="lazy"', '');
+  packBox.innerHTML = `<div class="licht"></div><div class="karte"><div class="re"></div><div class="scheibe"><i></i><span>${bild}</span></div><div class="hinten">${pkRueck(a)}<u class="glanz"></u></div><div class="vorn">${bild}<u class="glanz"></u></div><div class="li"><span>${esc(a.artist)} · ${esc(a.title)}</span></div><div class="ob"></div><div class="un"></div></div><canvas></canvas>
+    <div class="txt"><h2>${esc(a.title)}</h2><p>${esc(a.artist)}, ${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p><div><button class="btn hot" data-act="packplay">${ic('play')}${tr`Abspielen`}</button><button class="btn line" data-act="packdreh">${tr`Umdrehen`}</button>${echt ? `<button class="btn line" data-act="packalbum">${tr`Zum Album`}</button>` : `<button class="btn line" data-act="packtest">${tr`Noch eins`}</button>`}<button class="btn line" data-act="packzu">${tr`Fertig`}</button></div></div>
+    <div class="fuss"><p class="tipp" role="status">${tr`Dreh das Album mit dem Finger, hinten stehen die Songs. Tippe es an, um es aufzureißen.`}</p><button class="btn line" data-act="packdreh">${tr`Umdrehen`}</button></div><button class="btn line weg" data-act="packweg">${tr`Überspringen`}</button>`;
   packBox.className = ''; packBox.style.removeProperty('--pt'); packBox.setAttribute('aria-label', tr`Album aufreißen`); if (!packBox.open) packBox.showModal();
-  const z = pk = { a, ac, ton, laut, cv: packBox.querySelector('canvas'), karte: packBox.querySelector('.karte'), phase: 'zeigen', t: 0, um: performance.now(), ry: 0, rx: 0, vy: 0, zoom: 0, riss: -1.05, ziel: -1.05, richt: 1, ende: -1, glut: 0, licht: [0, 0], lz: [0, 0], funken: [], ruhe: 0, weg: 0, ticUm: 0, lauf: 0, g: null, st: null };
-  pkGroesse(); pkPlatz(); coverFarbe(a.image).then(f => { if (f && pk === z) packBox.style.setProperty('--pt', f.grund); });
+  const z = pk = { a, echt, k: 0, B: 1, S: 1, y: 0, raus: 0, rv: 0, auf: 0, weit: false, ac, ton, laut, cv: packBox.querySelector('canvas'), karte: packBox.querySelector('.karte'), phase: 'zeigen', t: 0, um: performance.now(), ry: 0, rx: 0, vy: 0, zoom: 0, riss: -1.05, ziel: -1.05, richt: 1, ende: -1, glut: 0, licht: [0, 0], lz: [0, 0], funken: [], ruhe: 0, weg: 0, ticUm: 0, lauf: 0, g: null, st: null };
+  z.teile = Object.fromEntries(['vorn', 'hinten', 're', 'li', 'ob', 'un', 'scheibe'].map(n => [n, z.karte.querySelector('.' + n)])); z.glanz = z.karte.querySelectorAll('.glanz'); z.teile.scheibe.firstChild.style.backgroundImage = `url(${PLATTE})`;
+  pkGroesse(); z.S = pkMass(); z.y = z.h * .09; pkPlatz(); coverFarbe(a.image).then(f => { if (f && pk === z) packBox.style.setProperty('--pt', f.grund); });
   // Wer selbst auf „Test-Opening“ tippt, will es sehen. Bei reduzierter Bewegung läuft es deshalb auch, nur ohne Schweben und Funken.
   pkTon(); let grund = ''; try { z.g = pkGl(z.cv); } catch (e) { grund = e.message; }
   if (!z.g) { pkFertig(); pkHinweis(grund); return; }
@@ -20058,22 +20122,22 @@ function packTest() {
   const alle = lib.albums.filter(a => a.tracks.length), viele = alle.filter(a => a.tracks.length >= 5), l = viele.length ? viele : alle, neu = l.filter(a => a.id !== pkWar), w = neu.length ? neu : l;
   if (!w.length) return toast(tr`Füge zuerst ein Album hinzu.`); const a = w[Math.floor(Math.random() * w.length)]; pkWar = a.id; packAuf(a);
 }
-packBox.addEventListener('close', () => { if (!pk) return; pkGlWeg(); pk.ac?.close().catch(() => {}); pk = null; packBox.replaceChildren(); });
-const pkLicht = e => { pk.lz = [(e.clientX / pk.w - .5) * 2, (.5 - e.clientY / pk.h) * 2]; pk.ruhe = 0; pkWeiter(); };
+packBox.addEventListener('close', () => { if (!pk) return; const neu = pk.echt && pk.phase === 'offen'; cancelAnimationFrame(pk.lauf); pkGlWeg(); pk.ac?.close().catch(() => {}); pk = null; packBox.replaceChildren(); if (neu) { index(); route(); sync(); } });
+const pkLicht = e => { pk.lz = [(e.clientX / pk.w - .5) * 2, Math.max(-.3, (.5 - e.clientY / pk.h) * 2)]; pk.ruhe = 0; pkWeiter(); };
 packBox.addEventListener('pointerdown', e => {
-  const z = pk; if (!z?.g || z.ende >= 0 || z.st || e.button || e.target.closest('button')) return; packBox.setPointerCapture(e.pointerId); if (!z.lauf) z.um = performance.now(); pkTon(); pkLicht(e); z.zieht = true;
-  z.st = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, weg: 0 }; if (z.phase === 'reissen' && z.riss < -1) z.richt = e.clientX > z.w / 2 ? -1 : 1; if (z.phase === 'zeigen') pkSpiel('knister', .5, 1.1);
+  const z = pk; if (!z?.g && z?.phase !== 'offen' || z.phase === 'reissen' && z.ende >= 0 || z.st || e.button || e.target.closest('button')) return; packBox.setPointerCapture(e.pointerId); if (!z.lauf) z.um = performance.now(); pkTon(); pkLicht(e); z.zieht = true;
+  z.st = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: e.timeStamp, weg: 0 }; if (z.phase === 'reissen' && z.riss < -1) z.richt = e.clientX > z.w / 2 ? -1 : 1; if (z.phase === 'zeigen') pkSpiel('knister', .5, 1.1);
 });
 packBox.addEventListener('pointermove', e => {
-  const z = pk, s = z?.st; if (!z?.g) return; if (!s) { if (e.pointerType === 'mouse') pkLicht(e); return; } if (e.pointerId !== s.id) return; pkLicht(e);
-  const dx = e.clientX - s.lx, dt = Math.max(1, e.timeStamp - s.lt) / 1000, w = dx / pkMass() * 1.1; s.weg = Math.max(s.weg, Math.hypot(e.clientX - s.x, e.clientY - s.y)); s.lx = e.clientX; s.lt = e.timeStamp;
-  if (z.phase === 'zeigen') { z.ry += w; z.vy = pkMisch(z.vy, pkKlemm(w / dt, -14, 14), .5); return; }
+  const z = pk, s = z?.st; if (!z?.g && z?.phase !== 'offen') return; if (!s) { if (e.pointerType === 'mouse' && z.g) pkLicht(e); return; } if (e.pointerId !== s.id) return; pkLicht(e);
+  const dx = e.clientX - s.lx, dt = Math.max(1, e.timeStamp - s.lt) / 1000, w = dx / pkMass() * 1.9; z.rx = z.phase === 'reissen' ? z.rx : pkKlemm(z.rx + (e.clientY - s.ly) / pkMass() * .9, -.9, .9); s.ly = e.clientY; s.weg = Math.max(s.weg, Math.hypot(e.clientX - s.x, e.clientY - s.y)); s.lx = e.clientX; s.lt = e.timeStamp;
+  if (z.phase !== 'reissen') { z.ry += w; z.vy = pkMisch(z.vy, pkKlemm(w / dt, -14, 14), .5); return; }
   const l = pkLage(), x = (e.clientX - z.w / 2) / l.S / .955 * z.richt; if (z.ende < 0 && Math.abs(e.clientY - pkRissY(l)) < l.S * .55 && (x < z.riss + .55 || z.riss > -1)) z.ziel = Math.max(z.ziel, Math.min(x, z.ziel + .6));
 });
-for (const art of ['pointerup', 'pointercancel']) packBox.addEventListener(art, e => { const z = pk, s = z?.st; if (!s || e.pointerId !== s.id) return; z.st = null; z.zieht = false; if (z.phase === 'zeigen' && s.weg < 9 && art === 'pointerup') { pkTon(); pkReissen(); } });
+for (const art of ['pointerup', 'pointercancel']) packBox.addEventListener(art, e => { const z = pk, s = z?.st; if (!s || e.pointerId !== s.id) return; z.st = null; z.zieht = false; if (e.timeStamp - s.lt > 90) z.vy = 0; if (s.weg < 9 && art === 'pointerup') { if (z.phase === 'zeigen') { pkTon(); pkReissen(); } else if (z.phase === 'offen') { z.weit = !z.weit; z.vy = 0; pkSpiel('knister', .35, z.weit ? .9 : .7); } } pkWeiter(); });
 packBox.addEventListener('keydown', e => { const z = pk; if (!z?.g || z.ende >= 0 || e.key !== 'ArrowRight' && !(e.key === ' ' && !e.target.closest('button'))) return; e.preventDefault(); e.stopPropagation(); if (z.phase === 'zeigen') pkReissen(); z.selbst = true; z.ruhe = 0; z.um = performance.now(); pkWeiter(); });
 document.addEventListener('visibilitychange', () => { if (pk) { pk.um = performance.now(); pkWeiter(); } });
-addEventListener('resize', () => { if (!pk) return; pkGroesse(); pk.phase === 'fertig' ? pkPlatz() : pkWeiter(); });
+addEventListener('resize', () => { if (!pk) return; pkGroesse(); pkPlatz(); pkWeiter(); });
 /** Fenster am Handy nach unten wegziehen. Oben muss der Inhalt dafür am Anfang stehen. */
 const fensterZu = d => { d.classList.add('fort'); d.close(); d.offsetWidth; d.style.transform = ''; d.classList.remove('fort'); };
 ziehZu(dlg, { oben: t => dlg.scrollTop <= 0 && !(t.closest('.wahl')?.scrollTop > 0), zu: () => fensterZu(dlg) });
@@ -20338,7 +20402,7 @@ async function loadOwn() {
 const vorBereit = vorLaden(), cfBereit = window.GESTALTEN ? null : cfLaden();
 bands = await load('bands') || {};
 const [f, m, ok] = await Promise.all([load('feeds'), load('me'), location.protocol === 'file:' ? false : fetch('api.php', { headers: { 'x-musik-app': '1' } }).then(r => r.ok && r.json()).then(d => !!d?.ok).catch(() => false)]);
-feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; me.buch ||= {}; if (!me.vorgabe && !window.GESTALTEN) { me.vorgabe = 1; me.zeitAn = me.noSound = true; me.wavMp3 ||= amComputer; }   // einmal ab 1.26, danach gilt, was man selbst einstellt
+feeds = f || {}; Object.assign(me, m); { const p = await load('stelle'); if (p?.id && me.queue?.[p.at]?.id === p.id) { me.at = p.at; me.pos = p.pos || 0; } } me.weg ||= {}; me.zeit ||= {}; me.aus ||= {}; me.songs ||= []; me.sort ||= {}; me.mp3 ||= {}; me.naht ||= {}; me.buch ||= {}; me.packs ||= {}; if (!me.vorgabe && !window.GESTALTEN) { me.vorgabe = 1; me.zeitAn = me.noSound = true; me.wavMp3 ||= amComputer; }   // einmal ab 1.26, danach gilt, was man selbst einstellt
 if (me.vorgabe === 1) { me.vorgabe = 2; if (me.buffer === 1) me.buffer = null; }   // einmal ab 1.41: Aus dem alten Vorschlag, einem Song, werden fünf
   if (me.sort.albums === 'farbe') farben = { ...await load('farben') }; sound = await load('sound') || {}; kapitel = await load('kapitel') || {}; marken = await load('lesezeichen') || {}; await loadOwn(); if (!window.GESTALTEN) { servers = await load('server') || {}; srvMusic = await load('servermusik') || {}; srvFaces = await load('serverleute') || {}; wiki = await load('leutewiki') || {}; srvBund = await load('leutebund') || {}; srvAlt = await load('servernummern') || {}; } stat = await load('stat') || stat; useLang(); firstFollow(); me.offline = { songs: [], albums: [], artists: [], playlists: [], likes: false, ...me.offline }; api = ok; audio.volume = me.volume;
 index();
