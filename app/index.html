@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-3Y/oYdRRj8ckMa1l0mCEKGDwJjzJzsc5V0ltukvOTko='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-1zPpdxhq9tDRlwk5W/s5sGu8i/+RJ7Bzy0vj7Ks5jXQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -260,7 +260,7 @@ img.art[data-act]{cursor:zoom-in}
 .card .rb+span{margin-top:8px}.art.rb>*{display:block;margin:0 0 0 16px;margin:0 0 0 9cqw;font-style:normal;color:#fff}.art.rb>:last-child{margin-bottom:16px;margin-bottom:9cqw}.art.rb i{position:absolute;top:9%;left:0;font-size:15px;font-size:9cqw;line-height:1;font-weight:600}.art.rb b{font-size:26px;font-size:17.5cqw;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.art.rb b.lang{font-size:22px;font-size:15cqw}.art.rb em{font-size:18px;font-size:12cqw;line-height:1.15;font-weight:500}
 /* Podcasts und Hörplayer */
 .folge .go{align-items:flex-start}.folge .t b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.folge small{display:block;font-size:13.5px;color:var(--soft)}.folge small i{font-style:normal;font-weight:650;color:var(--link)}.folge.ok .t{opacity:.6}.folge .fs{display:block;max-width:180px;height:4px;border-radius:2px;margin-top:6px;background:color-mix(in srgb,currentColor 25%,transparent)}.folge .fs em{display:block;height:100%;border-radius:2px;background:var(--hot)}
-.btn.kl{min-height:36px;padding:0 14px;font-size:15px}.notiz{overflow-wrap:anywhere;max-width:65ch}.notiz a{color:var(--link);text-decoration:underline}.kaps .t b{overflow-wrap:anywhere}.hk{flex:1 1 auto;white-space:nowrap}.podsuche .btn{max-width:100%}.podsuche .msg:empty{display:none}#podfund small{margin-left:auto;color:var(--soft)}input.kz::-webkit-slider-runnable-track{background:none}input.kz::-moz-range-track{background:none}#kapschild{position:fixed;z-index:20;translate:-50% -100%;max-width:min(320px,80vw);padding:6px 12px;border-radius:10px;background:#191718;color:#fff;box-shadow:0 2px 12px #0005;font-size:14px;line-height:1.35;text-align:center;pointer-events:none}#kapschild b{display:block;overflow-wrap:anywhere}#kapschild span{font-variant-numeric:tabular-nums;opacity:.8}
+.btn.kl{min-height:36px;padding:0 14px;font-size:15px}.notiz{overflow-wrap:anywhere;max-width:65ch}.notiz a{color:var(--link);text-decoration:underline}.kaps .t b{overflow-wrap:anywhere}.card .pb{position:relative}.pb>em{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:#0009;overflow:hidden;box-shadow:0 0 0 1px #0003}.pb>em>em{display:block;height:100%;border-radius:2px;background:#fff}.podz b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hk{flex:1 1 auto;white-space:nowrap}.podsuche .btn{max-width:100%}.podsuche .msg:empty{display:none}#podfund small{margin-left:auto;color:var(--soft)}input.kz::-webkit-slider-runnable-track{background:none}input.kz::-moz-range-track{background:none}#kapschild{position:fixed;z-index:20;translate:-50% -100%;max-width:min(320px,80vw);padding:6px 12px;border-radius:10px;background:#191718;color:#fff;box-shadow:0 2px 12px #0005;font-size:14px;line-height:1.35;text-align:center;pointer-events:none}#kapschild b{display:block;overflow-wrap:anywhere}#kapschild span{font-variant-numeric:tabular-nums;opacity:.8}
 .spr{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.spr .z{fill:currentColor;stroke:none}.spr text{fill:currentColor;stroke:none;font:700 10.5px Outfit,system-ui,sans-serif;text-anchor:middle}.ic.gr{width:64px;height:64px}.ic.gr .spr{width:46px;height:46px}#bar .spr{width:30px;height:30px}
 .hoerer .deck{gap:16px}.hoerer .deck>.art{max-width:min(100%,38vh)}.hoerer h1{font-size:22px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hoerer .t{display:grid;gap:4px;justify-items:start}.hoerer .t a{color:var(--link);font-weight:600}.kapjetzt{max-width:100%;font-size:15px;color:var(--soft);min-height:28px}.hoerer .ctl{justify-content:center;gap:28px}
 .hks{display:flex;justify-content:space-around;gap:4px}.hk{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;font-size:13px;border-radius:12px}.hk b{font-size:19px;line-height:24px}.hk[aria-pressed=true]{color:var(--link);font-weight:650}
@@ -13029,6 +13029,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Schallplatte im Player zeigen": "Show the record in the player",
    "Beim Abspielen dreht sich hinter dem Cover eine Schallplatte. Zum Verstecken ziehst du das Cover über die Platte, zum Zurückholen ziehst du sie wieder heraus.": "A record spins behind the cover while music plays. To hide it, drag the cover over the record. To bring it back, pull it out again.",
    "Foto der Schallplatte: {0}FML, Wikimedia Commons{1}, {2}CC BY-SA 2.5{3}, verkleinert und Etikett geschwärzt.": "Photo of the record: {0}FML, Wikimedia Commons{1}, {2}CC BY-SA 2.5{3}, resized, label blacked out.",
+   "Auf der Suchseite findest du jetzt alle Podcasts, die du abonniert hast.": "The search page now shows all podcasts you subscribe to.",
+   "„Zuletzt gehört“ zeigt auch Podcasts. Ein schmaler Balken im Cover zeigt, wie weit du in der Folge bist.": "“Recently played” now includes podcasts. A slim bar on the cover shows how far you are in the episode.",
    "Podcasts suchst du jetzt in der allgemeinen Suche. Du kannst erst hineinhören und dann entscheiden, ob du sie abonnierst.": "You now find podcasts in the general search. Listen first, then decide whether to subscribe.",
    "Im Player siehst du die Kapitel als Abschnitte in der Zeitleiste. Fährst du mit der Maus darüber, steht dort, welches Kapitel kommt.": "The player shows chapters as sections in the timeline. Hover over them to see which chapter is there.",
    "Die Beschreibung einer Folge öffnest du direkt im Player.": "Open an episode’s description right in the player.",
@@ -13263,6 +13265,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Deine Podcasts": "Your podcasts",
    "Podcasts": "Podcasts",
    "Gerade nicht erreichbar": "Not available right now",
+   "Zu {0} % gehört": "{0}% played",
    "{n} Feeds in deiner Musik sehen nach Podcasts aus: {0}. Sollen sie hierher umziehen?": {
     "one": "{n} feed in your music looks like a podcast: {0}. Move it here?",
     "other": "{n} feeds in your music look like podcasts: {0}. Move them here?"
@@ -13362,8 +13365,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Geskippt {0}": "Skipped in {0}",
    "Geskippt, alle Zeiten": "Skipped, all time",
    "Rückblick": "Recap",
-   "Durchsucht alles in deiner Bibliothek.": "Searches everything in your library.",
    "Zuletzt gehört": "Recently played",
+   "Durchsucht alles in deiner Bibliothek.": "Searches everything in your library.",
    "Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.": "A song counts once you’ve listened for 30 seconds. Very short songs count after half.",
    "Musik aus Feeds": "Music from feeds",
    "Abonniere Künstler*innen über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.": "Subscribe to artists through their RSS feed. Their albums appear here and are streamed straight from their server.",
@@ -16857,6 +16860,7 @@ function hoerEnde() { audio.pause(); hoer = null; schlafWeg(); save('hoerjetzt',
 /** [Teil, Sekunde darin] für eine Sekunde im Ganzen. */
 function hoerOrt(g) { const l = hoerTeile(); let i = 0; g = Math.max(0, g); while (i < l.length - 1 && g >= (l[i].seconds || 0)) g -= l[i++].seconds || 0; return [i, g]; }
 function hoerLaden(los) {
+  if (los) podZuletzt(hoer.w);
   const t = live(hoerTeile()[hoer.i]), ab = hoer.s, mine = ++turn, old = current; clearTimeout(skipTimer); hoer.warte = true;
   const set = file => {
     current = file || {}; audio.src = file?.url || stromOf(t) || media(t.src); audio.defaultPlaybackRate = audio.playbackRate = tempoVon(hoer.w); if (old.url && old.url !== current.url) URL.revokeObjectURL(old.url);
@@ -17693,6 +17697,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.55', ['Auf der Suchseite findest du jetzt alle Podcasts, die du abonniert hast.', '„Zuletzt gehört“ zeigt auch Podcasts. Ein schmaler Balken im Cover zeigt, wie weit du in der Folge bist.']],
   ['1.53', ['Podcasts suchst du jetzt in der allgemeinen Suche. Du kannst erst hineinhören und dann entscheiden, ob du sie abonnierst.', 'Im Player siehst du die Kapitel als Abschnitte in der Zeitleiste. Fährst du mit der Maus darüber, steht dort, welches Kapitel kommt.', 'Die Beschreibung einer Folge öffnest du direkt im Player.']],
   ['1.51', ['Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.', 'Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.']],
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
@@ -18163,6 +18168,8 @@ async function podStart() {
   // Nur angesehene Podcasts räumt die App nach einem Tag weg, außer man hört dort gerade etwas oder hat etwas heruntergeladen.
   const halt = new Set([...Object.entries(stellen).filter(([id]) => angefangen(id)).map(([, e]) => e.w?.gruppe), hoer?.w.gruppe, ...(me.offline.folgen || []).map(t => t.feed)]); let weg = 0;
   for (const p of Object.values(pods)) if (p.abo === false && !halt.has(p.id) && Date.now() - p.added > 864e5) { delete pods[p.id]; save('pod:' + p.id, null); weg++; } if (weg) podKeep();
+  // Einmalig: was schon vor Version 1.55 angefangen war, steht gleich in „Zuletzt gehört“.
+  if (!me.podRecent) { me.podRecent = 1; Object.values(stellen).filter(e => e.w?.art === 'podcast' && pods[e.w.gruppe]).sort((a, b) => a.at - b.at).slice(-6).forEach(e => podZuletzt(e.w)); }
   podDa = true;
 }
 /** Beim Öffnen der App: Lief zuletzt ein Podcast oder ein Buch, steht er wieder in der Leiste. Geladen wird noch nichts. */
@@ -18203,6 +18210,19 @@ function podHits(q) {
   return (knopf ? `<div class="podsuche">${knopf}<p class="msg" id="podmsg" role="status">${esc(fund ? podFund.msg || '' : '')}</p></div>` : '') + (mein.length ? sec(merk`Deine Podcasts`, `<div class="shelf">${mein.slice(0, 30).map(podCard).join('')}</div>`) : '') + (treffer ? sec(merk`Podcasts`, treffer) : '');
 }
 const podCard = p => `<a class="card" href="#podcast-${p.id}">${art(p.image, p.title)}<b>${esc(p.title)}</b><span class="cut">${esc(p.error ? tr`Gerade nicht erreichbar` : p.artist)}</span></a>`;
+/* „Zuletzt gehört“ mischt Alben und Podcasts. Ein Podcast steht in me.recent als pod:<Kennung>, einmal, mit der zuletzt gehörten Folge aus me.recentPod. Der Balken im Cover zeigt, wie weit man in dieser Folge ist. */
+function podZuletzt(w) {
+  if (w.art !== 'podcast' || window.GESTALTEN) return; const k = 'pod:' + w.gruppe, alt = me.recentPod || {};
+  me.recent = [k, ...me.recent.filter(a => a !== k)].slice(0, 12); alt[w.gruppe] = { id: w.id, titel: w.titel, von: w.von, bild: w.bild };
+  me.recentPod = Object.fromEntries(Object.entries(alt).filter(([g]) => me.recent.includes('pod:' + g))); keepSoon();
+}
+const podAnteil = id => { const e = stellen[id]; if (hoer?.w.id === id) { const n = hoerGanz() || audio.duration; if (n) return Math.min(1, hoerJetzt() / n); } return !e ? 0 : e.ok ? 1 : e.n ? Math.min(1, e.g / e.n) : 0; };
+const zuletztPod = g => { const f = me.recentPod?.[g]; if (!f || podDa && !pods[g]) return ''; const n = Math.round(podAnteil(f.id) * 100); return `<a class="card podz" href="#podcast-${g}"><span class="pb">${art(f.bild, f.von)}${n ? `<em role="img" aria-label="${tr`Zu ${n} % gehört`}"><em style="width:${n}%"></em></em>` : ''}</span><b>${esc(f.titel)}</b><span class="cut">${esc(f.von)}</span></a>`; };
+const zuletztListe = () => me.recent.map(id => { if (id.startsWith('pod:')) return zuletztPod(id.slice(4)); const a = lib.byId.get(id); return a && zeitAlbum(a) ? card(a) : ''; }).filter(Boolean);
+/** Abonnierte Podcasts für die Suchseite, der mit der neuesten Folge zuerst. */
+const podRegal = () => [...podListe()].sort((a, b) => (b.neu[0]?.at || 0) - (a.neu[0]?.at || 0)).map(podCard);
+/** Die Podcasts kommen kurz nach dem ersten Bild aus dem Speicher. Dann ergänzt die App Suche und „Zuletzt gehört“. */
+function podNach() { if (screen === 'search') return podMalen(); const el = screen === 'home' && me.recent.some(id => id.startsWith('pod:')) && main.querySelector('.shelf.zuletzt'); if (!el) return; el.innerHTML = zuletztListe().join(''); dzLayout(main, screen, ic); }
 const podMalen = () => { if (screen !== 'search' || !$('#hits')) return; setz($('#hits'), hits()); mark(); dzLayout(main, screen, ic); };
 /** Podcasts, die noch zwischen der Musik liegen. Umziehen dürfen sie nur mit Ja. */
 const podKandidaten = () => Object.values(feeds).filter(f => f.pod && !f.manual && !me.podNein?.[f.id]);
@@ -18437,20 +18457,20 @@ function oftAlben() {
 }
 /** Die Suche, solange nichts eingetippt ist. */
 function sucheLeer() {
-  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
-  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '';
+  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '', hoeren = regal(merk`Zuletzt gehört`, zuletztListe()) + regal(merk`Deine Podcasts`, podRegal());
+  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>` + hoeren;
   return `<button class="btn hot smart" data-act="surprise">${ic('shuffle')}Smart Shuffle</button>`
-    + regal(merk`Zuletzt gehört`, me.recent.map(id => lib.byId.get(id)).filter(a => a && zeitAlbum(a)).map(card)) + regal(merk`Meistgespielt`, oftAlben().map(card)) + regal(merk`Rückblick`, rbListe().map(topCard));
+    + hoeren + regal(merk`Meistgespielt`, oftAlben().map(card)) + regal(merk`Rückblick`, rbListe().map(topCard));
 }
 const countRule = () => tr`Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.`;
 const V = {
   home() {
     if (!lib.tracks.size || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : tr`Musik aus Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Abonniere Künstler*innen über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.`}</p>`)
       + `<div class="body" data-w>${addForm()}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">${tr`Noch kein Feed zur Hand?`}</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">${tr`Mit Beispielmusik ausprobieren`}</button></section>${hint()}${recht(true)}</div>`;
-    const da = zeitAlben(), recent = me.recent.map(id => lib.byId.get(id)).filter(a => a && zeitAlbum(a));
+    const da = zeitAlben(), recent = zuletztListe();
     const artists = [...lib.artists.values()].filter(a => a.albums.length && zeitArtist(a)), since = new Map(srvFeeds().map(f => [f.id, f.since || 1])), at = a => since.get(a.id) ?? a.date, fresh = da.filter(a => feeds[a.feed] || since.has(a.id)).sort((a, b) => at(b) - at(a)), mine = da.filter(a => !feeds[a.feed] && !since.has(a.id));
     return head(tr`Start`) + `<div class="body" data-w>
-      ${recent.length ? sec(merk`Zuletzt gehört`, `<div class="shelf">${recent.map(card).join('')}</div>`, '', 'zuletzt') : ''}
+      ${recent.length ? sec(merk`Zuletzt gehört`, `<div class="shelf zuletzt">${recent.join('')}</div>`, '', 'zuletzt') : ''}
       ${fresh.length ? sec(since.size ? merk`Neu in deiner Bibliothek` : merk`Neu in deinen Feeds`, `<div class="shelf">${fresh.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">${tr`Alle Alben`}</a>`, 'neu') : ''}
       ${mine.length ? sec(merk`Von diesem Gerät`, `<div class="shelf">${mine.slice(0, 15).map(card).join('')}</div>`, '', 'eigene') : ''}
       ${me.playlists.length ? sec(merk`Deine Playlists`, `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`, '', 'playlists') : ''}
@@ -19913,7 +19933,7 @@ document.title = dz.d.name || tr`Musik aus Feeds`;
 dzTheme();
 await hoerStart(); if (!hoer && now()) cue(me.pos, true);
 await cfBereit; await vorBereit;                                        // damit schon das erste Bild der App alle Cover hat
-route(); sync(); podStart().then(() => { podZeichne(); if (hoer) drawBar(); setTimeout(podPruefen, 8000); });
+route(); sync(); podStart().then(() => { podZeichne(); podNach(); if (hoer) drawBar(); setTimeout(podPruefen, 8000); });
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
 if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
