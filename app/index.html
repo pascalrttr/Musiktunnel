@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-lfRHfa3WZoqP1G0Ckp4d1FHN8rzZtELmrxLEIPa5jdc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-GucWwyuFeBReiXFD9aPcMWBbkvlbxnTDegXx1UAZMFw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -17831,7 +17831,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.65', ['Beim Öffnen siehst du jetzt das Logo statt einer leeren Seite, und die App ist schneller bereit.', 'Die Beispielmusik lädt erst, wenn du sie abspielst. Dafür braucht sie jetzt Internet.']],
+  ['1.66', ['Beim Öffnen siehst du jetzt das Logo statt einer leeren Seite, und die App ist schneller bereit.', 'Die Beispielmusik lädt erst, wenn du sie abspielst. Dafür braucht sie jetzt Internet.']],
   ['1.64', ['Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.']],
   ['1.62', ['Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.', 'Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.']],
   ['1.61', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Ein kleiner Hinweis sagt dir Bescheid. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
