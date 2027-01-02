@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-b9Zlt9CEdAZrBvTVZA7TmdIJOlhqqwMCdjiX4qfveA4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-h/utnCKfTKI+zCpH2lx3PtXwsUPzlGBbJ+PjUoIoO8o='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -19746,10 +19746,14 @@ function greifen(el, o) {
     if (e.cancelable) e.preventDefault(); z.l.push([e.timeStamp, x, y]); while (z.l.length > 2 && e.timeStamp - z.l[0][0] > 100) z.l.shift(); o.zug(dx, dy);
   };
   const ende = (x, y, e) => { const w = z; z = null; if (!w?.an) return; const a = w.l[0], ms = a ? Math.max(8, e.timeStamp - a[0]) : 1; o.ende(x - w.x, y - w.y, a ? (x - a[1]) / ms : 0, a ? (y - a[2]) / ms : 0); };
-  el.addEventListener('touchstart', e => { if (e.touches.length > 1) return aus(); an(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
-  el.addEventListener('touchmove', e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
-  el.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); });
-  el.addEventListener('touchcancel', aus);
+  const tipp = { touchmove: e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, touchend: e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); }, touchcancel: aus };
+  let los = null;
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return aus(); const t = e.target; an(e.touches[0].clientX, e.touches[0].clientY, t); los?.abort(); if (!z) return;
+    // Wird el unter dem Finger neu gezeichnet, meldet sich nur noch das alte, schon entfernte Teil. Ohne das hier ginge der Wisch verloren.
+    los = new AbortController(); for (const k in tipp) t.addEventListener(k, e => { if (!el.contains(t)) tipp[k](e); }, { passive: false, signal: los.signal });
+  }, { passive: true });
+  for (const k in tipp) el.addEventListener(k, tipp[k], { passive: false });
   el.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button) return; an(e.clientX, e.clientY, e.target); if (!z) return;
     const weg = new AbortController(), o2 = { signal: weg.signal };
