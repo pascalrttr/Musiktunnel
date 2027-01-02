@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-uy2Q2aHdOP8WzLk7l/Nd9VTDVGuSuIGY45RJUBOUxJk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-3gWrsr39TL/3zjp48yHyljogL7OicyvwPKMOn8BDgYM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -220,15 +220,17 @@ img.art[data-act]{cursor:zoom-in}
   .row.song:not([data-q]){touch-action:pan-y}
   .albzug{background:var(--bg)}.albzug #main{position:relative;overflow:clip;z-index:1;min-height:100dvh;background:var(--bg);border-radius:26px 26px 0 0}#drunter{position:fixed;inset:0;overflow:hidden;background:var(--bg)}#drunter>div{min-height:100%;position:relative}
   .gefaerbt{background:var(--bg);color:var(--ink)}
-  .wi{position:relative;overflow:hidden;overflow:clip}.wi>:not(.wk){transform:translateX(var(--wx,0px))}.wi.ruht>*{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
-  .wk{position:absolute;inset:0 auto 0 100%;display:flex;transform:translateX(var(--wx,0px))}.wk.li{inset:0 100% 0 auto}
-  .wk button{width:92px;padding:0 4px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;line-height:1.1;font-weight:600;text-align:center;background:var(--hot);color:var(--on-hot)}.wk button+button{background:var(--ink);color:var(--bg)}.wk svg{width:22px;height:22px}
+  .wi{position:relative;border-radius:0}.wi>*,.wk button,.wk button>span{will-change:transform}
+  .wk{position:absolute;inset:0 auto;overflow:hidden;pointer-events:none}
+  .wk button{position:absolute;inset:0 auto 0 100%;width:100%;padding:0;background:var(--hot);color:var(--on-hot);pointer-events:auto}.wk.li button{inset:0 100% 0 auto}.wk button+button{background:var(--ink);color:var(--bg)}.wk:not(.li) button:last-child,.wk.li button:first-child{z-index:1}
+  .wk button>span{position:absolute;inset:0 auto 0 0;width:92px;padding:0 4px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;line-height:1.1;font-weight:600;text-align:center}.wk.li button>span{inset:0 0 0 auto}.wk svg{width:22px;height:22px}
   .hero.alb{padding:0 0 18px;background:none;gap:0;position:relative}.alb .in{gap:0}
   .alb .in>.art{width:100%;border-radius:0!important;box-shadow:none;font-size:96px;background:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.alb .in>div.art{background:var(--hover)}
   .alb>.ic{position:absolute;z-index:1;top:calc(var(--top) + 10px);left:var(--g);margin:0;background:#0009;color:#fff}.alb>.ic.mehr{left:auto;right:var(--g)}
   .alb .tx{padding:8px var(--g) 0;text-align:center;justify-items:center;gap:6px}.alb h1{font-size:clamp(26px,8vw,34px)}
   .alb .reihe{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;margin-top:10px}.alb .reihe .btn{flex:1;min-height:52px;border-radius:26px;font-size:17px}
   .alb .reihe .ic{width:52px;height:52px;background:color-mix(in srgb,currentColor 15%,transparent)}.alb .lad{display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;overflow:hidden}.alb .ladestand:empty{display:none}
+  .alb .tx>p:not(.by):not(.feat){font-size:12.5px;line-height:1.3}.albsort{display:flex;justify-content:flex-end;margin:-6px 0 -10px}.albsort label{position:relative;display:grid;place-items:center;width:44px;height:36px;color:var(--soft)}.albsort svg{width:20px;height:20px;pointer-events:none}.albsort .an{color:var(--hot)}.albsort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.albsort label:focus-within:has(:focus-visible){outline:2px solid currentColor;border-radius:10px}
   .hero.alb+.body{padding-top:8px;gap:14px}.hero.alb+.body .row+.row{border-top:1px solid var(--line)}.hero.alb+.body .row{border-radius:0}
 }
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
@@ -13700,6 +13702,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Als Nächstes¦spielen": "Play next",
    "Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.": "On your phone, an album now fills the whole screen, with the cover reaching the edges and a color taken from it.",
    "Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.": "Pull an album down on your phone to get back to where you were.",
+   "Songs in Listen lassen sich am Handy viel geschmeidiger wischen: Die Zeile zieht sich wie ein Gummiband und rutscht dann an ihren Platz. Ziehst du weiter, wachsen die farbigen Felder mit.": "Swiping songs in lists on your phone is much smoother: the row stretches like a rubber band and then slips into place. Keep pulling and the coloured areas grow with it.",
+   "Die Albumseite am Handy ist aufgeräumter: Sortiert wird über den kleinen Pfeil, und die Angaben zum Album sind kleiner.": "The album page on your phone is tidier: sort with the small arrow, and the album details are smaller.",
+   "Wie auf dem Album": "As on the album",
    "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”.",
    "Nur Tempo und Tonart": "Tempo and key only",
    "Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.": "Transfers only what the app has measured on a computer. Your library, playlists and liked songs stay as they are on both devices.",
@@ -17445,7 +17450,7 @@ const SORTEN = { titel: merk`Nach Titel`, name: merk`Nach Name`, artist: merk`Na
 const SORT_IN = {
   albums: ['titel', 'artist', 'oft', 'neu', 'datum', 'farbe'], artists: ['name', 'oft', 'neu', 'datum'], songs: ['titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], genre: ['titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'],
   likes: ['herz', 'titel', 'artist', 'album', 'oft', 'datum', 'tempo', 'tonart'], offline: ['wie', 'titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], feeds: ['titel', 'artist', 'oft', 'neu', 'datum'],
-  playlist: ['eigen', 'titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], artist: ['frisch', 'titel', 'album', 'oft', 'neu', 'tempo', 'tonart'], album: ['eigen', 'oft'], top: ['oft', 'titel', 'artist', 'album', 'neu', 'datum', 'tempo', 'tonart'],
+  playlist: ['eigen', 'titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], artist: ['frisch', 'titel', 'album', 'oft', 'neu', 'tempo', 'tonart'], album: ['eigen', 'oft', 'titel'], top: ['oft', 'titel', 'artist', 'album', 'neu', 'datum', 'tempo', 'tonart'],
 };
 const sortIn = k => SORT_IN[k.split('-')[0]], sortWie = k => { const w = me.sort[k] === true ? 'oft' : me.sort[k], l = sortIn(k); return l.includes(w) ? w : l[0]; };
 /** Sortiert nach Zahlen. zahlen(x) gibt bis zu drei zurück und läuft je Eintrag nur einmal, Gleiches behält seine Reihenfolge. */
@@ -17486,7 +17491,7 @@ function sorted(k, list, n) {
 }
 const sortWahl = (k, mehr = '') => `<div class="ord wahl" data-w><label><select${E('n', 'sortieren', 'Auswahl „Sortieren“')} class="btn line" data-sort="${k}" aria-label="${tr`Sortieren`}">${sortIn(k).map(w => `<option value="${w}"${w === sortWie(k) ? ' selected' : ''}>${tr(SORTEN[w])}</option>`).join('')}</select>${ic('down')}</label>${mehr}</div>`;
 /** Die Auswahl über einer Liste. Auf der Albumseite bleibt es beim Knopf „Meistgespielt“, dort zählt die Reihenfolge des Albums. */
-const sortBtn = (k, list, n) => list.length < 2 ? '' : !k.startsWith('album-') ? sortWahl(k, n === songPlays && tempoArt(k) ? `<p class="soft" id="tempostand">${tempoText(k, list)}</p>` : '') : list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
+const sortBtn = (k, list, n) => list.length < 2 ? '' : !k.startsWith('album-') ? sortWahl(k, n === songPlays && tempoArt(k) ? `<p class="soft" id="tempostand">${tempoText(k, list)}</p>` : '') : list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${sortWie(k) === 'oft'}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
 /** Zahlen neben den Songs stehen nur da, wenn nach ihnen sortiert ist. */
 const zahlBei = k => ({ oft: songPlays, tempo: tempoZahl, tonart: tonartZahl })[sortWie(k)];
 const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
@@ -17655,6 +17660,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.54', ['Songs in Listen lassen sich am Handy viel geschmeidiger wischen: Die Zeile zieht sich wie ein Gummiband und rutscht dann an ihren Platz. Ziehst du weiter, wachsen die farbigen Felder mit.', 'Die Albumseite am Handy ist aufgeräumter: Sortiert wird über den kleinen Pfeil, und die Angaben zum Album sind kleiner.']],
   ['1.51', ['Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.', 'Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.']],
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
   ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
@@ -17927,7 +17933,7 @@ const listText = { albums: '', artists: '', songs: '', genres: '' }, foldOf = ne
 const fold = s => ' ' + s.normalize('NFKD').toLowerCase().replace(/[\p{M}'’]/gu, '').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /** Treffer im Titel zuerst: ganz vorn, dann in einem anderen Wort, dann über die Artists. */
 function listHits(view) {
-  const q = (listText[view] || '').trim(), f = fold(q), words = f.split(' ').filter(Boolean).map(w => ' ' + w), out = [[], [], []]; if (!q) return listAll;
+  const q = (view.startsWith('album-') && !dzWide.matches ? '' : listText[view] || '').trim(), f = fold(q), words = f.split(' ').filter(Boolean).map(w => ' ' + w), out = [[], [], []]; if (!q) return listAll;
   for (const x of listAll) {
     const a = x.title || x.name || '', b = view === 'artists' || view === 'genres' ? '' : view === 'albums' ? x.artist || '' : byline(x);
     if (!words.length) { if (a.includes(q)) out[0].push(x); else if (b.includes(q)) out[2].push(x); continue; }
@@ -17942,7 +17948,9 @@ const listField = (view, label) => listAll.length ? `<input${E('n', 'suchfeld', 
 let listSeite = null;
 const listNr = l => { const m = new Map(l.map((t, i) => [t, i + 1])); return t => m.get(t); };
 const listName = k => listSeite.name === 'pl' && listText[k]?.trim() ? 'plm' : listSeite.name;     // Treffer einer Playlist lassen sich nicht verschieben
-const listKopf = (k, l) => l.length < 2 ? '' : `<div class="such" data-w>${listField(k, k.startsWith('album-') ? tr`Im Album suchen` : k.startsWith('genre-') ? tr`Songs durchsuchen` : tr`In der Playlist suchen`)}${sortBtn(k, l, songPlays)}</div>`;
+/** Auf der Albumseite am Handy gibt es kein Suchfeld und nur einen kleinen Pfeil, der die Sortierungen öffnet. */
+const albPfeil = k => { const w = sortWie(k); return `<div class="albsort" data-w><label${w === 'eigen' ? '' : ' class="an"'}><select${E('n', 'sortieren', 'Pfeil „Sortieren“')} data-sort="${k}" aria-label="${tr`Sortieren`}">${sortIn(k).map(x => `<option value="${x}"${x === w ? ' selected' : ''}>${x === 'eigen' ? tr`Wie auf dem Album` : tr(SORTEN[x])}</option>`).join('')}</select>${ic('down')}</label></div>`; };
+const listKopf = (k, l) => l.length < 2 ? '' : k.startsWith('album-') && !dzWide.matches ? albPfeil(k) : `<div class="such" data-w>${listField(k, k.startsWith('album-') ? tr`Im Album suchen` : k.startsWith('genre-') ? tr`Songs durchsuchen` : tr`In der Playlist suchen`)}${sortBtn(k, l, songPlays)}</div>`;
 /** Inhalt der Liste. leer: was ohne Suche dort steht, wenn es nichts gibt. */
 function listDraw(view, leer) {
   if (view.includes('-')) { const l = listHits(view), n = listName(view); return rows(n, l, listSeite.o) + (l.length ? '' : listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer); }
@@ -18740,10 +18748,11 @@ function albWeg() {
   const e = $('#drunter'); document.documentElement.classList.remove('albzug'); main.style.transform = ''; if (!e) return;
   const d = drunter.get(albNr); if (d && screen === 'album') d.inhalt.append(...e.firstChild.childNodes); e.remove();
 }
-/** Ein neu geöffnetes Album schiebt sich von unten herein. */
+/** Ein neu geöffnetes Album federt von unten herein. Erst wird es einmal gemalt, dann bewegt es sich, sonst fehlen am Anfang Bilder. */
 function albAuf() {
   if (plRuhig.matches || blattOffen()) return; albDrunter();
-  const a = main.animate([{ transform: 'translateY(60%)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' }); a.onfinish = a.oncancel = () => { if (!albZieht) albWeg(); };
+  const bahn = wischBahn(innerHeight * .6, 0, 0, 1), a = main.animate(bahn.map(y => ({ transform: `translate3d(0,${y}px,0)` })), { duration: (bahn.length - 1) * 1000 / 60 }); a.pause();
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (a.playState === 'paused') a.play(); })); a.onfinish = a.oncancel = () => { if (!albZieht) albWeg(); };
 }
 let albZieht = false;
 ziehZu(main, {
@@ -19160,7 +19169,7 @@ const A = {
   allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; artLimit = 100; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
   mehrsongs: () => { artLimit += 300; route(); (main.querySelector('[data-act=mehrsongs]') || main.querySelector('[data-act=allesongs]'))?.focus({ preventScroll: true }); },
   cover: (d, b) => showCover(d.scharf ? media(d.scharf) : b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
-  farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
+  farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { sortWie(d.id) === 'oft' ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
     const p = { id: 'p' + Date.now().toString(36), name: spanName(d.id), changed: nowSec(), tracks: topTracks(d.id).slice(0, 100).map(x => copy(x.t)) };
     me.playlists.push(p); keep(); location.hash = 'playlist-' + p.id; sync(); toast(tr`„${p.name}“ ist jetzt bei deinen Playlists.`); },
@@ -19382,54 +19391,89 @@ document.addEventListener('pointermove', e => {
 });
 document.addEventListener('pointerup', e => { if (e.pointerId === drag?.pid) dragEnd(true); });
 document.addEventListener('pointercancel', e => { if (e.pointerId === drag?.pid) dragEnd(); });
-document.addEventListener('touchmove', e => { if (drag?.on) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (drag?.on || wisch?.an && e.cancelable) e.preventDefault(); }, { passive: false });     // auch beim Wischen einer Songzeile rollt die Seite nicht mit
 document.addEventListener('contextmenu', e => { if (drag?.touch) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (dragSource(e.target)) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag) dragEnd(); });
 document.addEventListener('click', e => { if (wasDrag) { e.preventDefault(); e.stopPropagation(); wasDrag = false; } }, true);
 /* ---------- Songs in Listen wischen, nur in der Handy-Ansicht ----------
    Im schmalen Fenster am Computer geht es auch mit der Maus. Nach links: als Nächstes oder in die Warteschlange. Nach rechts: zu Playlist oder herunterladen. Der Wisch zeigt nur die Knöpfe, erst ein Tippen löst etwas aus.
-   Gerechnet wird nur, solange der Finger zieht, und bewegt wird nur diese eine Zeile. Die Knöpfe entstehen erst beim Wischen, die Listen bleiben so schlank wie vorher.
-   Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
-const WISCH_RAND = 24; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
-function wischKnoepfe(row, links) {
-  const { list, i } = row.querySelector('.go').dataset, t = lists[list]?.[i]; if (!t) return 0;
-  const geladen = me.offline.songs.some(x => x.id === t.id), knopf = (act, icon, label) => `<button data-act="wi" data-do="${act}" data-list="${list}" data-i="${i}">${ic(icon)}<span>${label}</span></button>`;
-  const k = links ? [knopf('m-next', 'next', tr`Als Nächstes¦spielen`), knopf('m-queue', 'list', tr`Warteschlange¦hinzufügen`)] : [knopf('m-pl', 'plus', tr`Zu Playlist`), geladen ? knopf('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : knopf('m-save', 'save', tr`Herunterladen`.replace('Herunterl', 'Herunter&shy;l'))].filter(Boolean);
-  row.querySelector('.wk')?.remove(); row.insertAdjacentHTML('beforeend', `<div class="wk${links ? '' : ' li'}">${k.join('')}</div>`); return k.length * 92;
+   Gerechnet wird nur, solange der Finger zieht, höchstens einmal je Bild, und bewegt wird nur diese eine Zeile mit transform. Nach dem Loslassen läuft eine vorberechnete Feder, um die sich der Browser allein kümmert.
+   Die farbigen Felder sind so breit wie der Bildschirm und liegen zum Teil daneben. Deshalb ist beim Weiterziehen nie etwas dahinter zu sehen: Das äußere Feld wächst mit.
+   Die Knöpfe entstehen erst beim Wischen. Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
+const WISCH_RAND = 24, WISCH_KNOPF = 92, WISCH_ZAEH = 16; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
+const wischBau = new WeakMap();                                     // Zeile: { s Seite, n Knöpfe, b Breite, x Stelle, teile, lauf }
+/** Weg des Fingers zu Weg der Zeile: erst etwas zäh, dann folgt sie, hinter den Knöpfen zieht sie wie ein Gummiband. */
+const wischZug = (u, b) => { const d = u - WISCH_ZAEH * (1 - Math.exp(-u / WISCH_ZAEH)), m = d - b, w = innerWidth * .6; return m <= 0 ? d : b + m * .55 * w / (m * .55 + w); };
+/** Der umgekehrte Weg, damit eine offene oder noch schwingende Zeile unter dem Finger nicht springt. */
+const wischFinger = (d, b) => { let a = 0, z = 4 * innerWidth; for (let i = 0; i < 24; i++) { const m = (a + z) / 2; wischZug(m, b) < d ? a = m : z = m; } return a; };
+/** Feder von x0 nach x1 mit Tempo v (Punkte je Millisekunde), eine Stelle je Bild. Mit Dämpfung 1 kommt sie ohne Nachwippen an. */
+function wischBahn(x0, x1, v, z) {
+  const w = .018, e = x0 - x1, q = w * Math.sqrt(1 - z * z), bahn = [x0];
+  for (let t = 1000 / 60; t < 900; t += 1000 / 60) { const x = Math.exp(-z * w * t) * (q ? e * Math.cos(q * t) + (v + z * w * e) / q * Math.sin(q * t) : e + (v + w * e) * t); bahn.push(x1 + x); if (t > 150 && Math.abs(x) < .3 && Math.abs(bahn.at(-2) - x1) < .6) break; }
+  bahn.push(x1); return bahn;
 }
-const wischSetz = (row, x) => row.style.setProperty('--wx', x + 'px');
-function wischZu(row = wischAuf) {
-  if (!row) return; if (row === wischAuf) wischAuf = null; if (!row.isConnected) return;
-  row.classList.add('ruht'); wischSetz(row, 0); setTimeout(() => { if (wischAuf === row || wisch?.row === row) return; row.classList.remove('wi', 'ruht'); row.style.removeProperty('--wx'); row.querySelector('.wk')?.remove(); }, 240);
+/** Soll der Song aufs Gerät, einzeln oder mit Album, Artist, Playlist oder Lieblingssongs? Hört beim ersten Treffer auf, wanted() stellt dafür die ganze Liste zusammen. */
+const wischLaedt = id => { const o = me.offline, da = l => l.some(x => x.id === id); return da(o.songs) || o.likes && da(me.likes) || da(o.folgen || []) || ['albums', 'playlists', 'artists'].some(k => o[k].some(x => da(tracksOf(k, x)))); };
+/** Baut die Knöpfe einer Seite. s: -1 nach links gewischt, 1 nach rechts. */
+function wischKnoepfe(row, s) {
+  const { list, i } = row.querySelector('.go').dataset, t = lists[list]?.[i]; row.querySelector('.wk')?.remove();
+  const geladen = t && me.offline.songs.some(x => x.id === t.id), knopf = (act, icon, label) => `<button data-act="wi" data-do="${act}" data-list="${list}" data-i="${i}"><span>${ic(icon)}<span>${label}</span></span></button>`;
+  const k = !t ? [] : s < 0 ? [knopf('m-next', 'next', tr`Als Nächstes¦spielen`), knopf('m-queue', 'list', tr`Warteschlange¦hinzufügen`)] : [knopf('m-pl', 'plus', tr`Zu Playlist`), geladen ? knopf('m-unsave', 'x', tr`Download entfernen`) : isOwn(live(t)) || usable(live(t)) && wischLaedt(t.id) ? '' : knopf('m-save', 'save', tr`Herunterladen`.replace('Herunterl', 'Herunter&shy;l'))].filter(Boolean);
+  const r = row.getBoundingClientRect(), n = k.length, b = n * WISCH_KNOPF, breit = document.documentElement.clientWidth;
+  row.insertAdjacentHTML('beforeend', `<div class="wk${s < 0 ? '' : ' li'}" style="left:${-r.left}px;width:${breit}px">${k.join('')}</div>`); row.classList.add('wi');
+  const teile = [...row.children].filter(e => !e.matches('.wk')).map(e => [e, x => `translate3d(${x}px,0,0)`]), B = [...row.querySelectorAll('.wk button')]; if (s > 0) B.reverse();
+  // Außen: das Feld am Bildschirmrand. Bis beide Knöpfe ganz zu sehen sind, teilen sie sich den Platz, danach wächst nur noch das äußere.
+  const aussen = p => n < 2 ? p : p <= b ? p / 2 : p - WISCH_KNOPF;
+  B.forEach((e, j) => {
+    const innen = j < n - 1, rand = x => { const p = Math.max(0, x * s); return innen ? p : aussen(p); }, zu = x => { const p = Math.max(0, x * s); return innen ? p - aussen(p) : aussen(p); };
+    teile.push([e, x => `translate3d(${s * rand(x)}px,0,0)`], [e.firstChild, x => { const v = zu(x); return `translate3d(${-s * (v - WISCH_KNOPF) / 2}px,0,0) scale(${Math.max(.01, Math.min(1, v / WISCH_KNOPF))})`; }]);
+  });
+  const alt = wischBau.get(row), w = { s, n, b, x: 0, teile, lauf: alt?.lauf || 0 }; wischBau.set(row, w); return w;
 }
+const wischSetz = (w, x) => { w.x = x; for (const [e, f] of w.teile) e.style.transform = f(x); };
+/** Hält eine schwingende Zeile dort an, wo sie gerade zu sehen ist. */
+function wischHalt(row, w) { w.lauf++; const e = w.teile[0][0], a = e.getAnimations().some(a => a.id === 'wisch'); if (!a) return; const x = new DOMMatrix(getComputedStyle(e).transform).m41; for (const [e] of w.teile) e.getAnimations().forEach(a => a.id === 'wisch' && a.cancel()); wischSetz(w, x); }
+/** Lässt die Zeile nach x federn. Die Bewegung selbst macht der Browser, auch wenn die App gerade einen Song startet. */
+function wischFeder(row, x, v = 0) {
+  const w = wischBau.get(row); if (!w) return; wischHalt(row, w); const lauf = w.lauf, von = w.x, e = Math.abs(von - x) * .018; wischSetz(w, x);
+  const fertig = () => { if (x || w.lauf !== lauf || wischBau.get(row) !== w) return; row.classList.remove('wi'); for (const [e] of w.teile) e.style.transform = ''; row.querySelector('.wk')?.remove(); wischBau.delete(row); };
+  if (ruhig.matches || document.hidden || von === x) return fertig();
+  v = x ? Math.max(-2.5, Math.min(2.5, v)) : Math.max(-e, Math.min(e, v));     // beim Schließen nie über die Ruhelage hinaus
+  const bahn = wischBahn(von, x, v, x ? .75 : 1), ms = (bahn.length - 1) * 1000 / 60; let a;
+  for (const [e, f] of w.teile) { a = e.animate(bahn.map(x => ({ transform: f(x) })), { duration: ms, id: 'wisch' }); }
+  a.onfinish = fertig;
+}
+function wischZu(row = wischAuf, v) { if (!row) return; if (row === wischAuf) wischAuf = null; if (row.isConnected) wischFeder(row, 0, v); }
 document.addEventListener('pointerdown', e => {
   if (wischAuf && !e.target.closest('.wk')) { if (wischAuf.isConnected && wischAuf.contains(e.target)) wischAuf.dataset.zu = ''; else { const weg = e.target.closest('#main .row.song'); wischZu(); if (weg) wischStumm = e.pointerId; } }
   wisch = null; const k = e.target.closest('.wk button'); wischTipp = k && e.isPrimary && !e.button ? { k, x: e.clientX, y: e.clientY } : null;
   if (e.button || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
-  const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip,.wk')) return;
-  wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, von: wischAuf === row ? parseFloat(row.style.getPropertyValue('--wx')) || 0 : 0, an: false, seite: 0, b: 0, d: 0 };
+  const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip') || k && !wischBau.has(row)) return;
+  wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, an: false, l: [] };
 });
 document.addEventListener('pointermove', e => {
   const w = wisch; if (!w || e.pointerId !== w.pid) return;
-  if (drag?.on || !w.row.isConnected) return void (wisch = null);
+  if (drag?.on || !w.row.isConnected) { wisch = null; if (w.an && w.row.isConnected) wischZu(w.row); return; }
   const dx = e.clientX - w.x, dy = e.clientY - w.y;
   if (!w.an) {
-    if (Math.hypot(dx, dy) < 10) return; if (Math.abs(dx) < Math.abs(dy) * 1.3) return void (wisch = null);
-    w.an = true; w.x = e.clientX; w.row.classList.remove('ruht'); w.row.classList.add('wi'); if (w.von) { w.seite = Math.sign(w.von); w.b = Math.abs(w.von); } return;
+    if (Math.hypot(dx, dy) < 8) return; if (Math.abs(dx) < Math.abs(dy) * 1.3) return void (wisch = null);
+    w.an = true; w.x = e.clientX; wischTipp = null; w.bau = wischBau.get(w.row); w.u0 = 0; w.l.push([e.timeStamp, 0]);
+    if (w.bau) { wischHalt(w.row, w.bau); w.u0 = Math.sign(w.bau.x) * wischFinger(Math.abs(w.bau.x), w.bau.b); w.l[0][1] = w.bau.x; } else w.bau = wischKnoepfe(w.row, Math.sign(dx));
+    return;
   }
-  let d = w.von + dx; const s = Math.sign(d);
-  if (s && s !== w.seite) { w.seite = s; w.b = wischKnoepfe(w.row, s < 0); }
-  if (Math.abs(d) > w.b) d = s * (w.b + (Math.abs(d) - w.b) * .2);
-  w.v = (d - w.d) / Math.max(1, e.timeStamp - (w.t || e.timeStamp - 16)); w.t = e.timeStamp; w.d = d; wischSetz(w.row, d);
+  const u = w.u0 + dx, s = Math.sign(u); if (s && s !== w.bau.s) { wischHalt(w.row, w.bau); w.bau = wischKnoepfe(w.row, s); }
+  w.d = s * wischZug(Math.abs(u), w.bau.b); w.l.push([e.timeStamp, w.d]); while (w.l.length > 2 && e.timeStamp - w.l[0][0] > 80) w.l.shift();
+  w.bild ||= requestAnimationFrame(() => { w.bild = 0; if (wisch === w) wischSetz(w.bau, w.d); });
 });
 function wischEnde(e, gilt) {
   const w = wisch; if (!w || e.pointerId !== w.pid) return; wisch = null; const zu = w.row.dataset.zu != null; delete w.row.dataset.zu;
   if (!w.an) { if (zu) { wischZu(w.row); if (gilt) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } } return; }
-  wasDrag = true; setTimeout(() => { wasDrag = false; }, 50);
-  const s = w.seite, offen = gilt && w.b && Math.abs(w.d) > 12 && (w.v * s > .3 || Math.abs(w.d) > w.b * .45 && w.v * s > -.3);
-  if (!offen) return wischZu(w.row);
-  if (wischAuf && wischAuf !== w.row) wischZu(); wischAuf = w.row; w.row.classList.add('ruht'); wischSetz(w.row, s * w.b);
+  wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); cancelAnimationFrame(w.bild);
+  const { s, b } = w.bau, d = w.d ?? w.bau.x, [t0, d0] = w.l[0], v = e.timeStamp - w.l.at(-1)[0] > 90 ? 0 : (d - d0) / Math.max(8, w.l.at(-1)[0] - t0); wischSetz(w.bau, d);
+  const offen = gilt && b && d * s > 8 && (v * s > .3 || d * s > b * .4 && v * s > -.3);
+  if (!offen) return wischZu(w.row, v);
+  if (wischAuf && wischAuf !== w.row) wischZu(); wischAuf = w.row; wischFeder(w.row, s * b, v);
 }
 document.addEventListener('pointerup', e => {
   // Gleich nach einem Wisch verschluckt der Browser manchmal den Klick. Die Knöpfe hören deshalb schon auf das Loslassen.
