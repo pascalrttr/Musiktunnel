@@ -1,5 +1,5 @@
 {
   "name": "Musik aus Feeds", "short_name": "Tunnel", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#bfe3ff", "theme_color": "#bfe3ff",
+  "background_color": "#ffead5", "theme_color": "#bfe3ff",
   "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
 }
