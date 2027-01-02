@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-be/TBvtKyvLUKHXHao6vSnRaYrgQuf5455SHueZnxFw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-7DjwP7cBOsOWvpPG4vPYSEpwEZ0CFwHxPI/rlz/7hII='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -303,7 +303,7 @@ dialog{z-index:15;overscroll-behavior:contain}
 #pack .vorn .art{width:100%;height:100%;border-radius:0;object-fit:cover;font-size:90px;pointer-events:none}#pack .vorn::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,#ffffffb0 50%,transparent 58%);transform:translateX(-110%)}#pack.da .vorn::after{transform:translateX(110%);transition:transform 1s .1s ease-out}
 #pack .hinten{transform:scaleX(-1);padding:9%;background:#17171a;font-size:12px;line-height:1.5}#pack .hinten b{display:block;font-size:16px}#pack .hinten ol{margin:10px 0 0;padding:0 0 0 20px}
 #pack .txt{position:absolute;z-index:2;left:20px;right:20px;text-align:center;opacity:0;transform:translateY(14px);visibility:hidden}#pack.da .txt{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .5s .2s}
-#pack .txt h2{font-size:24px;margin:0}#pack .txt p{margin:2px 0 16px;color:#c9c6bf}#pack .txt div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pack .btn{background:#ffffff24;color:#fff;border-color:transparent}#pack .btn.hot{background:#f3f1ec;color:#111}
+#pack .txt h2{font-size:24px;margin:0}#pack .txt p{margin:2px 0 16px;color:#c9c6bf}#pack .txt .warum{margin:16px auto 0;max-width:40ch;font-size:14px}#pack .txt div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pack .btn{background:#ffffff24;color:#fff;border-color:transparent}#pack .btn.hot{background:#f3f1ec;color:#111}
 #pack .tipp{position:absolute;z-index:2;left:20px;right:20px;top:calc(var(--top) + 84px);margin:0;text-align:center;color:#d8d5ce;pointer-events:none}#pack .weg{position:absolute;z-index:2;top:calc(var(--top) + 12px);right:12px}#pack.da :is(.tipp,.weg){visibility:hidden}
 @media(max-height:720px){#pack .tipp{top:calc(var(--top) + 60px)}}@media(min-width:700px){#pack .tipp{top:22px;padding:0 140px}}
 @media(max-width:859.98px){#toast.show{pointer-events:auto;touch-action:none}#dlg .in{position:relative}#dlg .in::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:currentColor;opacity:.3}#texte header{touch-action:none}}
@@ -12735,6 +12735,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
  "en": {
   "name": "English",
   "texte": {
+   "Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.": "The test opening now also works when your device is set to “Reduce Motion”.",
+   "Die Folie lässt sich auf diesem Gerät gerade nicht zeichnen.": "This device can’t draw the wrapping right now.",
    "In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.": "Settings now has a “Test opening”: tear a random album from your library out of its wrapping, with shine, creases and sound.",
    "Alben aufreißen": "Unwrap albums",
    "Probier aus, wie es ist, eine neue Platte aus der Folie zu reißen. Genommen wird ein zufälliges Album aus deiner Bibliothek. Dort ändert sich nichts.": "Try out what it’s like to tear a new record out of its wrapping. The app picks a random album from your library. Nothing changes there.",
@@ -17764,6 +17766,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.57.1', ['Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
   ['1.57', ['In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.']],
   ['1.56', ['Die App fühlt sich beim Antippen lebendiger an: Knöpfe, Cover und Songs geben unter dem Finger nach und federn zurück. Herz, Play und Schalter antworten mit einer kleinen Bewegung.', 'Menüs und Hinweise kommen federnd herein. Am Handy ziehst du sie nach unten weg.', 'Viele Handys geben beim Herz, bei Schaltern und beim Wischen einen kurzen Tick. Ausschalten kannst du das in den Einstellungen.']],
   ['1.55', ['Auf der Suchseite findest du jetzt alle Podcasts, die du abonniert hast.', '„Zuletzt gehört“ zeigt auch Podcasts. Ein schmaler Balken im Cover zeigt, wie weit du in der Folge bist.']],
@@ -19963,7 +19966,7 @@ function pkFalten(B, H) {
   return o;
 }
 function pkGl(cv) {
-  const gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); if (!gl) return null;
+  const gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }) || cv.getContext('webgl2'); if (!gl) return null;
   const pr = PK_GL.map(([attr, v, f]) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, `#version 300 es\nprecision highp float;${s}`); gl.compileShader(x); gl.attachShader(p, x); }
     gl.bindAttribLocation(p, 0, attr); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || 'WebGL'); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; });
   const tex = (i, b, w, h) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); };
@@ -20008,12 +20011,12 @@ function pkZeichne() {
   if (z.phase === 'reissen' && z.ende < 0) { const neu = z.riss < -1, x = z.richt * pkKlemm(z.riss, -1, 1) * l.S * .955; gl.useProgram(g.p); gl.uniform2f(g.u.uB, z.w, z.h); gl.uniform2f(g.u.uM2, x, l.y + l.S * .777); gl.uniform2f(g.u.uR, l.S * (neu ? .4 : .3), l.S * (neu ? .13 : .17)); gl.uniform1f(g.u.uK, neu ? .75 + .2 * Math.sin(z.t * 4) : z.glut * .7); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0); }
   if (z.funken.length) { gl.useProgram(p.p); gl.uniform2f(p.u.uB, z.w, z.h); gl.uniform1f(p.u.uDpr, z.dpr); gl.bindVertexArray(punkte.a); gl.bindBuffer(gl.ARRAY_BUFFER, punkte.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(z.funken.flatMap(q => [q.x, q.y, q.g, pkKlemm(q.l * 2)])), gl.DYNAMIC_DRAW); gl.drawArrays(gl.POINTS, 0, z.funken.length); }
 }
-function pkFunken(x, y, n, k = 1) { while (n-- > 0 && pk.funken.length < 80) { const w = Math.random() * 6.3, v = (40 + Math.random() * 260) * k; pk.funken.push({ x, y, vx: Math.cos(w) * v, vy: Math.sin(w) * v + 90 * k, g: 3 + Math.random() * 9, l: .35 + Math.random() * .7 }); } }
+function pkFunken(x, y, n, k = 1) { if (ruhig.matches) return; while (n-- > 0 && pk.funken.length < 80) { const w = Math.random() * 6.3, v = (40 + Math.random() * 260) * k; pk.funken.push({ x, y, vx: Math.cos(w) * v, vy: Math.sin(w) * v + 90 * k, g: 3 + Math.random() * 9, l: .35 + Math.random() * .7 }); } }
 function pkTakt(jetzt) {
   const z = pk; if (!z || !z.g || z.phase === 'fertig') return; z.lauf = 0; const dt = Math.min(.05, (jetzt - z.um) / 1000 || .016), naeher = k => Math.min(1, dt * k); z.um = jetzt; z.t += dt; z.ruhe += dt;
   for (const i of [0, 1]) z.licht[i] += (z.lz[i] - z.licht[i]) * naeher(7);
   const rund = Math.round(z.ry / (2 * Math.PI)) * 2 * Math.PI;
-  if (z.phase === 'zeigen') { if (!z.zieht) { z.ry += z.vy * dt; z.vy *= Math.exp(-dt * 2.2); if (Math.abs(z.vy) < 2.5) z.ry += (rund + Math.sin(z.t * .9) * .22 - z.ry) * naeher(2.6); } z.rx = Math.sin(z.t * .7) * .06; }
+  if (z.phase === 'zeigen') { if (!z.zieht) { z.ry += z.vy * dt; z.vy *= Math.exp(-dt * 2.2); if (Math.abs(z.vy) < 2.5) z.ry += (rund + (ruhig.matches ? 0 : Math.sin(z.t * .9) * .22) - z.ry) * naeher(2.6); } z.rx = ruhig.matches ? 0 : Math.sin(z.t * .7) * .06; }
   else {
     z.ry += (rund - z.ry) * naeher(8); z.rx *= Math.exp(-dt * 6); z.zoom = Math.min(1, z.zoom + dt / .55); if (z.selbst && z.ende < 0) z.ziel += dt * 2.4;
     const vor = z.riss; z.riss += (z.ziel - z.riss) * naeher(22); const neu = z.riss - vor; z.glut += ((z.zieht || z.selbst ? 1 : .45) - z.glut) * naeher(8);
@@ -20034,6 +20037,8 @@ function pkFertig() {
   const z = pk; if (!z || z.phase === 'fertig') return; z.phase = 'fertig'; pkGlWeg(); pkPlatz(); packBox.classList.remove('dunkel'); packBox.classList.add('da'); packBox.querySelector('.hot').focus({ preventScroll: true });
   if (!ruhig.matches) z.karte.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
 }
+/** Ohne WebGL gibt es keine Folie, etwa im Blockierungsmodus vom iPhone. Das soll man erfahren, statt nur das fertige Cover zu sehen. */
+function pkHinweis(grund) { const p = document.createElement('p'); p.className = 'warum'; p.textContent = tr`Die Folie lässt sich auf diesem Gerät gerade nicht zeichnen.` + (grund ? ` (${grund.trim().slice(0, 120)})` : ''); packBox.querySelector('.txt').append(p); }
 function pkReissen() { pk.phase = 'reissen'; pk.vy = 0; packBox.classList.add('dunkel'); packBox.querySelector('.tipp').textContent = tr`Zieh den roten Streifen auf`; pkSpiel('knister', .55); }
 function packAuf(a) {
   const ac = pk?.ac, ton = pk?.ton, laut = pk?.laut; if (pk) pkGlWeg();
@@ -20043,9 +20048,10 @@ function packAuf(a) {
   packBox.className = ''; packBox.style.removeProperty('--pt'); packBox.setAttribute('aria-label', tr`Album aufreißen`); if (!packBox.open) packBox.showModal();
   const z = pk = { a, ac, ton, laut, cv: packBox.querySelector('canvas'), karte: packBox.querySelector('.karte'), phase: 'zeigen', t: 0, um: performance.now(), ry: 0, rx: 0, vy: 0, zoom: 0, riss: -1.05, ziel: -1.05, richt: 1, ende: -1, glut: 0, licht: [0, 0], lz: [0, 0], funken: [], ruhe: 0, weg: 0, ticUm: 0, lauf: 0, g: null, st: null };
   pkGroesse(); pkPlatz(); coverFarbe(a.image).then(f => { if (f && pk === z) packBox.style.setProperty('--pt', f.grund); });
-  if (ruhig.matches) return pkFertig(); pkTon();
-  try { z.g = pkGl(z.cv); } catch { z.g = null; } if (!z.g) return pkFertig();
-  z.cv.addEventListener('webglcontextlost', () => { if (pk === z && z.g) pkFertig(); }); packBox.querySelector('.weg').focus({ preventScroll: true }); pkWeiter();
+  // Wer selbst auf „Test-Opening“ tippt, will es sehen. Bei reduzierter Bewegung läuft es deshalb auch, nur ohne Schweben und Funken.
+  pkTon(); let grund = ''; try { z.g = pkGl(z.cv); } catch (e) { grund = e.message; }
+  if (!z.g) { pkFertig(); pkHinweis(grund); return; }
+  z.cv.addEventListener('webglcontextlost', () => { if (pk === z && z.g) { const frueh = z.ende < 0; pkFertig(); if (frueh) pkHinweis('context lost'); } }); packBox.querySelector('.weg').focus({ preventScroll: true }); pkWeiter();
 }
 /** Ein zufälliges Album ab 5 Songs, möglichst nicht zweimal dasselbe. Gibt es keins, dann irgendeins. */
 function packTest() {
