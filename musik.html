@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-v7gTPIWBRWIeYqR6oyWT4TW7nOzhtAw1TH1qNhDBykc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-SK+z6ZZSb79IO1SUE6nNKlcwpL5gcuqgUbKfoqQSko0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -15446,10 +15446,10 @@ const offMark = id => id in saved || Object.hasOwn(own, id) ? `<span class="off"
 function paintOff() {
   document.querySelectorAll('[data-coll]').forEach(b => { b.innerHTML = offLabel(b.dataset.kind, b.dataset.id); });
   document.querySelectorAll('[data-off]').forEach(e => { e.innerHTML = offMark(e.dataset.off); });
-  document.querySelectorAll('.row[data-id]').forEach(e => e.classList.toggle('gone', !playable(live(rowTrack(e)))));
+  document.querySelectorAll('.row[data-id]').forEach(e => { const t = rowTrack(e); if (t) e.classList.toggle('gone', !playable(live(t))); });     // beim Seitenwechsel steht die alte Seite noch kurz da, ihre Liste gibt es nicht mehr
   if (screen === 'offline' && !dlg.open) route(); else dzLayout(main, screen, ic);
 }
-const rowTrack = e => { const b = e.querySelector('[data-list]').dataset; return b.q ? me.queue[b.q] : lists[b.list][b.i]; };
+const rowTrack = e => { const b = e.querySelector('[data-list]').dataset; return b.q ? me.queue[b.q] : lists[b.list]?.[b.i]; };
 
 /* ---------- Audioqualität ----------
    Format, Abtastrate und Bittiefe stehen am Anfang der Musikdatei. Die App liest nur so viel, bis sie es weiß.
