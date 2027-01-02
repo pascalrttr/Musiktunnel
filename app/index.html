@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-uy2Q2aHdOP8WzLk7l/Nd9VTDVGuSuIGY45RJUBOUxJk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-lesQR++ZmDmQvN1bvbJKQZEpTqPf4shluw3SL/m9diY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -220,22 +220,29 @@ img.art[data-act]{cursor:zoom-in}
   .row.song:not([data-q]){touch-action:pan-y}
   .albzug{background:var(--bg)}.albzug #main{position:relative;overflow:clip;z-index:1;min-height:100dvh;background:var(--bg);border-radius:26px 26px 0 0}#drunter{position:fixed;inset:0;overflow:hidden;background:var(--bg)}#drunter>div{min-height:100%;position:relative}
   .gefaerbt{background:var(--bg);color:var(--ink)}
-  .wi{position:relative;overflow:hidden;overflow:clip}.wi>:not(.wk){transform:translateX(var(--wx,0px))}.wi.ruht>*{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
-  .wk{position:absolute;inset:0 auto 0 100%;display:flex;transform:translateX(var(--wx,0px))}.wk.li{inset:0 100% 0 auto}
-  .wk button{width:92px;padding:0 4px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;line-height:1.1;font-weight:600;text-align:center;background:var(--hot);color:var(--on-hot)}.wk button+button{background:var(--ink);color:var(--bg)}.wk svg{width:22px;height:22px}
+  .wi{position:relative;border-radius:0}.wi>*,.wk button,.wk button>span{will-change:transform}
+  .wk{position:absolute;inset:0 auto;overflow:hidden;pointer-events:none}
+  .wk button{position:absolute;inset:0 auto 0 100%;width:100%;padding:0;background:var(--hot);color:var(--on-hot);pointer-events:auto}.wk.li button{inset:0 100% 0 auto}.wk button+button{background:var(--ink);color:var(--bg)}.wk:not(.li) button:last-child,.wk.li button:first-child{z-index:1}
+  .wk button>span{position:absolute;inset:0 auto 0 0;width:92px;padding:0 4px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;line-height:1.1;font-weight:600;text-align:center}.wk.li button>span{inset:0 0 0 auto}.wk svg{width:22px;height:22px}
   .hero.alb{padding:0 0 18px;background:none;gap:0;position:relative}.alb .in{gap:0}
   .alb .in>.art{width:100%;border-radius:0!important;box-shadow:none;font-size:96px;background:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.alb .in>div.art{background:var(--hover)}
   .alb>.ic{position:absolute;z-index:1;top:calc(var(--top) + 10px);left:var(--g);margin:0;background:#0009;color:#fff}.alb>.ic.mehr{left:auto;right:var(--g)}
   .alb .tx{padding:8px var(--g) 0;text-align:center;justify-items:center;gap:6px}.alb h1{font-size:clamp(26px,8vw,34px)}
   .alb .reihe{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;margin-top:10px}.alb .reihe .btn{flex:1;min-height:52px;border-radius:26px;font-size:17px}
   .alb .reihe .ic{width:52px;height:52px;background:color-mix(in srgb,currentColor 15%,transparent)}.alb .lad{display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;overflow:hidden}.alb .ladestand:empty{display:none}
+  .alb .tx>p:not(.by):not(.feat){font-size:12.5px;line-height:1.3}.albsort{display:flex;justify-content:flex-end;margin:-6px 0 -10px}.albsort label{position:relative;display:grid;place-items:center;width:44px;height:36px;color:var(--soft)}.albsort svg{width:20px;height:20px;pointer-events:none}.albsort .an{color:var(--hot)}.albsort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.albsort label:focus-within:has(:focus-visible){outline:2px solid currentColor;border-radius:10px}
   .hero.alb+.body{padding-top:8px;gap:14px}.hero.alb+.body .row+.row{border-top:1px solid var(--line)}.hero.alb+.body .row{border-radius:0}
 }
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
-#blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;transition:background-color .5s;will-change:transform;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
+#huelle{position:fixed;z-index:10;inset:0;overflow:hidden;pointer-events:none;transform-origin:0 0}#schleier{position:fixed;z-index:9;inset:0;background:#000;opacity:0;pointer-events:none}#schleier[hidden]{display:none}
+#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}
+#blatt .mini,#blatt .grund{position:absolute;inset:0;background:var(--bg);pointer-events:none}#huelle.geht>#blatt{background:none}#blatt .zieher,#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
+#bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
+html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
+#blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
 .zieher{position:absolute;z-index:3;top:calc(var(--top) + 2px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:40px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 4px #0005}
-#blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden}#blatt .cov>.art{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff;transition:transform .25s}#blatt .cov.halt>.art{transform:scale(1.05);transition:transform 2s}#blatt .cov::after{content:"";position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}#blatt img.art[data-act]{cursor:pointer}
+#blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}
 #blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 14px;text-shadow:0 1px 4px #000}
 #blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;width:100%;max-width:520px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right,0px)) calc(var(--bottom) + 8px) max(22px,env(safe-area-inset-left,0px))}
 #blatt .titel{display:flex;align-items:center;gap:10px}#blatt .titel .t{flex:1}#blatt h1{font-size:25px;line-height:1.2;text-wrap:initial}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .ic{background:#ffffff24}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:2}
@@ -243,7 +250,7 @@ img.art[data-act]{cursor:zoom-in}
 #blatt .laut{display:flex;align-items:center;gap:12px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
 #blatt .icons{display:flex;justify-content:space-around}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:27px;height:27px}
 #reihe header{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 40px) var(--g) 10px;touch-action:none}#reihe h2{flex:1}#reihe .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--g) calc(var(--bottom) + 24px);scrollbar-width:none}#reihe .rollt::-webkit-scrollbar{display:none}#reihe [aria-pressed=true]{background:#ffffff33;color:#fff}
-@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov::after{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
+@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov>.vl{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
 @media(max-width:859.98px){
   /* Mini-Player wie Milchglas. Die Unschärfe kostet nur etwas, wenn sich darunter etwas bewegt, deshalb ruht sie, solange der große Player offen ist. */
   #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 6px 22px #0003,inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);touch-action:pan-y}
@@ -260,13 +267,13 @@ img.art[data-act]{cursor:zoom-in}
 .card .rb+span{margin-top:8px}.art.rb>*{display:block;margin:0 0 0 16px;margin:0 0 0 9cqw;font-style:normal;color:#fff}.art.rb>:last-child{margin-bottom:16px;margin-bottom:9cqw}.art.rb i{position:absolute;top:9%;left:0;font-size:15px;font-size:9cqw;line-height:1;font-weight:600}.art.rb b{font-size:26px;font-size:17.5cqw;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.art.rb b.lang{font-size:22px;font-size:15cqw}.art.rb em{font-size:18px;font-size:12cqw;line-height:1.15;font-weight:500}
 /* Podcasts und Hörplayer */
 .folge .go{align-items:flex-start}.folge .t b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.folge small{display:block;font-size:13.5px;color:var(--soft)}.folge small i{font-style:normal;font-weight:650;color:var(--link)}.folge.ok .t{opacity:.6}.folge .fs{display:block;max-width:180px;height:4px;border-radius:2px;margin-top:6px;background:color-mix(in srgb,currentColor 25%,transparent)}.folge .fs em{display:block;height:100%;border-radius:2px;background:var(--hot)}
-.btn.kl{min-height:36px;padding:0 14px;font-size:15px}.notiz{overflow-wrap:anywhere;max-width:65ch}.notiz a{color:var(--link);text-decoration:underline}.kaps .t b{overflow-wrap:anywhere}#podadd{max-width:640px;grid-template-columns:minmax(0,1fr) auto}#podadd :is(label,.msg){grid-column:1/-1}#podadd .msg:empty{display:none}
+.btn.kl{min-height:36px;padding:0 14px;font-size:15px}.notiz{overflow-wrap:anywhere;max-width:65ch}.notiz a{color:var(--link);text-decoration:underline}.kaps .t b{overflow-wrap:anywhere}.card .pb{position:relative}.pb>em{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:#0009;overflow:hidden;box-shadow:0 0 0 1px #0003}.pb>em>em{display:block;height:100%;border-radius:2px;background:#fff}.podz b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hk{flex:1 1 auto;white-space:nowrap}.podsuche .btn{max-width:100%}.podsuche .msg:empty{display:none}#podfund small{margin-left:auto;color:var(--soft)}input.kz::-webkit-slider-runnable-track{background:none}input.kz::-moz-range-track{background:none}#kapschild{position:fixed;z-index:20;translate:-50% -100%;max-width:min(320px,80vw);padding:6px 12px;border-radius:10px;background:#191718;color:#fff;box-shadow:0 2px 12px #0005;font-size:14px;line-height:1.35;text-align:center;pointer-events:none}#kapschild b{display:block;overflow-wrap:anywhere}#kapschild span{font-variant-numeric:tabular-nums;opacity:.8}
 .spr{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.spr .z{fill:currentColor;stroke:none}.spr text{fill:currentColor;stroke:none;font:700 10.5px Outfit,system-ui,sans-serif;text-anchor:middle}.ic.gr{width:64px;height:64px}.ic.gr .spr{width:46px;height:46px}#bar .spr{width:30px;height:30px}
 .hoerer .deck{gap:16px}.hoerer .deck>.art{max-width:min(100%,38vh)}.hoerer h1{font-size:22px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hoerer .t{display:grid;gap:4px;justify-items:start}.hoerer .t a{color:var(--link);font-weight:600}.kapjetzt{max-width:100%;font-size:15px;color:var(--soft);min-height:28px}.hoerer .ctl{justify-content:center;gap:28px}
-.hks{display:flex;justify-content:space-around;gap:4px}.hk{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;font-size:13px;border-radius:12px}.hk b{font-size:19px;line-height:24px}.hk[aria-pressed=true]{color:var(--link);font-weight:650}.zumusik{font-size:14.5px;color:var(--soft);min-height:40px;max-width:100%;justify-self:center}
+.hks{display:flex;justify-content:space-around;gap:4px}.hk{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;font-size:13px;border-radius:12px}.hk b{font-size:19px;line-height:24px}.hk[aria-pressed=true]{color:var(--link);font-weight:650}
 #texte.mit .zeilen>:is(button,p){font-size:18px;font-weight:400;line-height:1.5;padding:8px 0}#texte.mit .zeilen>button{opacity:.65}#texte.mit .zeilen>button.an{opacity:1;font-weight:500}
 #blatt .hoer h1{font-size:21px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#blatt .hoer .ctl{justify-content:center;gap:26px}#blatt .hoer .ctl .ic.gr{width:68px;height:68px}#blatt .hoer .ctl .spr{width:46px;height:46px}#blatt .hk{color:var(--soft)}#blatt .hk[aria-pressed=true]{color:#fff}#blatt .kapjetzt{display:block;text-align:left}
-#podfund:not(:empty){margin-top:20px}#podfund .go>svg{flex:none;width:22px;height:22px;margin-left:auto}
+
 </style>
 </head>
 <body>
@@ -276,7 +283,8 @@ img.art[data-act]{cursor:zoom-in}
 <section id="gross" hidden></section>
 <div id="griff" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" hidden></div>
 <div id="toast" role="status"></div>
-<section id="blatt" role="dialog" tabindex="-1" hidden></section>
+<div id="schleier" hidden></div>
+<div id="huelle"><section id="blatt" role="dialog" tabindex="-1" hidden></section></div>
 <section id="reihe" role="dialog" tabindex="-1" hidden></section>
 <dialog id="dlg"></dialog>
 <dialog id="bild"></dialog>
@@ -12970,7 +12978,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Kapitel": "Chapters",
    "Wiedergabe": "Play or pause",
    "Player schließen": "Close player",
-   "Zurück zur Musik: {0}": "Back to music: {0}",
    "Für dieses Bild lädt die App den Song noch einmal. Das braucht mobile Daten.": "For this visual, the app downloads the song a second time. That uses mobile data.",
    "Trotzdem laden": "Load anyway",
    "Diesen Song kann der Visualizer nicht mitlesen. Das Bild bewegt sich deshalb nicht zur Musik.": "The visualizer can’t read this song, so the picture doesn’t move to the music.",
@@ -13232,12 +13239,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Jede Person kann eine eigene Musikbibliothek anbieten. Trag hier die Adresse ihrer Liste ein. Leer heißt musiktunnel.de.": "Anyone can offer their own music library. Enter the address of their list here. Empty means musiktunnel.de.",
    "Keine neuen Folgen.": "No new episodes.",
    "Neu": "New",
-   "Podcast suchen oder RSS-Adresse einfügen": "Search for a podcast or paste an RSS address",
-   "Suchen": "Search",
    "Die Suche ist gerade nicht erreichbar. Mit der RSS-Adresse geht es weiterhin.": "Search isn’t available right now. You can still add podcasts by RSS address.",
-   "Gefundene Podcasts": "Podcasts found",
    "Gefunden über {0}, ein offenes Podcast-Verzeichnis.": "Found through {0}, an open podcast directory.",
-   "Dazu gibt es keinen Podcast. Hast du die RSS-Adresse, füge sie oben ein.": "No podcast found. If you have the RSS address, paste it above.",
    "{n} Feeds in deiner Musik sehen nach Podcasts aus: {0}. Sollen sie hierher umziehen?": {
     "one": "{n} feed in your music looks like a podcast: {0}. Move it here?",
     "other": "{n} feeds in your music look like podcasts: {0}. Move them here?"
@@ -13251,13 +13254,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Gerade nicht erreichbar": "Not available right now",
    "Wird geprüft …": "Checking …",
    "Jetzt prüfen": "Check now",
-   "Hier erscheinen deine Podcasts. Such oben nach einem Namen, oder füge die RSS-Adresse ein. Die steht meist auf der Website des Podcasts.": "Your podcasts will appear here. Search by name above, or paste the RSS address. You’ll usually find it on the podcast’s website.",
    "{n} Folgen": {
     "one": "{n} episode",
     "other": "{n} episodes"
    },
    "Neueste Folge": "Latest episode",
-   "Podcast entfernen": "Remove podcast",
    "Folgen durchsuchen": "Search episodes",
    "Dazu gibt es keine Folge.": "No matching episodes.",
    "Mehr Folgen zeigen": "Show more episodes",
@@ -13270,7 +13271,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Das Transkript wird geladen …": "Loading transcript …",
    "Das Transkript lässt sich nicht laden. Vermutlich erlaubt der Server des Podcasts das im Browser nicht.": "The transcript can’t be loaded. The podcast’s server probably doesn’t allow this in a browser.",
    "Diesen Podcast hast du schon.": "You already have this podcast.",
-   "Als Podcast speichern": "Save as podcast",
    "Als Musik speichern": "Save as music",
    "Die App hat einen Podcast erkannt. Stimmt das?": "The app recognized a podcast. Is that right?",
    "Das sieht nach Musik aus. Stimmt das?": "This looks like music. Is that right?",
@@ -13287,8 +13287,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Bis zum Ende des Buchs": "Until the book ends",
    "Bis zum Ende der Folge": "Until the episode ends",
    "„{0}“ gespeichert.": "“{0}” saved.",
-   "Podcast entfernen?": "Remove podcast?",
-   "Auch seine Downloads und gemerkten Stellen verschwinden.": "Its downloads and saved places will be removed too.",
    "Entfernen": "Remove",
    "{n} Podcasts umgezogen.": {
     "one": "{n} podcast moved.",
@@ -13352,7 +13350,6 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Deine Playlists": "Your playlists",
    "Alle Künstler*innen": "All artists",
    "Suche": "Search",
-   "Song, Album oder Künstler*in": "Song, album or artist",
    "Bibliothek": "Library",
    "Statistik": "Stats",
    "Offline": "Offline",
@@ -13700,6 +13697,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Als Nächstes¦spielen": "Play next",
    "Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.": "On your phone, an album now fills the whole screen, with the cover reaching the edges and a color taken from it.",
    "Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.": "Pull an album down on your phone to get back to where you were.",
+   "Songs in Listen lassen sich am Handy viel geschmeidiger wischen: Die Zeile zieht sich wie ein Gummiband und rutscht dann an ihren Platz. Ziehst du weiter, wachsen die farbigen Felder mit.": "Swiping songs in lists on your phone is much smoother: the row stretches like a rubber band and then slips into place. Keep pulling and the coloured areas grow with it.",
+   "Die Albumseite am Handy ist aufgeräumter: Sortiert wird über den kleinen Pfeil, und die Angaben zum Album sind kleiner.": "The album page on your phone is tidier: sort with the small arrow, and the album details are smaller.",
+   "Wie auf dem Album": "As on the album",
    "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”.",
    "Nur Tempo und Tonart": "Tempo and key only",
    "Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.": "Transfers only what the app has measured on a computer. Your library, playlists and liked songs stay as they are on both devices.",
@@ -13715,7 +13715,31 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Tempo und Tonart für {n} Songs übernommen.": {
     "one": "Tempo and key added for {n} song.",
     "other": "Tempo and key added for {n} songs."
-   }
+   },
+   "Am Handy wächst der kleine Player jetzt fließend zum großen und schrumpft beim Herunterziehen wieder in sich zusammen. Er federt und nimmt den Schwung deines Fingers mit.": "On your phone, the small player now grows smoothly into the big one and shrinks back into itself when you pull it down. It moves like a spring and picks up the speed of your finger.",
+   "Wische den kleinen Player zur Seite, dann fährt der nächste oder vorige Song mit seinem Cover herein.": "Swipe the small player sideways and the next or previous song slides in with its cover.",
+   "Tippe im großen Player am Handy auf das Cover, dann erscheint der Visualizer, und mit einem weiteren Tipp wieder das Cover. Die Großansicht der Cover gibt es nur noch am Computer.": "Tap the cover in the big player on your phone to show the visualizer, and tap again to bring back the cover. Viewing covers at full size is now only available on computers.",
+   "Auf der Suchseite findest du jetzt alle Podcasts, die du abonniert hast.": "The search page now shows all podcasts you subscribe to.",
+   "„Zuletzt gehört“ zeigt auch Podcasts. Ein schmaler Balken im Cover zeigt, wie weit du in der Folge bist.": "“Recently played” now includes podcasts. A slim bar on the cover shows how far you are in the episode.",
+   "Podcasts suchst du jetzt in der allgemeinen Suche. Du kannst erst hineinhören und dann entscheiden, ob du sie abonnierst.": "You now find podcasts in the general search. Listen first, then decide whether to subscribe.",
+   "Im Player siehst du die Kapitel als Abschnitte in der Zeitleiste. Fährst du mit der Maus darüber, steht dort, welches Kapitel kommt.": "The player shows chapters as sections in the timeline. Hover over them to see which chapter is there.",
+   "Die Beschreibung einer Folge öffnest du direkt im Player.": "Open an episode’s description right in the player.",
+   "Abonniert": "Subscribed",
+   "Dazu gibt es dort keinen Podcast. Hast du die RSS-Adresse, füge sie oben ins Suchfeld ein.": "No podcast found there. If you have the RSS address, paste it into the search field above.",
+   "Diesen Feed öffnen": "Open this feed",
+   "Podcasts zu „{0}“ suchen": "Search podcasts for “{0}”",
+   "Zu {0} % gehört": "{0}% played",
+   "Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie über die Suche.": "The podcasts you subscribe to will appear here. Use search to find them.",
+   "Podcasts suchen": "Search podcasts",
+   "Abonnieren": "Subscribe",
+   "Als Podcast abonnieren": "Subscribe as podcast",
+   "Podcast wird geladen …": "Loading podcast …",
+   "„{0}“ abonniert.": "Subscribed to “{0}”.",
+   "Nicht mehr abonnieren?": "Unsubscribe?",
+   "Auch die Downloads und gemerkten Stellen dieses Podcasts verschwinden.": "This podcast’s downloads and saved places will be removed too.",
+   "Nicht mehr abonnieren": "Unsubscribe",
+   "Song, Album, Künstler*in oder Podcast": "Song, album, artist or podcast",
+   "Nichts in deiner Musik gefunden.": "Nothing found in your music."
   }
  }
 }</script>
@@ -14564,6 +14588,7 @@ const P = {
   grip: 'M4 6.500h16v2.200H4zm0 4.400h16v2.200H4zm0 4.400h16v2.200H4z',
   pod: 'M12 2.500a4 4 0 0 1 4 4V11a4 4 0 0 1-8 0V6.500a4 4 0 0 1 4-4M4.800 11H7a5 5 0 0 0 10 0h2.200a7.200 7.200 0 0 1-6.100 7.100v1.200H16v2.200H8v-2.200h2.900v-1.200A7.200 7.200 0 0 1 4.800 11',
   mond: 'M10.200 3A9.300 9.300 0 1 0 21 13.800 7.600 7.600 0 0 1 10.200 3',
+  notiz: 'M5 2.500h9.500L19.500 7.500V21.500H5zM13.300 4.500V8.700H17.500zM8 11.500v1.800h8v-1.800zM8 15v1.800h8V15z',
   genre: 'M3 3h8.500l9.500 9.500-8.500 8.500L3 11.500zm4.500 2.700a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600',
   check: 'M9.500 18.300 3.600 12.400l1.700-1.700 4.200 4.200 9.200-9.200 1.700 1.700z',
   share: 'M12 2.500 7.300 7.200l1.600 1.600 2-2V15h2.200V6.800l2 2 1.600-1.600zM4.500 11h3.300v2.200H6.700v6.600h10.600v-6.600h-1.100V11h3.300v11h-15z',
@@ -16840,7 +16865,7 @@ function hoerSetz(w, i, s) {
 }
 /** Zurück zur Musik. Ruft cue(), bevor ein Song kommt. */
 function hoerWeg() {
-  if (!hoer) return; if (!hoer.warte) hoer.s = audio.currentTime; hoerMerk(); hoer = null; schlafWeg(); save('hoerjetzt', null);
+  if (!hoer) return; kapWeg(); if (!hoer.warte) hoer.s = audio.currentTime; hoerMerk(); hoer = null; schlafWeg(); save('hoerjetzt', null);
   for (const a of [audio, zweit]) if (a) a.defaultPlaybackRate = a.playbackRate = 1;
   if (textBox.open && textBox.classList.contains('mit')) textBox.close(); msMusik(); if (hoerDa()) setTimeout(() => { if (hoerDa() && !hoer) { history.replaceState(history.state, '', '#playing'); route(); } });
 }
@@ -16849,6 +16874,7 @@ function hoerEnde() { audio.pause(); hoer = null; schlafWeg(); save('hoerjetzt',
 /** [Teil, Sekunde darin] für eine Sekunde im Ganzen. */
 function hoerOrt(g) { const l = hoerTeile(); let i = 0; g = Math.max(0, g); while (i < l.length - 1 && g >= (l[i].seconds || 0)) g -= l[i++].seconds || 0; return [i, g]; }
 function hoerLaden(los) {
+  if (los) podZuletzt(hoer.w);
   const t = live(hoerTeile()[hoer.i]), ab = hoer.s, mine = ++turn, old = current; clearTimeout(skipTimer); hoer.warte = true;
   const set = file => {
     current = file || {}; audio.src = file?.url || stromOf(t) || media(t.src); audio.defaultPlaybackRate = audio.playbackRate = tempoVon(hoer.w); if (old.url && old.url !== current.url) URL.revokeObjectURL(old.url);
@@ -16880,8 +16906,8 @@ function hoerTempo(n) { hoerTempi[hoer.w.gruppe] = n; save('hoertempo', hoerTemp
 Object.assign(HTON, {
   play() { if (schlaf) schlaf.t = performance.now(); drawBar(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; },
   pause() { hoerMerk(); drawBar(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; },
-  playing() { fails = 0; },
-  loadedmetadata() { const t = hoerTeile()[hoer.i]; if (Number.isFinite(audio.duration) && Math.abs((t.seconds || 0) - audio.duration) > 1) t.seconds = audio.duration; hoerTick(); },   // die Angabe im Feed stimmt oft nur ungefähr
+  playing() { fails = 0; const h = hoer; if (!h.kap && !h.sucht) setTimeout(async () => { await vortritt(); if (hoer === h && !audio.paused) hoerKapHolen(); }, 3000); },
+  loadedmetadata() { const t = hoerTeile()[hoer.i]; if (Number.isFinite(audio.duration) && Math.abs((t.seconds || 0) - audio.duration) > 1) t.seconds = audio.duration; kapZeichne(); hoerTick(); },   // die Angabe im Feed stimmt oft nur ungefähr
   ended() {
     if (hoer.i < hoerTeile().length - 1) { hoer.i++; hoer.s = 0; return hoerLaden(true); }
     hoer.s = audio.currentTime; hoerMerk(true, true); schlafWeg(); drawBar();
@@ -16941,17 +16967,48 @@ function hoerKnopfText() {
 /** Die Leiste unten. Gleiche Kennungen wie bei der Musik, damit die Gestaltung aus dem App-Editor passt. */
 function hoerBar() {
   const w = hoer.w, full = hoerDa() && innerWidth < 860 && !blattAn(), big = $('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause'); bar.hidden = full;
-  setz(bar, `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(w.bild, w.titel, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(w.titel)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(w.von)}</span></span></button>
+  spur?.remove(); setz(bar, `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(w.bild, w.titel, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(w.titel)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(w.von)}</span></span></button>
     <button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button>
     <span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); farbTon(); covDraw({ image: w.bild, title: w.titel }); hoerTick(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
+  dzLayout(bar, 'bar', ic); spurDa(); farbTon(); covDraw(covWas()); kapZeichne(); hoerTick(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
 }
-/** Kapitel holt die App erst, wenn jemand den Player ansieht. */
+/** Kapitel holt die App einmal je Werk: wenn jemand den Player ansieht, oder sobald es läuft und genug Vorrat da ist. Gefundene merkt sie sich im Werk. */
 function hoerKapHolen() {
   const h = hoer; if (!h || h.kap || h.sucht) return; h.sucht = true;
-  (async () => { for (const q of hoerQuellen) { const l = await q(h.w).catch(() => null); if (l?.length) return l; } return []; })().then(l => { h.kap = l; if (hoer === h && hoerDa() && !dlg.open && l.length) route(); });
+  (async () => { for (const q of hoerQuellen) { const l = await q(h.w).catch(() => null); if (l?.length) return l; } return []; })().then(l => { h.kap = l; if (l.length) h.w.kapitel = l; if (hoer !== h || !l.length) return; if (hoerDa() && !dlg.open) route(); else kapZeichne(); });
 }
+/* Kapitel in der Zeitleiste: kleine Lücken trennen die Abschnitte. Gezeichnet wird nur neu, wenn sich die Kapitel ändern, danach wandert allein --p. Der Knopf des Reglers läuft von 10 Punkten nach dem Anfang bis 10 vor das Ende, daran richten sich die Lücken. */
+const KAP_MAX = 80;
+function kapZeichne() {
+  const n = hoer && (hoerGanz() || audio.duration) || 0, ab = !n ? [] : [...new Set((hoer.kap || []).map(k => kapGanz(k) / n).filter(x => x > .002 && x < .998))], da = ab.length && ab.length < KAP_MAX ? [0, ...ab, 1] : [], z = x => Math.round(x * 1e3) / 1e3;
+  let lage = '', bild = '';
+  if (da.length) {
+    lage = da.slice(0, -1).map((L, i) => { const R = da[i + 1], W = R - L, l = i ? 11 - 20 * L : 0, w = (i + 2 === da.length ? 0 : 9 - 20 * R)  - l, q = L / (1 - W); return `linear-gradient(90deg,var(--hot) calc((var(--p) - ${z(L * 100)}%) * ${z(1 / W)}),color-mix(in srgb,currentColor 25%,transparent) 0) calc(${z(q * 100)}% + ${z(l + q * w)}px) 50%/calc(${z(W * 100)}% + ${z(w)}px) 6px no-repeat`; }).join(',');
+    bild = `linear-gradient(90deg,${da.slice(1, -1).map(x => `#000 calc(${z(x * 100)}% - 1px),#0000 0 calc(${z(x * 100)}% + 1px),#000 0`).join(',')})`;
+  }
+  const eng = e => e.offsetWidth / da.length < 6;      // zu viele Kapitel für diese Breite, etwa bei Büchern: dann bleibt die Linie ganz
+  document.querySelectorAll('[data-seek]').forEach(r => { const neu = lage && !eng(r) ? lage : ''; if ((r.kapLage || '') === neu) return; r.kapLage = neu; r.classList.toggle('kz', !!neu); r.style.background = neu; });
+  const t = bar.querySelector('.track'); if (t && eng(t)) bild = ''; if (t && (t.kapBild || '') !== bild) { t.kapBild = bild; t.style.maskImage = t.style.webkitMaskImage = bild; }
+}
+/** Stelle unter dem Zeiger. Nah an einem Kapitelanfang rastet sie dort ein. */
+function kapStelle(r, x) {
+  const b = r.getBoundingClientRect(), n = hoerGanz() || audio.duration || 0, breit = Math.max(1, b.width - 20); let g = Math.max(0, Math.min(1, (x - b.left - 10) / breit)) * n;
+  const k = (hoer.kap || []).map(kapGanz).reduce((a, c) => Math.abs(c - g) < Math.abs(a - g) ? c : a, Infinity); if (Math.abs(k - g) / n * breit < 6) g = k;
+  const l = hoer.kap || []; let i = -1; while (i + 1 < l.length && kapGanz(l[i + 1]) <= g + .01) i++; return { g, name: i < 0 ? '' : l[i].titel };
+}
+/** Schild über der Zeitleiste: Kapitel und Zeit, beim Darüberfahren mit der Maus und beim Ziehen mit dem Finger. */
+let kapSchild = null;
+const kapWeg = () => { kapSchild?.remove(); kapSchild = null; };
+document.addEventListener('pointermove', e => {
+  const r = hoer && e.target.closest?.('[data-seek]'); if (!r || e.pointerType !== 'mouse' && !r.dragging) return kapSchild && kapWeg(); if (!(hoerGanz() || audio.duration)) return;
+  const { g, name } = kapStelle(r, e.clientX), wo = r.closest('dialog') || document.body; if (!kapSchild || kapSchild.parentElement !== wo) { kapWeg(); kapSchild = document.createElement('div'); kapSchild.id = 'kapschild'; kapSchild.setAttribute('aria-hidden', 'true'); kapSchild.append(document.createElement('b'), document.createElement('span')); wo.append(kapSchild); }
+  const [b, t] = kapSchild.children; if (b.textContent !== name) b.textContent = name; b.hidden = !name; t.textContent = clock(g);
+  const q = r.getBoundingClientRect(), halb = kapSchild.offsetWidth / 2; kapSchild.style.left = Math.max(8 + halb, Math.min(innerWidth - 8 - halb, e.clientX)) + 'px'; kapSchild.style.top = q.top - 6 + 'px';
+}, { passive: true });
+document.addEventListener('pointerdown', e => { const r = e.target.closest?.('[data-seek]'); if (r) r.zeiger = e.clientX; }, { passive: true });
+document.addEventListener('pointerup', e => { const r = e.target.closest?.('[data-seek]'); if (r) { r.zeiger = e.clientX; setTimeout(() => { r.zeiger = null; }, 50); } if (e.pointerType !== 'mouse') kapWeg(); }, { passive: true });
+document.addEventListener('pointercancel', kapWeg); document.addEventListener('pointerleave', kapWeg);
 const hoerHk = (w, knopf) => `<div class="hks"><button class="hk" data-act="htempo" aria-label="${tr`Geschwindigkeit`}"><b id="htempo">${hoerTempoText(tempoVon(w))}</b><span>${tr`Tempo`}</span></button>${knopf('hschlaf', ic('mond'), schlafText(), 'hschlaf')}${hoer.kap?.length ? knopf('hkap', ic('list'), tr`Kapitel`) : ''}${hoerKnoepfe.map(f => f(w, knopf)).join('')}</div>`;
 const hoerTasten = () => `<div class="ctl"><button class="ic gr" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic gr" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button></div>`;
 /** Der Inhalt der Ebene am Handy (#blatt), Aufbau wie blattHtml() bei der Musik. */
@@ -16960,7 +17017,7 @@ const hoerBlatt = () => {
   return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov">${art(srvBig(w.bild), w.titel, '', zoom(w.bild, w.titel), w.bild, true)}</div>
     <div class="unten hoer"><div class="titel"><div class="t"><h1>${esc(w.titel)}</h1><a class="cut" style="display:block" href="#${esc(w.zu)}">${esc(w.von)}</a>${hoer.kap?.length ? `<button class="kapjetzt cut" data-act="hkap" data-kap aria-label="${tr`Kapitel`}"></button>` : ''}</div></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
-    ${hoerTasten()}${hoerHk(w, hoerKnopf)}${now() ? `<button class="zumusik cut" data-act="hmusik">${tr`Zurück zur Musik: ${esc(now().title)}`}</button>` : ''}</div>`;
+    ${hoerTasten()}${hoerHk(w, hoerKnopf)}</div>`;
 };
 const hoerKnopf = (act, icon, text, id = '') => `<button class="hk" data-act="${act}"${id === 'hschlaf' ? ` aria-pressed="${!!schlaf}"` : ''}>${icon}<span${id ? ` id="${id}"` : ''}>${text}</span></button>`;
 const hoerSeite = () => {
@@ -16969,8 +17026,7 @@ const hoerSeite = () => {
     <div class="t"><h1>${esc(w.titel)}</h1><a href="#${esc(w.zu)}">${esc(w.von)}</a>${hoer.kap?.length ? `<button class="kapjetzt cut" data-act="hkap" data-kap aria-label="${tr`Kapitel`}"></button>` : ''}</div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
     ${hoerTasten()}
-    ${hoerHk(w, hoerKnopf)}
-    ${now() ? `<button class="zumusik cut" data-act="hmusik">${tr`Zurück zur Musik: ${esc(now().title)}`}</button>` : ''}</div></div>`;
+    ${hoerHk(w, hoerKnopf)}</div></div>`;
 };
 const wahlDlg = (titel, text, list) => ask(`<h2>${titel}</h2>${text ? `<p class="soft">${text}</p>` : ''}<div class="chips" role="group" aria-label="${titel}">${list.map(([act, id, name, an]) => `<button class="btn line" data-act="${act}" data-id="${id}" aria-pressed="${!!an}">${name}</button>`).join('')}</div><button class="btn line" data-act="close">${tr`Schließen`}</button>`);
 
@@ -17420,8 +17476,8 @@ const art = (src, name, cls = '', tag = '', statt = '', scharf = false) => {
   const k = vorKey(src), v = vorUrl(k, scharf), spaet = !v && !window.GESTALTEN && covKopien.has(k), fern = !spaet && srvWait(src);
   return `<img${tag} class="art ${cls}" src="${v || (fern || spaet ? NIX : esc(media(src)))}"${spaet ? ' data-vor' : ''}${fern && (!v || scharf) ? ` data-srv="${esc(src)}"` : v && scharf ? ` data-scharf="${esc(src)}"` : ''}${k ? ` data-cov="${esc(k)}"` : ''}${statt && statt !== src ? ` data-statt="${esc(statt)}"` : ''} alt="" loading="lazy" data-l="${esc((name || '?')[0])}">`;
 };
-/** Macht ein Cover antippbar, es öffnet sich dann groß. */
-const zoom = (src, name) => hasPic(src) ? ` data-act="cover"${/^server:/.test(src) ? ` data-gross="${esc(src.replace(/^(server:[\w-]+)\/[bp]\//, '$1/o/'))}"` : ''} data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
+/** Macht ein Cover antippbar, es öffnet sich dann groß. Nur am Computer, am Handy sind die Cover schon groß. */
+const zoom = (src, name) => hasPic(src) && (dzWide.matches || window.GESTALTEN) ? ` data-act="cover"${/^server:/.test(src) ? ` data-gross="${esc(src.replace(/^(server:[\w-]+)\/[bp]\//, '$1/o/'))}"` : ''} data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
 const byline = t => t.artist + (t.feat?.length ? (isSrv(t) ? ', ' : ' feat. ') + t.feat.map(g => g.name).join(', ') : '');
 /* Am Computer führt jeder Name direkt zur Seite der Künstler*innen. Am Handy läge er mitten auf der Fläche, die einen Song startet, dort bleibt er Text.
@@ -17445,7 +17501,7 @@ const SORTEN = { titel: merk`Nach Titel`, name: merk`Nach Name`, artist: merk`Na
 const SORT_IN = {
   albums: ['titel', 'artist', 'oft', 'neu', 'datum', 'farbe'], artists: ['name', 'oft', 'neu', 'datum'], songs: ['titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], genre: ['titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'],
   likes: ['herz', 'titel', 'artist', 'album', 'oft', 'datum', 'tempo', 'tonart'], offline: ['wie', 'titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], feeds: ['titel', 'artist', 'oft', 'neu', 'datum'],
-  playlist: ['eigen', 'titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], artist: ['frisch', 'titel', 'album', 'oft', 'neu', 'tempo', 'tonart'], album: ['eigen', 'oft'], top: ['oft', 'titel', 'artist', 'album', 'neu', 'datum', 'tempo', 'tonart'],
+  playlist: ['eigen', 'titel', 'artist', 'album', 'oft', 'neu', 'datum', 'tempo', 'tonart'], artist: ['frisch', 'titel', 'album', 'oft', 'neu', 'tempo', 'tonart'], album: ['eigen', 'oft', 'titel'], top: ['oft', 'titel', 'artist', 'album', 'neu', 'datum', 'tempo', 'tonart'],
 };
 const sortIn = k => SORT_IN[k.split('-')[0]], sortWie = k => { const w = me.sort[k] === true ? 'oft' : me.sort[k], l = sortIn(k); return l.includes(w) ? w : l[0]; };
 /** Sortiert nach Zahlen. zahlen(x) gibt bis zu drei zurück und läuft je Eintrag nur einmal, Gleiches behält seine Reihenfolge. */
@@ -17486,7 +17542,7 @@ function sorted(k, list, n) {
 }
 const sortWahl = (k, mehr = '') => `<div class="ord wahl" data-w><label><select${E('n', 'sortieren', 'Auswahl „Sortieren“')} class="btn line" data-sort="${k}" aria-label="${tr`Sortieren`}">${sortIn(k).map(w => `<option value="${w}"${w === sortWie(k) ? ' selected' : ''}>${tr(SORTEN[w])}</option>`).join('')}</select>${ic('down')}</label>${mehr}</div>`;
 /** Die Auswahl über einer Liste. Auf der Albumseite bleibt es beim Knopf „Meistgespielt“, dort zählt die Reihenfolge des Albums. */
-const sortBtn = (k, list, n) => list.length < 2 ? '' : !k.startsWith('album-') ? sortWahl(k, n === songPlays && tempoArt(k) ? `<p class="soft" id="tempostand">${tempoText(k, list)}</p>` : '') : list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${!!me.sort[k]}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
+const sortBtn = (k, list, n) => list.length < 2 ? '' : !k.startsWith('album-') ? sortWahl(k, n === songPlays && tempoArt(k) ? `<p class="soft" id="tempostand">${tempoText(k, list)}</p>` : '') : list.some(n) ? `<div class="ord" data-w><button${E('n', 'sortieren', 'Knopf „Meistgespielt“', 1)} class="btn line" data-act="sort" data-id="${k}" aria-pressed="${sortWie(k) === 'oft'}">${ic('chart')}${tr`Meistgespielt`}</button></div>` : '';
 /** Zahlen neben den Songs stehen nur da, wenn nach ihnen sortiert ist. */
 const zahlBei = k => ({ oft: songPlays, tempo: tempoZahl, tonart: tonartZahl })[sortWie(k)];
 const songPlays = t => plays(t.id), albumPlays = a => sumPlays(a.tracks);
@@ -17655,6 +17711,10 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.55', ['Auf der Suchseite findest du jetzt alle Podcasts, die du abonniert hast.', '„Zuletzt gehört“ zeigt auch Podcasts. Ein schmaler Balken im Cover zeigt, wie weit du in der Folge bist.']],
+  ['1.54', ['Songs in Listen lassen sich am Handy viel geschmeidiger wischen: Die Zeile zieht sich wie ein Gummiband und rutscht dann an ihren Platz. Ziehst du weiter, wachsen die farbigen Felder mit.', 'Die Albumseite am Handy ist aufgeräumter: Sortiert wird über den kleinen Pfeil, und die Angaben zum Album sind kleiner.']],
+  ['1.53', ['Podcasts suchst du jetzt in der allgemeinen Suche. Du kannst erst hineinhören und dann entscheiden, ob du sie abonnierst.', 'Im Player siehst du die Kapitel als Abschnitte in der Zeitleiste. Fährst du mit der Maus darüber, steht dort, welches Kapitel kommt.', 'Die Beschreibung einer Folge öffnest du direkt im Player.']],
+  ['1.52', ['Am Handy wächst der kleine Player jetzt fließend zum großen und schrumpft beim Herunterziehen wieder in sich zusammen. Er federt und nimmt den Schwung deines Fingers mit.', 'Wische den kleinen Player zur Seite, dann fährt der nächste oder vorige Song mit seinem Cover herein.', 'Tippe im großen Player am Handy auf das Cover, dann erscheint der Visualizer, und mit einem weiteren Tipp wieder das Cover. Die Großansicht der Cover gibt es nur noch am Computer.']],
   ['1.51', ['Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.', 'Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.']],
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
   ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
@@ -17927,7 +17987,7 @@ const listText = { albums: '', artists: '', songs: '', genres: '' }, foldOf = ne
 const fold = s => ' ' + s.normalize('NFKD').toLowerCase().replace(/[\p{M}'’]/gu, '').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /** Treffer im Titel zuerst: ganz vorn, dann in einem anderen Wort, dann über die Artists. */
 function listHits(view) {
-  const q = (listText[view] || '').trim(), f = fold(q), words = f.split(' ').filter(Boolean).map(w => ' ' + w), out = [[], [], []]; if (!q) return listAll;
+  const q = (view.startsWith('album-') && !dzWide.matches ? '' : listText[view] || '').trim(), f = fold(q), words = f.split(' ').filter(Boolean).map(w => ' ' + w), out = [[], [], []]; if (!q) return listAll;
   for (const x of listAll) {
     const a = x.title || x.name || '', b = view === 'artists' || view === 'genres' ? '' : view === 'albums' ? x.artist || '' : byline(x);
     if (!words.length) { if (a.includes(q)) out[0].push(x); else if (b.includes(q)) out[2].push(x); continue; }
@@ -17942,7 +18002,9 @@ const listField = (view, label) => listAll.length ? `<input${E('n', 'suchfeld', 
 let listSeite = null;
 const listNr = l => { const m = new Map(l.map((t, i) => [t, i + 1])); return t => m.get(t); };
 const listName = k => listSeite.name === 'pl' && listText[k]?.trim() ? 'plm' : listSeite.name;     // Treffer einer Playlist lassen sich nicht verschieben
-const listKopf = (k, l) => l.length < 2 ? '' : `<div class="such" data-w>${listField(k, k.startsWith('album-') ? tr`Im Album suchen` : k.startsWith('genre-') ? tr`Songs durchsuchen` : tr`In der Playlist suchen`)}${sortBtn(k, l, songPlays)}</div>`;
+/** Auf der Albumseite am Handy gibt es kein Suchfeld und nur einen kleinen Pfeil, der die Sortierungen öffnet. */
+const albPfeil = k => { const w = sortWie(k); return `<div class="albsort" data-w><label${w === 'eigen' ? '' : ' class="an"'}><select${E('n', 'sortieren', 'Pfeil „Sortieren“')} data-sort="${k}" aria-label="${tr`Sortieren`}">${sortIn(k).map(x => `<option value="${x}"${x === w ? ' selected' : ''}>${x === 'eigen' ? tr`Wie auf dem Album` : tr(SORTEN[x])}</option>`).join('')}</select>${ic('down')}</label></div>`; };
+const listKopf = (k, l) => l.length < 2 ? '' : k.startsWith('album-') && !dzWide.matches ? albPfeil(k) : `<div class="such" data-w>${listField(k, k.startsWith('album-') ? tr`Im Album suchen` : k.startsWith('genre-') ? tr`Songs durchsuchen` : tr`In der Playlist suchen`)}${sortBtn(k, l, songPlays)}</div>`;
 /** Inhalt der Liste. leer: was ohne Suche dort steht, wenn es nichts gibt. */
 function listDraw(view, leer) {
   if (view.includes('-')) { const l = listHits(view), n = listName(view); return rows(n, l, listSeite.o) + (l.length ? '' : listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer); }
@@ -18050,7 +18112,8 @@ async function bibAdd(id, b) {
    Ein Podcast: { id, url, title, artist, image, n, neu: [Folgen], added, checked, error, sig }. Eine Folge: { id, src, title, at, seconds, image, notiz (HTML aus dem Feed), kap (Adresse), psc, trans: { url, art } }. */
 const POD_MAX = 1000, POD_TEIL = 3e6, POD_GROSS = 8e6, POD_NEU = 5;
 let pods = {}, podDa = false, podRoh = null; const podInhalt = new Map();
-const podListe = () => Object.values(pods).sort(byName), podKeep = () => save('podcasts', pods);
+/** Nur abonnierte Podcasts. Ein angesehener liegt mit abo: false daneben, damit man erst hineinhören kann. */
+const podListe = () => Object.values(pods).filter(p => p.abo !== false).sort(byName), podKeep = () => save('podcasts', pods);
 async function podAlles(id) { if (!podInhalt.has(id)) podInhalt.set(id, await load('pod:' + id) || { folgen: [] }); return podInhalt.get(id); }
 /** Ist das ein Podcast? Manche Feeds sagen es selbst (podcast:medium). Sonst zählt die Kategorie. Ohne jede Angabe gilt ein Feed wie bisher als Musik. */
 function istPodcast(ch) {
@@ -18079,7 +18142,7 @@ function podLesen(xml, url, seed = url) {
     const bild = cover(it, url), kap = kids(it, 'podcast:chapters').map(c => link(c.getAttribute('url'), url)).find(Boolean), psc = kids(it, 'psc:chapters').flatMap(c => kids(c, 'psc:chapter')).slice(0, 500).map(c => [seconds(c.getAttribute('start')), (c.getAttribute('title') || '').slice(0, 200)]);
     const trans = kids(it, 'podcast:transcript').map(x => { const u = link(x.getAttribute('url'), url), s = `${x.getAttribute('type') || ''} ${/\.(\w+)(?:[?#]|$)/.exec(u)?.[1] || ''}`.toLowerCase(); return { url: u, n: TRANS.findIndex(([r]) => r.test(s)) }; }).filter(x => x.url && x.n >= 0).sort((a, b) => a.n - b.n)[0];
     folgen.push({ id: fid, src, title: (text(it, 'title', 'itunes:title') || tr`Ohne Titel`).slice(0, 300), at: date(text(it, 'pubDate', 'pubdate')), seconds: seconds(text(it, 'itunes:duration')), ...(bild && bild !== image ? { image: bild } : {}),
-      notiz: (text(it, 'content:encoded') || text(it, 'description', 'itunes:summary')).slice(0, 8000), ...(kap ? { kap } : {}), ...(psc.length > 1 ? { psc } : {}), ...(trans ? { trans: { url: trans.url, art: TRANS[trans.n][1] } } : {}) });
+      notiz: (text(it, 'content:encoded') || text(it, 'description', 'itunes:summary')).slice(0, 20000), ...(kap ? { kap } : {}), ...(psc.length > 1 ? { psc } : {}), ...(trans ? { trans: { url: trans.url, art: TRANS[trans.n][1] } } : {}) });
   }
   const auf = folgen.length > 1 && folgen[0].at && folgen[0].at < folgen[folgen.length - 1].at;      // älteste zuerst
   folgen.sort((a, b) => b.at - a.at);
@@ -18087,22 +18150,22 @@ function podLesen(xml, url, seed = url) {
 }
 const podSig = t => t.length + ' ' + hash(t.slice(0, 20000));
 /** Legt einen gelesenen Podcast ab. Bekannte ältere Folgen bleiben, auch wenn der Feed sie nicht mehr nennt oder nur sein Anfang gelesen wurde. */
-async function podAblegen(f, sig, alt) {
+async function podAblegen(f, sig, alt, abo = alt?.abo !== false) {
   const { folgen, about, link: l, auf, moved, ...kopf } = f, id = alt?.id || f.id, war = alt ? (await podAlles(id)).folgen : [], da = new Set(folgen.map(x => x.id));
   const alle = [...folgen, ...war.filter(x => !da.has(x.id))].sort((a, b) => b.at - a.at).slice(0, POD_MAX), inhalt = { about, link: l, folgen: alle };
   podInhalt.set(id, inhalt); save('pod:' + id, inhalt);
-  pods[id] = { ...kopf, id, url: alt?.url || f.url, n: alle.length, neu: alle.slice(0, POD_NEU).map(({ notiz, psc, ...x }) => x), added: alt?.added || Date.now(), checked: Date.now(), error: '', sig }; podKeep(); return pods[id];
+  pods[id] = { ...kopf, id, url: alt?.url || f.url, n: alle.length, neu: alle.slice(0, POD_NEU).map(({ notiz, psc, ...x }) => x), added: alt?.added || Date.now(), checked: Date.now(), error: '', sig, abo }; podKeep(); return pods[id];
 }
-async function podNeu(url) {
+async function podNeu(url, abo = true) {
   const d = podRoh?.at === url ? podRoh : await podText(url, POD_GROSS); podRoh = null;
   const f = podLesen(d.text, d.url, url); if (!f.folgen.length) throw new Error(tr`Der Feed ist lesbar, enthält aber keine Audiodateien.`);
-  const p = await podAblegen(f, '', pods[f.id]); navigator.storage?.persist?.().catch(() => {}); return p;
+  const p = await podAblegen(f, '', pods[f.id], abo || pods[f.id] && pods[f.id].abo !== false || false); navigator.storage?.persist?.().catch(() => {}); return p;
 }
 /** Sucht neue Folgen: beim Öffnen der App, höchstens einmal in der Stunde. Im Hintergrund nie, und erst, wenn die laufende Musik genug Vorrat hat. */
 let podLaeuft = false;
 async function podPruefen(jetzt) {
   if (podLaeuft || !podDa || !navigator.onLine || window.GESTALTEN) return;
-  const l = Object.values(pods).filter(p => jetzt || Date.now() - p.checked > 3600e3); if (!l.length) return;
+  const l = podListe().filter(p => jetzt || Date.now() - p.checked > 3600e3); if (!l.length) return;
   podLaeuft = true; if (jetzt) podZeichne(); let neu = 0;
   for (const p of l) {
     if (document.hidden && !jetzt) break;
@@ -18116,10 +18179,15 @@ async function podPruefen(jetzt) {
   }
   podKeep(); podLaeuft = false; if (jetzt && !neu) toast(tr`Keine neuen Folgen.`); if (neu || jetzt) podZeichne();
 }
-const podZeichne = () => { if (['podcasts', 'podcast', 'library'].includes(screen) && !dlg.open && !drag && document.activeElement?.id !== 'podurl') route(); };
+const podZeichne = () => { if (['podcasts', 'podcast', 'library'].includes(screen) && !dlg.open && !drag && document.activeElement?.id !== 'podq') route(); };
 async function podStart() {
   if (window.GESTALTEN) return; [pods, stellen, hoerTempi] = await Promise.all([load('podcasts'), load('hoerstellen'), load('hoertempo')]).then(l => l.map(x => x || {}));
   if (hoer) hoerMerk();
+  // Nur angesehene Podcasts räumt die App nach einem Tag weg, außer man hört dort gerade etwas oder hat etwas heruntergeladen.
+  const halt = new Set([...Object.entries(stellen).filter(([id]) => angefangen(id)).map(([, e]) => e.w?.gruppe), hoer?.w.gruppe, ...(me.offline.folgen || []).map(t => t.feed)]); let weg = 0;
+  for (const p of Object.values(pods)) if (p.abo === false && !halt.has(p.id) && Date.now() - p.added > 864e5) { delete pods[p.id]; save('pod:' + p.id, null); weg++; } if (weg) podKeep();
+  // Einmalig: was schon vor Version 1.55 angefangen war, steht gleich in „Zuletzt gehört“.
+  if (!me.podRecent) { me.podRecent = 1; Object.values(stellen).filter(e => e.w?.art === 'podcast' && pods[e.w.gruppe]).sort((a, b) => a.at - b.at).slice(-6).forEach(e => podZuletzt(e.w)); }
   podDa = true;
 }
 /** Beim Öffnen der App: Lief zuletzt ein Podcast oder ein Buch, steht er wieder in der Leiste. Geladen wird noch nichts. */
@@ -18136,11 +18204,11 @@ function folgeZeile(p, f, mitPod) {
   const e = stelleVon(f.id), los = angefangen(f.id), stand = e?.ok ? tr`Gehört` : los && e.n ? tr`Noch ${minText(e.n - e.g)}` : f.seconds ? minText(f.seconds) : '', neu = !e && f.at > Date.now() - 7 * 864e5;
   return `<li class="row folge${e?.ok ? ' ok' : ''}${hoer?.w.id === f.id ? ' on' : ''}" data-werk="${f.id}"><button class="go" data-act="folge" data-pod="${p.id}" data-id="${f.id}">${mitPod ? art(podBild(p, f), p.title) : ''}<span class="t"><small>${neu ? `<i>${tr`Neu`}</i> ` : ''}${esc([mitPod ? p.title : '', tagText(f.at)].filter(Boolean).join(' · '))}</small><b>${esc(f.title)}</b><span>${stand}${los && e.n ? `<em class="fs"><em style="width:${Math.min(100, e.g / e.n * 100)}%"></em></em>` : ''}</span></span><span data-off="${f.id}">${offMark(f.id)}</span></button><button class="ic" data-act="folgemehr" data-pod="${p.id}" data-id="${f.id}" aria-label="${tr`Mehr zu ${esc(f.title)}`}">${ic('more')}</button></li>`;
 }
-const podForm = () => `<form id="podadd" class="sec" novalidate><label for="podurl"><b>${tr`Podcast suchen oder RSS-Adresse einfügen`}</b></label><input type="search" id="podurl" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(podFund.q)}" required><button class="btn hot">${tr`Suchen`}</button><p class="msg" id="podmsg" role="status"></p></form><div id="podfund">${podTreffer()}</div>`;
-/* Suche nach Podcasts: erst wenn jemand „Suchen“ antippt, nie beim Tippen. Gefragt wird fyyd, ein offenes Verzeichnis aus Deutschland, ohne Konto und ohne Schlüssel. Fällt es aus, geht es mit der RSS-Adresse weiter.
+/* Suche nach Podcasts, auf der allgemeinen Suchseite: erst wenn jemand den Knopf antippt, nie beim Tippen. Gefragt wird fyyd, ein offenes Verzeichnis aus Deutschland, ohne Konto und ohne Schlüssel. Fällt es aus, geht es mit der RSS-Adresse weiter.
    Weitere Verzeichnisse lassen sich in podQuellen ergänzen: Funktion Suchtext -> [{ titel, von, url, bild }]. Die Treffer werden gemischt, doppelte fallen weg. Apple Podcasts fehlt mit Absicht: Dessen Treffer darf man nur nutzen, um für Apples Angebot zu werben.
    Aus dem Verzeichnis kommt nur, wo der Feed liegt. Alles Weitere liest die App danach beim Podcast selbst. */
-let podFund = { q: '', l: null }, podSuchNr = 0;
+let podFund = { q: '', l: null, msg: '' }, podSuchNr = 0;
+const podAdresse = q => /^[a-z]+:\/\//i.test(q) || /^[^\s]+\.[a-z]{2,}\/\S*$/i.test(q);
 const podQuellen = [
   async q => { const r = await fetch('https://api.fyyd.de/0.2/search/podcast?count=20&term=' + encodeURIComponent(q), { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; return ((await r.json()).data || []).map(x => ({ titel: x.title, von: x.author, url: x.xmlURL, bild: x.smallImageURL || x.thumbImageURL })); },
 ];
@@ -18150,9 +18218,30 @@ async function podSuchen(q) {
   const nr = ++podSuchNr, r = await Promise.allSettled(podQuellen.map(f => f(q))); if (nr !== podSuchNr) return; if (r.every(x => x.status === 'rejected')) throw new Error(navigator.onLine ? tr`Die Suche ist gerade nicht erreichbar. Mit der RSS-Adresse geht es weiterhin.` : tr`Keine Verbindung.`);
   const da = new Set(), l = [], n = podNorm(q), zahl = Math.max(...r.map(x => x.value?.length || 0));
   for (let i = 0; i < zahl; i++) for (const x of r) { const t = x.value?.[i], u = t && link(String(t.url || ''), 'https://x.invalid/'), titel = String(t?.titel || '').trim().slice(0, 200), k = u && podUrlKey(u), k2 = podNorm(titel) + '|' + podNorm(String(t?.von || '')); if (!u || !titel || u.startsWith('https://x.invalid') || da.has(k) || da.has(k2)) continue; da.add(k).add(k2); l.push({ titel, von: String(t.von || '').slice(0, 200), url: u, bild: link(String(t.bild || ''), u) }); }
-  const gut = t => { const x = podNorm(t.titel); return x === n ? 0 : x.startsWith(n) ? 1 : x.includes(n) ? 2 : 3; }; podFund = { q, l: l.map((t, i) => [gut(t), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 30).map(x => x[2]) };
+  const gut = t => { const x = podNorm(t.titel); return x === n ? 0 : x.startsWith(n) ? 1 : x.includes(n) ? 2 : 3; }; podFund = { q, msg: '', l: l.map((t, i) => [gut(t), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 30).map(x => x[2]) };
 }
-const podTreffer = () => !podFund.l ? '' : podFund.l.length ? `<ol class="list" aria-label="${tr`Gefundene Podcasts`}">${podFund.l.map((t, i) => { const p = Object.values(pods).find(p => podUrlKey(p.url) === podUrlKey(t.url)); return `<li class="row"><button class="go" data-act="podtreffer" data-i="${i}">${hasPic(t.bild) ? `<img class="art" src="${esc(t.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${esc(t.titel[0])}">` : art('', t.titel)}<span class="t"><b>${esc(t.titel)}</b><span>${esc(t.von)}</span></span>${ic(p ? 'check' : 'plus')}</button></li>`; }).join('')}</ol><p class="soft">${tr`Gefunden über ${'<a href="https://fyyd.de/" target="_blank" rel="noopener noreferrer"><u>fyyd.de</u></a>'}, ein offenes Podcast-Verzeichnis.`}</p>` : `<p>${tr`Dazu gibt es keinen Podcast. Hast du die RSS-Adresse, füge sie oben ein.`}</p>`;
+/** Der Podcast-Teil der Suchseite: eigene Podcasts, die passen, dann der Knopf für das Verzeichnis oder dessen Treffer. */
+function podHits(q) {
+  const roh = searchText.trim(), mein = podListe().filter(p => q.split(/\s+/).every(w => (p.title + ' ' + p.artist).toLowerCase().includes(w))), fund = podFund.q === roh, l = fund && podFund.l;
+  const treffer = !l ? '' : l.length ? `<ol class="list" id="podfund">${l.map((t, i) => { const p = podListe().find(p => podUrlKey(p.url) === podUrlKey(t.url)); return `<li class="row"><button class="go" data-act="podtreffer" data-i="${i}">${hasPic(t.bild) ? `<img class="art" src="${esc(t.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${esc(t.titel[0])}">` : art('', t.titel)}<span class="t"><b>${esc(t.titel)}</b><span>${esc(t.von)}</span></span>${p ? `<small>${tr`Abonniert`}</small>` : ''}</button></li>`; }).join('')}</ol><p class="soft">${tr`Gefunden über ${'<a href="https://fyyd.de/" target="_blank" rel="noopener noreferrer"><u>fyyd.de</u></a>'}, ein offenes Podcast-Verzeichnis.`}</p>` : `<p>${tr`Dazu gibt es dort keinen Podcast. Hast du die RSS-Adresse, füge sie oben ins Suchfeld ein.`}</p>`;
+  const knopf = podAdresse(roh) ? `<button class="btn line" data-act="podfeed">${ic('feed')}${tr`Diesen Feed öffnen`}</button>` : !l ? `<button class="btn line" data-act="podsuch">${ic('pod')}${tr`Podcasts zu „${esc(roh.slice(0, 60))}“ suchen`}</button>` : '';
+  return (knopf ? `<div class="podsuche">${knopf}<p class="msg" id="podmsg" role="status">${esc(fund ? podFund.msg || '' : '')}</p></div>` : '') + (mein.length ? sec(merk`Deine Podcasts`, `<div class="shelf">${mein.slice(0, 30).map(podCard).join('')}</div>`) : '') + (treffer ? sec(merk`Podcasts`, treffer) : '');
+}
+const podCard = p => `<a class="card" href="#podcast-${p.id}">${art(p.image, p.title)}<b>${esc(p.title)}</b><span class="cut">${esc(p.error ? tr`Gerade nicht erreichbar` : p.artist)}</span></a>`;
+/* „Zuletzt gehört“ mischt Alben und Podcasts. Ein Podcast steht in me.recent als pod:<Kennung>, einmal, mit der zuletzt gehörten Folge aus me.recentPod. Der Balken im Cover zeigt, wie weit man in dieser Folge ist. */
+function podZuletzt(w) {
+  if (w.art !== 'podcast' || window.GESTALTEN) return; const k = 'pod:' + w.gruppe, alt = me.recentPod || {};
+  me.recent = [k, ...me.recent.filter(a => a !== k)].slice(0, 12); alt[w.gruppe] = { id: w.id, titel: w.titel, von: w.von, bild: w.bild };
+  me.recentPod = Object.fromEntries(Object.entries(alt).filter(([g]) => me.recent.includes('pod:' + g))); keepSoon();
+}
+const podAnteil = id => { const e = stellen[id]; if (hoer?.w.id === id) { const n = hoerGanz() || audio.duration; if (n) return Math.min(1, hoerJetzt() / n); } return !e ? 0 : e.ok ? 1 : e.n ? Math.min(1, e.g / e.n) : 0; };
+const zuletztPod = g => { const f = me.recentPod?.[g]; if (!f || podDa && !pods[g]) return ''; const n = Math.round(podAnteil(f.id) * 100); return `<a class="card podz" href="#podcast-${g}"><span class="pb">${art(f.bild, f.von)}${n ? `<em role="img" aria-label="${tr`Zu ${n} % gehört`}"><em style="width:${n}%"></em></em>` : ''}</span><b>${esc(f.titel)}</b><span class="cut">${esc(f.von)}</span></a>`; };
+const zuletztListe = () => me.recent.map(id => { if (id.startsWith('pod:')) return zuletztPod(id.slice(4)); const a = lib.byId.get(id); return a && zeitAlbum(a) ? card(a) : ''; }).filter(Boolean);
+/** Abonnierte Podcasts für die Suchseite, der mit der neuesten Folge zuerst. */
+const podRegal = () => [...podListe()].sort((a, b) => (b.neu[0]?.at || 0) - (a.neu[0]?.at || 0)).map(podCard);
+/** Die Podcasts kommen kurz nach dem ersten Bild aus dem Speicher. Dann ergänzt die App Suche und „Zuletzt gehört“. */
+function podNach() { if (screen === 'search') return podMalen(); const el = screen === 'home' && me.recent.some(id => id.startsWith('pod:')) && main.querySelector('.shelf.zuletzt'); if (!el) return; el.innerHTML = zuletztListe().join(''); dzLayout(main, screen, ic); }
+const podMalen = () => { if (screen !== 'search' || !$('#hits')) return; setz($('#hits'), hits()); mark(); dzLayout(main, screen, ic); };
 /** Podcasts, die noch zwischen der Musik liegen. Umziehen dürfen sie nur mit Ja. */
 const podKandidaten = () => Object.values(feeds).filter(f => f.pod && !f.manual && !me.podNein?.[f.id]);
 const podUmzug = () => { const l = podKandidaten(); return l.length ? `<div class="note"><p>${plural(l.length, '{n} Feed in deiner Musik sieht nach einem Podcast aus: {0}. Soll er hierher umziehen?', '{n} Feeds in deiner Musik sehen nach Podcasts aus: {0}. Sollen sie hierher umziehen?', esc(l.slice(0, 5).map(f => f.title).join(', ') + (l.length > 5 ? ' …' : '')))}</p><div class="btns"><button class="btn hot" data-act="podum">${tr`Ja, umziehen`}</button><button class="btn line" data-act="podnein">${tr`Nein, bleibt Musik`}</button></div></div>` : ''; };
@@ -18161,16 +18250,16 @@ const podAnsichten = {
   podcasts() {
     if (!podDa) return head(tr`Podcasts`) + `<div class="body"><p role="status">${tr`Wird geladen …`}</p></div>`;
     const l = podListe(), offen = weiterHoeren('podcast'), da = new Set(offen.map(([id]) => id)), neu = l.flatMap(p => p.neu.map(f => ({ p, f }))).filter(x => !stellen[x.f.id]?.ok && !da.has(x.f.id) && x.f.at > Date.now() - 30 * 864e5).sort((a, b) => b.f.at - a.f.at).slice(0, 12);
-    return head(tr`Podcasts`) + `<div class="body">${podUmzug()}${podForm()}
+    return head(tr`Podcasts`) + `<div class="body">${podUmzug()}
       ${offen.length ? sec(merk`Weiterhören`, `<ol class="list">${offen.map(([id, e]) => { const t = e.w.teile[0], p = { id: e.w.gruppe, title: e.w.von, image: e.w.bild }; return folgeZeile(p, { ...t, title: e.w.titel, at: t.date }, true); }).join('')}</ol>`) : ''}
       ${neu.length ? sec(merk`Neue Folgen`, `<ol class="list">${neu.map(({ p, f }) => folgeZeile(p, f, true)).join('')}</ol>`) : ''}
-      ${l.length ? sec(merk`Deine Podcasts`, `<div class="grid">${l.map(p => `<a class="card" href="#podcast-${p.id}">${art(p.image, p.title)}<b>${esc(p.title)}</b><span class="cut">${esc(p.error ? tr`Gerade nicht erreichbar` : p.artist)}</span></a>`).join('')}</div>`, `<button class="btn line kl" data-act="podpruefen"${podLaeuft ? ' disabled' : ''}>${podLaeuft ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`) : `<p>${tr`Hier erscheinen deine Podcasts. Such oben nach einem Namen, oder füge die RSS-Adresse ein. Die steht meist auf der Website des Podcasts.`}</p>`}</div>`;
+      ${l.length ? sec(merk`Deine Podcasts`, `<div class="grid">${l.map(podCard).join('')}</div>`, `<button class="btn line kl" data-act="podpruefen"${podLaeuft ? ' disabled' : ''}>${podLaeuft ? tr`Wird geprüft …` : tr`Jetzt prüfen`}</button>`) : `<p>${tr`Hier erscheinen die Podcasts, die du abonnierst. Finden kannst du sie über die Suche.`}</p><div class="btns"><a class="btn hot" href="#search">${ic('search')}${tr`Podcasts suchen`}</a></div>`}</div>`;
   },
   podcast(id) {
     const p = pods[id]; if (!p) return podDa ? missing() : head(tr`Podcasts`) + `<div class="body"><p role="status">${tr`Wird geladen …`}</p></div>`;
     const x = podInhalt.get(id); if (!x) podAlles(id).then(() => { if (location.hash === '#podcast-' + id) route(); });
     const l = x?.folgen || [], q = (podSuche.id === id ? podSuche.q : '').toLowerCase(), da = q ? l.filter(f => f.title.toLowerCase().includes(q)) : l, n = podSuche.id === id ? podSuche.n : 50, erste = l.find(f => angefangen(f.id)) || l.find(f => !stellen[f.id]?.ok);
-    return hero(p.image, p.title, `<p>${esc(p.artist)}</p><p>${plural(p.n, '{n} Folge', '{n} Folgen')}</p><div class="btns">${erste ? `<button class="btn hot" data-act="folge" data-pod="${id}" data-id="${erste.id}">${ic('play')}${angefangen(erste.id) ? tr`Weiterhören` : tr`Neueste Folge`}</button>` : ''}<button class="ic" data-act="poddel" data-id="${id}" aria-label="${tr`Podcast entfernen`}">${ic('trash')}</button></div>`)
+    return hero(p.image, p.title, `<p>${esc(p.artist)}</p><p>${plural(p.n, '{n} Folge', '{n} Folgen')}</p><div class="btns">${erste ? `<button class="btn hot" data-act="folge" data-pod="${id}" data-id="${erste.id}">${ic('play')}${angefangen(erste.id) ? tr`Weiterhören` : tr`Neueste Folge`}</button>` : ''}${p.abo === false ? `<button class="btn ${erste ? 'line' : 'hot'}" data-act="podabo" data-id="${id}">${ic('plus')}${tr`Abonnieren`}</button>` : `<button class="btn line" data-act="poddel" data-id="${id}">${ic('check')}${tr`Abonniert`}</button>`}</div>`)
       + `<div class="body">${p.error ? `<p class="soft">${tr`Gerade nicht erreichbar`}: ${esc(p.error)}</p>` : ''}<div class="folgen">${l.length > 10 ? `<div class="such"><input type="search" id="podq" aria-label="${tr`Folgen durchsuchen`}" placeholder="${tr`Folgen durchsuchen`}" autocomplete="off" value="${esc(podSuche.id === id ? podSuche.q : '')}"></div>` : ''}<ol class="list">${da.slice(0, n).map(f => folgeZeile(p, f)).join('')}</ol>${x && !da.length ? `<p>${tr`Dazu gibt es keine Folge.`}</p>` : ''}${da.length > n ? `<button class="btn line" data-act="podmehr" data-id="${id}">${tr`Mehr Folgen zeigen`}</button>` : ''}</div>${l.length >= POD_MAX ? `<p class="soft">${tr`Die App zeigt die neuesten ${POD_MAX} Folgen.`}</p>` : ''}
       ${x?.about ? `<details class="about"><summary>${tr`Über diesen Podcast`}</summary><div class="notiz">${notizHtml(x.about)}</div>${x.link ? `<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Zur Website`}</u></a></p>` : ''}</details>` : ''}</div>`;
   },
@@ -18218,7 +18307,7 @@ hoerQuellen.push(async w => {
   const merken = l => { if (l) save(mem, l); return l; };
   if (f.kap) try { const r = await fetch(f.kap, { credentials: 'omit', signal: AbortSignal.timeout(15000) }); if (r.ok) { const d = JSON.parse(await (await readMax(r, 2e6, '')).text()), l = kapListe(w, (Array.isArray(d.chapters) ? d.chapters : []).filter(c => c && c.toc !== false).map(c => [Number(c.startTime), String(c.title || '')])); if (l) return merken(l); } } catch { /* nicht freigegeben */ }
   const n = kapListe(w, kapNotiz(notizText(f.notiz || ''), w.teile[0].seconds)); if (n) return n;
-  return /\.mp3(\?|#|$)/i.test(w.teile[0].src) ? merken(kapListe(w, await kapDatei(w.teile[0]))) : null;
+  return /\.mp3(\?|#|$)/i.test(w.teile[0].src) ? merken(kapListe(w, await kapDatei(w.teile[0])) || []) : null;
 });
 
 /* ---------- Transkript ----------
@@ -18244,7 +18333,7 @@ function transAuf() {
   const w = hoer?.w, t = w?.folge?.trans; if (!t) return; transZ = null; transAn = -1; textHold = 0; textBox.classList.add('mit');
   textBox.innerHTML = `<header><div><b class="cut">${esc(w.titel)}</b><span class="cut">${tr`Transkript`}</span></div><button class="ic" data-act="textzu" aria-label="${tr`Transkript schließen`}">${ic('x')}</button></header><div class="zeilen" tabindex="-1"><div class="leer" role="status">${tr`Das Transkript wird geladen …`}</div></div>
     <footer><div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div><div class="ctl"><button class="ic gr" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button class="play" data-act="toggle" autofocus aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic gr" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button></div></footer>`;
-  if (!textBox.open) textBox.showModal(); hoerTick(); const box = textBox.querySelector('.zeilen');
+  if (!textBox.open) textBox.showModal(); kapZeichne(); hoerTick(); const box = textBox.querySelector('.zeilen');
   transHolen(w.id, t).then(z => { if (!box.isConnected) return; transZ = z; box.innerHTML = z.map(([s, x], i) => s == null ? `<p>${esc(x)}</p>` : `<button data-act="transzu" data-i="${i}">${esc(x)}</button>`).join(''); if (z[0][0] != null) { transTick(); clearInterval(transUhr); transUhr = setInterval(transTick, 500); } },
     () => { if (box.isConnected) box.innerHTML = `<div class="leer" role="status"><p>${navigator.onLine ? tr`Das Transkript lässt sich nicht laden. Vermutlich erlaubt der Server des Podcasts das im Browser nicht.` : tr`Keine Verbindung.`}</p></div>`; });
 }
@@ -18254,19 +18343,16 @@ function transTick() {
   const el = textBox.querySelector('.zeilen'), b = el.children[i]; el.children[transAn]?.classList.remove('an'); transAn = i; if (!b) return; b.classList.add('an');
   if (Date.now() > textHold) el.scrollTo({ top: b.offsetTop - el.clientHeight * .25, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
+hoerKnoepfe.push((w, knopf) => w.folge?.notiz ? knopf('hnotiz', ic('notiz'), tr`Beschreibung`) : '');
 hoerKnoepfe.push((w, knopf) => w.folge?.trans ? knopf('htrans', ic('text'), tr`Transkript`) : '');
 
 /* Hinzufügen und Menüs */
 let podWahl = null;
 /** Zeigt vor dem Speichern, was die App erkannt hat. Ein Tippen ändert es. */
 function podFrage(f) {
-  const da = Object.values(pods).find(p => p.id === f.id || p.url === f.url); if (da) { dlg.close(); location.hash = 'podcast-' + da.id; return toast(tr`Diesen Podcast hast du schon.`); }
-  podWahl = { url: f.url, pod: !!f.pod }; const ja = `<button class="btn ${f.pod ? 'hot' : 'line'}" data-act="podja">${tr`Als Podcast speichern`}</button>`, nein = `<button class="btn ${f.pod ? 'line' : 'hot'}" data-act="podmusik">${tr`Als Musik speichern`}</button>`;
+  const da = podListe().find(p => p.id === f.id || p.url === f.url); if (da) { dlg.close(); location.hash = 'podcast-' + da.id; return toast(tr`Diesen Podcast hast du schon.`); }
+  podWahl = { url: f.url, pod: !!f.pod }; const ja = `<button class="btn ${f.pod ? 'hot' : 'line'}" data-act="podja">${tr`Als Podcast abonnieren`}</button>`, nein = `<button class="btn ${f.pod ? 'line' : 'hot'}" data-act="podmusik">${tr`Als Musik speichern`}</button>`;
   ask(`<div class="row"><div class="go">${art(f.image, f.title)}<span class="t"><b>${esc(f.title)}</b><span>${esc(f.artist)}, ${plural(f.tracks.length, '{n} Folge', '{n} Folgen')}</span></span></div></div><p>${f.pod ? tr`Die App hat einen Podcast erkannt. Stimmt das?` : tr`Das sieht nach Musik aus. Stimmt das?`}</p>${f.pod ? ja + nein : nein + ja}<button class="btn line" data-act="close">${tr`Abbrechen`}</button>`);
-}
-async function podHinzu(input, msg, btn) {
-  const q = input.value.trim(), adresse = /^[a-z]+:\/\//i.test(q) || /^[^\s]+\.[a-z]{2,}\/\S*$/i.test(q); if (!q) return input.focus(); btn.disabled = true; msg.textContent = adresse ? tr`Feed wird geladen …` : tr`Wird gesucht …`;
-  try { if (adresse) { podFund = { q: '', l: null }; if (await podOeffnen(q, msg)) input.value = ''; } else { await podSuchen(q); msg.textContent = ''; $('#podfund').innerHTML = podTreffer(); } } catch (e) { msg.textContent = e.message; } finally { btn.disabled = false; }
 }
 /** Liest einen Feed und fragt dann, ob er als Podcast oder als Musik gespeichert wird. */
 async function podOeffnen(url, msg) {
@@ -18281,21 +18367,28 @@ async function folgeMenu(pid, fid) {
   ask(`<div><h2>${esc(f.title)}</h2><p class="soft">${esc([p.title, tagText(f.at), f.seconds ? minText(f.seconds) : ''].filter(Boolean).join(' · '))}</p></div><div class="menu">${item('folge', 'play', angefangen(fid) ? tr`Weiterhören` : tr`Abspielen`)}${angefangen(fid) ? item('folgevorn', 'prev', tr`Von vorn hören`) : ''}${me.offline.folgen?.some(t => t.id === fid) ? item('folgeweg', 'x', tr`Download entfernen`) : item('folgelad', 'save', tr`Herunterladen`)}${e?.ok ? item('folgeoffen', 'x', tr`Als ungehört markieren`) : item('folgeok', 'check', tr`Als gehört markieren`)}</div>${failed.get(fid) ? `<p class="msg">${esc(failed.get(fid).message)}</p>` : ''}${f.notiz ? `<div class="notiz">${notizHtml(f.notiz)}</div>` : ''}<button class="btn line" data-act="close">${tr`Schließen`}</button>`);
 }
 const podAktionen = {
-  podtreffer: async (d, b) => { const t = podFund.l?.[d.i], p = t && Object.values(pods).find(p => podUrlKey(p.url) === podUrlKey(t.url)), msg = $('#podmsg'); if (!t) return; if (p) return void (location.hash = 'podcast-' + p.id); b.disabled = true; msg.textContent = tr`Feed wird geladen …`; if (!await podOeffnen(t.url, msg)) msg.scrollIntoView({ block: 'center' }); b.disabled = false; },
-  hzurueck: () => hoer && hoerSprung(-ZURUECK), hvor: () => hoer && hoerSprung(VOR), hmusik: () => { if (now()) start(me.pos); },
+  podsuch: async (d, b) => { const q = searchText.trim(), msg = $('#podmsg'); if (!q) return; b.disabled = true; msg.textContent = tr`Wird gesucht …`; try { await podSuchen(q); } catch (e) { podFund = { q, l: null, msg: e.message }; } if (searchText.trim() === q) podMalen(); },
+  podfeed: async (d, b) => { const msg = $('#podmsg'); b.disabled = true; msg.textContent = tr`Feed wird geladen …`; await podOeffnen(searchText.trim(), msg); b.disabled = false; },
+  podtreffer: async (d, b) => {
+    const t = podFund.l?.[d.i], p = t && Object.values(pods).find(p => podUrlKey(p.url) === podUrlKey(t.url)), von = location.hash; if (!t) return; if (p) return void (location.hash = 'podcast-' + p.id); b.disabled = true; toast(tr`Podcast wird geladen …`);
+    try { const neu = await podNeu(t.url, false); if (location.hash === von) location.hash = 'podcast-' + neu.id; } catch (e) { toast(e.blocked ? tr`Der Server dieses Podcasts erlaubt Browsern nicht, den Feed zu lesen. In den Programmen für Computer und in der Android-App klappt es.` : e.message); } finally { b.disabled = false; }
+  },
+  hzurueck: () => hoer && hoerSprung(-ZURUECK), hvor: () => hoer && hoerSprung(VOR),
+  hnotiz: () => { const w = hoer?.w; if (w?.folge?.notiz) ask(`<div><h2>${esc(w.titel)}</h2><p class="soft">${esc([w.von, tagText(w.teile[0].date)].filter(Boolean).join(' · '))}</p></div><div class="notiz">${notizHtml(w.folge.notiz)}</div><button class="btn line" data-act="close">${tr`Schließen`}</button>`); },
   htempo: () => wahlDlg(tr`Geschwindigkeit`, hoer.w.art === 'podcast' ? tr`Gilt für alle Folgen von „${esc(hoer.w.von)}“.` : '', TEMPI.map(n => ['htempo2', n, hoerTempoText(n), n === tempoVon(hoer.w)])), htempo2: d => { if (hoer) hoerTempo(+d.id); dlg.close(); },
   hschlaf: () => wahlDlg(tr`Sleep-Timer`, tr`Danach geht der Player aus. Die Stelle bleibt gemerkt.`, [['hschlaf2', 0, tr`Aus`, !schlaf], ...SCHLAF.map(n => ['hschlaf2', n, tr`${n} Min.`]), ...(hoer.kap?.length && hoerKapitel() < hoer.kap.length - 1 ? [['hschlaf2', 'kapitel', tr`Bis Kapitelende`, schlaf?.art === 'kapitel']] : []), ['hschlaf2', 'ende', hoer.w.art === 'buch' ? tr`Bis zum Ende des Buchs` : tr`Bis zum Ende der Folge`, schlaf?.art === 'ende']]),
   hschlaf2: d => { schlafWeg(); if (hoer && d.id !== '0') schlaf = d.id === 'kapitel' ? { art: 'kapitel', i: hoerKapitel() } : d.id === 'ende' ? { art: 'ende' } : { art: 'zeit', rest: d.id * 60, t: performance.now() }; dlg.close(); hoerKnopfText(); },
   hkap: () => { if (!hoer?.kap?.length) return; const an = hoerKapitel(); ask(`<h2>${tr`Kapitel`}</h2><ol class="list kaps">${hoer.kap.map((k, i) => `<li class="row${i === an ? ' on' : ''}"><button class="go" data-act="hkap2" data-i="${i}"><span class="t"><b>${esc(k.titel)}</b></span><time>${clock(kapGanz(k))}</time></button></li>`).join('')}</ol><button class="btn line" data-act="close">${tr`Schließen`}</button>`); dlg.querySelector('.on')?.scrollIntoView({ block: 'center' }); },
   hkap2: d => { dlg.close(); if (hoer?.kap?.[d.i]) hoerGehe(kapGanz(hoer.kap[d.i]), true); }, htrans: transAuf, transzu: d => { const s = transZ?.[d.i]?.[0]; if (s == null || !hoer) return; textHold = 0; hoerGehe(hoerVor(hoer.i) + s, true); transTick(); },
-  folge: async d => { dlg.close(); if (hoer?.w.id === d.id) return location.hash === '#hoerer' ? hoerToggle() : audio.paused ? hoerToggle() : void (location.hash = 'hoerer'); const p = pods[d.pod], f = podInhalt.get(d.pod)?.folgen.find(x => x.id === d.id), e = stellen[d.id]; if (e?.w && !f) return hoerAn(e.w); if (f) return hoerAn(podWerk(p, f)); const x = p?.neu.find(x => x.id === d.id); if (!x) return; hoerAn(podWerk(p, x)); const v = await folgeVon(d.pod, d.id); if (v && hoer?.w.id === d.id) { hoer.w.folge = podWerk(v.p, v.f).folge; hoerMerk(false); } },
+  folge: async d => { dlg.close(); if (hoer?.w.id === d.id) return location.hash === '#hoerer' ? hoerToggle() : audio.paused ? hoerToggle() : void (location.hash = 'hoerer'); const p = pods[d.pod], f = podInhalt.get(d.pod)?.folgen.find(x => x.id === d.id), e = stellen[d.id]; if (e?.w && !f) return hoerAn(e.w); if (f) return hoerAn(podWerk(p, f)); const x = p?.neu.find(x => x.id === d.id); if (!x) return; hoerAn(podWerk(p, x)); const v = await folgeVon(d.pod, d.id); if (v && hoer?.w.id === d.id) { hoer.w.folge = podWerk(v.p, v.f).folge; if (!hoer.kap?.length) hoer.kap = hoer.sucht = null; hoerMerk(false); if (hoerDa() && !dlg.open) route(); } },
   folgemehr: d => folgeMenu(d.pod, d.id), folgevorn: async d => { const x = await folgeVon(d.pod, d.id), w = x ? podWerk(x.p, x.f) : stellen[d.id]?.w; dlg.close(); if (w) hoerAn(w, 0); },
   folgelad: async d => { const x = await folgeVon(d.pod, d.id); dlg.close(); if (x) podLad(x.p, x.f, true); }, folgeweg: d => { dlg.close(); podLad({}, { id: d.id }, false); },
   folgeok: d => { stellen[d.id] = { d: d.id, s: 0, g: 0, n: 0, at: nowSec(), ok: 1 }; save('hoerstellen', stellen); dlg.close(); podZeichne(); }, folgeoffen: d => { delete stellen[d.id]; save('hoerstellen', stellen); dlg.close(); podZeichne(); },
-  podja: async (d, b) => { b.disabled = true; try { const p = await podNeu(podWahl.url), alt = feeds[p.id]; if (alt) { dropFeed(alt); index(); keepFeeds(); keep(); sync(); } dlg.close(); location.hash = 'podcast-' + p.id; toast(tr`„${p.title}“ gespeichert.`); } catch (e) { b.disabled = false; toast(e.message); } },
+  podja: async (d, b) => { b.disabled = true; try { const p = await podNeu(podWahl.url), alt = feeds[p.id]; if (alt) { dropFeed(alt); index(); keepFeeds(); keep(); sync(); } dlg.close(); location.hash = 'podcast-' + p.id; toast(tr`„${p.title}“ abonniert.`); } catch (e) { b.disabled = false; toast(e.message); } },
+  podabo: async (d, b) => { const p = pods[d.id]; if (!p) return; p.abo = true; p.added = Date.now(); podKeep(); navigator.storage?.persist?.().catch(() => {}); route(); toast(tr`„${p.title}“ abonniert.`); },
   podmusik: async (d, b) => { b.disabled = true; podRoh = null; try { const got = await subscribe(podWahl.url); (me.podNein ||= {})[got[0].id] = 1; keep(); dlg.close(); toast(savedText(got)); location.hash = 'album-' + albumsOf(got[0])[0].id; } catch (e) { b.disabled = false; toast(e.message); } },
   podmehr: d => { podSuche = { id: d.id, q: podSuche.id === d.id ? podSuche.q : '', n: (podSuche.id === d.id ? podSuche.n : 50) + 100 }; route(); }, podpruefen: () => podPruefen(true),
-  poddel: d => confirmDo(tr`Podcast entfernen?`, tr`Auch seine Downloads und gemerkten Stellen verschwinden.`, tr`Entfernen`, 'poddel2', d.id),
+  poddel: d => confirmDo(tr`Nicht mehr abonnieren?`, tr`Auch die Downloads und gemerkten Stellen dieses Podcasts verschwinden.`, tr`Nicht mehr abonnieren`, 'poddel2', d.id),
   poddel2: async d => { const { folgen } = await podAlles(d.id), weg = new Set(folgen.map(f => f.id)); for (const id of weg) { if (stellen[id]) delete stellen[id]; } if (hoer && weg.has(hoer.w.id)) hoerEnde(); me.offline.folgen = (me.offline.folgen || []).filter(t => !weg.has(t.id)); delete pods[d.id]; podInhalt.delete(d.id); save('pod:' + d.id, null); save('hoerstellen', stellen); podKeep(); dlg.close(); sync(); location.hash = 'podcasts'; route(); },
   podum: async (d, b) => { b.disabled = true; let n = 0; for (const f of podKandidaten()) try { await podNeu(f.url); dropFeed(f); n++; } catch { /* bleibt, wo es ist */ } index(); keepFeeds(); keep(); sync(); route(); toast(n ? plural(n, '{n} Podcast umgezogen.', '{n} Podcasts umgezogen.') : tr`Das hat nicht geklappt. Versuch es später noch einmal.`); },
   podnein: () => { for (const f of podKandidaten()) (me.podNein ||= {})[f.id] = 1; keep(); route(); },
@@ -18309,7 +18402,7 @@ function hoerPruef(d) {
 async function hoerDazu(h) {
   if (!h) return; for (const [i, e] of Object.entries(h.stellen)) if (!(stellen[i]?.at > e.at)) stellen[i] = { ...(stellen[i]?.w && !e.ok ? { w: stellen[i].w } : {}), ...e }; Object.assign(hoerTempi, h.tempo); save('hoerstellen', stellen); save('hoertempo', hoerTempi);
   me.buch = { ...h.buch, ...me.buch }; for (const [i, l] of Object.entries(h.marken)) { const da = marken[i] ||= []; for (const m of l) if (!da.some(x => x.at === m.at)) da.push(m); } save('lesezeichen', marken); index(); keep();
-  for (const u of h.urls) if (!Object.values(pods).some(p => p.url === u)) await podNeu(u).catch(() => {}); podZeichne();
+  for (const u of h.urls) if (!podListe().some(p => p.url === u)) await podNeu(u).catch(() => {}); podZeichne();
 }
 
 /* ---------- Ansichten ---------- */
@@ -18382,20 +18475,20 @@ function oftAlben() {
 }
 /** Die Suche, solange nichts eingetippt ist. */
 function sucheLeer() {
-  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>`;
-  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '';
+  const regal = (name, l) => l.length ? sec(name, `<div class="shelf">${l.join('')}</div>`) : '', hoeren = regal(merk`Zuletzt gehört`, zuletztListe()) + regal(merk`Deine Podcasts`, podRegal());
+  if (!lib.tracks.size) return `<p class="soft">${tr`Durchsucht alles in deiner Bibliothek.`}</p>` + hoeren;
   return `<button class="btn hot smart" data-act="surprise">${ic('shuffle')}Smart Shuffle</button>`
-    + regal(merk`Zuletzt gehört`, me.recent.map(id => lib.byId.get(id)).filter(a => a && zeitAlbum(a)).map(card)) + regal(merk`Meistgespielt`, oftAlben().map(card)) + regal(merk`Rückblick`, rbListe().map(topCard));
+    + hoeren + regal(merk`Meistgespielt`, oftAlben().map(card)) + regal(merk`Rückblick`, rbListe().map(topCard));
 }
 const countRule = () => tr`Ein Song zählt, wenn du ihn 30 Sekunden gehört hast. Sehr kurze Songs zählen nach der Hälfte.`;
 const V = {
   home() {
     if (!lib.tracks.size || window.GESTALTEN?.leer) return screen = 'welcome', head(dz.d.name ? esc(dz.d.name) : tr`Musik aus Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Abonniere Künstler*innen über ihren RSS-Feed. Ihre Alben erscheinen hier und werden direkt von ihrem Server gestreamt.`}</p>`)
       + `<div class="body" data-w>${addForm()}<section class="sec" data-w><p${E('t', 'probe-text', 'Text zur Beispielmusik', 1)} class="soft">${tr`Noch kein Feed zur Hand?`}</p><button${E('n', 'probe-knopf', 'Knopf Beispielmusik', 1)} class="btn line" data-act="demo">${tr`Mit Beispielmusik ausprobieren`}</button></section>${hint()}${recht(true)}</div>`;
-    const da = zeitAlben(), recent = me.recent.map(id => lib.byId.get(id)).filter(a => a && zeitAlbum(a));
+    const da = zeitAlben(), recent = zuletztListe();
     const artists = [...lib.artists.values()].filter(a => a.albums.length && zeitArtist(a)), since = new Map(srvFeeds().map(f => [f.id, f.since || 1])), at = a => since.get(a.id) ?? a.date, fresh = da.filter(a => feeds[a.feed] || since.has(a.id)).sort((a, b) => at(b) - at(a)), mine = da.filter(a => !feeds[a.feed] && !since.has(a.id));
     return head(tr`Start`) + `<div class="body" data-w>
-      ${recent.length ? sec(merk`Zuletzt gehört`, `<div class="shelf">${recent.map(card).join('')}</div>`, '', 'zuletzt') : ''}
+      ${recent.length ? sec(merk`Zuletzt gehört`, `<div class="shelf zuletzt">${recent.join('')}</div>`, '', 'zuletzt') : ''}
       ${fresh.length ? sec(since.size ? merk`Neu in deiner Bibliothek` : merk`Neu in deinen Feeds`, `<div class="shelf">${fresh.slice(0, 15).map(card).join('')}</div>`, `<a${E('t', 'neu-mehr', 'Link „Alle Alben“', 1)} href="#albums">${tr`Alle Alben`}</a>`, 'neu') : ''}
       ${mine.length ? sec(merk`Von diesem Gerät`, `<div class="shelf">${mine.slice(0, 15).map(card).join('')}</div>`, '', 'eigene') : ''}
       ${me.playlists.length ? sec(merk`Deine Playlists`, `<div class="shelf">${me.playlists.map(plCard).join('')}</div>`, '', 'playlists') : ''}
@@ -18403,7 +18496,7 @@ const V = {
   },
   search() {
     if (bibOn()) bibLoad();
-    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album oder Künstler*in`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
+    return head(tr`Suche`, `<input${E('n', 'suchfeld', 'Suchfeld')} type="search" id="q" aria-label="${tr`Suche`}" placeholder="${tr`Song, Album, Künstler*in oder Podcast`}" autocomplete="off" value="${esc(searchText)}">`) + `<div class="body" data-w><div class="treffer" id="hits"${E('a', 'treffer', 'Suchergebnisse')}>${hits()}</div></div>`;
   },
   library() {
     return head(tr`Bibliothek`, `<a${E('n', 'einstellungen', 'Zahnrad für die Einstellungen')} class="ic zahn" href="#settings" aria-label="${tr`Einstellungen`}">${ic('zahn')}</a>` + (dzWide.matches ? '' : `<a${E('n', 'statistik', 'Statistik-Zeichen')} class="ic zahn stat" href="#stats" aria-label="${tr`Statistik`}" title="${tr`Statistik`}">${ic('chart')}</a>`)) + `<div class="body" data-w><nav class="links" data-w aria-label="${tr`Bibliothek`}">
@@ -18628,7 +18721,7 @@ function hits() {
   if (!q) return sucheLeer() + (bibOn() ? `<div class="treffer" id="bibteil">${bibView()}</div>` : '');
   const has = (...s) => q.split(/\s+/).every(w => s.join(' ').toLowerCase().includes(w));
   const ar = [...lib.artists.values()].filter(a => has(a.name)), al = lib.albums.filter(a => has(a.title, a.artist)), so = allTracks().filter(t => has(t.title, byline(t), t.albumTitle)), cr = [...leute().map.values()].filter(p => !lib.artists.has(p.id) && has(p.name)), bi = bibOn() && bib ? bib.list.filter(r => has(r.title, r.artist, ...r.genre) && !bibMine(r)) : [];
-  return (so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || `<p>${tr`Nichts gefunden.`}</p>`;
+  return podHits(q) + ((so.length ? sec(merk`Songs`, rows('hits', so, { limit: 50 })) : '') + (al.length ? sec(merk`Alben`, `<div class="shelf">${al.slice(0, 30).map(card).join('')}</div>`) : '') + (ar.length ? sec(merk`Künstler*innen`, `<div class="shelf">${ar.slice(0, 30).map(face).join('')}</div>`) : '') + (cr.length ? sec(merk`Mitwirkende`, `<div class="shelf">${cr.slice(0, 30).map(crFace).join('')}</div>`) : '') + (bi.length ? sec(merk`Aus der Musikbibliothek`, `<div class="shelf">${bi.slice(0, 30).map(bibCard).join('')}</div>`) : '') || (podFund.q === searchText.trim() && podFund.l?.length ? '' : `<p>${tr`Nichts in deiner Musik gefunden.`}</p>`));
 }
 
 /* ---------- Zeichnen ---------- */
@@ -18648,13 +18741,13 @@ function drawBar() {
   document.querySelectorAll('.full [data-act=shuffle],#reihe [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
   const an = namenAn();
-  setz(bar, `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
+  spur?.remove(); setz(bar, `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
     <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button>
     <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
     <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); covDraw(t);
+  dzLayout(bar, 'bar', ic); spurDa(); covDraw(t);
   textDraw(); tick(); paintSound(); vizLos(); platteLos(); farbTon();
 }
 /* ---------- Großes Cover ----------
@@ -18679,14 +18772,16 @@ function covDraw(t) {
   } else if (covBild) gross.innerHTML = covBild = '';
   if (!covZug) covSetz(da ? covSoll() : 0);
 }
-function covFest(n) { me.cover = n < COV_AB ? 0 : Math.min(n, COV_MAX); covDraw(now()); keep(); }
+/** Was gerade dran ist: Folge, Buch oder Song. */
+const covWas = () => hoer ? { image: hoer.w.bild, title: hoer.w.titel } : now();
+function covFest(n) { me.cover = n < COV_AB ? 0 : Math.min(n, COV_MAX); covDraw(covWas()); keep(); }
 document.addEventListener('pointerdown', e => {
   if (e.button || !e.isPrimary || covZug || griff.hidden || dlg.open || !e.target.closest('#griff,#gross .art,#bar .now .art')) return;
   covZug = { pid: e.pointerId, y: e.clientY, von: covSoll() && Math.min(covSoll(), covPlatz()), n: null };
 });
 document.addEventListener('pointermove', e => {
   const z = covZug; if (!z || e.pointerId !== z.pid) return;
-  if (z.n === null) { if (Math.abs(e.clientY - z.y) < 5) return; z.n = z.von; document.documentElement.classList.add('covzieht'); covDraw(now()); }
+  if (z.n === null) { if (Math.abs(e.clientY - z.y) < 5) return; z.n = z.von; document.documentElement.classList.add('covzieht'); covDraw(covWas()); }
   const n = (z.von || 50) + z.y - e.clientY; z.n = n < COV_AB ? 0 : Math.min(n, covPlatz()); covSetz(z.n);
 });
 function covEnde(e, gilt) {
@@ -18740,10 +18835,11 @@ function albWeg() {
   const e = $('#drunter'); document.documentElement.classList.remove('albzug'); main.style.transform = ''; if (!e) return;
   const d = drunter.get(albNr); if (d && screen === 'album') d.inhalt.append(...e.firstChild.childNodes); e.remove();
 }
-/** Ein neu geöffnetes Album schiebt sich von unten herein. */
+/** Ein neu geöffnetes Album federt von unten herein. Erst wird es einmal gemalt, dann bewegt es sich, sonst fehlen am Anfang Bilder. */
 function albAuf() {
   if (plRuhig.matches || blattOffen()) return; albDrunter();
-  const a = main.animate([{ transform: 'translateY(60%)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' }); a.onfinish = a.oncancel = () => { if (!albZieht) albWeg(); };
+  const bahn = wischBahn(innerHeight * .6, 0, 0, 1), a = main.animate(bahn.map(y => ({ transform: `translate3d(0,${y}px,0)` })), { duration: (bahn.length - 1) * 1000 / 60 }); a.pause();
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (a.playState === 'paused') a.play(); })); a.onfinish = a.oncancel = () => { if (!albZieht) albWeg(); };
 }
 let albZieht = false;
 ziehZu(main, {
@@ -18770,6 +18866,9 @@ function route() {
   if (h.startsWith('teilen-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void openGift(h.slice(7)); }
   if (h === 'playing' && hoer) { history.replaceState(history.state, '', '#hoerer'); return route(); } if (h === 'hoerer' && !hoer && now()) { history.replaceState(history.state, '', '#playing'); return route(); }
   if ((h === 'playing' ? now() : h === 'hoerer' && hoer) && blattAn()) return blattRoute();
+  // Liegt die Seite schon richtig darunter, schließt sich erst der Player. Neu gezeichnet wird danach, dann ruckelt nichts.
+  // Kommt währenddessen Neues dazu, etwa die Kapitel eines Buchs, steht es danach gleich mit da.
+  if (blattOffen() && shown === h && !dzWide.matches) { const weg = blattWeg(); if (blattDanach) return; blattDanach = true; return void weg.then(() => { blattDanach = false; const h = decodeURIComponent(location.hash.slice(1)); if (!blattOffen() && shown === h) seite(h); }); }
   seite(h); blattWeg();
 }
 /** Zeichnet die Seite zu einer Adresse in #main. */
@@ -19160,7 +19259,7 @@ const A = {
   allesongs: d => { alleSongs = alleSongs === d.id ? '' : d.id; artLimit = 100; route(); const b = main.querySelector('[data-act=allesongs]'); b?.focus({ preventScroll: true }); if (!alleSongs) b?.scrollIntoView({ block: 'center' }); },
   mehrsongs: () => { artLimit += 300; route(); (main.querySelector('[data-act=mehrsongs]') || main.querySelector('[data-act=allesongs]'))?.focus({ preventScroll: true }); },
   cover: (d, b) => showCover(d.scharf ? media(d.scharf) : b.src, d.titel, d.gross), feat: d => openAbo(live(now()).feat[d.i].url),
-  farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { me.sort[d.id] ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
+  farbjetzt: () => { farbMobil = true; farbWartet = false; farbLos(); }, sort: d => { sortWie(d.id) === 'oft' ? delete me.sort[d.id] : me.sort[d.id] = true; keep(); route(); }, span: d => { span = d.id; route(); },
   topsave: d => {
     const p = { id: 'p' + Date.now().toString(36), name: spanName(d.id), changed: nowSec(), tracks: topTracks(d.id).slice(0, 100).map(x => copy(x.t)) };
     me.playlists.push(p); keep(); location.hash = 'playlist-' + p.id; sync(); toast(tr`„${p.name}“ ist jetzt bei deinen Playlists.`); },
@@ -19254,7 +19353,7 @@ const A = {
   cors: () => navigator.clipboard.writeText(CORS).then(() => toast(tr`Text kopiert.`), () => toast(tr`Kopieren wurde nicht erlaubt.`)),
   async backup() {
     await tempoLaden(); await taktLaden(); const d = new Date();
-    saveFile(JSON.stringify({ art: 'musik-sicherung', version: 1, feeds, playlists: me.playlists, ordner: me.ordner, likes: me.likes, weg: me.weg, zeit: me.zeit, zeitAn: !!me.zeitAn, aus: me.aus, naht: me.naht, songs: me.songs, follow: me.follow, podcasts: Object.values(pods).map(p => p.url), hoerstellen: stellen, hoertempo: hoerTempi, lesezeichen: marken, buch: me.buch, stat, tempo: tempi || {}, tonart: tonarten || {}, takt: takte || {} }),
+    saveFile(JSON.stringify({ art: 'musik-sicherung', version: 1, feeds, playlists: me.playlists, ordner: me.ordner, likes: me.likes, weg: me.weg, zeit: me.zeit, zeitAn: !!me.zeitAn, aus: me.aus, naht: me.naht, songs: me.songs, follow: me.follow, podcasts: podListe().map(p => p.url), hoerstellen: stellen, hoertempo: hoerTempi, lesezeichen: marken, buch: me.buch, stat, tempo: tempi || {}, tonart: tonarten || {}, takt: takte || {} }),
       tr`musik-sicherung` + `-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, 'application/json');
   },
   synshow: showCode, synscan: scanCode,
@@ -19382,54 +19481,89 @@ document.addEventListener('pointermove', e => {
 });
 document.addEventListener('pointerup', e => { if (e.pointerId === drag?.pid) dragEnd(true); });
 document.addEventListener('pointercancel', e => { if (e.pointerId === drag?.pid) dragEnd(); });
-document.addEventListener('touchmove', e => { if (drag?.on) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (drag?.on || wisch?.an && e.cancelable) e.preventDefault(); }, { passive: false });     // auch beim Wischen einer Songzeile rollt die Seite nicht mit
 document.addEventListener('contextmenu', e => { if (drag?.touch) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (dragSource(e.target)) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag) dragEnd(); });
 document.addEventListener('click', e => { if (wasDrag) { e.preventDefault(); e.stopPropagation(); wasDrag = false; } }, true);
 /* ---------- Songs in Listen wischen, nur in der Handy-Ansicht ----------
    Im schmalen Fenster am Computer geht es auch mit der Maus. Nach links: als Nächstes oder in die Warteschlange. Nach rechts: zu Playlist oder herunterladen. Der Wisch zeigt nur die Knöpfe, erst ein Tippen löst etwas aus.
-   Gerechnet wird nur, solange der Finger zieht, und bewegt wird nur diese eine Zeile. Die Knöpfe entstehen erst beim Wischen, die Listen bleiben so schlank wie vorher.
-   Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
-const WISCH_RAND = 24; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
-function wischKnoepfe(row, links) {
-  const { list, i } = row.querySelector('.go').dataset, t = lists[list]?.[i]; if (!t) return 0;
-  const geladen = me.offline.songs.some(x => x.id === t.id), knopf = (act, icon, label) => `<button data-act="wi" data-do="${act}" data-list="${list}" data-i="${i}">${ic(icon)}<span>${label}</span></button>`;
-  const k = links ? [knopf('m-next', 'next', tr`Als Nächstes¦spielen`), knopf('m-queue', 'list', tr`Warteschlange¦hinzufügen`)] : [knopf('m-pl', 'plus', tr`Zu Playlist`), geladen ? knopf('m-unsave', 'x', tr`Download entfernen`) : wanted().has(t.id) || isOwn(live(t)) ? '' : knopf('m-save', 'save', tr`Herunterladen`.replace('Herunterl', 'Herunter&shy;l'))].filter(Boolean);
-  row.querySelector('.wk')?.remove(); row.insertAdjacentHTML('beforeend', `<div class="wk${links ? '' : ' li'}">${k.join('')}</div>`); return k.length * 92;
+   Gerechnet wird nur, solange der Finger zieht, höchstens einmal je Bild, und bewegt wird nur diese eine Zeile mit transform. Nach dem Loslassen läuft eine vorberechnete Feder, um die sich der Browser allein kümmert.
+   Die farbigen Felder sind so breit wie der Bildschirm und liegen zum Teil daneben. Deshalb ist beim Weiterziehen nie etwas dahinter zu sehen: Das äußere Feld wächst mit.
+   Die Knöpfe entstehen erst beim Wischen. Ganz am Rand beginnt auf dem iPhone „Zurück“ vom Browser, dort wischt die App nicht. */
+const WISCH_RAND = 24, WISCH_KNOPF = 92, WISCH_ZAEH = 16; let wisch = null, wischAuf = null, wischStumm = null, wischTipp = null;
+const wischBau = new WeakMap();                                     // Zeile: { s Seite, n Knöpfe, b Breite, x Stelle, teile, lauf }
+/** Weg des Fingers zu Weg der Zeile: erst etwas zäh, dann folgt sie, hinter den Knöpfen zieht sie wie ein Gummiband. */
+const wischZug = (u, b) => { const d = u - WISCH_ZAEH * (1 - Math.exp(-u / WISCH_ZAEH)), m = d - b, w = innerWidth * .6; return m <= 0 ? d : b + m * .55 * w / (m * .55 + w); };
+/** Der umgekehrte Weg, damit eine offene oder noch schwingende Zeile unter dem Finger nicht springt. */
+const wischFinger = (d, b) => { let a = 0, z = 4 * innerWidth; for (let i = 0; i < 24; i++) { const m = (a + z) / 2; wischZug(m, b) < d ? a = m : z = m; } return a; };
+/** Feder von x0 nach x1 mit Tempo v (Punkte je Millisekunde), eine Stelle je Bild. Mit Dämpfung 1 kommt sie ohne Nachwippen an. */
+function wischBahn(x0, x1, v, z) {
+  const w = .018, e = x0 - x1, q = w * Math.sqrt(1 - z * z), bahn = [x0];
+  for (let t = 1000 / 60; t < 900; t += 1000 / 60) { const x = Math.exp(-z * w * t) * (q ? e * Math.cos(q * t) + (v + z * w * e) / q * Math.sin(q * t) : e + (v + w * e) * t); bahn.push(x1 + x); if (t > 150 && Math.abs(x) < .3 && Math.abs(bahn.at(-2) - x1) < .6) break; }
+  bahn.push(x1); return bahn;
 }
-const wischSetz = (row, x) => row.style.setProperty('--wx', x + 'px');
-function wischZu(row = wischAuf) {
-  if (!row) return; if (row === wischAuf) wischAuf = null; if (!row.isConnected) return;
-  row.classList.add('ruht'); wischSetz(row, 0); setTimeout(() => { if (wischAuf === row || wisch?.row === row) return; row.classList.remove('wi', 'ruht'); row.style.removeProperty('--wx'); row.querySelector('.wk')?.remove(); }, 240);
+/** Soll der Song aufs Gerät, einzeln oder mit Album, Artist, Playlist oder Lieblingssongs? Hört beim ersten Treffer auf, wanted() stellt dafür die ganze Liste zusammen. */
+const wischLaedt = id => { const o = me.offline, da = l => l.some(x => x.id === id); return da(o.songs) || o.likes && da(me.likes) || da(o.folgen || []) || ['albums', 'playlists', 'artists'].some(k => o[k].some(x => da(tracksOf(k, x)))); };
+/** Baut die Knöpfe einer Seite. s: -1 nach links gewischt, 1 nach rechts. */
+function wischKnoepfe(row, s) {
+  const { list, i } = row.querySelector('.go').dataset, t = lists[list]?.[i]; row.querySelector('.wk')?.remove();
+  const geladen = t && me.offline.songs.some(x => x.id === t.id), knopf = (act, icon, label) => `<button data-act="wi" data-do="${act}" data-list="${list}" data-i="${i}"><span>${ic(icon)}<span>${label}</span></span></button>`;
+  const k = !t ? [] : s < 0 ? [knopf('m-next', 'next', tr`Als Nächstes¦spielen`), knopf('m-queue', 'list', tr`Warteschlange¦hinzufügen`)] : [knopf('m-pl', 'plus', tr`Zu Playlist`), geladen ? knopf('m-unsave', 'x', tr`Download entfernen`) : isOwn(live(t)) || usable(live(t)) && wischLaedt(t.id) ? '' : knopf('m-save', 'save', tr`Herunterladen`.replace('Herunterl', 'Herunter&shy;l'))].filter(Boolean);
+  const r = row.getBoundingClientRect(), n = k.length, b = n * WISCH_KNOPF, breit = document.documentElement.clientWidth;
+  row.insertAdjacentHTML('beforeend', `<div class="wk${s < 0 ? '' : ' li'}" style="left:${-r.left}px;width:${breit}px">${k.join('')}</div>`); row.classList.add('wi');
+  const teile = [...row.children].filter(e => !e.matches('.wk')).map(e => [e, x => `translate3d(${x}px,0,0)`]), B = [...row.querySelectorAll('.wk button')]; if (s > 0) B.reverse();
+  // Außen: das Feld am Bildschirmrand. Bis beide Knöpfe ganz zu sehen sind, teilen sie sich den Platz, danach wächst nur noch das äußere.
+  const aussen = p => n < 2 ? p : p <= b ? p / 2 : p - WISCH_KNOPF;
+  B.forEach((e, j) => {
+    const innen = j < n - 1, rand = x => { const p = Math.max(0, x * s); return innen ? p : aussen(p); }, zu = x => { const p = Math.max(0, x * s); return innen ? p - aussen(p) : aussen(p); };
+    teile.push([e, x => `translate3d(${s * rand(x)}px,0,0)`], [e.firstChild, x => { const v = zu(x); return `translate3d(${-s * (v - WISCH_KNOPF) / 2}px,0,0) scale(${Math.max(.01, Math.min(1, v / WISCH_KNOPF))})`; }]);
+  });
+  const alt = wischBau.get(row), w = { s, n, b, x: 0, teile, lauf: alt?.lauf || 0 }; wischBau.set(row, w); return w;
 }
+const wischSetz = (w, x) => { w.x = x; for (const [e, f] of w.teile) e.style.transform = f(x); };
+/** Hält eine schwingende Zeile dort an, wo sie gerade zu sehen ist. */
+function wischHalt(row, w) { w.lauf++; const e = w.teile[0][0], a = e.getAnimations().some(a => a.id === 'wisch'); if (!a) return; const x = new DOMMatrix(getComputedStyle(e).transform).m41; for (const [e] of w.teile) e.getAnimations().forEach(a => a.id === 'wisch' && a.cancel()); wischSetz(w, x); }
+/** Lässt die Zeile nach x federn. Die Bewegung selbst macht der Browser, auch wenn die App gerade einen Song startet. */
+function wischFeder(row, x, v = 0) {
+  const w = wischBau.get(row); if (!w) return; wischHalt(row, w); const lauf = w.lauf, von = w.x, e = Math.abs(von - x) * .018; wischSetz(w, x);
+  const fertig = () => { if (x || w.lauf !== lauf || wischBau.get(row) !== w) return; row.classList.remove('wi'); for (const [e] of w.teile) e.style.transform = ''; row.querySelector('.wk')?.remove(); wischBau.delete(row); };
+  if (ruhig.matches || document.hidden || von === x) return fertig();
+  v = x ? Math.max(-2.5, Math.min(2.5, v)) : Math.max(-e, Math.min(e, v));     // beim Schließen nie über die Ruhelage hinaus
+  const bahn = wischBahn(von, x, v, x ? .75 : 1), ms = (bahn.length - 1) * 1000 / 60; let a;
+  for (const [e, f] of w.teile) { a = e.animate(bahn.map(x => ({ transform: f(x) })), { duration: ms, id: 'wisch' }); }
+  a.onfinish = fertig;
+}
+function wischZu(row = wischAuf, v) { if (!row) return; if (row === wischAuf) wischAuf = null; if (row.isConnected) wischFeder(row, 0, v); }
 document.addEventListener('pointerdown', e => {
   if (wischAuf && !e.target.closest('.wk')) { if (wischAuf.isConnected && wischAuf.contains(e.target)) wischAuf.dataset.zu = ''; else { const weg = e.target.closest('#main .row.song'); wischZu(); if (weg) wischStumm = e.pointerId; } }
   wisch = null; const k = e.target.closest('.wk button'); wischTipp = k && e.isPrimary && !e.button ? { k, x: e.clientX, y: e.clientY } : null;
   if (e.button || !e.isPrimary || dzWide.matches || dz.edit || dlg.open || e.clientX < WISCH_RAND) return;
-  const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip,.wk')) return;
-  wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, von: wischAuf === row ? parseFloat(row.style.getPropertyValue('--wx')) || 0 : 0, an: false, seite: 0, b: 0, d: 0 };
+  const row = e.target.closest('#main .row.song:not([data-q])'); if (!row || e.target.closest('.grip') || k && !wischBau.has(row)) return;
+  wisch = { row, pid: e.pointerId, x: e.clientX, y: e.clientY, an: false, l: [] };
 });
 document.addEventListener('pointermove', e => {
   const w = wisch; if (!w || e.pointerId !== w.pid) return;
-  if (drag?.on || !w.row.isConnected) return void (wisch = null);
+  if (drag?.on || !w.row.isConnected) { wisch = null; if (w.an && w.row.isConnected) wischZu(w.row); return; }
   const dx = e.clientX - w.x, dy = e.clientY - w.y;
   if (!w.an) {
-    if (Math.hypot(dx, dy) < 10) return; if (Math.abs(dx) < Math.abs(dy) * 1.3) return void (wisch = null);
-    w.an = true; w.x = e.clientX; w.row.classList.remove('ruht'); w.row.classList.add('wi'); if (w.von) { w.seite = Math.sign(w.von); w.b = Math.abs(w.von); } return;
+    if (Math.hypot(dx, dy) < 8) return; if (Math.abs(dx) < Math.abs(dy) * 1.3) return void (wisch = null);
+    w.an = true; w.x = e.clientX; wischTipp = null; w.bau = wischBau.get(w.row); w.u0 = 0; w.l.push([e.timeStamp, 0]);
+    if (w.bau) { wischHalt(w.row, w.bau); w.u0 = Math.sign(w.bau.x) * wischFinger(Math.abs(w.bau.x), w.bau.b); w.l[0][1] = w.bau.x; } else w.bau = wischKnoepfe(w.row, Math.sign(dx));
+    return;
   }
-  let d = w.von + dx; const s = Math.sign(d);
-  if (s && s !== w.seite) { w.seite = s; w.b = wischKnoepfe(w.row, s < 0); }
-  if (Math.abs(d) > w.b) d = s * (w.b + (Math.abs(d) - w.b) * .2);
-  w.v = (d - w.d) / Math.max(1, e.timeStamp - (w.t || e.timeStamp - 16)); w.t = e.timeStamp; w.d = d; wischSetz(w.row, d);
+  const u = w.u0 + dx, s = Math.sign(u); if (s && s !== w.bau.s) { wischHalt(w.row, w.bau); w.bau = wischKnoepfe(w.row, s); }
+  w.d = s * wischZug(Math.abs(u), w.bau.b); w.l.push([e.timeStamp, w.d]); while (w.l.length > 2 && e.timeStamp - w.l[0][0] > 80) w.l.shift();
+  w.bild ||= requestAnimationFrame(() => { w.bild = 0; if (wisch === w) wischSetz(w.bau, w.d); });
 });
 function wischEnde(e, gilt) {
   const w = wisch; if (!w || e.pointerId !== w.pid) return; wisch = null; const zu = w.row.dataset.zu != null; delete w.row.dataset.zu;
   if (!w.an) { if (zu) { wischZu(w.row); if (gilt) { wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); } } return; }
-  wasDrag = true; setTimeout(() => { wasDrag = false; }, 50);
-  const s = w.seite, offen = gilt && w.b && Math.abs(w.d) > 12 && (w.v * s > .3 || Math.abs(w.d) > w.b * .45 && w.v * s > -.3);
-  if (!offen) return wischZu(w.row);
-  if (wischAuf && wischAuf !== w.row) wischZu(); wischAuf = w.row; w.row.classList.add('ruht'); wischSetz(w.row, s * w.b);
+  wasDrag = true; setTimeout(() => { wasDrag = false; }, 50); cancelAnimationFrame(w.bild);
+  const { s, b } = w.bau, d = w.d ?? w.bau.x, [t0, d0] = w.l[0], v = e.timeStamp - w.l.at(-1)[0] > 90 ? 0 : (d - d0) / Math.max(8, w.l.at(-1)[0] - t0); wischSetz(w.bau, d);
+  const offen = gilt && b && d * s > 8 && (v * s > .3 || d * s > b * .4 && v * s > -.3);
+  if (!offen) return wischZu(w.row, v);
+  if (wischAuf && wischAuf !== w.row) wischZu(); wischAuf = w.row; wischFeder(w.row, s * b, v);
 }
 document.addEventListener('pointerup', e => {
   // Gleich nach einem Wisch verschluckt der Browser manchmal den Klick. Die Knöpfe hören deshalb schon auf das Loslassen.
@@ -19484,10 +19618,20 @@ $('#nav').addEventListener('click', e => {
    Eine gemeinsame Grundlage für alles, was dem Finger folgt: Player und Listen nach unten wegziehen (ziehZu), Mini-Player und Songzeilen zur Seite wischen (wischX).
    Bewegt wird nur mit transform, das kostet am Handy kaum Strom. Mit der Maus geht es in einem schmalen Fenster genauso. */
 const ruhig = matchMedia('(prefers-reduced-motion:reduce)');
-/** Lässt el von seiner Stelle nach „nach“ gleiten, etwa 'translate3d(0,100%,0)'. */
-async function gleiten(el, nach, ms = 250) {
-  const von = getComputedStyle(el).transform; el.getAnimations().forEach(a => a.id === 'gleiten' && a.cancel()); el.style.transform = nach;
-  if (ruhig.matches || !ms || document.hidden) return; const a = el.animate([{ transform: von }, { transform: nach || 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)', id: 'gleiten' });
+/** Eine Feder: Abstand zum Ziel nach t Sekunden. x0 ist der Abstand am Anfang, v0 das Tempo in Punkten je Sekunde, w die Härte, d die Dämpfung (1 schwingt nicht über, darunter wippt es nach). */
+function feder(x0, v0, t, w = 18, d = 1) {
+  if (d >= 1) return (x0 + (v0 + w * x0) * t) * Math.exp(-w * t);
+  const o = w * Math.sqrt(1 - d * d); return Math.exp(-d * w * t) * (x0 * Math.cos(o * t) + (v0 + d * w * x0) / o * Math.sin(o * t));
+}
+/** Widerstand wie bei einem Gummiband: folgt dem Finger erst fast ganz, dann immer weniger, höchstens max Punkte. */
+const gummi = (d, max) => Math.sign(d) * Math.abs(d) * .55 * max / (Math.abs(d) * .55 + max);
+/** Lässt el von seiner Stelle nach „nach“ federn, etwa 'translate3d(0,100%,0)'. v ist das Tempo des Fingers beim Loslassen, in Punkten je Millisekunde. Die Bahn ist vorausberechnet, dann bewegt sie der Grafikchip allein. */
+async function gleiten(el, nach, ms = 400, v = [0, 0]) {
+  const ort = () => { const t = getComputedStyle(el).transform; return t === 'none' ? [0, 0] : (m => [m.e, m.f])(new DOMMatrix(t)); };
+  const von = ort(); el.getAnimations().forEach(a => a.id === 'gleiten' && a.cancel()); el.style.transform = nach;
+  if (ruhig.matches || !ms || document.hidden) return; const ziel = ort(), w = 7400 / ms, n = Math.ceil(ms / 16), bild = [];
+  for (let i = 0; i <= n; i++) { const p = i === n ? ziel : ziel.map((z, j) => { const a = von[j] - z, x = feder(a, v[j] * 1000, ms * i / n / 1000, w); return z + (x * a < 0 ? 0 : x); }); bild.push({ transform: `translate3d(${p[0].toFixed(2)}px,${p[1].toFixed(2)}px,0)` }); }
+  const a = el.animate(bild, { duration: ms, id: 'gleiten' });
   try { await a.finished; } catch { /* neu gegriffen */ }
 }
 /** Beobachtet Finger und Maus auf el. o: start(Ziel) darf es losgehen, passt(dx, dy) ist die Richtung richtig, los(), zug(dx, dy), ende(dx, dy, vx, vy) mit Tempo in Punkten je Millisekunde, halt() abgebrochen. */
@@ -19519,23 +19663,15 @@ function greifen(el, o) {
   });
   el.addEventListener('dragstart', e => { if (z) e.preventDefault(); });
 }
-/** el lässt sich nach unten wegziehen. oben(): steht der Inhalt ganz oben? los(): es geht los. zu(): el ist unten hinausgeglitten. zurueck(): losgelassen, el ist wieder oben. nicht: darauf beginnt kein Ziehen. */
-function ziehZu(el, { oben = () => true, los, zu, zurueck, nicht = '' }) {
-  const heim = async () => { await gleiten(el, ''); zurueck?.(); };
+/** el lässt sich nach unten wegziehen. oben(): steht der Inhalt ganz oben? los(): es geht los. zu(): el ist unten hinausgeglitten. zurueck(): losgelassen, el ist wieder oben. nicht: darauf beginnt kein Ziehen. bahn: eigene Bewegung mit zug(dy), heim(v) und weg(v). */
+function ziehZu(el, { oben = () => true, los, zu, zurueck, nicht = '', bahn }) {
+  const b = bahn || { zug: dy => { el.style.transform = `translate3d(0,${dy}px,0)`; }, heim: v => gleiten(el, '', 400, [0, v]), weg: v => gleiten(el, WEG, 380, [0, v]) };
+  const heim = async (v = 0) => { if (await b.heim(v) !== false) zurueck?.(); };
   greifen(el, {
     start: t => !t.closest('input,select,textarea' + (nicht && ',' + nicht)) && oben(t), passt: (dx, dy) => dy > 0 && dy > Math.abs(dx), los,
-    zug: (dx, dy) => { el.style.transform = `translate3d(0,${Math.max(0, dy)}px,0)`; },
-    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > Math.min(el.offsetHeight, innerHeight) * .25 && vy > -.2 || vy > .5)) { await gleiten(el, 'translate3d(0,100%,0)', 220); zu(); } else heim(); },
-    halt: heim
-  });
-}
-/** Wischen zur Seite. teil(Ziel): was sich mitbewegt, null heißt hier nicht. links und rechts laufen gleich beim Loslassen, damit ein Song ohne Warten startet. */
-function wischX(el, { teil, links, rechts }) {
-  let e = null;
-  greifen(el, {
-    start: t => !!(e = teil(t)), passt: (dx, dy) => Math.abs(dx) > Math.abs(dy), zug: dx => { e.style.transform = `translate3d(${dx}px,0,0)`; e.style.opacity = Math.max(.3, 1 - Math.abs(dx) / 260); },
-    ende: (dx, dy, vx) => { const weit = Math.abs(dx) > 64 || Math.abs(vx) > .5 && dx * vx > 0; e.style.opacity = ''; if (weit) { e.style.transform = ''; (dx < 0 ? links : rechts)(); } else gleiten(e, '', 200); },
-    halt: () => { e.style.opacity = ''; gleiten(e, '', 200); }
+    zug: (dx, dy) => b.zug(Math.max(0, dy)),
+    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > Math.min(el.offsetHeight, innerHeight) * .25 && vy > -.2 || vy > .5)) { if (await b.weg(vy) !== false) zu(); } else heim(vy); },
+    halt: () => heim()
   });
 }
 
@@ -19549,7 +19685,7 @@ const strich = d => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:non
 /** Nur Safari auf dem iPhone bietet einer Website die Auswahl von Lautsprecher und Kopfhörer an. */
 const ausgabe = () => ios && typeof audio.webkitShowPlaybackTargetPicker === 'function';
 function blattHtml(t) {
-  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}" data-act="vizbild" role="button" tabindex="0" aria-label="${tr`Visualizer, nächstes Bild`}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', zoom(t.image, t.title), t.image, true)}</div>
+  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov" data-act="viz" role="button" tabindex="0" aria-label="${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', '', t.image, true)}</div>
     <div class="unten"><div class="titel"><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
     <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button></div>
@@ -19566,48 +19702,139 @@ function blattRoute() {
   const s = history.state || {}, gemerkt = typeof s.unten === 'string', unten = gemerkt ? s.unten : main.childElementCount && shown !== 'playing' && shown !== 'hoerer' ? shown : '';
   if (!gemerkt) history.replaceState({ unten, vor: !!main.childElementCount && shown !== 'playing' && shown !== 'hoerer' }, '');
   if (!main.childElementCount || shown !== unten) seite(unten);
-  setz(blatt, hoer ? hoerBlatt() : blattHtml(now())); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
+  setz(blatt, (hoer ? hoerBlatt() : blattHtml(now())).replace('loading="lazy"', '')); blattVor(); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
   if (!reihe.hidden) reiheDraw(); reiheSetz(!!history.state?.liste);
-  if (blatt.hidden || blatt.dataset.geht) {
-    const neu = blatt.hidden; delete blatt.dataset.geht; blatt.hidden = false; blattStand(1); if (neu) blatt.style.transform = WEG;
-    gleiten(blatt, '', 320).then(() => { if (!blatt.hidden && !blatt.dataset.geht && !blatt.dataset.zug) blattStand(2); }); blatt.focus({ preventScroll: true });
-  }
+  const neu = blatt.hidden, auf = neu || blatt.dataset.geht;
+  if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); } blattStand(1); }
   drawBar(); mark(); tick(); paintSound();
+  if (auf) { blattKlein(); blattFahrt(VOLL()).then(ok => ok && blattStand(2)); blatt.focus({ preventScroll: true }); }
 }
 /** Schließt die Ebene, nachdem die Adresse gewechselt hat. Ist sie schon hinausgezogen, verschwindet sie nur noch. */
-async function blattWeg() {
-  if (blatt.hidden || blatt.dataset.geht) return; blatt.dataset.geht = 1; blattStand(1); reiheSetz(false);
-  if (!dzWide.matches) await gleiten(blatt, WEG, blatt.style.transform === WEG ? 0 : 240);
-  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; blatt.hidden = true; blatt.replaceChildren(); blatt.style.transform = ''; blattStand(0); vizLos(); farbMeta();
+let blattZu = null, blattDanach = false;
+const blattWeg = () => blatt.hidden ? Promise.resolve() : blatt.dataset.geht ? blattZu : blattZu = blattSchliess();
+async function blattSchliess() {
+  blatt.dataset.geht = 1; blattStand(1); reiheSetz(false);
+  if (!dzWide.matches && !blatt.dataset.fort) { blattKlein(); await blattFahrt(blattMini(), 0, .8); }
+  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
+  if (!ruhig.matches && !dzWide.matches) bar.animate([{ boxShadow: '0 0 0 #0000', backgroundColor: 'var(--bg)' }, {}], 220);
 }
+/* Die Bewegung des Players: Der Mini-Player wächst zum großen Player und schrumpft beim Schließen wieder in sich zusammen.
+   Ein Stand sagt, wo die Fläche gerade steht: o oben und u unten (Punkte am Bildschirm), x links, s Breite, c das Cover [x, y, Größe], f wie offen (1 groß, 0 klein), g wie dunkel die Seite dahinter ist, r und rc die Rundung.
+   #huelle schneidet unten ab und #blatt oben. So wächst die Fläche, ohne dass der Browser auch nur einmal neu malen muss. */
+const huel = $('#huelle'), schleier = $('#schleier');
+const VOLL = () => ({ o: 0, u: innerHeight, x: 0, s: 1, c: [0, 0, 1], f: 1, g: .5, r: 44, rc: 44 });
+let blattIst = null, blattLauf = null;
+/** Der Stand, in dem der große Player genau auf dem Mini-Player liegt. Ohne Mini-Player steht er unter dem Bildschirm. */
+function blattMini() {
+  const b = bar.getBoundingClientRect(), a = bar.querySelector('.now .art')?.getBoundingClientRect(), c = blatt.querySelector('.cov');
+  if (bar.hidden || !b.width || !c) return { ...VOLL(), o: innerHeight, u: innerHeight * 2, g: 0 };
+  const s = b.width / innerWidth, k = a?.width ? a.width / s / c.offsetWidth : .12;
+  return { o: b.top, u: b.bottom, x: b.left, s, c: a?.width ? [(a.left - b.left) / s - c.offsetLeft, (a.top - b.top) / s - c.offsetTop, k] : [8, 8, k], f: 0, g: 0, r: 14 / s, rc: 8 / k / s };
+}
+/** Legt das schon geladene kleine Cover unter das große, damit vom ersten Augenblick an ein Bild da ist. */
+function blattVor() {
+  const vl = document.createElement('i'); vl.className = 'vl'; blatt.querySelector('.cov')?.append(vl);
+  const i = blatt.querySelector('.cov>img.art'), k = bar.querySelector('.now img.art'); if (!i || !k?.naturalWidth || !(k.dataset.cov ? k.dataset.cov === i.dataset.cov : k.src === i.src)) return;
+  const v = document.createElement('canvas'), m = Math.min(1, 480 / Math.max(k.naturalWidth, k.naturalHeight)); v.className = 'vor'; v.width = k.naturalWidth * m; v.height = k.naturalHeight * m;
+  try { v.getContext('2d').drawImage(k, 0, 0, v.width, v.height); i.before(v); } catch { /* dann eben gleich das große */ }
+}
+/** Titel und Knöpfe des Mini-Players als Abbild im großen Player. Es blendet beim Öffnen aus und beim Schließen ein. */
+function blattKlein() {
+  blattOhne(); const g = document.createElement('div'); g.className = 'grund'; blatt.prepend(g); if (bar.hidden) return void (blattIst && blattSetz(blattIst)); const m = document.createElement('div'), b = bar.cloneNode(true), c = getComputedStyle(bar), w = bar.offsetWidth; m.className = 'mini'; m.ariaHidden = 'true'; m.inert = true;
+  for (const v of ['--ink', '--bg', '--soft', '--hot', '--on-hot']) m.style.setProperty(v, c.getPropertyValue(v)); m.style.colorScheme = c.colorScheme; m.style.color = c.color;
+  b.style.cssText += `;width:${w}px;height:${bar.offsetHeight}px;transform:scale(${innerWidth / w})`; m.append(b); blatt.prepend(m); if (blattIst) blattSetz(blattIst);
+}
+const blattOhne = () => blatt.querySelectorAll('.mini,.grund').forEach(e => e.remove());
+const zwisch = (a, b, q) => a + (b - a) * q, grenz = x => Math.min(1, Math.max(0, x));
+/** q darf beim Nachfedern über 1 hinausgehen. Das gilt nur für den Ort, nicht für Größe und Deckkraft. */
+function blattMix(a, b, q) {
+  const e = grenz(q), m = {}; for (const k of ['o', 'u']) m[k] = zwisch(a[k], b[k], q); for (const k of ['x', 's', 'f', 'g', 'r', 'rc']) m[k] = zwisch(a[k], b[k], e);
+  m.c = a.c.map((x, i) => zwisch(x, b.c[i], e)); return m;
+}
+/** Was ein Stand für jedes Teil bedeutet. */
+function blattTeile(z) {
+  const H = innerHeight, y = z.u - H * z.s, alle = (w, st) => [...blatt.querySelectorAll(w)].map(e => [e, st]), px = n => n.toFixed(2) + 'px';
+  return [[huel, { transform: `translate3d(${px(z.x)},${px(y)},0) scale(${z.s.toFixed(5)})` }, { borderRadius: px(z.r) }], [blatt, { transform: `translate3d(0,${px((z.o - y) / z.s)},0)` }, { borderRadius: px(z.r) }],
+    ...alle('.cov', { transform: `translate3d(${px(z.c[0])},${px(z.c[1])},0) scale(${z.c[2].toFixed(5)})` }).map(x => [...x, { borderRadius: px(z.rc) }]),
+    ...alle(':scope>.unten,:scope>.zieher', { opacity: grenz((z.f - .4) / .45).toFixed(3) }), ...alle('.grund,.vl', { opacity: grenz(z.f / .4).toFixed(3) }), ...alle('.mini', { opacity: grenz((.7 - z.f) / .2).toFixed(3) }), [schleier, { opacity: z.g.toFixed(3) }]];
+}
+/** Stellt den Player still hin. Ohne Stand räumt es auf. */
+function blattSetz(z) {
+  blattIst = z; huel.classList.toggle('geht', !!z);
+  if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
+}
+/** Hält eine laufende Bewegung an, genau dort, wo sie gerade ist. */
+function blattHalt() {
+  const l = blattLauf; if (!l) return; blattLauf = null; const z = l.a[0] ? l.bei((l.a[0].currentTime || 0) / 1000) : l.von; l.a.forEach(a => a.cancel()); l.ok(false); blattSetz(z);
+}
+/** Federt vom jetzigen Stand zum Stand „nach“. v: Tempo des Fingers in Punkten je Millisekunde. Liefert false, wenn etwas dazwischenkam. */
+function blattFahrt(nach, v = 0, d = 1) {
+  blattHalt(); const von = blattIst || VOLL(), weit = nach.o - von.o, fertig = () => { blattLauf = null; blattSetz(nach); if (nach.f) { blattOhne(); blattSetz(null); schleier.style.opacity = '.5'; } };
+  if (ruhig.matches || document.hidden) { fertig(); return Promise.resolve(true); }
+  const v0 = Math.abs(weit) > 1 ? Math.max(-45, Math.min(12, -v * 1000 / weit)) : 0, bei = t => blattMix(von, nach, (q => d < 1 ? Math.min(1.05, q) : Math.min(1, q))(1 - feder(1, v0, t, 18, d)));
+  return new Promise(ok => {
+    const l = blattLauf = { von, bei, ok, a: [] }; blattSetz(von);
+    // Erst malen, dann bewegen: Sonst verschluckt das Zeichnen des Players auf dem Handy den Anfang der Bewegung.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (blattLauf !== l) return; const ms = 460, n = 29, bilder = []; for (let i = 0; i <= n; i++) bilder.push(blattTeile(i === n ? nach : bei(ms * i / n / 1000)));
+      bilder[0].forEach(([e], j) => { for (const k of [1, 2]) if (bilder[0][j][k]) l.a.push(e.animate(bilder.map(b => b[j][k]), { duration: ms, fill: 'forwards' })); });
+      l.a[0].finished.then(() => { if (blattLauf !== l) return; fertig(); l.a.forEach(a => a.cancel()); ok(true); }, () => {});
+    }));
+  });
+}
+/** Der Finger zieht: Die Fläche folgt ihm, die Seite dahinter wird heller. */
+let blattGriff = null;
+const blattZug = dy => { const g = blattGriff; if (g) blattSetz({ ...g, o: g.o + dy, u: g.u + dy, g: g.g * (1 - Math.min(1, dy / innerHeight)) }); };
 /** „Zurück“, aber nie aus der App hinaus. */
 const blattZurueck = () => { history.state?.vor ? history.back() : location.replace('#' + (history.state?.unten || '')); };
-ziehZu(blatt, { los: () => { blatt.dataset.zug = 1; blattHalt(); blattStand(1); }, zu: () => { delete blatt.dataset.zug; blattZurueck(); }, zurueck: () => { delete blatt.dataset.zug; if (blattOffen() && !blatt.dataset.geht) blattStand(2); } });
+ziehZu(blatt, {
+  los: () => { blattHalt(); blattGriff = blattIst || VOLL(); blattStand(1); blattKlein(); blattSetz(blattGriff); },
+  bahn: { zug: blattZug, heim: v => blattFahrt(VOLL(), v), weg: v => blattFahrt(blattMini(), v, .8) },
+  zu: () => { if (blatt.hidden || blatt.dataset.geht) return; blatt.dataset.fort = 1; blattZurueck(); }, zurueck: () => { if (blattOffen() && !blatt.dataset.geht) blattStand(2); }
+});
 /* Warteschlange: Sie bekommt einen eigenen Eintrag im Verlauf, damit „Zurück“ erst sie und dann den Player schließt. */
 function reiheDraw() { const y = reihe.querySelector('.rollt')?.scrollTop || 0; setz(reihe, reiheHtml()); dropLinks(reihe); reihe.setAttribute('aria-label', tr`Warteschlange`); reihe.querySelector('.rollt').scrollTop = y; }
 async function reiheSetz(auf) {
-  if (auf) { if (!reihe.hidden && !reihe.dataset.geht) return; delete reihe.dataset.geht; if (reihe.hidden) { reihe.hidden = false; reihe.style.transform = WEG; } reiheDraw(); blatt.inert = true; await gleiten(reihe, '', 300); return; }
-  blatt.inert = false; if (reihe.hidden || reihe.dataset.geht) return; reihe.dataset.geht = 1; await gleiten(reihe, WEG, reihe.style.transform === WEG ? 0 : 220);
+  if (auf) { if (!reihe.hidden && !reihe.dataset.geht) return; delete reihe.dataset.geht; if (reihe.hidden) { reihe.hidden = false; reihe.style.transform = WEG; } reiheDraw(); blatt.inert = true; await gleiten(reihe, ''); return; }
+  blatt.inert = false; if (reihe.hidden || reihe.dataset.geht) return; reihe.dataset.geht = 1; await gleiten(reihe, WEG, reihe.style.transform.includes('100%') ? 0 : 380);
   if (reihe.dataset.geht) { delete reihe.dataset.geht; reihe.hidden = true; reihe.replaceChildren(); reihe.style.transform = ''; }
 }
 ziehZu(reihe, { oben: t => !t.closest('.rollt') || reihe.querySelector('.rollt').scrollTop <= 0, nicht: '.grip', zu: () => history.back() });
 addEventListener('popstate', () => { if (location.hash === '#playing' && blattOffen()) reiheSetz(!!history.state?.liste); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !blattOffen() || dlg.open || bild.open || textBox.open) return; reihe.hidden ? blattZurueck() : history.back(); });
-/* Zwei Sekunden auf das Cover drücken wechselt zwischen Cover und Visualizer. Kurzes Tippen bleibt, was es war. */
-const HALT = 2000; let haltUhr = 0, haltVon = null;
-function blattHalt() { clearTimeout(haltUhr); haltUhr = 0; haltVon = null; blatt.querySelector('.cov')?.classList.remove('halt'); }
-blatt.addEventListener('pointerdown', e => {
-  blattHalt(); const c = !hoer && e.target.closest('.cov'); if (!c || e.button || !e.isPrimary || e.target.closest('#vizhin button')) return;
-  haltVon = [e.clientX, e.clientY]; c.classList.add('halt');
-  haltUhr = setTimeout(() => { blattHalt(); navigator.vibrate?.(15); addEventListener('pointerup', () => { wasDrag = true; setTimeout(() => { wasDrag = false; }, 400); }, { once: true }); A.viz(); }, HALT);
-});
-blatt.addEventListener('pointermove', e => { if (haltVon && Math.hypot(e.clientX - haltVon[0], e.clientY - haltVon[1]) > 10) blattHalt(); });
-for (const n of ['pointerup', 'pointercancel', 'pointerleave']) blatt.addEventListener(n, blattHalt);
 blatt.addEventListener('contextmenu', e => { if (e.target.closest('.cov')) e.preventDefault(); });
 /* Mini-Player: nach links wischen spielt den nächsten Song, nach rechts den davor. leisteWisch lässt sich austauschen, etwa für Podcasts. */
 const leisteWisch = { links: skip, rechts: () => { if (me.at > 0) { me.at--; start(); } else { springen(0); hearNew(); } } };
-const leisteTat = (was, von) => { if (hoer) hoerSprung(was === 'links' ? VOR : -ZURUECK); else leisteWisch[was](); const e = bar.querySelector('.now'); if (e && !ruhig.matches) e.animate([{ transform: `translate3d(${von}px,0,0)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' }); };
-wischX(bar, { teil: t => t.closest('#bar .now'), links: () => leisteTat('links', 90), rechts: () => leisteTat('rechts', -90) });
+const leisteTat = was => { if (hoer) hoerSprung(was === 'links' ? VOR : -ZURUECK); else leisteWisch[was](); };
+/* Beim Wischen liegen der Song davor und der danach schon links und rechts bereit und fahren mit dem Finger herein. #spur zeigt alle drei, schneidet vor den Knöpfen ab und bleibt, bis die Bewegung zu Ende ist, auch wenn die Leiste darunter neu gezeichnet wird. */
+let spur = null, spurNr = 0;
+const spurDa = () => { const n = spur && bar.querySelector('.now'); if (n) { n.classList.add('wischt'); n.append(spur); } };
+function spurAn() {
+  const n = bar.querySelector('.now'), x = n.offsetLeft, knopf = bar.querySelector('.play')?.offsetLeft || bar.offsetWidth, echt = [...n.children].filter(e => e.id !== 'spur');
+  // Jeder Teil ist ein Abbild des jetzigen, mit anderem Cover und Text. So passt er auch zu einer eigenen Anordnung aus dem App-Editor.
+  const teil = (t, wo) => {
+    const d = document.createElement('div'); d.className = 'teil'; d.style.cssText = `left:${wo}%;padding-left:${x}px`; d.append(...echt.map(e => e.cloneNode(true))); if (!t) return d;
+    const a = d.querySelector('.art'), b = d.querySelector('b'), w = d.querySelector('span span'); if (b) b.textContent = t.title; if (w) w.textContent = byline(t);
+    if (a) { const k = document.createElement('template'); k.innerHTML = art(t.image, t.title, '', '', '', true).replace('loading="lazy"', ''); const neu = k.content.firstChild; delete neu.dataset.scharf; for (const x of ['e', 'k', 'n']) if (a.dataset[x]) neu.dataset[x] = a.dataset[x]; neu.style.cssText = a.style.cssText; a.replaceWith(neu); } return d;
+  };
+  const j = hoer ? -1 : naechster(), da = j >= 0 ? me.queue[j] : null, vor = !hoer && me.at > 0 ? me.queue[me.at - 1] : null, zug = document.createElement('div');
+  spur?.remove(); spur = document.createElement('div'); spur.id = 'spur'; spur.ariaHidden = 'true'; spur.style.cssText = `left:${-x}px;width:${knopf - 4}px`; spur.append(zug);
+  zug.append(teil(null, 0)); if (vor) zug.append(teil(live(vor), -100)); if (da) zug.append(teil(live(da), 100));
+  spur.links = !!da; spur.rechts = !!vor; spurNr++; spurDa();
+}
+async function spurHin(nach, v) {
+  const nr = spurNr, s = spur; await gleiten(s.firstChild, nach, 420, [v, 0]); if (nr !== spurNr) return;
+  s.remove(); spur = null; bar.querySelector('.now')?.classList.remove('wischt');
+}
+greifen(bar, {
+  start: t => t.closest('#bar .now'), passt: (dx, dy) => Math.abs(dx) > Math.abs(dy), los: spurAn,
+  zug: dx => { spur.firstChild.style.transform = `translate3d(${spur[dx < 0 ? 'links' : 'rechts'] ? dx : gummi(dx, 90)}px,0,0)`; },
+  ende: (dx, dy, vx) => {
+    const was = dx < 0 ? 'links' : 'rechts', weit = Math.abs(dx) > 64 || Math.abs(vx) > .5 && dx * vx > 0;
+    spurHin(weit && spur[was] ? `translate3d(${dx < 0 ? -100 : 100}%,0,0)` : '', vx); if (weit) leisteTat(was);     // der Song startet sofort, die Bewegung läuft daneben
+  },
+  halt: () => spurHin('', 0)
+});
 /* Die App nimmt am Handy den sanften Ton des laufenden Covers an, der Player die kräftige Farbe. Ohne lesbares Cover bleibt alles in den Farben der App. */
 let tonFuer = null, tonJetzt = null;
 function farbTon() {
@@ -19725,7 +19952,6 @@ document.addEventListener('submit', async e => {
       location.hash = got.length > 1 ? 'artist-' + key(got[0].artist) : 'album-' + albumsOf(got[0])[0].id;
     } catch (err) { btn.disabled = false; if (err.pod) { $('#addmsg').textContent = ''; return podFrage(err.pod); } if (err.blocked && $('#help')) $('#help').innerHTML = helpFor(err.blocked); $('#addmsg') ? $('#addmsg').textContent = err.message : toast(err.message); }
   }
-  if (e.target.id === 'podadd') return podHinzu($('#podurl'), $('#podmsg'), e.target.querySelector('button'));
   if (e.target.id === 'ownform') return saveOwn(); if (e.target.id === 'markeform') return markeText(e.target);
   if (e.target.id === 'bibform') return bibSave($('#biburl').value);
   if (e.target.id === 'lrcform') return lrcSave($('#lrcurl').value);
@@ -19759,7 +19985,7 @@ document.addEventListener('change', async e => {
     const k = t.dataset.sort, w = t.value; if (w === sortIn(k)[0]) delete me.sort[k]; else me.sort[k] = w === 'oft' ? true : w;
     if (w === 'farbe') farbNein.clear(); songLimit = 200; keep(); route(); main.querySelector('[data-sort]')?.focus({ preventScroll: true });
   }
-  if (t.matches('[data-seek]')) { t.dragging = false; if (hoer) return hoerGehe((hoerGanz() || audio.duration || 0) * t.value / 1000); const s = total() * t.value / 1000; if (audio.readyState) springen(s); me.pos = s; tick(); }
+  if (t.matches('[data-seek]')) { t.dragging = false; if (hoer) return hoerGehe(t.zeiger != null ? kapStelle(t, t.zeiger).g : (hoerGanz() || audio.duration || 0) * t.value / 1000); const s = total() * t.value / 1000; if (audio.readyState) springen(s); me.pos = s; tick(); }
   if (t.id === 'feedfile' && t.files[0]) {
     try {
       const url = t.dataset.url; if (t.files[0].size > MAX_FEED) throw new Error(tr`Diese Datei ist zu groß. Die App liest höchstens 15 MB.`);
@@ -19810,8 +20036,8 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
-  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { reihe.hidden = blatt.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
-  if (/^#(playing|hoerer)$/.test(location.hash)) drawBar(); else dzLayout(bar, 'bar', ic);
+  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { blattHalt(); blattSetz(null); delete blatt.dataset.geht; reihe.hidden = blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
+  if (/^#(playing|hoerer)$/.test(location.hash)) drawBar(); else dzLayout(bar, 'bar', ic); if (hoer) kapZeichne();
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
 addEventListener('pagehide', () => { hoerMerk(); fillUp?.(); keep(); saveSkips(); });
@@ -19857,7 +20083,7 @@ document.title = dz.d.name || tr`Musik aus Feeds`;
 dzTheme();
 await hoerStart(); if (!hoer && now()) cue(me.pos, true);
 await cfBereit; await vorBereit;                                        // damit schon das erste Bild der App alle Cover hat
-route(); sync(); podStart().then(() => { podZeichne(); if (hoer) drawBar(); setTimeout(podPruefen, 8000); });
+route(); sync(); podStart().then(() => { podZeichne(); podNach(); if (hoer) drawBar(); setTimeout(podPruefen, 8000); });
 document.fonts?.ready.then(() => dzLayout(main, screen, ic));
 // Liegt die App im Netz, sorgt sw.js daneben dafür, dass sie auch ohne Verbindung startet. Als lokale Datei braucht sie das nicht.
 if ($('#beispiele') && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
