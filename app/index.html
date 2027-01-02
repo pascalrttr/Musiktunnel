@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-vWGcH2zpRtdJfv1R2KMmgAR4FxU28TU1uZpHW5rIY94='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-vyYOOqnrmqKUOv0kdlTOYZvTRY3HeAFZ0Y3mI4rDPYw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -250,7 +250,7 @@ img.art[data-act]{cursor:zoom-in}
 }
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
 #huelle{position:fixed;z-index:10;inset:0;overflow:hidden;pointer-events:none;transform-origin:0 0}#schleier{position:fixed;z-index:9;inset:0;background:#000;opacity:0;pointer-events:none}#schleier[hidden]{display:none}
-#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}#huelle.durch>#blatt{pointer-events:none}#blatt .mini>i{position:absolute;inset:0;background:var(--bg)}
+#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}#huelle.durch>#blatt{pointer-events:none}#blatt .mini>i{position:absolute;inset:0;background:var(--bg)}#blatt .mini #bar{will-change:opacity}
 #blatt .mini,#blatt .grund{position:absolute;inset:0;pointer-events:none}#blatt .grund{background:var(--bg)}#huelle.geht>#blatt{background:none;transition:none}#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
 #bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
 html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
@@ -12779,7 +12779,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dieses Album ist neu und noch verpackt. Reiß es auf, dann gehört es richtig zu deiner Bibliothek.": "This album is new and still wrapped. Unwrap it to make it a real part of your library.",
    "Neue Alben verpacken": "Wrap new albums",
    "Veröffentlichen Künstler*innen, denen du folgst, etwas Neues, liegt es verpackt in deiner Bibliothek. Du hörst es, sobald du es aufgerissen hast. Folgst du mehr als 20 Künstler*innen, kommen nur noch Alben ab 5 Songs verpackt an. Schaltest du das aus, ist alles sofort offen.": "When artists you follow release something new, it arrives wrapped in your library. You can listen once you’ve unwrapped it. If you follow more than 20 artists, only albums with 5 or more songs arrive wrapped. If you turn this off, everything is open right away.",
-   "Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.": "On your phone, an album now grows out of its cover, just like the player grows out of the mini player. When you go back, it shrinks into it again.", "Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.": "Pages on your phone now change with a soft transition. Nothing flashes or suddenly jumps into view anymore.", "Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.": "Singles and small releases now arrive wrapped too. Once you follow more than 20 artists, it’s only albums with 5 or more songs.",
+   "Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.": "On your phone, an album now grows out of its cover, just like the player grows out of the mini player. When you go back, it shrinks into it again.", "Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.": "Covers on “Discover” stay in place and no longer flash. The player also opens and closes without flickering.",
+   "Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.": "Pages on your phone now change with a soft transition. Nothing flashes or suddenly jumps into view anymore.", "Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.": "Singles and small releases now arrive wrapped too. Once you follow more than 20 artists, it’s only albums with 5 or more songs.",
    "Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.": "Singles and small releases now arrive wrapped too. Once you follow more than 20 artists, it’s only albums with 5 or more songs.",
    "Tippe das Album an, um es aufzureißen.": "Tap the album to start unwrapping.",
    "Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.": "The test opening now also works when your device is set to “Reduce Motion”.",
@@ -16180,7 +16181,8 @@ async function vorScharf(i) {
   const src = i.dataset.scharf, t = new Image(); t.src = media(src); try { await t.decode(); } catch { if (!t.naturalWidth) return; }
   if (i.isConnected && i.dataset.scharf === src) { i.decoding = 'sync'; i.src = t.src; }
 }
-document.addEventListener('load', e => { const i = e.target; const k = i.dataset?.cov; if (k && i.naturalWidth > 1) vorMerken(k, i.src === covKopien.get(k)?.url ? VOR_ALT : VOR_FRISCH); }, true);
+const covWar = new Set();     // Adressen der Cover, die schon zu sehen waren
+document.addEventListener('load', e => { const i = e.target; if (i.matches?.('img.art') && i.naturalWidth > 1) { if (covWar.size > 2000) covWar.clear(); covWar.add(i.getAttribute('src')); } const k = i.dataset?.cov; if (k && i.naturalWidth > 1) vorMerken(k, i.src === covKopien.get(k)?.url ? VOR_ALT : VOR_FRISCH); }, true);
 document.addEventListener('click', () => { vorRuhe = performance.now() + 1500; }, true);      // nach jedem Tippen kurz still, falls gleich ein Song startet
 audio.addEventListener('loadstart', () => { for (const h of vorHalt) h.abort(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && vorOffen.size) vorLos(); }); addEventListener('online', () => { vorNein.clear(); if (vorOffen.size) vorLos(); });
@@ -16190,12 +16192,15 @@ if (!window.GESTALTEN) { setTimeout(vorAnlegen, 1e3); setTimeout(vorVorab, 5e3);
     neu ist das Neue, noch nicht eingesetzt. Zurück kommt, was nach dem Einsetzen zu tun ist. */
 /** aus: Die alte Ansicht ist noch kurz zu sehen. Dann bleibt an der Stelle dieser Cover ein Abbild. */
 function halten(alt, neu, aus) {
-  const id = i => i.dataset.cov || i.getAttribute('src'), da = new Map(), platz = [];
+  const id = i => i.dataset.cov || i.getAttribute('src'), da = new Map(), platz = [], reihen = new Map();
   for (const i of alt.flatMap(a => a ? [...a.querySelectorAll('img.art')] : [])) if (i.complete ? i.naturalWidth > 1 || i.dataset.srv : true) da.has(id(i)) ? da.get(id(i)).push(i) : da.set(id(i), [i]);
   let n = 0;
   for (const i of neu.querySelectorAll('img.art')) {
     const l = da.get(id(i)), k = l?.findIndex(o => o.complete && o.naturalWidth > 1 || o.getAttribute('src') === i.getAttribute('src')) ?? -1;
-    if (k < 0) { if (n++ < 40 && /^blob:/.test(i.getAttribute('src'))) { i.loading = 'eager'; i.decoding = 'sync'; } continue; }   // was gleich zu sehen ist, wartet nicht
+    if (k < 0) {     // was gleich zu sehen ist, wartet nicht. Was in einer Reihe rechts außerhalb liegt, zählt nicht mit. War ein Cover schon einmal da, steht es sofort wieder da.
+      const u = i.getAttribute('src'), reihe = i.closest('.shelf'), nr = reihe ? (reihen.set(reihe, (reihen.get(reihe) || 0) + 1), reihen.get(reihe)) : 0;
+      if (covWar.has(u) || /^blob:/.test(u) && (amComputer || nr < 5) && n++ < 40) { i.loading = 'eager'; i.decoding = 'sync'; } continue;
+    }
     const [o] = l.splice(k, 1), p = document.createElement('i'), selbe = o.dataset.srv === i.dataset.srv && o.dataset.scharf === i.dataset.scharf, bleibt = ['src', 'loading', 'decoding', ...(selbe ? ['data-da'] : [])];
     i.replaceWith(p); if (aus?.has(o)) { const b = flugBild(o); if (b) { b.className = o.className; b.style.cssText = o.style.cssText; o.replaceWith(b); } } platz.push(() => {
       for (const a of [...o.attributes]) if (!bleibt.includes(a.name) && !i.hasAttribute(a.name)) o.removeAttribute(a.name);
@@ -17859,7 +17864,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
-  ['1.71', ['Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.', 'Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.']],
+  ['1.71', ['Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.', 'Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.', 'Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.']],
   ['1.70', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
   ['1.69', ['Ausgepackte Alben sehen jetzt aus wie eine echte Schallplattenhülle: dünn, aus Papier mit weichem Licht und hinten in einer Farbe vom Cover. Die Platte schaut einmal kurz heraus. Tippst du das Album an, kommt sie wieder. Das Zurück-Wischen am iPhone stört beim Aufreißen nicht mehr.']],
   ['1.68', ['Beim Öffnen siehst du jetzt das Logo statt einer leeren Seite, und die App ist schneller bereit.', 'Die Beispielmusik lädt erst, wenn du sie abspielst. Dafür braucht sie jetzt Internet.']],
@@ -18236,7 +18241,8 @@ function bibLoad() {
     finally { bibRun = null; bibPaint(); }
   })();
 }
-const bibPaint = () => { const el = $('#hits'), teil = $('#bibteil'); if (el && screen === 'search' && bibOn()) { if (teil) { const x = [...teil.querySelectorAll('.shelf')].map(s => s.scrollLeft); teil.innerHTML = bibView(); [...teil.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); return void dzLayout(main, screen, ic); } const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); el.innerHTML = hits(); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
+// Steht schon genau das da, bleibt es stehen. Sonst bleiben wenigstens die Cover dieselben Bilder.
+const bibPaint = () => { const el = $('#hits'), teil = $('#bibteil'); if (el && screen === 'search' && bibOn()) { if (teil) { const alt = bibHtml, html = bibView(); if (html === alt) return; const x = [...teil.querySelectorAll('.shelf')].map(s => s.scrollLeft); setz(teil, html); [...teil.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); return void dzLayout(main, screen, ic); } const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); setz(el, hits()); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
 /** Liest den Feed eines Releases. Was schon da ist, kommt sofort und wird höchstens einmal am Tag erneuert. */
 function bibFeed(r) {
   const old = bib.feeds[r.feed]; if (old && Date.now() - old.at < 864e5) return Promise.resolve(old.f);
@@ -18249,7 +18255,9 @@ let bibBusy = 0; const bibWait = [];
 const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWait.shift(), r = el.isConnected && bibFind(el.dataset.bib); if (!r || bibBad.has(r.id)) continue; bibBusy++; bibFeed(r).then(f => { for (const c of document.querySelectorAll(`[data-bib="${r.id}"]`)) { c.removeAttribute('data-bib'); if (f.image) c.querySelector('.art').outerHTML = art(f.image, r.title); } }, e => { bibBad.set(r.id, e.message); }).finally(() => { bibBusy--; bibNext(); }); } };
 const bibEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { bibEye.unobserve(e.target); bibWait.push(e.target); } bibNext(); }, { rootMargin: '200px' });
 new MutationObserver(() => { for (const c of document.querySelectorAll('[data-bib]:not([data-da])')) { c.dataset.da = ''; bibEye.observe(c); } }).observe(main, { childList: true, subtree: true });
-function bibView() {
+let bibHtml = '';
+const bibView = () => bibHtml = bibBau();
+function bibBau() {
   if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Musiktunnel Explore ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musiktunnel Explore wird geladen …`}</p>`;
   const by = new Map(), shelf = l => `<div class="shelf">${l.map(bibCard).join('')}</div>`, neu = bib.list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => b.since.localeCompare(a.since) || j - i).map(([r]) => r);
   for (const r of neu) for (const g of r.genre) by.set(g, [...by.get(g) || [], r]);
@@ -18401,7 +18409,7 @@ const zuletztListe = () => me.recent.map(id => { if (id.startsWith('pod:')) retu
 /** Abonnierte Podcasts für die Suchseite, der mit der neuesten Folge zuerst. */
 const podRegal = () => [...podListe()].sort((a, b) => (b.neu[0]?.at || 0) - (a.neu[0]?.at || 0)).map(podCard);
 /** Die Podcasts kommen kurz nach dem ersten Bild aus dem Speicher. Dann ergänzt die App Suche und „Zuletzt gehört“. */
-function podNach() { if (screen === 'search') return podMalen(); const el = screen === 'home' && me.recent.some(id => id.startsWith('pod:')) && main.querySelector('.shelf.zuletzt'); if (!el) return; el.innerHTML = zuletztListe().join(''); dzLayout(main, screen, ic); }
+function podNach() { if (screen === 'search') return podMalen(); const el = screen === 'home' && me.recent.some(id => id.startsWith('pod:')) && main.querySelector('.shelf.zuletzt'); if (!el) return; setz(el, zuletztListe().join('')); dzLayout(main, screen, ic); }
 const podMalen = () => { if (screen !== 'search' || !$('#hits')) return; setz($('#hits'), hits()); mark(); dzLayout(main, screen, ic); };
 /** Podcasts, die noch zwischen der Musik liegen. Umziehen dürfen sie nur mit Ja. */
 const podKandidaten = () => Object.values(feeds).filter(f => f.pod && !f.manual && !me.podNein?.[f.id]);
@@ -19471,7 +19479,7 @@ const A = {
   play: d => { if (d.list === 'queue') { me.at += Number(d.i) + 1; start(); } else playList(lists[d.list], Number(d.i)); },
   genreauf: d => {
     if (genreAuf.has(d.id)) genreAuf.delete(d.id); else { genreAuf.add(d.id); genreNeu = d.id; }
-    const x = $('.gb')?.scrollLeft || 0; $('#lhits').innerHTML = listDraw('genres', ''); $('.gb').scrollLeft = x; $(`.gb [data-act=genreauf][data-id="${d.id}"]`)?.focus({ preventScroll: true }); },
+    const x = $('.gb')?.scrollLeft || 0; setz($('#lhits'), listDraw('genres', '')); $('.gb').scrollLeft = x; $(`.gb [data-act=genreauf][data-id="${d.id}"]`)?.focus({ preventScroll: true }); },
   genrespielen: d => playList(genreVon(d.id).songs, -1, true),
   all: d => playList(lists[d.list], 0, false), mix: d => playList(lists[d.list], -1, true),
   wi: d => { const t = lists[d.list]?.[d.i]; wischZu(); if (t) { picked = { t, from: d.list, i: Number(d.i) }; A[d.do](); } },
@@ -19550,7 +19558,7 @@ const A = {
     catch (e) { b.disabled = false; toast(e.message); }
   },
   unfollow: d => { setFollow(d.id, false); done(); toast(tr`Du folgst nicht mehr. Deine Alben bleiben.`); },
-  ffilter: d => { feedFilter = d.id; $('#flist').innerHTML = feedList(); dzLayout(main, screen, ic); },
+  ffilter: d => { feedFilter = d.id; setz($('#flist'), feedList()); dzLayout(main, screen, ic); },
   'm-keep': () => { saveSong(picked.t); done(); toast(tr`Song gespeichert.`); },
   'g-one': d => playList(gift.tracks, Number(d.i), false),
   'g-song': (d, b) => { saveSong(gift.tracks[d.i]); route(); sync(); b.disabled = true; b.innerHTML = ic('check'); toast(tr`Song gespeichert.`); },
@@ -19977,13 +19985,14 @@ async function blattSchliess() {
    #huelle schneidet unten ab und #blatt oben. So wächst die Fläche, ohne dass der Browser auch nur einmal neu malen muss. */
 const huel = $('#huelle'), schleier = $('#schleier');
 const VOLL = () => ({ o: 0, u: innerHeight, x: 0, s: 1, c: [0, 0, 1], f: 1, g: .5, r: 44, rc: 44 });
-let blattIst = null, blattLauf = null;
+let blattIst = null, blattLauf = null, barOben = null;     // barOben: wo der Mini-Player in Ruhe steht
 /** Der Stand, in dem der große Player genau auf dem Mini-Player liegt. Ohne Mini-Player steht er unter dem Bildschirm. */
 function blattMini() {
   const b = bar.getBoundingClientRect(), a = bar.querySelector('.now .art')?.getBoundingClientRect(), c = blatt.querySelector('.cov');
-  if (bar.hidden || !b.width || !c) return { ...VOLL(), o: innerHeight, u: innerHeight * 2, g: 0 };
+  barOben = null; if (bar.hidden || !b.width || !c) return { ...VOLL(), o: innerHeight, u: innerHeight * 2, g: 0 };
   const s = b.width / innerWidth, k = a?.width ? a.width / s / c.offsetWidth : .12;
-  return { o: b.top, u: b.bottom, x: b.left, s, c: a?.width ? [(a.left - b.left) / s - c.offsetLeft, (a.top - b.top) / s - c.offsetTop, k] : [8, 8, k], f: 0, g: 0, r: 14 / s, rc: 8 / k / s };
+  const v = new DOMMatrix(getComputedStyle(bar).transform).m42; barOben = b.top - v;
+  return { o: b.top - v, u: b.bottom - v, x: b.left, s, c: a?.width ? [(a.left - b.left) / s - c.offsetLeft, (a.top - b.top) / s - c.offsetTop, k] : [8, 8, k], f: 0, g: 0, r: 14 / s, rc: 8 / k / s };
 }
 /** Legt das schon geladene kleine Cover unter das große, damit vom ersten Augenblick an ein Bild da ist. */
 function blattVor() {
@@ -20010,8 +20019,8 @@ function blattTeile(z) {
   return [[huel, { transform: `translate3d(${px(z.x)},${px(y)},0) scale(${z.s.toFixed(5)})` }, { borderRadius: px(z.r) }], [blatt, { transform: `translate3d(0,${px((z.o - y) / z.s)},0)` }, { borderRadius: px(z.r) }],
     ...alle('.cov', { transform: `translate3d(${px(z.c[0])},${px(z.c[1])},0) scale(${z.c[2].toFixed(5)})` }).map(x => [...x, { borderRadius: px(z.rc) }]),
     ...alle(':scope>.unten,:scope>.zieher', { opacity: grenz((z.f - .4) / .45).toFixed(3) }), ...alle('.grund,.vl', { opacity: grenz(z.f / .4).toFixed(3) }), ...alle('.mini', { opacity: grenz((.7 - z.f) / .2).toFixed(3) }), [schleier, { opacity: z.g.toFixed(3) }],
-    // Der echte Mini-Player ist Milchglas, sein Abbild nicht. Beide gehen ineinander über, sonst blitzt es am Anfang und am Ende.
-    [bar, { opacity: grenz(1 - z.f / .05).toFixed(3) }], ...alle('.mini>i', { opacity: grenz(z.f / .05).toFixed(3) })];
+    // Der echte Mini-Player ist Milchglas, sein Abbild nicht. Beide gehen ineinander über und federn gemeinsam, sonst blitzt es am Anfang und am Ende oder die Schrift steht doppelt da.
+    [bar, { opacity: grenz((.1 - z.f) / .05).toFixed(3), transform: `translate3d(0,${px(barOben == null ? 0 : z.o - barOben)},0)` }], ...alle('.mini>i', { opacity: grenz(z.f / .05).toFixed(3) })];
 }
 /** Stellt den Player still hin. Ohne Stand räumt es auf. */
 function blattSetz(z) {
@@ -20545,7 +20554,7 @@ document.addEventListener('input', e => {
     dropLinks(main); mark(); dzLayout(main, screen, ic);
   }
   if (t.id === 'podq') { podSuche = { id: location.hash.slice(9), q: t.value, n: 50 }; route(); }
-  if (t.id === 'fq') { feedText = t.value; $('#flist').innerHTML = feedList(); dzLayout(main, screen, ic); }
+  if (t.id === 'fq') { feedText = t.value; setz($('#flist'), feedList()); dzLayout(main, screen, ic); }
   if (t.matches('[data-seek]')) { t.dragging = true; t.style.setProperty('--p', t.value / 10 + '%'); }
   if (t.matches('[data-fade]')) { me.fade = +t.value; const w = fadeText(me.fade); $('#fadewert').textContent = w; t.setAttribute('aria-valuetext', w); t.style.setProperty('--p', me.fade / FADE_MAX * 100 + '%'); keep(); }
   if (t.matches('[data-vol]')) { me.volume = t.value / 100; if (!blende) audio.volume = me.volume; t.style.setProperty('--p', t.value + '%'); keep(); }
