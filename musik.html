@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-o023xVhh35ptV9lg3bHCol3xVaQclHjgPoNbf3jzhjo='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-be/TBvtKyvLUKHXHao6vSnRaYrgQuf5455SHueZnxFw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -299,9 +299,9 @@ dialog{z-index:15;overscroll-behavior:contain}
 #pack{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;overflow:hidden;background:#09090b;color:#f3f1ec;touch-action:none;user-select:none;-webkit-user-select:none}
 #pack .licht{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 45%,var(--pt,#3a3550),transparent 75%);opacity:.7;transition:opacity .5s}#pack.dunkel .licht{opacity:.25}
 #pack canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-#pack .karte{position:absolute;transform-style:preserve-3d;will-change:transform}#pack .karte>div{position:absolute;inset:0;overflow:hidden;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#pack .karte{position:absolute;will-change:transform}#pack .karte>div{position:absolute;inset:0;overflow:hidden;border-radius:3px}#pack .karte:not(.um)>.hinten,#pack .um>.vorn{visibility:hidden}
 #pack .vorn .art{width:100%;height:100%;border-radius:0;object-fit:cover;font-size:90px;pointer-events:none}#pack .vorn::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,#ffffffb0 50%,transparent 58%);transform:translateX(-110%)}#pack.da .vorn::after{transform:translateX(110%);transition:transform 1s .1s ease-out}
-#pack .hinten{transform:rotateY(180deg);padding:9%;background:#17171a;font-size:12px;line-height:1.5}#pack .hinten b{display:block;font-size:16px}#pack .hinten ol{margin:10px 0 0;padding:0 0 0 20px}
+#pack .hinten{transform:scaleX(-1);padding:9%;background:#17171a;font-size:12px;line-height:1.5}#pack .hinten b{display:block;font-size:16px}#pack .hinten ol{margin:10px 0 0;padding:0 0 0 20px}
 #pack .txt{position:absolute;z-index:2;left:20px;right:20px;text-align:center;opacity:0;transform:translateY(14px);visibility:hidden}#pack.da .txt{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .5s .2s}
 #pack .txt h2{font-size:24px;margin:0}#pack .txt p{margin:2px 0 16px;color:#c9c6bf}#pack .txt div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pack .btn{background:#ffffff24;color:#fff;border-color:transparent}#pack .btn.hot{background:#f3f1ec;color:#111}
 #pack .tipp{position:absolute;z-index:2;left:20px;right:20px;top:calc(var(--top) + 84px);margin:0;text-align:center;color:#d8d5ce;pointer-events:none}#pack .weg{position:absolute;z-index:2;top:calc(var(--top) + 12px);right:12px}#pack.da :is(.tipp,.weg){visibility:hidden}
@@ -19337,7 +19337,7 @@ const A = {
   albummenu: d => albumMenu(d.id), albfolg: (d, b) => { dlg.close(); A.follow(d, b); }, albumoff: d => { if (isOff('albums', d.id)) return A.off(d); dlg.close(); setOff('albums', d.id, true); route(); },
   naht: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !istNaht(a); if (on === !!a.naht) delete me.naht[a.id]; else me.naht[a.id] = on; keep(); route(); toast(on ? tr`„${a.title}“ läuft der Reihe nach ohne Pause und ohne Crossfade.` : tr`„${a.title}“ läuft wie andere Alben.`); },
   aus: d => { const a = lib.byId.get(d.id); if (!a) return; dlg.close(); const on = !isAus(d.id); setAus(d.id, on); keep(); route(); toast(on ? tr`„${a.title}“ steht nicht mehr in der Albumübersicht. In deiner Bibliothek bleibt es.` : tr`„${a.title}“ steht wieder in der Albumübersicht.`); },
-  packtest: packTest, packweg: () => pkFertig(), packzu: () => pack.close(), packplay: () => { const l = pk.a.tracks; pack.close(); playList(l, 0, false); },
+  packtest: packTest, packweg: () => pkFertig(), packzu: () => packBox.close(), packplay: () => { const l = pk.a.tracks; packBox.close(); playList(l, 0, false); },
   setklein: () => { me.noKlein = !me.noKlein; keep(); route(); }, setmp3: () => { me.wavMp3 = !me.wavMp3; keep(); route(); }, setplatte: () => { me.noPlatte = !me.noPlatte; keep(); route(); }, setsound: () => { me.noSound = !me.noSound; keep(); route(); }, setcount: () => { me.noCount = !me.noCount; keep(); route(); }, banner: d => { const a = lib.artists.get(d.id), w = a && wikiOf(a); if (!w?.wahl) return; Object.assign(w, w.wahl[(w.wahl.findIndex(x => x.banner === w.banner) + 1) % w.wahl.length]); save('leutewiki', wiki); bnFest = { ...bnSoll(a) }; route(); },
   wikija: () => { if (!me.wiki) A.setwiki(); }, wikinein: () => { me.wikiNein = true; keep(); route(); }, lrcja: () => { me.lrc = true; textForget(); keep(); textNow = null; textDraw(); }, lrcnein: () => { me.lrcNein = true; keep(); if (textNow?.d) textLines(textNow.d); },
   setwiki: () => { me.wiki = !me.wiki; me.wikiNein = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
@@ -19913,7 +19913,7 @@ function fuehlNach(b, wo, an) {
    Ein Album steckt in Klarsichtfolie, und man zieht den roten Streifen auf. Bisher nur zum Ausprobieren über die Einstellungen, in der Bibliothek ist nichts verpackt.
    Das Cover ist ein normales Bild, deshalb geht es mit jedem Feed. Darüber liegt eine durchsichtige Zeichenfläche (WebGL) nur mit der Folie.
    Alles hier entsteht erst beim Öffnen und wird beim Schließen wieder freigegeben. Steht die Packung 12 Sekunden unberührt, wird nichts mehr gezeichnet. */
-const pack = $('#pack'), PK_KNOPF = 'test-opening'; let pk = null, pkWar = '';
+const packBox = $('#pack'), PK_KNOPF = 'test-opening'; let pk = null, pkWar = '';
 const pkKlemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), pkTeil = (t, a, b) => pkKlemm((t - a) / (b - a)), pkWeich = t => t * t * (3 - 2 * t), pkMisch = (a, b, t) => a + (b - a) * t;
 const packSec = () => sec(merk`Alben aufreißen`, `<p${E('t', 'pack-text', 'Text zum Test-Opening', 1)} class="soft">${tr`Probier aus, wie es ist, eine neue Platte aus der Folie zu reißen. Genommen wird ein zufälliges Album aus deiner Bibliothek. Dort ändert sich nichts.`}</p><div class="btns" data-w><button${E('n', PK_KNOPF, 'Knopf „Test-Opening“', 1)} class="btn line" data-act="packtest">${tr`Test-Opening`}</button></div>`, '', 'pack', true);
 const PK_FORM = `uniform float uS,uSeite,uTeil,uRiss,uRicht,uAuf,uKn;uniform vec2 uB,uO;uniform mat3 uM;uniform vec3 uP;uniform vec4 uF;const float D=7.;
@@ -19999,6 +19999,7 @@ function pkZeichne() {
   const z = pk, l = pkLage(), { gl, pr: [f, g, p], netz, punkte, n } = z.g, a = Math.cos(z.ry), b = Math.sin(z.ry), c = Math.cos(z.rx), d = Math.sin(z.rx), M = [a, b * d, -b * c, 0, c, d, b, -a * d, a * c];
   const k = z.karte.style, br = 1.84 * l.S; k.width = k.height = br + 'px'; k.left = (z.w - br) / 2 + 'px'; k.top = z.h / 2 - l.y - br / 2 + 'px';
   k.transform = `perspective(${7 * l.S}px) matrix3d(${M[0]},${-M[1]},${M[2]},0,${-M[3]},${M[4]},${-M[5]},0,${M[6]},${-M[7]},${M[8]},0,0,0,0,1)`;
+  z.karte.classList.toggle('um', a * c < 0);      // von hinten zu sehen: Rückseite zeigen
   gl.viewport(0, 0, z.cv.width, z.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(netz.a); gl.useProgram(f.p);
   for (const [name, v] of [['uS', l.S], ['uRiss', z.riss], ['uRicht', z.richt], ['uAuf', l.auf], ['uKn', l.kn]]) gl.uniform1f(f.u[name], v);
   gl.uniform2f(f.u.uB, z.w, z.h); gl.uniform2f(f.u.uO, 0, l.y); gl.uniformMatrix3fv(f.u.uM, false, M); gl.uniform2fv(f.u.uLicht, z.licht); gl.uniform4fv(f.u.uF, l.flug); gl.uniform1i(f.u.tK, 0); gl.uniform1i(f.u.tR, 1);
@@ -20018,53 +20019,53 @@ function pkTakt(jetzt) {
     const vor = z.riss; z.riss += (z.ziel - z.riss) * naeher(22); const neu = z.riss - vor; z.glut += ((z.zieht || z.selbst ? 1 : .45) - z.glut) * naeher(8);
     if (z.ende < 0 && neu > .002 && z.riss > -1) { const l = pkLage(); if (Math.random() < neu * 30) pkFunken(z.richt * z.riss * l.S * .955, l.y + l.S * .777, 1);
       z.weg += neu; if (z.weg > .045 && jetzt - z.ticUm > 45) { pkSpiel('riss' + (Math.random() * 4 | 0), pkKlemm(.35 + z.weg * 4), .85 + Math.random() * .35); summ(8); z.ticUm = jetzt; z.weg = 0; } }
-    if (z.ende < 0 && z.riss > .8) { z.ende = 0; z.zieht = false; z.ziel = 1.15; const l = pkLage(); for (let i = -4; i < 5; i++) pkFunken(i * l.S / 4, l.y + l.S * .777, 2, 1.7); pkSpiel('ende'); summ([30, 30, 60]); pack.classList.remove('dunkel'); pack.querySelector('.tipp').textContent = ''; }
+    if (z.ende < 0 && z.riss > .8) { z.ende = 0; z.zieht = false; z.ziel = 1.15; const l = pkLage(); for (let i = -4; i < 5; i++) pkFunken(i * l.S / 4, l.y + l.S * .777, 2, 1.7); pkSpiel('ende'); summ([30, 30, 60]); packBox.classList.remove('dunkel'); packBox.querySelector('.tipp').textContent = ''; }
     if (z.ende >= 0) { z.ende += dt; if (z.ende > .5 && !z.klang) { z.klang = true; pkSpiel('moment'); } if (z.ende > 1.16) return pkFertig(); }
   }
   for (const q of z.funken) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy -= 420 * dt; q.vx *= 1 - dt; q.l -= dt; } z.funken = z.funken.filter(q => q.l > 0);
   pkZeichne(); if (z.ruhe < 12 || z.ende >= 0) pkWeiter();
 }
 const pkWeiter = () => { if (pk?.g && !pk.lauf && !document.hidden) pk.lauf = requestAnimationFrame(pkTakt); };
-function pkPlatz() { const z = pk, k = z.karte.style, b = pkMass() * 1.95; k.width = k.height = b + 'px'; k.left = (z.w - b) / 2 + 'px'; k.top = z.h * .41 - b / 2 + 'px'; k.transform = ''; pack.querySelector('.txt').style.top = z.h * .41 + b / 2 + 28 + 'px'; }
-function pkGroesse() { pk.w = pack.clientWidth; pk.h = pack.clientHeight; pk.dpr = Math.min(devicePixelRatio || 1, 2); pk.cv.width = pk.w * pk.dpr; pk.cv.height = pk.h * pk.dpr; }
+function pkPlatz() { const z = pk, k = z.karte.style, b = pkMass() * 1.95; k.width = k.height = b + 'px'; k.left = (z.w - b) / 2 + 'px'; k.top = z.h * .41 - b / 2 + 'px'; k.transform = ''; z.karte.classList.remove('um'); packBox.querySelector('.txt').style.top = z.h * .41 + b / 2 + 28 + 'px'; }
+function pkGroesse() { pk.w = packBox.clientWidth; pk.h = packBox.clientHeight; pk.dpr = Math.min(devicePixelRatio || 1, 2); pk.cv.width = pk.w * pk.dpr; pk.cv.height = pk.h * pk.dpr; }
 /** Gibt die Grafik sofort frei, das Cover bleibt als normales Bild stehen. */
 function pkGlWeg() { const g = pk.g; cancelAnimationFrame(pk.lauf); pk.lauf = 0; pk.g = null; pk.cv.hidden = true; g?.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 function pkFertig() {
-  const z = pk; if (!z || z.phase === 'fertig') return; z.phase = 'fertig'; pkGlWeg(); pkPlatz(); pack.classList.remove('dunkel'); pack.classList.add('da'); pack.querySelector('.hot').focus({ preventScroll: true });
+  const z = pk; if (!z || z.phase === 'fertig') return; z.phase = 'fertig'; pkGlWeg(); pkPlatz(); packBox.classList.remove('dunkel'); packBox.classList.add('da'); packBox.querySelector('.hot').focus({ preventScroll: true });
   if (!ruhig.matches) z.karte.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
 }
-function pkReissen() { pk.phase = 'reissen'; pk.vy = 0; pack.classList.add('dunkel'); pack.querySelector('.tipp').textContent = tr`Zieh den roten Streifen auf`; pkSpiel('knister', .55); }
+function pkReissen() { pk.phase = 'reissen'; pk.vy = 0; packBox.classList.add('dunkel'); packBox.querySelector('.tipp').textContent = tr`Zieh den roten Streifen auf`; pkSpiel('knister', .55); }
 function packAuf(a) {
   const ac = pk?.ac, ton = pk?.ton, laut = pk?.laut; if (pk) pkGlWeg();
-  pack.innerHTML = `<div class="licht"></div><div class="karte"><div class="hinten"><b>${esc(a.title)}</b>${esc(a.artist)}<ol>${a.tracks.slice(0, 20).map(t => `<li>${esc(t.title)}</li>`).join('')}</ol></div><div class="vorn">${art(srvBig(a.image), a.title, '', '', a.image, true).replace(' loading="lazy"', '')}</div></div><canvas></canvas>
+  packBox.innerHTML = `<div class="licht"></div><div class="karte"><div class="hinten"><b>${esc(a.title)}</b>${esc(a.artist)}<ol>${a.tracks.slice(0, 20).map(t => `<li>${esc(t.title)}</li>`).join('')}</ol></div><div class="vorn">${art(srvBig(a.image), a.title, '', '', a.image, true).replace(' loading="lazy"', '')}</div></div><canvas></canvas>
     <div class="txt"><h2>${esc(a.title)}</h2><p>${esc(a.artist)}, ${plural(a.tracks.length, '{n} Song', '{n} Songs')}</p><div><button class="btn hot" data-act="packplay">${ic('play')}${tr`Abspielen`}</button><button class="btn line" data-act="packtest">${tr`Noch eins`}</button><button class="btn line" data-act="packzu">${tr`Fertig`}</button></div></div>
     <p class="tipp" role="status">${tr`Dreh die Platte mit dem Finger. Tippe sie an, um sie aufzureißen.`}</p><button class="btn line weg" data-act="packweg">${tr`Überspringen`}</button>`;
-  pack.className = ''; pack.style.removeProperty('--pt'); pack.setAttribute('aria-label', tr`Album aufreißen`); if (!pack.open) pack.showModal();
-  const z = pk = { a, ac, ton, laut, cv: pack.querySelector('canvas'), karte: pack.querySelector('.karte'), phase: 'zeigen', t: 0, um: performance.now(), ry: 0, rx: 0, vy: 0, zoom: 0, riss: -1.05, ziel: -1.05, richt: 1, ende: -1, glut: 0, licht: [0, 0], lz: [0, 0], funken: [], ruhe: 0, weg: 0, ticUm: 0, lauf: 0, g: null, st: null };
-  pkGroesse(); pkPlatz(); coverFarbe(a.image).then(f => { if (f && pk === z) pack.style.setProperty('--pt', f.grund); });
+  packBox.className = ''; packBox.style.removeProperty('--pt'); packBox.setAttribute('aria-label', tr`Album aufreißen`); if (!packBox.open) packBox.showModal();
+  const z = pk = { a, ac, ton, laut, cv: packBox.querySelector('canvas'), karte: packBox.querySelector('.karte'), phase: 'zeigen', t: 0, um: performance.now(), ry: 0, rx: 0, vy: 0, zoom: 0, riss: -1.05, ziel: -1.05, richt: 1, ende: -1, glut: 0, licht: [0, 0], lz: [0, 0], funken: [], ruhe: 0, weg: 0, ticUm: 0, lauf: 0, g: null, st: null };
+  pkGroesse(); pkPlatz(); coverFarbe(a.image).then(f => { if (f && pk === z) packBox.style.setProperty('--pt', f.grund); });
   if (ruhig.matches) return pkFertig(); pkTon();
   try { z.g = pkGl(z.cv); } catch { z.g = null; } if (!z.g) return pkFertig();
-  z.cv.addEventListener('webglcontextlost', () => { if (pk === z && z.g) pkFertig(); }); pack.querySelector('.weg').focus({ preventScroll: true }); pkWeiter();
+  z.cv.addEventListener('webglcontextlost', () => { if (pk === z && z.g) pkFertig(); }); packBox.querySelector('.weg').focus({ preventScroll: true }); pkWeiter();
 }
 /** Ein zufälliges Album ab 5 Songs, möglichst nicht zweimal dasselbe. Gibt es keins, dann irgendeins. */
 function packTest() {
   const alle = lib.albums.filter(a => a.tracks.length), viele = alle.filter(a => a.tracks.length >= 5), l = viele.length ? viele : alle, neu = l.filter(a => a.id !== pkWar), w = neu.length ? neu : l;
   if (!w.length) return toast(tr`Füge zuerst ein Album hinzu.`); const a = w[Math.floor(Math.random() * w.length)]; pkWar = a.id; packAuf(a);
 }
-pack.addEventListener('close', () => { if (!pk) return; pkGlWeg(); pk.ac?.close().catch(() => {}); pk = null; pack.replaceChildren(); });
+packBox.addEventListener('close', () => { if (!pk) return; pkGlWeg(); pk.ac?.close().catch(() => {}); pk = null; packBox.replaceChildren(); });
 const pkLicht = e => { pk.lz = [(e.clientX / pk.w - .5) * 2, (.5 - e.clientY / pk.h) * 2]; pk.ruhe = 0; pkWeiter(); };
-pack.addEventListener('pointerdown', e => {
-  const z = pk; if (!z?.g || z.ende >= 0 || z.st || e.button || e.target.closest('button')) return; pack.setPointerCapture(e.pointerId); if (!z.lauf) z.um = performance.now(); pkTon(); pkLicht(e); z.zieht = true;
+packBox.addEventListener('pointerdown', e => {
+  const z = pk; if (!z?.g || z.ende >= 0 || z.st || e.button || e.target.closest('button')) return; packBox.setPointerCapture(e.pointerId); if (!z.lauf) z.um = performance.now(); pkTon(); pkLicht(e); z.zieht = true;
   z.st = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, weg: 0 }; if (z.phase === 'reissen' && z.riss < -1) z.richt = e.clientX > z.w / 2 ? -1 : 1; if (z.phase === 'zeigen') pkSpiel('knister', .5, 1.1);
 });
-pack.addEventListener('pointermove', e => {
+packBox.addEventListener('pointermove', e => {
   const z = pk, s = z?.st; if (!z?.g) return; if (!s) { if (e.pointerType === 'mouse') pkLicht(e); return; } if (e.pointerId !== s.id) return; pkLicht(e);
   const dx = e.clientX - s.lx, dt = Math.max(1, e.timeStamp - s.lt) / 1000, w = dx / pkMass() * 1.1; s.weg = Math.max(s.weg, Math.hypot(e.clientX - s.x, e.clientY - s.y)); s.lx = e.clientX; s.lt = e.timeStamp;
   if (z.phase === 'zeigen') { z.ry += w; z.vy = pkMisch(z.vy, pkKlemm(w / dt, -14, 14), .5); return; }
   const l = pkLage(), x = (e.clientX - z.w / 2) / l.S / .955 * z.richt; if (z.ende < 0 && Math.abs(e.clientY - pkRissY(l)) < l.S * .55 && (x < z.riss + .55 || z.riss > -1)) z.ziel = Math.max(z.ziel, Math.min(x, z.ziel + .6));
 });
-for (const art of ['pointerup', 'pointercancel']) pack.addEventListener(art, e => { const z = pk, s = z?.st; if (!s || e.pointerId !== s.id) return; z.st = null; z.zieht = false; if (z.phase === 'zeigen' && s.weg < 9 && art === 'pointerup') { pkTon(); pkReissen(); } });
-pack.addEventListener('keydown', e => { const z = pk; if (!z?.g || z.ende >= 0 || e.key !== 'ArrowRight' && !(e.key === ' ' && !e.target.closest('button'))) return; e.preventDefault(); e.stopPropagation(); if (z.phase === 'zeigen') pkReissen(); z.selbst = true; z.ruhe = 0; z.um = performance.now(); pkWeiter(); });
+for (const art of ['pointerup', 'pointercancel']) packBox.addEventListener(art, e => { const z = pk, s = z?.st; if (!s || e.pointerId !== s.id) return; z.st = null; z.zieht = false; if (z.phase === 'zeigen' && s.weg < 9 && art === 'pointerup') { pkTon(); pkReissen(); } });
+packBox.addEventListener('keydown', e => { const z = pk; if (!z?.g || z.ende >= 0 || e.key !== 'ArrowRight' && !(e.key === ' ' && !e.target.closest('button'))) return; e.preventDefault(); e.stopPropagation(); if (z.phase === 'zeigen') pkReissen(); z.selbst = true; z.ruhe = 0; z.um = performance.now(); pkWeiter(); });
 document.addEventListener('visibilitychange', () => { if (pk) { pk.um = performance.now(); pkWeiter(); } });
 addEventListener('resize', () => { if (!pk) return; pkGroesse(); pk.phase === 'fertig' ? pkPlatz() : pkWeiter(); });
 /** Fenster am Handy nach unten wegziehen. Oben muss der Inhalt dafür am Anfang stehen. */
