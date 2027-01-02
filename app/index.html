@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-3gWrsr39TL/3zjp48yHyljogL7OicyvwPKMOn8BDgYM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-lSfpcYQWlsjtbCSD9j6tEPBvfKC/HVt6OkGgYlCaRy0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -234,10 +234,15 @@ img.art[data-act]{cursor:zoom-in}
   .hero.alb+.body{padding-top:8px;gap:14px}.hero.alb+.body .row+.row{border-top:1px solid var(--line)}.hero.alb+.body .row{border-radius:0}
 }
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
-#blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;transition:background-color .5s;will-change:transform;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
+#huelle{position:fixed;z-index:10;inset:0;overflow:hidden;pointer-events:none;transform-origin:0 0}#schleier{position:fixed;z-index:9;inset:0;background:#000;opacity:0;pointer-events:none}#schleier[hidden]{display:none}
+#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}
+#blatt .mini,#blatt .grund{position:absolute;inset:0;background:var(--bg);pointer-events:none}#huelle.geht>#blatt{background:none}#blatt .zieher,#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
+#bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
+html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
+#blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda #neu{display:none}
 .zieher{position:absolute;z-index:3;top:calc(var(--top) + 2px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:40px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 4px #0005}
-#blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden}#blatt .cov>.art{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff;transition:transform .25s}#blatt .cov.halt>.art{transform:scale(1.05);transition:transform 2s}#blatt .cov::after{content:"";position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}#blatt img.art[data-act]{cursor:pointer}
+#blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}
 #blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 14px;text-shadow:0 1px 4px #000}
 #blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;width:100%;max-width:520px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right,0px)) calc(var(--bottom) + 8px) max(22px,env(safe-area-inset-left,0px))}
 #blatt .titel{display:flex;align-items:center;gap:10px}#blatt .titel .t{flex:1}#blatt h1{font-size:25px;line-height:1.2;text-wrap:initial}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .ic{background:#ffffff24}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:2}
@@ -245,7 +250,7 @@ img.art[data-act]{cursor:zoom-in}
 #blatt .laut{display:flex;align-items:center;gap:12px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
 #blatt .icons{display:flex;justify-content:space-around}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:27px;height:27px}
 #reihe header{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 40px) var(--g) 10px;touch-action:none}#reihe h2{flex:1}#reihe .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--g) calc(var(--bottom) + 24px);scrollbar-width:none}#reihe .rollt::-webkit-scrollbar{display:none}#reihe [aria-pressed=true]{background:#ffffff33;color:#fff}
-@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov::after{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
+@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov>.vl{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
 @media(max-width:859.98px){
   /* Mini-Player wie Milchglas. Die Unschärfe kostet nur etwas, wenn sich darunter etwas bewegt, deshalb ruht sie, solange der große Player offen ist. */
   #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 6px 22px #0003,inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);touch-action:pan-y}
@@ -278,7 +283,8 @@ img.art[data-act]{cursor:zoom-in}
 <section id="gross" hidden></section>
 <div id="griff" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" hidden></div>
 <div id="toast" role="status"></div>
-<section id="blatt" role="dialog" tabindex="-1" hidden></section>
+<div id="schleier" hidden></div>
+<div id="huelle"><section id="blatt" role="dialog" tabindex="-1" hidden></section></div>
 <section id="reihe" role="dialog" tabindex="-1" hidden></section>
 <dialog id="dlg"></dialog>
 <dialog id="bild"></dialog>
@@ -13720,7 +13726,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Tempo und Tonart für {n} Songs übernommen.": {
     "one": "Tempo and key added for {n} song.",
     "other": "Tempo and key added for {n} songs."
-   }
+   },
+   "Am Handy wächst der kleine Player jetzt fließend zum großen und schrumpft beim Herunterziehen wieder in sich zusammen. Er federt und nimmt den Schwung deines Fingers mit.": "On your phone, the small player now grows smoothly into the big one and shrinks back into itself when you pull it down. It moves like a spring and picks up the speed of your finger.",
+   "Wische den kleinen Player zur Seite, dann fährt der nächste oder vorige Song mit seinem Cover herein.": "Swipe the small player sideways and the next or previous song slides in with its cover.",
+   "Tippe im großen Player am Handy auf das Cover, dann erscheint der Visualizer, und mit einem weiteren Tipp wieder das Cover. Die Großansicht der Cover gibt es nur noch am Computer.": "Tap the cover in the big player on your phone to show the visualizer, and tap again to bring back the cover. Viewing covers at full size is now only available on computers."
   }
  }
 }</script>
@@ -16946,11 +16955,11 @@ function hoerKnopfText() {
 /** Die Leiste unten. Gleiche Kennungen wie bei der Musik, damit die Gestaltung aus dem App-Editor passt. */
 function hoerBar() {
   const w = hoer.w, full = hoerDa() && innerWidth < 860 && !blattAn(), big = $('.play.big'); if (big) big.innerHTML = ic(audio.paused ? 'play' : 'pause'); bar.hidden = full;
-  setz(bar, `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(w.bild, w.titel, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(w.titel)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(w.von)}</span></span></button>
+  spur?.remove(); setz(bar, `<button class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(w.bild, w.titel, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(w.titel)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${esc(w.von)}</span></span></button>
     <button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="hzurueck" aria-label="${tr`15 Sekunden zurück`}">${sprung(-ZURUECK)}</button><button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="hvor" aria-label="${tr`30 Sekunden vor`}">${sprung(VOR)}</button>
     <span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); farbTon(); covDraw({ image: w.bild, title: w.titel }); hoerTick(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
+  dzLayout(bar, 'bar', ic); spurDa(); farbTon(); covDraw({ image: w.bild, title: w.titel }); hoerTick(); document.querySelectorAll('[data-werk]').forEach(r => r.classList.toggle('on', r.dataset.werk === w.id)); const tb = textBox.open && textBox.querySelector('.play'); if (tb) tb.innerHTML = ic(audio.paused ? 'play' : 'pause');
 }
 /** Kapitel holt die App erst, wenn jemand den Player ansieht. */
 function hoerKapHolen() {
@@ -17425,8 +17434,8 @@ const art = (src, name, cls = '', tag = '', statt = '', scharf = false) => {
   const k = vorKey(src), v = vorUrl(k, scharf), spaet = !v && !window.GESTALTEN && covKopien.has(k), fern = !spaet && srvWait(src);
   return `<img${tag} class="art ${cls}" src="${v || (fern || spaet ? NIX : esc(media(src)))}"${spaet ? ' data-vor' : ''}${fern && (!v || scharf) ? ` data-srv="${esc(src)}"` : v && scharf ? ` data-scharf="${esc(src)}"` : ''}${k ? ` data-cov="${esc(k)}"` : ''}${statt && statt !== src ? ` data-statt="${esc(statt)}"` : ''} alt="" loading="lazy" data-l="${esc((name || '?')[0])}">`;
 };
-/** Macht ein Cover antippbar, es öffnet sich dann groß. */
-const zoom = (src, name) => hasPic(src) ? ` data-act="cover"${/^server:/.test(src) ? ` data-gross="${esc(src.replace(/^(server:[\w-]+)\/[bp]\//, '$1/o/'))}"` : ''} data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
+/** Macht ein Cover antippbar, es öffnet sich dann groß. Nur am Computer, am Handy sind die Cover schon groß. */
+const zoom = (src, name) => hasPic(src) && (dzWide.matches || window.GESTALTEN) ? ` data-act="cover"${/^server:/.test(src) ? ` data-gross="${esc(src.replace(/^(server:[\w-]+)\/[bp]\//, '$1/o/'))}"` : ''} data-titel="${esc(name)}" role="button" tabindex="0" aria-label="${tr`Cover groß anzeigen`}"` : '';
 /** Künstler mit Feature Artists, als reiner Text. */
 const byline = t => t.artist + (t.feat?.length ? (isSrv(t) ? ', ' : ' feat. ') + t.feat.map(g => g.name).join(', ') : '');
 /* Am Computer führt jeder Name direkt zur Seite der Künstler*innen. Am Handy läge er mitten auf der Fläche, die einen Song startet, dort bleibt er Text.
@@ -17661,6 +17670,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
   ['1.54', ['Songs in Listen lassen sich am Handy viel geschmeidiger wischen: Die Zeile zieht sich wie ein Gummiband und rutscht dann an ihren Platz. Ziehst du weiter, wachsen die farbigen Felder mit.', 'Die Albumseite am Handy ist aufgeräumter: Sortiert wird über den kleinen Pfeil, und die Angaben zum Album sind kleiner.']],
+  ['1.52', ['Am Handy wächst der kleine Player jetzt fließend zum großen und schrumpft beim Herunterziehen wieder in sich zusammen. Er federt und nimmt den Schwung deines Fingers mit.', 'Wische den kleinen Player zur Seite, dann fährt der nächste oder vorige Song mit seinem Cover herein.', 'Tippe im großen Player am Handy auf das Cover, dann erscheint der Visualizer, und mit einem weiteren Tipp wieder das Cover. Die Großansicht der Cover gibt es nur noch am Computer.']],
   ['1.51', ['Neu in der Bibliothek: Hörbücher. Die App erkennt M4B-Dateien und Alben mit dem Genre „Hörbuch“, vom Gerät, von Navidrome und aus der Bücher-Bibliothek von Jellyfin. Andere Alben ordnest du über die drei Punkte mit „Ist ein Hörbuch“ selbst ein.', 'Der Player merkt sich in jedem Buch die Stelle und zeigt alle Kapitel. Mit einem Tipp setzt du ein Lesezeichen, auf Wunsch mit Notiz, und springst später dorthin zurück.']],
   ['1.50', ['Neu in der Bibliothek: Podcasts. Such nach einem Namen oder füge die RSS-Adresse ein, und die App erkennt, dass es ein Podcast ist.', 'Podcasts haben einen eigenen Player: Er merkt sich bei jeder Folge die Stelle, springt 15 Sekunden zurück und 30 vor, spielt langsamer oder schneller und geht mit dem Sleep-Timer von selbst aus. Kapitel und Transkript zeigt er, wenn der Podcast sie mitliefert.']],
   ['1.49', ['Am Handy füllt ein Album jetzt den ganzen Bildschirm, mit dem Cover bis an den Rand und einer Farbe aus dem Cover.', 'Zieh ein Album am Handy nach unten, dann bist du wieder dort, wo du vorher warst.', 'Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.']],
@@ -18656,13 +18666,13 @@ function drawBar() {
   document.querySelectorAll('.full [data-act=shuffle],#reihe [data-act=shuffle]').forEach(b => b.setAttribute('aria-pressed', me.shuffle));
   if (!t) return;
   const an = namenAn();
-  setz(bar, `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
+  spur?.remove(); setz(bar, `<${an ? 'div role="button" tabindex="0"' : 'button'} class="now" data-act="open" aria-label="${tr`Player öffnen`}">${art(t.image, t.title, '', E('p', 'cover', 'Cover'))}<span data-w><b${E('t', 'titel', 'Songtitel')} class="cut">${esc(t.title)}</b><span${E('t', 'kuenstler', 'Künstler*in')} class="cut">${an ? bylinks(live(t)) : esc(byline(live(t)))}</span></span></${an ? 'div' : 'button'}>
     <button${E('n', 'zufall', 'Zufall')} class="ic wide" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button><button${E('n', 'zurueck', 'Vorheriger Song')} class="ic wide" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button>
     <button${E('n', 'play', 'Play-Knopf')} class="play" data-act="toggle" aria-label="${audio.paused ? tr`Abspielen` : tr`Pause`}">${ic(audio.paused ? 'play' : 'pause')}</button><button${E('n', 'weiter', 'Nächster Song')} class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button>
     <span class="wide" data-w>${repBtn(E('n', 'wiederholen', 'Wiederholen'))}</span><span class="seek wide" data-w><time${E('t', 'zeit', 'Zeit')} data-pos></time><input${E('s', 'position', 'Positionsregler')} type="range" data-seek min="0" max="1000" aria-label="${tr`Position`}"><time${E('t', 'dauer', 'Gesamtdauer')} data-dur></time></span>${me.noSound ? '' : `<span${E('t', 'klang', 'Audioqualität')} class="klang" data-klang></span>`}
     <button${E('n', 'songtext', 'Songtext')} class="ic wide" data-act="text" aria-label="${tr`Songtext`}" title="${tr`Songtext`}">${ic('text')}</button>
     ${ios ? '' : `<input${E('s', 'lautstaerke', 'Lautstärke')} class="vol wide" type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}">`}<div${E('b', 'fortschritt', 'Fortschrittslinie')} class="track"><div class="line"></div></div>`);
-  dzLayout(bar, 'bar', ic); covDraw(t);
+  dzLayout(bar, 'bar', ic); spurDa(); covDraw(t);
   textDraw(); tick(); paintSound(); vizLos(); platteLos(); farbTon();
 }
 /* ---------- Großes Cover ----------
@@ -18779,6 +18789,8 @@ function route() {
   if (h.startsWith('teilen-') && !dz.edit) { history.replaceState(null, '', '#'); route(); return void openGift(h.slice(7)); }
   if (h === 'playing' && hoer) { history.replaceState(history.state, '', '#hoerer'); return route(); } if (h === 'hoerer' && !hoer && now()) { history.replaceState(history.state, '', '#playing'); return route(); }
   if ((h === 'playing' ? now() : h === 'hoerer' && hoer) && blattAn()) return blattRoute();
+  // Liegt die Seite schon richtig darunter, schließt sich erst der Player. Neu gezeichnet wird danach, dann ruckelt nichts.
+  if (blattOffen() && shown === h && !dzWide.matches) return void blattWeg().then(() => { if (!blattOffen() && shown === h && decodeURIComponent(location.hash.slice(1)) === h) seite(h); });
   seite(h); blattWeg();
 }
 /** Zeichnet die Seite zu einer Adresse in #main. */
@@ -19528,10 +19540,20 @@ $('#nav').addEventListener('click', e => {
    Eine gemeinsame Grundlage für alles, was dem Finger folgt: Player und Listen nach unten wegziehen (ziehZu), Mini-Player und Songzeilen zur Seite wischen (wischX).
    Bewegt wird nur mit transform, das kostet am Handy kaum Strom. Mit der Maus geht es in einem schmalen Fenster genauso. */
 const ruhig = matchMedia('(prefers-reduced-motion:reduce)');
-/** Lässt el von seiner Stelle nach „nach“ gleiten, etwa 'translate3d(0,100%,0)'. */
-async function gleiten(el, nach, ms = 250) {
-  const von = getComputedStyle(el).transform; el.getAnimations().forEach(a => a.id === 'gleiten' && a.cancel()); el.style.transform = nach;
-  if (ruhig.matches || !ms || document.hidden) return; const a = el.animate([{ transform: von }, { transform: nach || 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)', id: 'gleiten' });
+/** Eine Feder: Abstand zum Ziel nach t Sekunden. x0 ist der Abstand am Anfang, v0 das Tempo in Punkten je Sekunde, w die Härte, d die Dämpfung (1 schwingt nicht über, darunter wippt es nach). */
+function feder(x0, v0, t, w = 18, d = 1) {
+  if (d >= 1) return (x0 + (v0 + w * x0) * t) * Math.exp(-w * t);
+  const o = w * Math.sqrt(1 - d * d); return Math.exp(-d * w * t) * (x0 * Math.cos(o * t) + (v0 + d * w * x0) / o * Math.sin(o * t));
+}
+/** Widerstand wie bei einem Gummiband: folgt dem Finger erst fast ganz, dann immer weniger, höchstens max Punkte. */
+const gummi = (d, max) => Math.sign(d) * Math.abs(d) * .55 * max / (Math.abs(d) * .55 + max);
+/** Lässt el von seiner Stelle nach „nach“ federn, etwa 'translate3d(0,100%,0)'. v ist das Tempo des Fingers beim Loslassen, in Punkten je Millisekunde. Die Bahn ist vorausberechnet, dann bewegt sie der Grafikchip allein. */
+async function gleiten(el, nach, ms = 400, v = [0, 0]) {
+  const ort = () => { const t = getComputedStyle(el).transform; return t === 'none' ? [0, 0] : (m => [m.e, m.f])(new DOMMatrix(t)); };
+  const von = ort(); el.getAnimations().forEach(a => a.id === 'gleiten' && a.cancel()); el.style.transform = nach;
+  if (ruhig.matches || !ms || document.hidden) return; const ziel = ort(), w = 7400 / ms, n = Math.ceil(ms / 16), bild = [];
+  for (let i = 0; i <= n; i++) { const p = i === n ? ziel : ziel.map((z, j) => { const a = von[j] - z, x = feder(a, v[j] * 1000, ms * i / n / 1000, w); return z + (x * a < 0 ? 0 : x); }); bild.push({ transform: `translate3d(${p[0].toFixed(2)}px,${p[1].toFixed(2)}px,0)` }); }
+  const a = el.animate(bild, { duration: ms, id: 'gleiten' });
   try { await a.finished; } catch { /* neu gegriffen */ }
 }
 /** Beobachtet Finger und Maus auf el. o: start(Ziel) darf es losgehen, passt(dx, dy) ist die Richtung richtig, los(), zug(dx, dy), ende(dx, dy, vx, vy) mit Tempo in Punkten je Millisekunde, halt() abgebrochen. */
@@ -19563,23 +19585,15 @@ function greifen(el, o) {
   });
   el.addEventListener('dragstart', e => { if (z) e.preventDefault(); });
 }
-/** el lässt sich nach unten wegziehen. oben(): steht der Inhalt ganz oben? los(): es geht los. zu(): el ist unten hinausgeglitten. zurueck(): losgelassen, el ist wieder oben. nicht: darauf beginnt kein Ziehen. */
-function ziehZu(el, { oben = () => true, los, zu, zurueck, nicht = '' }) {
-  const heim = async () => { await gleiten(el, ''); zurueck?.(); };
+/** el lässt sich nach unten wegziehen. oben(): steht der Inhalt ganz oben? los(): es geht los. zu(): el ist unten hinausgeglitten. zurueck(): losgelassen, el ist wieder oben. nicht: darauf beginnt kein Ziehen. bahn: eigene Bewegung mit zug(dy), heim(v) und weg(v). */
+function ziehZu(el, { oben = () => true, los, zu, zurueck, nicht = '', bahn }) {
+  const b = bahn || { zug: dy => { el.style.transform = `translate3d(0,${dy}px,0)`; }, heim: v => gleiten(el, '', 400, [0, v]), weg: v => gleiten(el, WEG, 380, [0, v]) };
+  const heim = async (v = 0) => { if (await b.heim(v) !== false) zurueck?.(); };
   greifen(el, {
     start: t => !t.closest('input,select,textarea' + (nicht && ',' + nicht)) && oben(t), passt: (dx, dy) => dy > 0 && dy > Math.abs(dx), los,
-    zug: (dx, dy) => { el.style.transform = `translate3d(0,${Math.max(0, dy)}px,0)`; },
-    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > Math.min(el.offsetHeight, innerHeight) * .25 && vy > -.2 || vy > .5)) { await gleiten(el, 'translate3d(0,100%,0)', 220); zu(); } else heim(); },
-    halt: heim
-  });
-}
-/** Wischen zur Seite. teil(Ziel): was sich mitbewegt, null heißt hier nicht. links und rechts laufen gleich beim Loslassen, damit ein Song ohne Warten startet. */
-function wischX(el, { teil, links, rechts }) {
-  let e = null;
-  greifen(el, {
-    start: t => !!(e = teil(t)), passt: (dx, dy) => Math.abs(dx) > Math.abs(dy), zug: dx => { e.style.transform = `translate3d(${dx}px,0,0)`; e.style.opacity = Math.max(.3, 1 - Math.abs(dx) / 260); },
-    ende: (dx, dy, vx) => { const weit = Math.abs(dx) > 64 || Math.abs(vx) > .5 && dx * vx > 0; e.style.opacity = ''; if (weit) { e.style.transform = ''; (dx < 0 ? links : rechts)(); } else gleiten(e, '', 200); },
-    halt: () => { e.style.opacity = ''; gleiten(e, '', 200); }
+    zug: (dx, dy) => b.zug(Math.max(0, dy)),
+    ende: async (dx, dy, vx, vy) => { if (dy > 0 && (dy > Math.min(el.offsetHeight, innerHeight) * .25 && vy > -.2 || vy > .5)) { if (await b.weg(vy) !== false) zu(); } else heim(vy); },
+    halt: () => heim()
   });
 }
 
@@ -19593,7 +19607,7 @@ const strich = d => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:non
 /** Nur Safari auf dem iPhone bietet einer Website die Auswahl von Lautsprecher und Kopfhörer an. */
 const ausgabe = () => ios && typeof audio.webkitShowPlaybackTargetPicker === 'function';
 function blattHtml(t) {
-  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}" data-act="vizbild" role="button" tabindex="0" aria-label="${tr`Visualizer, nächstes Bild`}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', zoom(t.image, t.title), t.image, true)}</div>
+  return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov" data-act="viz" role="button" tabindex="0" aria-label="${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', '', t.image, true)}</div>
     <div class="unten"><div class="titel"><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
     <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button></div>
@@ -19610,48 +19624,137 @@ function blattRoute() {
   const s = history.state || {}, gemerkt = typeof s.unten === 'string', unten = gemerkt ? s.unten : main.childElementCount && shown !== 'playing' && shown !== 'hoerer' ? shown : '';
   if (!gemerkt) history.replaceState({ unten, vor: !!main.childElementCount && shown !== 'playing' && shown !== 'hoerer' }, '');
   if (!main.childElementCount || shown !== unten) seite(unten);
-  setz(blatt, hoer ? hoerBlatt() : blattHtml(now())); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
+  setz(blatt, (hoer ? hoerBlatt() : blattHtml(now())).replace('loading="lazy"', '')); blattVor(); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
   if (!reihe.hidden) reiheDraw(); reiheSetz(!!history.state?.liste);
-  if (blatt.hidden || blatt.dataset.geht) {
-    const neu = blatt.hidden; delete blatt.dataset.geht; blatt.hidden = false; blattStand(1); if (neu) blatt.style.transform = WEG;
-    gleiten(blatt, '', 320).then(() => { if (!blatt.hidden && !blatt.dataset.geht && !blatt.dataset.zug) blattStand(2); }); blatt.focus({ preventScroll: true });
-  }
+  const neu = blatt.hidden, auf = neu || blatt.dataset.geht;
+  if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); } blattStand(1); }
   drawBar(); mark(); tick(); paintSound();
+  if (auf) { blattKlein(); blattFahrt(VOLL()).then(ok => ok && blattStand(2)); blatt.focus({ preventScroll: true }); }
 }
 /** Schließt die Ebene, nachdem die Adresse gewechselt hat. Ist sie schon hinausgezogen, verschwindet sie nur noch. */
 async function blattWeg() {
   if (blatt.hidden || blatt.dataset.geht) return; blatt.dataset.geht = 1; blattStand(1); reiheSetz(false);
-  if (!dzWide.matches) await gleiten(blatt, WEG, blatt.style.transform === WEG ? 0 : 240);
-  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; blatt.hidden = true; blatt.replaceChildren(); blatt.style.transform = ''; blattStand(0); vizLos(); farbMeta();
+  if (!dzWide.matches && !blatt.dataset.fort) { blattKlein(); await blattFahrt(blattMini(), 0, .8); }
+  if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
+  if (!ruhig.matches && !dzWide.matches) bar.animate([{ boxShadow: '0 0 0 #0000', backgroundColor: 'var(--bg)' }, {}], 220);
 }
+/* Die Bewegung des Players: Der Mini-Player wächst zum großen Player und schrumpft beim Schließen wieder in sich zusammen.
+   Ein Stand sagt, wo die Fläche gerade steht: o oben und u unten (Punkte am Bildschirm), x links, s Breite, c das Cover [x, y, Größe], f wie offen (1 groß, 0 klein), g wie dunkel die Seite dahinter ist, r und rc die Rundung.
+   #huelle schneidet unten ab und #blatt oben. So wächst die Fläche, ohne dass der Browser auch nur einmal neu malen muss. */
+const huel = $('#huelle'), schleier = $('#schleier');
+const VOLL = () => ({ o: 0, u: innerHeight, x: 0, s: 1, c: [0, 0, 1], f: 1, g: .5, r: 44, rc: 44 });
+let blattIst = null, blattLauf = null;
+/** Der Stand, in dem der große Player genau auf dem Mini-Player liegt. Ohne Mini-Player steht er unter dem Bildschirm. */
+function blattMini() {
+  const b = bar.getBoundingClientRect(), a = bar.querySelector('.now .art')?.getBoundingClientRect(), c = blatt.querySelector('.cov');
+  if (bar.hidden || !b.width || !c) return { ...VOLL(), o: innerHeight, u: innerHeight * 2, g: 0 };
+  const s = b.width / innerWidth, k = a?.width ? a.width / s / c.offsetWidth : .12;
+  return { o: b.top, u: b.bottom, x: b.left, s, c: a?.width ? [(a.left - b.left) / s - c.offsetLeft, (a.top - b.top) / s - c.offsetTop, k] : [8, 8, k], f: 0, g: 0, r: 14 / s, rc: 8 / k / s };
+}
+/** Legt das schon geladene kleine Cover unter das große, damit vom ersten Augenblick an ein Bild da ist. */
+function blattVor() {
+  const vl = document.createElement('i'); vl.className = 'vl'; blatt.querySelector('.cov')?.append(vl);
+  const i = blatt.querySelector('.cov>img.art'), k = bar.querySelector('.now img.art'); if (!i || !k?.naturalWidth || !(k.dataset.cov ? k.dataset.cov === i.dataset.cov : k.src === i.src)) return;
+  const v = document.createElement('canvas'), m = Math.min(1, 480 / Math.max(k.naturalWidth, k.naturalHeight)); v.className = 'vor'; v.width = k.naturalWidth * m; v.height = k.naturalHeight * m;
+  try { v.getContext('2d').drawImage(k, 0, 0, v.width, v.height); i.before(v); } catch { /* dann eben gleich das große */ }
+}
+/** Titel und Knöpfe des Mini-Players als Abbild im großen Player. Es blendet beim Öffnen aus und beim Schließen ein. */
+function blattKlein() {
+  blattOhne(); const g = document.createElement('div'); g.className = 'grund'; blatt.prepend(g); if (bar.hidden) return void (blattIst && blattSetz(blattIst)); const m = document.createElement('div'), b = bar.cloneNode(true), c = getComputedStyle(bar), w = bar.offsetWidth; m.className = 'mini'; m.ariaHidden = 'true'; m.inert = true;
+  for (const v of ['--ink', '--bg', '--soft', '--hot', '--on-hot']) m.style.setProperty(v, c.getPropertyValue(v)); m.style.colorScheme = c.colorScheme; m.style.color = c.color;
+  b.style.cssText += `;width:${w}px;height:${bar.offsetHeight}px;transform:scale(${innerWidth / w})`; m.append(b); blatt.prepend(m); if (blattIst) blattSetz(blattIst);
+}
+const blattOhne = () => blatt.querySelectorAll('.mini,.grund').forEach(e => e.remove());
+const zwisch = (a, b, q) => a + (b - a) * q, grenz = x => Math.min(1, Math.max(0, x));
+/** q darf beim Nachfedern über 1 hinausgehen. Das gilt nur für den Ort, nicht für Größe und Deckkraft. */
+function blattMix(a, b, q) {
+  const e = grenz(q), m = {}; for (const k of ['o', 'u']) m[k] = zwisch(a[k], b[k], q); for (const k of ['x', 's', 'f', 'g', 'r', 'rc']) m[k] = zwisch(a[k], b[k], e);
+  m.c = a.c.map((x, i) => zwisch(x, b.c[i], e)); return m;
+}
+/** Was ein Stand für jedes Teil bedeutet. */
+function blattTeile(z) {
+  const H = innerHeight, y = z.u - H * z.s, alle = (w, st) => [...blatt.querySelectorAll(w)].map(e => [e, st]), px = n => n.toFixed(2) + 'px';
+  return [[huel, { transform: `translate3d(${px(z.x)},${px(y)},0) scale(${z.s.toFixed(5)})` }, { borderRadius: px(z.r) }], [blatt, { transform: `translate3d(0,${px((z.o - y) / z.s)},0)` }, { borderRadius: px(z.r) }],
+    ...alle('.cov', { transform: `translate3d(${px(z.c[0])},${px(z.c[1])},0) scale(${z.c[2].toFixed(5)})` }).map(x => [...x, { borderRadius: px(z.rc) }]),
+    ...alle(':scope>.unten,:scope>.zieher', { opacity: grenz((z.f - .4) / .45).toFixed(3) }), ...alle('.grund,.vl', { opacity: grenz(z.f / .4).toFixed(3) }), ...alle('.mini', { opacity: grenz((.7 - z.f) / .2).toFixed(3) }), [schleier, { opacity: z.g.toFixed(3) }]];
+}
+/** Stellt den Player still hin. Ohne Stand räumt es auf. */
+function blattSetz(z) {
+  blattIst = z; huel.classList.toggle('geht', !!z);
+  if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
+}
+/** Hält eine laufende Bewegung an, genau dort, wo sie gerade ist. */
+function blattHalt() {
+  const l = blattLauf; if (!l) return; blattLauf = null; const z = l.a[0] ? l.bei((l.a[0].currentTime || 0) / 1000) : l.von; l.a.forEach(a => a.cancel()); l.ok(false); blattSetz(z);
+}
+/** Federt vom jetzigen Stand zum Stand „nach“. v: Tempo des Fingers in Punkten je Millisekunde. Liefert false, wenn etwas dazwischenkam. */
+function blattFahrt(nach, v = 0, d = 1) {
+  blattHalt(); const von = blattIst || VOLL(), weit = nach.o - von.o, fertig = () => { blattLauf = null; blattSetz(nach); if (nach.f) { blattOhne(); blattSetz(null); schleier.style.opacity = '.5'; } };
+  if (ruhig.matches || document.hidden) { fertig(); return Promise.resolve(true); }
+  const v0 = Math.abs(weit) > 1 ? Math.max(-45, Math.min(12, -v * 1000 / weit)) : 0, bei = t => blattMix(von, nach, (q => d < 1 ? Math.min(1.05, q) : Math.min(1, q))(1 - feder(1, v0, t, 18, d)));
+  return new Promise(ok => {
+    const l = blattLauf = { von, bei, ok, a: [] }; blattSetz(von);
+    // Erst malen, dann bewegen: Sonst verschluckt das Zeichnen des Players auf dem Handy den Anfang der Bewegung.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (blattLauf !== l) return; const ms = 460, n = 29, bilder = []; for (let i = 0; i <= n; i++) bilder.push(blattTeile(i === n ? nach : bei(ms * i / n / 1000)));
+      bilder[0].forEach(([e], j) => { for (const k of [1, 2]) if (bilder[0][j][k]) l.a.push(e.animate(bilder.map(b => b[j][k]), { duration: ms, fill: 'forwards' })); });
+      l.a[0].finished.then(() => { if (blattLauf !== l) return; fertig(); l.a.forEach(a => a.cancel()); ok(true); }, () => {});
+    }));
+  });
+}
+/** Der Finger zieht: Die Fläche folgt ihm, die Seite dahinter wird heller. */
+let blattGriff = null;
+const blattZug = dy => { const g = blattGriff; if (g) blattSetz({ ...g, o: g.o + dy, u: g.u + dy, g: g.g * (1 - Math.min(1, dy / innerHeight)) }); };
 /** „Zurück“, aber nie aus der App hinaus. */
 const blattZurueck = () => { history.state?.vor ? history.back() : location.replace('#' + (history.state?.unten || '')); };
-ziehZu(blatt, { los: () => { blatt.dataset.zug = 1; blattHalt(); blattStand(1); }, zu: () => { delete blatt.dataset.zug; blattZurueck(); }, zurueck: () => { delete blatt.dataset.zug; if (blattOffen() && !blatt.dataset.geht) blattStand(2); } });
+ziehZu(blatt, {
+  los: () => { blattHalt(); blattGriff = blattIst || VOLL(); blattStand(1); blattKlein(); blattSetz(blattGriff); },
+  bahn: { zug: blattZug, heim: v => blattFahrt(VOLL(), v), weg: v => blattFahrt(blattMini(), v, .8) },
+  zu: () => { if (blatt.hidden || blatt.dataset.geht) return; blatt.dataset.fort = 1; blattZurueck(); }, zurueck: () => { if (blattOffen() && !blatt.dataset.geht) blattStand(2); }
+});
 /* Warteschlange: Sie bekommt einen eigenen Eintrag im Verlauf, damit „Zurück“ erst sie und dann den Player schließt. */
 function reiheDraw() { const y = reihe.querySelector('.rollt')?.scrollTop || 0; setz(reihe, reiheHtml()); dropLinks(reihe); reihe.setAttribute('aria-label', tr`Warteschlange`); reihe.querySelector('.rollt').scrollTop = y; }
 async function reiheSetz(auf) {
-  if (auf) { if (!reihe.hidden && !reihe.dataset.geht) return; delete reihe.dataset.geht; if (reihe.hidden) { reihe.hidden = false; reihe.style.transform = WEG; } reiheDraw(); blatt.inert = true; await gleiten(reihe, '', 300); return; }
-  blatt.inert = false; if (reihe.hidden || reihe.dataset.geht) return; reihe.dataset.geht = 1; await gleiten(reihe, WEG, reihe.style.transform === WEG ? 0 : 220);
+  if (auf) { if (!reihe.hidden && !reihe.dataset.geht) return; delete reihe.dataset.geht; if (reihe.hidden) { reihe.hidden = false; reihe.style.transform = WEG; } reiheDraw(); blatt.inert = true; await gleiten(reihe, ''); return; }
+  blatt.inert = false; if (reihe.hidden || reihe.dataset.geht) return; reihe.dataset.geht = 1; await gleiten(reihe, WEG, reihe.style.transform.includes('100%') ? 0 : 380);
   if (reihe.dataset.geht) { delete reihe.dataset.geht; reihe.hidden = true; reihe.replaceChildren(); reihe.style.transform = ''; }
 }
 ziehZu(reihe, { oben: t => !t.closest('.rollt') || reihe.querySelector('.rollt').scrollTop <= 0, nicht: '.grip', zu: () => history.back() });
 addEventListener('popstate', () => { if (location.hash === '#playing' && blattOffen()) reiheSetz(!!history.state?.liste); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !blattOffen() || dlg.open || bild.open || textBox.open) return; reihe.hidden ? blattZurueck() : history.back(); });
-/* Zwei Sekunden auf das Cover drücken wechselt zwischen Cover und Visualizer. Kurzes Tippen bleibt, was es war. */
-const HALT = 2000; let haltUhr = 0, haltVon = null;
-function blattHalt() { clearTimeout(haltUhr); haltUhr = 0; haltVon = null; blatt.querySelector('.cov')?.classList.remove('halt'); }
-blatt.addEventListener('pointerdown', e => {
-  blattHalt(); const c = !hoer && e.target.closest('.cov'); if (!c || e.button || !e.isPrimary || e.target.closest('#vizhin button')) return;
-  haltVon = [e.clientX, e.clientY]; c.classList.add('halt');
-  haltUhr = setTimeout(() => { blattHalt(); navigator.vibrate?.(15); addEventListener('pointerup', () => { wasDrag = true; setTimeout(() => { wasDrag = false; }, 400); }, { once: true }); A.viz(); }, HALT);
-});
-blatt.addEventListener('pointermove', e => { if (haltVon && Math.hypot(e.clientX - haltVon[0], e.clientY - haltVon[1]) > 10) blattHalt(); });
-for (const n of ['pointerup', 'pointercancel', 'pointerleave']) blatt.addEventListener(n, blattHalt);
 blatt.addEventListener('contextmenu', e => { if (e.target.closest('.cov')) e.preventDefault(); });
 /* Mini-Player: nach links wischen spielt den nächsten Song, nach rechts den davor. leisteWisch lässt sich austauschen, etwa für Podcasts. */
 const leisteWisch = { links: skip, rechts: () => { if (me.at > 0) { me.at--; start(); } else { springen(0); hearNew(); } } };
-const leisteTat = (was, von) => { if (hoer) hoerSprung(was === 'links' ? VOR : -ZURUECK); else leisteWisch[was](); const e = bar.querySelector('.now'); if (e && !ruhig.matches) e.animate([{ transform: `translate3d(${von}px,0,0)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' }); };
-wischX(bar, { teil: t => t.closest('#bar .now'), links: () => leisteTat('links', 90), rechts: () => leisteTat('rechts', -90) });
+const leisteTat = was => { if (hoer) hoerSprung(was === 'links' ? VOR : -ZURUECK); else leisteWisch[was](); };
+/* Beim Wischen liegen der Song davor und der danach schon links und rechts bereit und fahren mit dem Finger herein. #spur zeigt alle drei, schneidet vor den Knöpfen ab und bleibt, bis die Bewegung zu Ende ist, auch wenn die Leiste darunter neu gezeichnet wird. */
+let spur = null, spurNr = 0;
+const spurDa = () => { const n = spur && bar.querySelector('.now'); if (n) { n.classList.add('wischt'); n.append(spur); } };
+function spurAn() {
+  const n = bar.querySelector('.now'), x = n.offsetLeft, knopf = bar.querySelector('.play')?.offsetLeft || bar.offsetWidth, echt = [...n.children].filter(e => e.id !== 'spur');
+  // Jeder Teil ist ein Abbild des jetzigen, mit anderem Cover und Text. So passt er auch zu einer eigenen Anordnung aus dem App-Editor.
+  const teil = (t, wo) => {
+    const d = document.createElement('div'); d.className = 'teil'; d.style.cssText = `left:${wo}%;padding-left:${x}px`; d.append(...echt.map(e => e.cloneNode(true))); if (!t) return d;
+    const a = d.querySelector('.art'), b = d.querySelector('b'), w = d.querySelector('span span'); if (b) b.textContent = t.title; if (w) w.textContent = byline(t);
+    if (a) { const k = document.createElement('template'); k.innerHTML = art(t.image, t.title, '', '', '', true).replace('loading="lazy"', ''); const neu = k.content.firstChild; delete neu.dataset.scharf; for (const x of ['e', 'k', 'n']) if (a.dataset[x]) neu.dataset[x] = a.dataset[x]; neu.style.cssText = a.style.cssText; a.replaceWith(neu); } return d;
+  };
+  const j = hoer ? -1 : naechster(), da = j >= 0 ? me.queue[j] : null, vor = !hoer && me.at > 0 ? me.queue[me.at - 1] : null, zug = document.createElement('div');
+  spur?.remove(); spur = document.createElement('div'); spur.id = 'spur'; spur.ariaHidden = 'true'; spur.style.cssText = `left:${-x}px;width:${knopf - 4}px`; spur.append(zug);
+  zug.append(teil(null, 0)); if (vor) zug.append(teil(live(vor), -100)); if (da) zug.append(teil(live(da), 100));
+  spur.links = !!da; spur.rechts = !!vor; spurNr++; spurDa();
+}
+async function spurHin(nach, v) {
+  const nr = spurNr, s = spur; await gleiten(s.firstChild, nach, 420, [v, 0]); if (nr !== spurNr) return;
+  s.remove(); spur = null; bar.querySelector('.now')?.classList.remove('wischt');
+}
+greifen(bar, {
+  start: t => t.closest('#bar .now'), passt: (dx, dy) => Math.abs(dx) > Math.abs(dy), los: spurAn,
+  zug: dx => { spur.firstChild.style.transform = `translate3d(${spur[dx < 0 ? 'links' : 'rechts'] ? dx : gummi(dx, 90)}px,0,0)`; },
+  ende: (dx, dy, vx) => {
+    const was = dx < 0 ? 'links' : 'rechts', weit = Math.abs(dx) > 64 || Math.abs(vx) > .5 && dx * vx > 0;
+    spurHin(weit && spur[was] ? `translate3d(${dx < 0 ? -100 : 100}%,0,0)` : '', vx); if (weit) leisteTat(was);     // der Song startet sofort, die Bewegung läuft daneben
+  },
+  halt: () => spurHin('', 0)
+});
 /* Die App nimmt am Handy den sanften Ton des laufenden Covers an, der Player die kräftige Farbe. Ohne lesbares Cover bleibt alles in den Farben der App. */
 let tonFuer = null, tonJetzt = null;
 function farbTon() {
@@ -19854,7 +19957,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 addEventListener('hashchange', route);
 let device = dzDevice();
 addEventListener('resize', () => {
-  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { reihe.hidden = blatt.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
+  if (device !== dzDevice()) { device = dzDevice(); tonFuer = null; if (dzWide.matches && blattOffen()) { blattHalt(); blattSetz(null); delete blatt.dataset.geht; reihe.hidden = blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); reihe.replaceChildren(); blattStand(0); } if ($('#hits')) searchText = $('#q').value; return route(); }
   if (/^#(playing|hoerer)$/.test(location.hash)) drawBar(); else dzLayout(bar, 'bar', ic);
   dzLayout($('#nav'), 'nav', ic); dzLayout(main, screen, ic);
 });
