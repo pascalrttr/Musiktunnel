@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Nur zum Anlegen des App-Symbols auf dem iPhone. Das iPhone merkt sich beim Anlegen, ob die App bis hinter die Uhrzeit reicht, und ändert es später nie mehr.
+     Die App selbst kommt in Safari zuerst aus dem Speicher (sw.js) und kann dort eine alte Fassung sein. Diese Seite speichert sw.js nicht, sie ist immer aktuell.
+     Das Symbol öffnet die App, denn start_url in app.webmanifest zeigt auf den Ordner darüber. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NAyLrxFl8sACJldd1kU2imcEbSS3XUGkX1po6RwwHyA=' 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Musiktunnel aufs iPhone</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe3ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12324a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Tunnel">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<link rel="icon" href="../icon-512.png">
+<script>
+// Öffnet das Symbol doch einmal diese Seite, geht es gleich weiter zur App.
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('../');
+if (!/^de/i.test(navigator.language)) document.documentElement.lang = 'en';
+if (/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(navigator.userAgent)) document.documentElement.classList.add('fremd');
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#bfe3ff;--ink:#12283a;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#12324a;--ink:#eef6fc;--card:#1d4563}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 96px)}
+main{max-width:460px;margin:0 auto;display:grid;gap:18px}
+img{width:76px;height:76px;border-radius:17px}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em}
+ol{list-style:none;padding:0;display:grid;gap:10px;counter-reset:n}
+li{background:var(--card);border-radius:16px;padding:14px 16px 14px 54px;position:relative;counter-increment:n}
+li::before{content:counter(n);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:15px;line-height:26px;text-align:center}
+svg{width:22px;height:22px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.warn{display:none;background:#ffd84d;color:#2b2200;border-radius:16px;padding:14px 16px}
+.fremd .warn{display:block}
+a{color:inherit}
+html[lang=de] div[lang=en],html[lang=en] div[lang=de]{display:none}
+div{display:grid;gap:18px}
+</style>
+</head>
+<body>
+<main>
+<img src="../icon-512.png" alt="">
+<div lang="de">
+<h1>Musiktunnel auf deinen Startbildschirm</h1>
+<p class="warn"><b>Bitte öffne diese Seite in Safari.</b> Nur von dort ist sicher, dass die App den ganzen Bildschirm nutzt.</p>
+<ol>
+<li>Tippe in Safari auf Teilen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg>. Siehst du das Zeichen nicht, tippe zuerst auf die drei Punkte.</li>
+<li>Wähle „Zum Home-Bildschirm“.</li>
+<li>Tippe auf „Hinzufügen“. Gibt es den Schalter „Als Web-App öffnen“, lass ihn an.</li>
+<li>Öffne das neue Symbol. Die App reicht jetzt bis hinter die Uhrzeit.</li>
+</ol>
+<p><b>Du hast schon ein Symbol?</b> Lass es erst einmal stehen. Das neue Symbol beginnt leer. Speichere in der alten App unter „Einstellungen“ eine Sicherung und lade sie in der neuen. Zugänge zu Servern und Downloads richtest du neu ein. Lösch das alte Symbol erst, wenn in der neuen App alles da ist.</p>
+</div>
+<div lang="en">
+<h1>Musiktunnel on your Home Screen</h1>
+<p class="warn"><b>Please open this page in Safari.</b> Only then is it certain that the app uses the whole screen.</p>
+<ol>
+<li>In Safari, tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg>. If you can’t see it, tap the three dots first.</li>
+<li>Choose “Add to Home Screen”.</li>
+<li>Tap “Add”. If there is a switch “Open as Web App”, leave it on.</li>
+<li>Open the new icon. The app now reaches behind the clock.</li>
+</ol>
+<p><b>Already have an icon?</b> Keep it for now. The new icon starts empty. In the old app, save a backup under “Settings” and load it in the new one. You will need to set up server logins and downloads again. Delete the old icon only when everything is there.</p>
+</div>
+</main>
+</body>
+</html>

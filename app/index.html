@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-UjaWDwV2OaROYK44+X04OMbcx0DcaYTxveZYn4FjTEc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-VOyndlX9KLTAyX2FyK+CpFQR4CVWpLuKAFh0fdCsmAQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -223,39 +223,49 @@ img.art[data-act]{cursor:zoom-in}
 /* Albumseite am Handy: Das Cover füllt die Breite bis ganz nach oben und läuft in die Grundfarbe aus. */
 @media(max-width:859.98px){
   .row.song:not([data-q]){touch-action:pan-y}
-  .albzug{background:var(--bg)}.albzug #main{position:relative;overflow:clip;z-index:1;min-height:100dvh;background:var(--bg);border-radius:26px 26px 0 0}#drunter{position:fixed;inset:0;overflow:hidden;background:var(--bg)}#drunter>div{min-height:100%;position:relative}
+  .albzug{background:var(--bg)}.albzug #main{position:relative;overflow:clip;z-index:1;min-height:100dvh;background:var(--bg);border-radius:26px 26px 0 0}#drunter{position:fixed;inset:0;overflow:hidden;background:var(--bg)}#drunter>div{min-height:100%;position:relative}#drunter>b{position:absolute;inset:0;background:#000;opacity:0}
+  #flug,#platte{position:fixed;inset:0;overflow:hidden;pointer-events:none}#flug{z-index:2}#flug,#flug>*,#flug>.bild>*,#platte>*,.fliegt #main{will-change:transform,opacity}.fliegt #main{background:none;border-radius:0;transform-origin:0 0}
+  :is(#flug,#platte)>:is(b,i,.bild,.text){position:absolute;inset:0 auto auto 0;width:100%;transform-origin:0 0}:is(#flug,#platte)>b{height:100%;background:#000}:is(#flug,#platte)>i{height:100%;border-radius:18px}#flug>.bild{overflow:hidden}#flug>.bild>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}#flug .aus{-webkit-mask-image:linear-gradient(#000 88%,transparent 99%);mask-image:linear-gradient(#000 88%,transparent 99%)}#flug>.text{min-height:100%}#flug>.alt{position:absolute;inset:0;background:var(--bg)}#flug>.alt>div{min-height:100%;position:relative}
   .gefaerbt{background:var(--bg);color:var(--ink)}
   .wi{position:relative;border-radius:0}.wi>*,.wk button,.wk button>span{will-change:transform}
   .wk{position:absolute;inset:0 auto;overflow:hidden;pointer-events:none}
   .wk button{position:absolute;inset:0 auto 0 100%;width:100%;padding:0;background:var(--hot);color:var(--on-hot);pointer-events:auto}.wk.li button{inset:0 100% 0 auto}.wk button+button{background:var(--ink);color:var(--bg)}.wk:not(.li) button:last-child,.wk.li button:first-child{z-index:1}
   .wk button>span{position:absolute;inset:0 auto 0 0;width:92px;padding:0 4px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;line-height:1.1;font-weight:600;text-align:center}.wk.li button>span{inset:0 0 0 auto}.wk svg{width:22px;height:22px}
-  .hero.alb{padding:0 0 18px;background:none;gap:0;position:relative}.alb .in{gap:0}
-  .alb .in>.art{width:100%;border-radius:0!important;box-shadow:none;font-size:96px;background:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.alb .in>div.art{background:var(--hover)}
-  .alb>.ic{position:absolute;z-index:1;top:calc(var(--top) + 10px);left:var(--g);margin:0;background:#0009;color:#fff}.alb>.ic.mehr{left:auto;right:var(--g)}
-  .alb .tx{padding:8px var(--g) 0;text-align:center;justify-items:center;gap:6px}.alb h1{font-size:clamp(26px,8vw,34px)}
-  .alb .reihe{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;margin-top:10px}.alb .reihe .btn{flex:1;min-height:52px;border-radius:26px;font-size:17px}
-  .alb .reihe .ic{width:52px;height:52px;background:color-mix(in srgb,currentColor 15%,transparent)}.alb .lad{display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;overflow:hidden}.alb .ladestand:empty{display:none}
-  .alb .tx>p:not(.by):not(.feat){font-size:12.5px;line-height:1.3}.albsort{display:flex;justify-content:flex-end;margin:-6px 0 -10px}.albsort label{position:relative;display:grid;place-items:center;width:44px;height:36px;color:var(--soft)}.albsort svg{width:20px;height:20px;pointer-events:none}.albsort .an{color:var(--hot)}.albsort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.albsort label:focus-within:has(:focus-visible){outline:2px solid currentColor;border-radius:10px}
-  .hero.alb+.body{padding-top:8px;gap:14px}.hero.alb+.body .row+.row{border-top:1px solid var(--line)}.hero.alb+.body .row{border-radius:0}
+  /* Maße aus Bienes Vorlage, gemessen bei 375 Punkten Breite. --a ist ein solcher Punkt, so bleibt die Aufteilung auf jedem Handy gleich. */
+  .hero.alb,.hero.alb+.body{--a:calc(min(100vw,480px)/375)}
+  .hero.alb{padding:0;background:none;gap:0;position:relative}.alb .in{gap:0}
+  .alb .in>.art{width:100%;border-radius:0!important;box-shadow:none;font-size:96px;background:none;-webkit-mask-image:linear-gradient(#000 88%,transparent 99%);mask-image:linear-gradient(#000 88%,transparent 99%)}.alb .in>div.art{background:var(--hover)}
+  .hero.alb>.ic{position:absolute;z-index:1;top:calc(var(--top) + 11*var(--a));left:calc(16*var(--a));width:calc(34*var(--a))!important;height:calc(34*var(--a));min-width:0;min-height:0;padding:0;margin:0;background:#0009;color:#fff}.alb>.ic svg{width:60%;height:60%}.alb>.ic::after{content:"";position:absolute;inset:-7px}.alb>.ic.mehr{left:auto;right:calc(16*var(--a))}
+  .alb .tx{position:relative;padding:calc(11.6*var(--a)) calc(21.7*var(--a)) 0;text-align:center;justify-items:center;gap:0}
+  .alb h1{font-size:calc(28*var(--a));line-height:calc(34*var(--a));font-weight:650;text-wrap:balance}.alb .by{font-size:calc(17*var(--a));line-height:calc(22*var(--a));font-weight:550;color:var(--soft);margin-top:calc(2.1*var(--a))}.alb .feat{font-size:calc(13*var(--a));line-height:1.3;margin-top:calc(2*var(--a))}
+  .alb .ang{position:relative;width:100%;padding:0 calc(32*var(--a));margin-top:calc(6.4*var(--a));font-size:calc(12.3*var(--a));line-height:calc(16*var(--a));text-wrap:balance}
+  .alb .reihe{display:flex;align-items:center;gap:calc(12*var(--a));width:100%;margin-top:calc(15.2*var(--a))}.alb .reihe .btn{flex:1;min-height:calc(44*var(--a));padding:0 12px;border-radius:calc(22*var(--a));font-size:calc(17*var(--a));font-weight:600;gap:calc(9*var(--a))}.alb .reihe .btn svg{width:calc(18*var(--a));height:calc(18*var(--a))}
+  .alb .reihe .ic{width:calc(44*var(--a));height:calc(44*var(--a));background:color-mix(in srgb,currentColor 15%,transparent)}.alb .reihe .ic svg{width:calc(21*var(--a));height:calc(21*var(--a))}.alb .lad{display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;overflow:hidden}.alb .ladestand{font-size:calc(12.3*var(--a));margin-top:calc(8*var(--a))}.alb .ladestand:empty{display:none}
+  .albsort{position:absolute;right:0;top:50%;margin:-18px calc(-8*var(--a)) 0 0}.albsort label{position:relative;display:grid;place-items:center;width:44px;height:36px;color:var(--soft)}.albsort svg{width:calc(17*var(--a));height:calc(17*var(--a));pointer-events:none}.albsort .an{color:var(--hot)}.albsort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.albsort label:focus-within:has(:focus-visible){outline:2px solid currentColor;border-radius:10px}
+  .hero.alb+.body{padding-top:calc(19.7*var(--a));gap:14px}.hero.alb+.body #lhits>.list{margin:0 calc(-1*var(--g))}
+  .hero.alb+.body #lhits .row{position:relative;gap:0;border-radius:0}.hero.alb+.body #lhits .row+.row::before{content:"";position:absolute;inset:0 0 auto calc(16*var(--a));height:1px;background:var(--line)}
+  .hero.alb+.body #lhits .go{gap:0;padding:0;min-height:calc(52*var(--a))}.hero.alb+.body #lhits .n{width:calc(43*var(--a));margin-right:calc(9*var(--a));text-align:right;font-size:calc(12.5*var(--a));font-variant-numeric:tabular-nums}
+  .hero.alb+.body #lhits .t b{font-size:calc(17*var(--a));line-height:calc(20*var(--a));font-weight:550}.hero.alb+.body #lhits .t span{font-size:calc(13*var(--a));line-height:calc(16*var(--a));margin-top:calc(.5*var(--a))}
+  .hero.alb+.body #lhits time{font-size:calc(12.5*var(--a));margin-left:8px}.hero.alb+.body #lhits .row>.ic{width:calc(46*var(--a));height:calc(52*var(--a));padding:0;color:var(--soft)}.hero.alb+.body #lhits .row>.ic svg{width:calc(19*var(--a));height:calc(19*var(--a))}
 }
 /* Player am Handy: #blatt liegt über der ganzen App, #reihe (Warteschlange) noch darüber. --pf ist die Farbe aus dem Cover. */
 #huelle{position:fixed;z-index:10;inset:0;overflow:hidden;pointer-events:none;transform-origin:0 0}#schleier{position:fixed;z-index:9;inset:0;background:#000;opacity:0;pointer-events:none}#schleier[hidden]{display:none}
-#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}#huelle.durch>#blatt{pointer-events:none}#bar.fort{opacity:0}
-#blatt .mini,#blatt .grund{position:absolute;inset:0;background:var(--bg);pointer-events:none}#huelle.geht>#blatt{background:none}#blatt .zieher,#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
+#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov,#schleier{will-change:transform,opacity}#huelle,#blatt,#blatt .cov{border-radius:0;transition:border-radius .16s,background-color .5s}#huelle.geht,#huelle.geht>#blatt,#huelle.geht .cov{border-radius:44px}#huelle.durch>#blatt{pointer-events:none}#blatt .mini>i{position:absolute;inset:0;background:var(--bg)}#blatt .mini #bar{will-change:opacity}
+#blatt .mini,#blatt .grund{position:absolute;inset:0;pointer-events:none}#blatt .grund{background:var(--bg)}#huelle.geht>#blatt{background:none;transition:none}#blatt .unten,#blatt .cov{z-index:1}#blatt .unten{position:relative}#blatt .mini #bar{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}#blatt .mini .art{visibility:hidden}html.blattda body>#bar{opacity:0}
 #bar .now.wischt{position:relative}#bar .now.wischt>:not(#spur){visibility:hidden}#spur{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}#spur>div{height:100%;position:relative;will-change:transform}#spur .teil{position:absolute;inset:0;display:flex;align-items:center;gap:10px}#spur .teil>span{min-width:0;flex:1}
 html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
 #blatt,#reihe{--ink:#fff;--soft:#ffffffc4;--line:#ffffff2e;--hover:#ffffff1c;--hot:#fff;--on-hot:#191718;--bg:var(--pf,#2a2627);--sky:#ffffff1c;--link:#fff;color:#fff;background:var(--pf,#2a2627);position:fixed;z-index:10;inset:0;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #blatt[hidden],#reihe[hidden]{display:none}#blatt{touch-action:none;pointer-events:auto;position:absolute;display:flex;flex-direction:column;outline:0}#reihe{z-index:11;transition:background-color .5s;will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr);outline:0}html.blattda{overflow:hidden}html.blattda #toast{z-index:12;bottom:calc(var(--bottom) + 84px)}html.blattda :is(#neu,#packneu){display:none}
-.zieher{position:absolute;z-index:3;top:calc(var(--top) + 2px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:40px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 4px #0005}
-#blatt .cov{position:relative;flex:0 1 auto;height:min(108vw,54%,100% - 304px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:45% 0 -1px;background:linear-gradient(#0000,var(--pf,#2a2627));pointer-events:none}
-#blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 14px;text-shadow:0 1px 4px #000}
-#blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;width:100%;max-width:520px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right,0px)) calc(var(--bottom) + 8px) max(22px,env(safe-area-inset-left,0px))}
-#blatt .titel{display:flex;align-items:center;gap:10px}#blatt .titel .t{flex:1}#blatt h1{font-size:25px;line-height:1.2;text-wrap:initial}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .ic{background:#ffffff24}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:2}
-#blatt .ctl{display:flex;justify-content:space-around;align-items:center}#blatt .ctl .ic{width:64px;height:64px}#blatt .ctl .ic svg{width:40px;height:40px}#blatt .play.big{background:none;color:#fff;width:76px;height:76px}#blatt .play.big svg{width:58px;height:58px}
-#blatt .laut{display:flex;align-items:center;gap:12px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
-#blatt .icons{display:flex;justify-content:space-around}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:27px;height:27px}
+.zieher{position:absolute;z-index:3;top:calc(var(--top) + 6px);left:50%;translate:-50% 0;width:88px;height:32px;display:grid;place-items:center}.zieher::before{content:"";width:36px;height:5px;border-radius:3px;background:#ffffffb0;box-shadow:0 0 5px #0006}
+#blatt .cov{position:relative;flex:0 1 auto;height:min(124vw,56%,100% - 262px);min-height:0;overflow:hidden;transform-origin:0 0}#blatt .cov[data-act]{cursor:pointer}#blatt .cov>.art,#blatt .cov>.vor{width:100%;height:100%;aspect-ratio:auto;border-radius:0!important;font-size:110px;background:#ffffff14;color:#fff}#blatt .cov>.vor{position:absolute;inset:0;object-fit:cover}#blatt .cov>.vor+.art{position:relative;background:none}#blatt .cov>.vl{position:absolute;z-index:1;inset:84% 0 -1px;background:linear-gradient(#0000,color-mix(in srgb,var(--pf,#2a2627) 66%,transparent) 46%,var(--pf,#2a2627) 94%);pointer-events:none}
+#blatt #vizhin{position:absolute;z-index:2;inset:auto 24px 66px;text-shadow:0 1px 4px #000}
+#blatt .unten{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:520px;margin:-47px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) max(15px,var(--bottom) + 15px) max(16px,env(safe-area-inset-left,0px))}#blatt .unten>*{flex:none}
+#blatt .titel{display:flex;align-items:center;gap:8px;min-height:54px}#blatt .titel .t{flex:1;min-width:0;padding-top:4px}#blatt h1{font-size:20px;line-height:28px;text-wrap:initial;text-shadow:0 0 10px var(--pf,#2a2627)}#blatt .titel .t>:not(h1){color:var(--soft)}#blatt .titel .t>a{font-size:15.5px;line-height:26px}#blatt .titel .ic{width:44px;height:44px;background:#0006}#blatt .titel .ic svg{width:25px;height:25px}#blatt :is([data-seek],[data-vol])::-webkit-slider-runnable-track{height:5px}#blatt :is([data-seek],[data-vol])::-moz-range-track{height:5px}#blatt .seek{margin-top:clamp(4px,1.7vh,16px)}#blatt .seek>div{margin-top:0}#blatt .seek span{font-size:12px;color:var(--soft)}#blatt :is([data-seek],[data-vol]):not(.kz)::-webkit-slider-thumb{background:none}#blatt :is([data-seek],[data-vol]):not(.kz)::-moz-range-thumb{background:none}#blatt .titel .ic[aria-pressed=true]{color:#fff}#blatt .titel .ic[aria-pressed=false] svg{fill:none;stroke:currentColor;stroke-width:1.6}
+#blatt .ctl{display:flex;justify-content:space-between;align-items:center;margin:auto 0;padding:0 6.3%;position:relative;top:-3px}#blatt .ctl .ic{width:64px;height:64px}#blatt .ctl .ic svg{width:36px;height:36px}#blatt .ctl .ic .doppel{width:38px;height:22px;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#blatt .play.big{background:none;color:#fff;width:76px;height:76px}#blatt .play.big svg{width:54px;height:54px}
+#blatt .laut{margin-bottom:auto;position:relative;top:-4px;padding:0 2px;display:flex;align-items:center;gap:14px;color:var(--soft)}#blatt .laut svg{width:18px;height:18px}#blatt .laut input{display:block;color:#fff}
+#blatt .icons{margin-top:auto;padding:0 16%;display:flex;justify-content:space-between}#blatt .icons .ic{width:52px;height:48px;color:var(--soft)}#blatt .icons svg{width:25px;height:25px;stroke-width:1.7!important}
 #reihe header{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 40px) var(--g) 10px;touch-action:none}#reihe h2{flex:1}#reihe .rollt{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--g) calc(var(--bottom) + 24px);scrollbar-width:none}#reihe .rollt::-webkit-scrollbar{display:none}#reihe [aria-pressed=true]{background:#ffffff33;color:#fff}
-@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .cov>.vl{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
+@media(max-width:859.98px) and (orientation:landscape) and (max-height:520px){#blatt{flex-direction:row}#blatt .zieher{left:22%}#blatt .cov{width:44%;height:100%;flex:none}#blatt .unten{margin-top:0;padding-top:12px}#blatt .cov>.vl{inset:0 -1px 0 50%;background:linear-gradient(90deg,#0000,var(--pf,#2a2627))}}
 @media(max-width:859.98px){
   /* Mini-Player wie Milchglas. Die Unschärfe kostet nur etwas, wenn sich darunter etwas bewegt, deshalb ruht sie, solange der große Player offen ist. */
   #bar{background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 6px 22px #0003,inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);touch-action:pan-y}
@@ -264,7 +274,7 @@ html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
   /* Songtext in derselben Farbe wie der Player */
   #texte{--ink:#fff;--bg:var(--pf,#2a2627);--sky:var(--pf,#2a2627);--hot:#fff;--on-hot:#191718;color-scheme:dark}
   /* Als App auf dem iPhone liegt die Uhr über der Seite und ist immer weiß. Bei hellen Seiten bekommt sie einen dunklen Streifen. Seiten mit Cover bis ganz oben setzen html.randlos. */
-  html.oben:not(.randlos) body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:var(--top);background:light-dark(var(--pf,#2a2627),transparent)}
+  html.oben:not(.randlos) body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:var(--top);background:linear-gradient(light-dark(var(--pf,#2a2627),color-mix(in srgb,var(--bg) 88%,transparent)) 55%,light-dark(var(--pf,#2a2627),transparent));pointer-events:none}
 }
 /* Warteschlange und Suche am Computer: zwei Kästen rechts. Die Warteschlange schiebt die Seite zur Seite, erst im schmalen Fenster liegt sie darüber. */
 #wq,#msuche{display:none}
@@ -12796,6 +12806,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dieses Album ist neu und noch verpackt. Reiß es auf, dann gehört es richtig zu deiner Bibliothek.": "This album is new and still wrapped. Unwrap it to make it a real part of your library.",
    "Neue Alben verpacken": "Wrap new albums",
    "Veröffentlichen Künstler*innen, denen du folgst, etwas Neues, liegt es verpackt in deiner Bibliothek. Du hörst es, sobald du es aufgerissen hast. Folgst du mehr als 20 Künstler*innen, kommen nur noch Alben ab 5 Songs verpackt an. Schaltest du das aus, ist alles sofort offen.": "When artists you follow release something new, it arrives wrapped in your library. You can listen once you’ve unwrapped it. If you follow more than 20 artists, only albums with 5 or more songs arrive wrapped. If you turn this off, everything is open right away.",
+   "Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.": "On your phone, an album now grows out of its cover, just like the player grows out of the mini player. When you go back, it shrinks into it again.", "Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.": "Covers on “Discover” stay in place and no longer flash. The player also opens and closes without flickering.",
+   "Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.": "Pages on your phone now change with a soft transition. Nothing flashes or suddenly jumps into view anymore.", "Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.": "Singles and small releases now arrive wrapped too. Once you follow more than 20 artists, it’s only albums with 5 or more songs.",
    "Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.": "Singles and small releases now arrive wrapped too. Once you follow more than 20 artists, it’s only albums with 5 or more songs.",
    "Tippe das Album an, um es aufzureißen.": "Tap the album to start unwrapping.",
    "Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.": "The test opening now also works when your device is set to “Reduce Motion”.",
@@ -13826,6 +13838,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Songs in Listen lassen sich am Handy viel geschmeidiger wischen: Die Zeile zieht sich wie ein Gummiband und rutscht dann an ihren Platz. Ziehst du weiter, wachsen die farbigen Felder mit.": "Swiping songs in lists on your phone is much smoother: the row stretches like a rubber band and then slips into place. Keep pulling and the coloured areas grow with it.",
    "Die Albumseite am Handy ist aufgeräumter: Sortiert wird über den kleinen Pfeil, und die Angaben zum Album sind kleiner.": "The album page on your phone is tidier: sort with the small arrow, and the album details are smaller.",
    "Wie auf dem Album": "As on the album",
+   "Die Albumseite am Handy ist neu aufgeteilt: kleinere Knöpfe, engere Zeilen, und unter jedem Song steht, von wem er ist. Der Pfeil zum Sortieren sitzt jetzt neben den Angaben zum Album.": "The album page on your phone has a new layout: smaller buttons, tighter rows, and each song shows who it is by. The sort arrow now sits next to the album details.",
    "Wische am Handy einen Song nach links für „Als Nächstes“ und „Warteschlange“ oder nach rechts für „Zu Playlist“ und „Herunterladen“.": "On your phone, swipe a song left for “Play next” and “Add to queue”, or right for “Add to playlist” and “Download”.",
    "Nur Tempo und Tonart": "Tempo and key only",
    "Überträgt nur, was die App am Computer gemessen hat. Bibliothek, Playlists und Lieblingssongs bleiben auf beiden Geräten, wie sie sind.": "Transfers only what the app has measured on a computer. Your library, playlists and liked songs stay as they are on both devices.",
@@ -13842,6 +13855,15 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     "one": "Tempo and key added for {n} song.",
     "other": "Tempo and key added for {n} songs."
    },
+   "Bereich um die Uhrzeit nutzen": "Use the area around the clock",
+   "Dein Symbol stammt von einer älteren Fassung, deshalb bleibt der Bereich um die Uhrzeit leer. So legst du es neu an:": "Your icon comes from an older version, so the area around the clock stays empty. Here is how to add it again:",
+   "Tippe hier in den Einstellungen auf „Sicherung speichern“.": "Tap “Save backup” here in the settings.",
+   "Öffne in Safari die Adresse musiktunnel.de/app/iphone und folge den Schritten dort.": "In Safari, open the address musiktunnel.de/app/iphone and follow the steps there.",
+   "Öffne die App in Safari und lade die Seite zweimal neu. Dann ist sicher die neueste Fassung da.": "Open the app in Safari and reload the page twice. That makes sure you have the latest version.",
+   "Öffne das neue Symbol und lade dort die Sicherung. Zugänge zu Servern und Downloads richtest du neu ein.": "Open the new icon and load the backup there. You will need to set up server logins and downloads again.",
+   "Lösch das alte Symbol erst, wenn im neuen alles da ist.": "Only delete the old icon once everything is in the new one.",
+   "Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.": "The big player on your phone has a new layout: the cover is larger, and text, sliders and buttons are finer with more room. Nothing flashes any more when it opens.",
+   "Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.": "In the iPhone app, the cover now reaches behind the clock. If that area stays empty for you, the settings under “Version” show you how to add the icon again.",
    "Am Handy wächst der kleine Player jetzt fließend zum großen und schrumpft beim Herunterziehen wieder in sich zusammen. Er federt und nimmt den Schwung deines Fingers mit.": "On your phone, the small player now grows smoothly into the big one and shrinks back into itself when you pull it down. It moves like a spring and picks up the speed of your finger.",
    "Wische den kleinen Player zur Seite, dann fährt der nächste oder vorige Song mit seinem Cover herein.": "Swipe the small player sideways and the next or previous song slides in with its cover.",
    "Tippe im großen Player am Handy auf das Cover, dann erscheint der Visualizer, und mit einem weiteren Tipp wieder das Cover. Die Großansicht der Cover gibt es nur noch am Computer.": "Tap the cover in the big player on your phone to show the visualizer, and tap again to bring back the cover. Viewing covers at full size is now only available on computers.",
@@ -16010,7 +16032,7 @@ function bnTausch() {
 function bnMalen() {
   const alt = $('.hero'), a = lib.artists.get(bnFest.id); if (!alt || !a || shown !== 'artist-' + a.id) return; if (main.classList.contains('frei')) return void route(); const merke = lists, neu = document.createElement('template'), unten = document.documentElement.scrollHeight - scrollY, weg = bnZu();
   neu.innerHTML = V.artist(a.id); lists = merke; const q = $('.quellen'), p = neu.content.querySelector('.quellen');
-  const kopf = neu.content.querySelector('.hero'), stehen = halten(alt, kopf); alt.replaceWith(kopf); stehen(); if (q && p) q.replaceWith(p);
+  const kopf = neu.content.querySelector('.hero'), stehen = halten([alt], kopf); alt.replaceWith(kopf); stehen(); if (q && p) q.replaceWith(p);
   dropLinks(main); mark(); tick(); dzLayout(main, screen, ic);
   const y = document.documentElement.scrollHeight - unten; if (weg && !document.hidden && Math.abs(y - scrollY) > 1) scrollTo(0, y);
 }
@@ -16197,7 +16219,8 @@ async function vorScharf(i) {
   const src = i.dataset.scharf, t = new Image(); t.src = media(src); try { await t.decode(); } catch { if (!t.naturalWidth) return; }
   if (i.isConnected && i.dataset.scharf === src) { i.decoding = 'sync'; i.src = t.src; }
 }
-document.addEventListener('load', e => { const i = e.target; const k = i.dataset?.cov; if (k && i.naturalWidth > 1) vorMerken(k, i.src === covKopien.get(k)?.url ? VOR_ALT : VOR_FRISCH); }, true);
+const covWar = new Set();     // Adressen der Cover, die schon zu sehen waren
+document.addEventListener('load', e => { const i = e.target; if (i.matches?.('img.art') && i.naturalWidth > 1) { if (covWar.size > 2000) covWar.clear(); covWar.add(i.getAttribute('src')); } const k = i.dataset?.cov; if (k && i.naturalWidth > 1) vorMerken(k, i.src === covKopien.get(k)?.url ? VOR_ALT : VOR_FRISCH); }, true);
 document.addEventListener('click', () => { vorRuhe = performance.now() + 1500; }, true);      // nach jedem Tippen kurz still, falls gleich ein Song startet
 audio.addEventListener('loadstart', () => { for (const h of vorHalt) h.abort(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && vorOffen.size) vorLos(); }); addEventListener('online', () => { vorNein.clear(); if (vorOffen.size) vorLos(); });
@@ -16205,15 +16228,19 @@ if (!window.GESTALTEN) { setTimeout(vorAnlegen, 1e3); setTimeout(vorVorab, 5e3);
 
 /** Cover, die schon zu sehen sind, bleiben beim Neuzeichnen dieselben Bilder. So laden sie nicht neu und flackern nicht.
     neu ist das Neue, noch nicht eingesetzt. Zurück kommt, was nach dem Einsetzen zu tun ist. */
-function halten(alt, neu) {
-  const id = i => i.dataset.cov || i.getAttribute('src'), da = new Map(), platz = [];
-  for (const i of alt.querySelectorAll('img.art')) if (i.complete ? i.naturalWidth > 1 || i.dataset.srv : true) da.has(id(i)) ? da.get(id(i)).push(i) : da.set(id(i), [i]);
+/** aus: Die alte Ansicht ist noch kurz zu sehen. Dann bleibt an der Stelle dieser Cover ein Abbild. */
+function halten(alt, neu, aus) {
+  const id = i => i.dataset.cov || i.getAttribute('src'), da = new Map(), platz = [], reihen = new Map();
+  for (const i of alt.flatMap(a => a ? [...a.querySelectorAll('img.art')] : [])) if (i.complete ? i.naturalWidth > 1 || i.dataset.srv : true) da.has(id(i)) ? da.get(id(i)).push(i) : da.set(id(i), [i]);
   let n = 0;
   for (const i of neu.querySelectorAll('img.art')) {
     const l = da.get(id(i)), k = l?.findIndex(o => o.complete && o.naturalWidth > 1 || o.getAttribute('src') === i.getAttribute('src')) ?? -1;
-    if (k < 0) { if (n++ < 40 && /^blob:/.test(i.getAttribute('src'))) { i.loading = 'eager'; i.decoding = 'sync'; } continue; }   // was gleich zu sehen ist, wartet nicht
+    if (k < 0) {     // was gleich zu sehen ist, wartet nicht. Was in einer Reihe rechts außerhalb liegt, zählt nicht mit. War ein Cover schon einmal da, steht es sofort wieder da.
+      const u = i.getAttribute('src'), reihe = i.closest('.shelf'), nr = reihe ? (reihen.set(reihe, (reihen.get(reihe) || 0) + 1), reihen.get(reihe)) : 0;
+      if (covWar.has(u) || /^blob:/.test(u) && (amComputer || nr < 5) && n++ < 40) { i.loading = 'eager'; i.decoding = 'sync'; } continue;
+    }
     const [o] = l.splice(k, 1), p = document.createElement('i'), selbe = o.dataset.srv === i.dataset.srv && o.dataset.scharf === i.dataset.scharf, bleibt = ['src', 'loading', 'decoding', ...(selbe ? ['data-da'] : [])];
-    i.replaceWith(p); platz.push(() => {
+    i.replaceWith(p); if (aus?.has(o)) { const b = flugBild(o); if (b) { b.className = o.className; b.style.cssText = o.style.cssText; o.replaceWith(b); } } platz.push(() => {
       for (const a of [...o.attributes]) if (!bleibt.includes(a.name) && !i.hasAttribute(a.name)) o.removeAttribute(a.name);
       for (const a of i.attributes) if (!bleibt.includes(a.name) && o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
       p.replaceWith(o);
@@ -16221,7 +16248,7 @@ function halten(alt, neu) {
   }
   return () => { for (const f of platz) f(); };
 }
-function setz(el, html) { const t = document.createElement('template'); t.innerHTML = html; const fertig = halten(el, t.content); el.replaceChildren(t.content); fertig(); vorNeu = 0; }
+function setz(el, html, aus, sicht) { const t = document.createElement('template'); t.innerHTML = html; const fertig = halten(aus || [el], t.content, sicht); el.replaceChildren(t.content); fertig(); vorNeu = 0; }
 
 /** Abschnitt „Eigener Server“: am Computer in den Einstellungen, am Handy unter „Feeds“. */
 const srvList = () => { const l = Object.values(servers); return l.length ? `<ul class="list">${l.map(s => { const n = (srvMusic[s.id] || []).reduce((x, f) => x + f.tracks.length, 0); return `<li class="row"><div class="go"><span class="t"><b class="cut">${esc(srvName(s))}</b><span class="${s.error && !srvBusy.has(s.id) ? 'err' : 'cut'}">${srvBusy.has(s.id) ? tr`Musik wird geholt …` : esc(s.error || `${s.name}, ${plural(n, '{n} Song', '{n} Songs')}`)}</span></span></div><button class="ic" data-act="srvedit" data-id="${s.id}" aria-label="${tr`Zugang ändern`}" title="${tr`Zugang ändern`}">${ic('edit')}</button><button class="ic" data-act="srvweg" data-id="${s.id}" aria-label="${tr`Server trennen`}" title="${tr`Server trennen`}">${ic('x')}</button></li>`; }).join('')}</ul>` : ''; };
@@ -17876,13 +17903,17 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.72', ['Am Handy wächst ein Album jetzt aus seinem Cover heraus, so wie der Player aus dem kleinen Player. Beim Zurückgehen schrumpft es wieder hinein.', 'Seiten wechseln am Handy jetzt mit einem weichen Übergang. Nichts blitzt mehr auf oder springt schlagartig ins Bild.', 'Cover auf „Discover“ bleiben stehen und blitzen nicht mehr auf. Auch der Player öffnet und schließt ohne Flackern.']],
   ['1.71', ['Am Computer öffnest du die Warteschlange jetzt rechts neben deiner Musik, über den Knopf mit den drei Strichen in der Leiste unten. Dort siehst du auch, was vorher lief.', 'Am Computer steht oben rechts auf jeder Seite ein Suchfeld. Ein Klick zeigt, was du zuletzt gesucht hast.', 'Die Leiste unten am Computer ist jetzt durchsichtig wie Milchglas.']],
+  ['1.70', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
   ['1.69', ['Ausgepackte Alben sehen jetzt aus wie eine echte Schallplattenhülle: dünn, aus Papier mit weichem Licht und hinten in einer Farbe vom Cover. Die Platte schaut einmal kurz heraus. Tippst du das Album an, kommt sie wieder. Das Zurück-Wischen am iPhone stört beim Aufreißen nicht mehr.']],
   ['1.68', ['Beim Öffnen siehst du jetzt das Logo statt einer leeren Seite, und die App ist schneller bereit.', 'Die Beispielmusik lädt erst, wenn du sie abspielst. Dafür braucht sie jetzt Internet.']],
   ['1.65', ['Verpackte Alben sehen jetzt auch in den Listen so aus: mit glänzender Folie und rotem Streifen.']],
   ['1.64', ['Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.']],
   ['1.62', ['Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.', 'Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.']],
   ['1.61', ['Neue Alben ab 5 Songs von Künstler*innen, denen du folgst, liegen jetzt verpackt in deiner Bibliothek. Ein kleiner Hinweis sagt dir Bescheid. Reiß sie auf, dann kannst du sie hören.', 'Ausgepackte Alben stehen in 3D da: Dreh sie in alle Richtungen, sieh dir die Songs auf der Rückseite an und zieh die Platte heraus.', 'Das Test-Opening läuft jetzt auch, wenn auf deinem Gerät „Bewegung reduzieren“ eingeschaltet ist.']],
+  ['1.60', ['Die Albumseite am Handy ist neu aufgeteilt: kleinere Knöpfe, engere Zeilen, und unter jedem Song steht, von wem er ist. Der Pfeil zum Sortieren sitzt jetzt neben den Angaben zum Album.']],
+  ['1.59', ['Der große Player am Handy ist neu aufgeteilt: Das Cover ist größer, Schrift, Regler und Knöpfe sind feiner und haben mehr Luft. Beim Öffnen blitzt nichts mehr auf.', 'Auf dem iPhone reicht das Cover als App bis hinter die Uhrzeit. Bleibt der Bereich bei dir leer, zeigen dir die Einstellungen unter „Version“, wie du das Symbol neu anlegst.']],
   ['1.58', ['Songs in Listen wischen sich jetzt zäh wie ein Gummiband: Sie kleben kurz, ziehen nach und federn weich in ihre Form.', 'Der Player am Handy schließt sich sanfter. Beim Herunterziehen wird er zur Karte und federt dann in den Mini-Player.', 'Ist am Gerät „Bewegung reduzieren“ an, kannst du die Bewegungen in den Einstellungen nur für Musiktunnel einschalten.']],
   ['1.57', ['In den Einstellungen gibt es jetzt ein „Test-Opening“: Reiß ein zufälliges Album aus deiner Bibliothek aus der Folie, mit Glanz, Falten und Geräuschen.']],
   ['1.56', ['Die App fühlt sich beim Antippen lebendiger an: Knöpfe, Cover und Songs geben unter dem Finger nach und federn zurück. Herz, Play und Schalter antworten mit einer kleinen Bewegung.', 'Menüs und Hinweise kommen federnd herein. Am Handy ziehst du sie nach unten weg.', 'Viele Handys geben beim Herz, bei Schaltern und beim Wischen einen kurzen Tick. Ausschalten kannst du das in den Einstellungen.']],
@@ -18119,7 +18150,7 @@ function albKopf(a, da, secs) {
   const viele = a.mit || (a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? [...new Set(a.tracks.map(t => t.artist))].slice(0, 30) : []), g = a.tracks.find(t => t.genre?.length)?.genre[0];
   const info = [a.date && new Date(a.date).getFullYear(), g && esc(g), plural(da.length, '{n} Song', '{n} Songs'), secs && plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')].filter(Boolean).join(' · ');
   return `<header class="hero alb" data-w><button${E('n', 'zurueck', 'Zurück-Pfeil')} class="ic back" data-act="back" aria-label="${tr`Zurück`}">${ic('back')}</button><button${E('n', 'mehr', 'Drei Punkte')} class="ic mehr" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}">${ic('more')}</button>
-    <div class="in" data-w>${art(srvBig(a.image), a.title, '', E('p', 'cover', 'Cover') + zoom(a.image, a.title), a.image, true)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(a.title)}</h1><a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${viele.length ? `<p class="feat">${viele.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')} class="soft">${info}</p>
+    <div class="in" data-w>${art(srvBig(a.image), a.title, '', E('p', 'cover', 'Cover') + zoom(a.image, a.title), a.image, true)}<div class="tx" data-w><h1${E('t', 'titel', 'Titel')}>${esc(a.title)}</h1><a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${viele.length ? `<p class="feat">${viele.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<div class="ang soft"><p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${info}</p>${da.length > 1 ? albPfeil('album-' + a.id) : ''}</div>
     <div class="reihe" data-w><button${E('n', 'zufaellig', 'Knopf „Zufällig“')} class="ic" data-act="mix" data-list="album" aria-label="${tr`Zufällig`}">${ic('shuffle')}</button><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="album">${ic('play')}${tr`Abspielen`}</button>${a.tracks.every(isOwn) ? '' : `<button${E('n', 'laden', 'Knopf „Herunterladen“')} class="ic lad" data-act="off" data-kind="albums" data-id="${a.id}" data-coll>${offLabel('albums', a.id)}</button>`}</div>${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}</div></div></header>`;
 }
 /** Grundfarbe aus dem Cover für die Albumseite am Handy. Fehlt sie, bleiben die Farben der App. */
@@ -18179,7 +18210,7 @@ const listNr = l => { const m = new Map(l.map((t, i) => [t, i + 1])); return t =
 const listName = k => listSeite.name === 'pl' && listText[k]?.trim() ? 'plm' : listSeite.name;     // Treffer einer Playlist lassen sich nicht verschieben
 /** Auf der Albumseite am Handy gibt es kein Suchfeld und nur einen kleinen Pfeil, der die Sortierungen öffnet. */
 const albPfeil = k => { const w = sortWie(k); return `<div class="albsort" data-w><label${w === 'eigen' ? '' : ' class="an"'}><select${E('n', 'sortieren', 'Pfeil „Sortieren“')} data-sort="${k}" aria-label="${tr`Sortieren`}">${sortIn(k).map(x => `<option value="${x}"${x === w ? ' selected' : ''}>${x === 'eigen' ? tr`Wie auf dem Album` : tr(SORTEN[x])}</option>`).join('')}</select>${ic('down')}</label></div>`; };
-const listKopf = (k, l) => l.length < 2 ? '' : k.startsWith('album-') && !dzWide.matches ? albPfeil(k) : `<div class="such" data-w>${listField(k, k.startsWith('album-') ? tr`Im Album suchen` : k.startsWith('genre-') ? tr`Songs durchsuchen` : tr`In der Playlist suchen`)}${sortBtn(k, l, songPlays)}</div>`;
+const listKopf = (k, l) => l.length < 2 ? '' : k.startsWith('album-') && !dzWide.matches ? '' : `<div class="such" data-w>${listField(k, k.startsWith('album-') ? tr`Im Album suchen` : k.startsWith('genre-') ? tr`Songs durchsuchen` : tr`In der Playlist suchen`)}${sortBtn(k, l, songPlays)}</div>`;
 /** Inhalt der Liste. leer: was ohne Suche dort steht, wenn es nichts gibt. */
 function listDraw(view, leer) {
   if (view.includes('-')) { const l = listHits(view), n = listName(view); return rows(n, l, listSeite.o) + (l.length ? '' : listAll.length ? `<p>${tr`Nichts gefunden.`}</p>` : leer); }
@@ -18250,7 +18281,8 @@ function bibLoad() {
     finally { bibRun = null; bibPaint(); }
   })();
 }
-const bibPaint = () => { const el = $('#hits'), teil = $('#bibteil'); if (el && screen === 'search' && bibOn()) { if (teil) { const x = [...teil.querySelectorAll('.shelf')].map(s => s.scrollLeft); teil.innerHTML = bibView(); [...teil.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); return void dzLayout(main, screen, ic); } const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); el.innerHTML = hits(); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
+// Steht schon genau das da, bleibt es stehen. Sonst bleiben wenigstens die Cover dieselben Bilder.
+const bibPaint = () => { const el = $('#hits'), teil = $('#bibteil'); if (el && screen === 'search' && bibOn()) { if (teil) { const alt = bibHtml, html = bibView(); if (html === alt) return; const x = [...teil.querySelectorAll('.shelf')].map(s => s.scrollLeft); setz(teil, html); [...teil.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); return void dzLayout(main, screen, ic); } const x = [...el.querySelectorAll('.shelf')].map(s => s.scrollLeft); setz(el, hits()); [...el.querySelectorAll('.shelf')].forEach((s, i) => { s.scrollLeft = x[i] || 0; }); mark(); dzLayout(main, screen, ic); } };
 /** Liest den Feed eines Releases. Was schon da ist, kommt sofort und wird höchstens einmal am Tag erneuert. */
 function bibFeed(r) {
   const old = bib.feeds[r.feed]; if (old && Date.now() - old.at < 864e5) return Promise.resolve(old.f);
@@ -18263,7 +18295,9 @@ let bibBusy = 0; const bibWait = [];
 const bibNext = () => { while (bibBusy < 3 && bibWait.length) { const el = bibWait.shift(), r = el.isConnected && bibFind(el.dataset.bib); if (!r || bibBad.has(r.id)) continue; bibBusy++; bibFeed(r).then(f => { for (const c of document.querySelectorAll(`[data-bib="${r.id}"]`)) { c.removeAttribute('data-bib'); if (f.image) c.querySelector('.art').outerHTML = art(f.image, r.title); } }, e => { bibBad.set(r.id, e.message); }).finally(() => { bibBusy--; bibNext(); }); } };
 const bibEye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { bibEye.unobserve(e.target); bibWait.push(e.target); } bibNext(); }, { rootMargin: '200px' });
 new MutationObserver(() => { for (const c of document.querySelectorAll('[data-bib]:not([data-da])')) { c.dataset.da = ''; bibEye.observe(c); } }).observe(main, { childList: true, subtree: true });
-function bibView() {
+let bibHtml = '';
+const bibView = () => bibHtml = bibBau();
+function bibBau() {
   if (!bib?.list.length) return bibError ? `<p class="soft">${tr`Musiktunnel Explore ist gerade nicht erreichbar.`} ${esc(bibError)}</p><button class="btn line" data-act="bibload">${tr`Erneut versuchen`}</button>` : `<p class="soft">${bib ? tr`Hier ist gerade nichts gespeichert.` : tr`Musiktunnel Explore wird geladen …`}</p>`;
   const by = new Map(), shelf = l => `<div class="shelf">${l.map(bibCard).join('')}</div>`, neu = bib.list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => b.since.localeCompare(a.since) || j - i).map(([r]) => r);
   for (const r of neu) for (const g of r.genre) by.set(g, [...by.get(g) || [], r]);
@@ -18415,7 +18449,7 @@ const zuletztListe = () => me.recent.map(id => { if (id.startsWith('pod:')) retu
 /** Abonnierte Podcasts für die Suchseite, der mit der neuesten Folge zuerst. */
 const podRegal = () => [...podListe()].sort((a, b) => (b.neu[0]?.at || 0) - (a.neu[0]?.at || 0)).map(podCard);
 /** Die Podcasts kommen kurz nach dem ersten Bild aus dem Speicher. Dann ergänzt die App Suche und „Zuletzt gehört“. */
-function podNach() { if (screen === 'search') return podMalen(); const el = screen === 'home' && me.recent.some(id => id.startsWith('pod:')) && main.querySelector('.shelf.zuletzt'); if (!el) return; el.innerHTML = zuletztListe().join(''); dzLayout(main, screen, ic); }
+function podNach() { if (screen === 'search') return podMalen(); const el = screen === 'home' && me.recent.some(id => id.startsWith('pod:')) && main.querySelector('.shelf.zuletzt'); if (!el) return; setz(el, zuletztListe().join('')); dzLayout(main, screen, ic); }
 const podMalen = () => { if (screen !== 'search' || !$('#hits')) return; setz($('#hits'), hits()); mark(); dzLayout(main, screen, ic); };
 /** Podcasts, die noch zwischen der Musik liegen. Umziehen dürfen sie nur mit Ja. */
 const podKandidaten = () => Object.values(feeds).filter(f => f.pod && !f.manual && !me.podNein?.[f.id]);
@@ -18618,7 +18652,7 @@ async function updSchau() {
   upd = v; updZeig(); if (await load('updweg') === v || $('#neu')) return;
   $('#toast').insertAdjacentHTML('beforebegin', `<div id="neu" role="status"><span>${esc(updText())}</span><button class="btn hot" data-act="updjetzt">${tr`Aktualisieren`}</button><button class="ic" data-act="updweg" aria-label="${tr`Schließen`}">${ic('x')}</button></div>`);
 }
-const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p>${updKnopf()}<details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
+const versSec = () => sec(merk`Version`, `<p${E('t', 'version-nummer', 'Versionsnummer')}>${tr`Du benutzt Version ${VERSION}.`}</p>${updKnopf()}${uhrHtml()}<details${E('a', 'version-neu', 'Was ist neu')} class="about"><summary>${tr`Was ist neu`}</summary>${NEWS.map(([v, l]) => `<h3>${tr`Version ${v}`}</h3><ul>${l.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>`).join('')}</details>`, '', 'version', true);
 const syncSec = () => sec(merk`Geräte abgleichen`, `<p${E('t', 'sync-text', 'Text zum Abgleich', 1)} class="soft">${tr`Bringt deine Bibliothek, Playlists und Lieblingssongs auf zwei Geräten auf denselben Stand. Ohne Konto, direkt von Bildschirm zu Kamera.`}</p><div class="btns" data-w><a${E('n', 'sync-knopf', 'Knopf „Geräte abgleichen“', 1)} class="btn line" href="#sync">${ic('pair')}${tr`Geräte abgleichen`}</a></div>`, '', 'abgleich', true);
 const fadeText = n => n ? plural(n, '{n} Sekunde', '{n} Sekunden') : tr`Aus`;
 const fadeSec = () => sec(merk`Übergänge`, (ios ? '' : `<div${E('a', 'fade-wahl', 'Regler Crossfade')} class="fade"><label for="fade">${tr`Crossfade`}</label><output id="fadewert">${fadeText(fadeSek())}</output><input type="range" id="fade" data-fade min="0" max="${FADE_MAX}" step="1" value="${fadeSek()}" style="--p:${fadeSek() / FADE_MAX * 100}%" aria-valuetext="${fadeText(fadeSek())}"></div>` + (TAKT ? schalter('settakt', !!me.takt, tr`Musikalisches Crossfade`, 'takt-schalter') + `<p${E('t', 'takt-text', 'Text zum musikalischen Crossfade', 1)} class="soft">${tr`Der nächste Song setzt genau auf der 1 ein, auch wenn das Tempo anders ist. Hat ein Song keinen festen Beat, gilt der Regler für Crossfade.`} ${amComputer ? tr`Den Takt misst die App, während Musik läuft. Dafür lädt sie den ganzen Song.` : tr`Den Takt misst nur der Computer. Aufs Handy kommt er mit einer Sicherung oder dem Abgleich per Datei.`}</p>` : '')) + `<p${E('t', 'fade-text', 'Text zu den Übergängen', 1)} class="soft">${ios ? tr`Auf iPhone und iPad kann eine Website Songs nicht ineinander überblenden. Sie laufen dort nacheinander.` : tr`Der nächste Song beginnt, während der letzte leiser wird. Tippst du selbst auf einen Song, startet er sofort. Lückenlose Alben bleiben, wie sie sind, wenn du sie der Reihe nach hörst.`}</p>`, '', 'uebergaenge', true);
@@ -18805,7 +18839,7 @@ const V = {
   },
   album(id) {
     const a = lib.byId.get(id); if (!a) return packVon(id) ? packSeite(packVon(id)) : missing();
-    const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = listAll = sorted(k, da, songPlays); listSeite = { name: 'album', o: { numbers: true, nr: listNr(l), artist: a.artist, plays: zahlBei(k) } };
+    const k = 'album-' + id, da = zeitOffen === k ? a.tracks : zeitTeil(a.tracks), secs = da.reduce((s, t) => s + t.seconds, 0), l = listAll = sorted(k, da, songPlays); listSeite = { name: 'album', o: { numbers: true, nr: listNr(l), artist: dzWide.matches && a.artist, plays: zahlBei(k) } };
     const kopf = dzWide.matches ? '' : albKopf(a, da, secs);
     return (kopf || hero(a.image, a.title, `<a${E('t', 'kuenstler', 'Künstler*in')} class="by" href="#artist-${key(a.artist)}">${esc(a.artist)}</a>${a.mit ? `<p class="feat">${a.mit.map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : a.artist === tr`Verschiedene` && a.tracks.every(isSrv) ? `<p class="feat">${[...new Set(a.tracks.map(t => t.artist))].slice(0, 30).map(n => `<a href="#artist-${key(n)}">${esc(n)}</a>`).join(', ')}</p>` : ''}<p${E('t', 'angaben', 'Jahr, Songs, Dauer')}>${a.date ? new Date(a.date).getFullYear() + ', ' : ''}${plural(da.length, '{n} Song', '{n} Songs')}${secs ? `, ${plural(Math.max(1, Math.round(secs / 60)), '{n} Minute', '{n} Minuten')}` : ''}</p>${playBtns('album', followBtn(feeds[a.feed]?.publisher, tr`Künstler*in folgen`) + `<div class="btns pair" data-w><button${E('n', 'playlist', 'Zu Playlist')} class="ic" data-act="albumpl" data-id="${a.id}" aria-label="${tr`Album zu einer Playlist hinzufügen`}">${ic('list')}</button>${feeds[a.feed] ? shareBtn('album', a.id) : ''}<button${E('n', 'mehr', 'Drei Punkte')} class="ic" data-act="albummenu" data-id="${a.id}" aria-haspopup="dialog" aria-label="${tr`Mehr zu ${esc(a.title)}`}" title="${tr`Mehr`}">${ic('more')}</button></div>`)}${isOff('albums', a.id) && !a.tracks.every(isOwn) ? `<p${E('t', 'ladestand', 'Stand des Downloads')} class="soft ladestand" data-coll data-kind="albums" data-id="${a.id}">${offLabel('albums', a.id)}</p>` : ''}`))
       + `<div class="body" data-w>${listKopf(k, l)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${listDraw(k, '')}</div>${zeitHint(k, a.tracks.length - da.length)}${a.tracks.some(t => t.cr) ? `<details${E('a', 'mitwirkende', 'Mitwirkende')} class="about" open><summary>${tr`Mitwirkende`}</summary>${crListe(a.tracks)}</details>` : ''}${a.about || a.link ? `<details${E('a', 'ueber', 'Über dieses Album')} class="about"><summary>${tr`Über dieses Album`}</summary><p>${esc(a.about)}</p>${a.link ? `<p><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"><u>${tr`Webseite der Künstler*in`}</u></a></p>` : ''}</details>` : ''}</div>`;
@@ -19073,11 +19107,14 @@ let shown = '', screen = '';
 /* ---------- Album über der vorherigen Ansicht, nur am Handy ----------
    Das Album bleibt ganz normal in #main. Was vorher dort stand, wird aufgehoben (drunter) und kommt erst beim Ziehen als stilles Bild unter das Album.
    Jeder Eintrag im Verlauf bekommt eine Nummer, damit „Zurück“ vom Album wieder an der alten Stelle landet. */
+// Die Stelle auf jeder Seite merkt sich die App selbst. Der Browser würde sonst schon rollen, während die alte Seite noch zu sehen ist, und sie spränge.
+history.scrollRestoration = 'manual'; const orte = new Map();
 let albNr = 0, albY = null, albSprung = null; const drunter = new Map();      // Nummer des Albums im Verlauf -> { inhalt, klasse, stil, y }
 /** Vor dem Zeichnen: merkt sich die Ansicht unter dem Album und findet beim Zurückgehen ihre Stelle. */
 function albVor(h) {
   albY = albSprung; albSprung = null; if (shown === h || dz.edit || window.GESTALTEN) return false;
   const nr = history.state?.nr, alt = albNr, sprung = albY, zurueck = nr != null && nr < alt; albNr = nr ?? alt + 1;
+  if (shown) orte.set(alt, scrollY); if (nr == null) { for (const k of orte.keys()) if (k >= albNr) orte.delete(k); } else albY ??= orte.get(nr);
   if (nr == null) { history.replaceState({ ...history.state, nr: albNr }, ''); for (const k of drunter.keys()) if (k >= albNr) drunter.delete(k); }
   if (dzWide.matches) return false;
   if (sprung == null && zurueck && shown.startsWith('album-') && drunter.get(alt)?.nach === h) albY = drunter.get(alt).y;
@@ -19089,7 +19126,7 @@ function albVor(h) {
 }
 /** Legt die vorherige Ansicht unter das Album. Sie ist nur ein Bild: ohne Kennungen, damit die App dort nichts sucht oder ändert. */
 function albDrunter() {
-  if ($('#drunter')) return; const d = drunter.get(albNr), e = document.createElement('div'), i = document.createElement('div'); e.id = 'drunter'; e.inert = true; e.append(i);
+  if ($('#drunter')) return; const d = drunter.get(albNr), e = document.createElement('div'), i = document.createElement('div'); e.id = 'drunter'; e.inert = true; e.append(i, document.createElement('b'));
   if (d) {
     i.append(d.inhalt); i.className = d.klasse; i.style.cssText = d.stil; i.style.transform = `translateY(${-d.y}px)`;
     for (const x of i.querySelectorAll('[id],[data-id],[data-list],[data-off],[data-coll],[data-srv],[data-vor],[data-leute],[name]')) for (const a of ['id', 'data-id', 'data-list', 'data-off', 'data-coll', 'data-srv', 'data-vor', 'data-leute', 'name']) x.removeAttribute(a);
@@ -19097,19 +19134,77 @@ function albDrunter() {
   main.after(e); document.documentElement.classList.add('albzug');
 }
 function albWeg() {
-  const e = $('#drunter'); document.documentElement.classList.remove('albzug'); main.style.transform = ''; if (!e) return;
+  const e = $('#drunter'); document.documentElement.classList.remove('albzug'); main.style.transform = main.style.transformOrigin = ''; if (!e) return;
   const d = drunter.get(albNr); if (d && screen === 'album') d.inhalt.append(...e.firstChild.childNodes); e.remove();
 }
-/** Ein neu geöffnetes Album federt von unten herein. Erst wird es einmal gemalt, dann bewegt es sich, sonst fehlen am Anfang Bilder. */
-function albAuf() {
-  if (plRuhig.matches || blattOffen()) return; albDrunter();
-  const bahn = wischBahn(innerHeight * .6, 0, 0, 1), a = main.animate(bahn.map(y => ({ transform: `translate3d(0,${y}px,0)` })), { duration: (bahn.length - 1) * 1000 / 60 }); a.pause();
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (a.playState === 'paused') a.play(); })); a.onfinish = a.oncancel = () => { if (!albZieht) albWeg(); };
+/* ---------- Seitenwechsel am Handy ----------
+   Ein Album wächst aus dem angetippten Cover heraus und schrumpft beim Zurückgehen wieder hinein, mit denselben Federn wie der Player. Ist das Cover nicht zu sehen, gleitet das Album von unten herein und hinaus.
+   Alle anderen Seiten blenden kurz über. Die alte Ansicht liegt dabei als Bild obenauf, die neue ist darunter schon fertig und lässt sich sofort antippen. So gibt es nie ein leeres oder halbes Bild.
+   Bewegt werden nur transform und opacity. #platte ist die wachsende Fläche unter dem Album, #flug liegt darüber: das Cover, beim Schließen auch Fläche und Text. */
+let flugTipp = null, flugZurueck = 0, flugVon = null, flugLauf = null;
+document.addEventListener('click', e => { const a = e.target.closest?.('#main a[href^="#album-"]'), c = a?.querySelector('.art') || a?.closest('.row')?.querySelector('.art'); flugTipp = c ? { c, h: a.getAttribute('href').slice(1), um: e.timeStamp } : null; if (e.target.closest?.('[data-act=back]')) flugZurueck = performance.now(); }, true);
+/** Ein Abbild eines Covers, das sofort da ist. Ein neues <img> mit derselben Adresse wäre oft ein, zwei Bilder lang leer. */
+function flugBild(c) {
+  let b; if (c.naturalWidth > 1) { const m = Math.min(1, 480 / Math.max(c.naturalWidth, c.naturalHeight)); b = document.createElement('canvas'); b.width = c.naturalWidth * m; b.height = c.naturalHeight * m; try { b.getContext('2d').drawImage(c, 0, 0, b.width, b.height); } catch { return null; } } else if (c.matches('img')) return null; else b = c.cloneNode(true);
+  b.removeAttribute('style'); b.className = c.matches('img') ? 'bild' : 'art bild'; return b;
+}
+/** Cover für den Flug: unten läuft es aus wie auf der Albumseite, darüber liegt es ohne Verlauf wie in der Liste. voll ist diese obere Lage. */
+function flugCover(c) { const a = flugBild(c), voll = a && flugBild(c), e = document.createElement('div'); if (!voll) return null; a.classList.add('aus'); e.className = 'bild'; e.append(a, voll); return Object.assign(e, { voll }); }
+/** Wo ein Cover gerade steht, oder nichts, wenn es nicht gut zu sehen ist. */
+function flugOrt(c) { const q = c?.isConnected && c.getBoundingClientRect(); return q && q.width && q.top > -q.height * .4 && q.bottom < innerHeight - 60 + q.height * .4 && q.left > -q.width * .4 && q.right < innerWidth + q.width * .4 ? { x: q.left, y: q.top, w: q.width, h: q.height, r: parseFloat(getComputedStyle(c).borderRadius) || 0 } : null; }
+/** Beendet eine laufende Bewegung sofort und räumt auf. */
+function flugEnde() { const f = flugLauf; if (!f) return; flugLauf = null; f.a.forEach(a => a.cancel()); f.weg.forEach(e => e.remove()); f.fertig(); }
+/** Spielt teile ([Element, q => Stil]) ab. q läuft von 0 nach 1, beim Nachfedern kurz darüber. Los geht es erst, wenn die neue Seite gemalt ist und die Bilder wieder gleichmäßig kommen. Sonst ist auf langsamen Handys nur noch das Ende zu sehen. */
+function flugLos(teile, weg, fertig, { w = 15, d = 1, v = 0, ms = 560 } = {}) {
+  const f = flugLauf = { a: [], weg, fertig }, n = Math.round(ms / 20), q = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : 1 - feder(1, v, ms * i / n / 1000, w, d));
+  for (const [e, stil] of teile) { const a = e.animate(q.map(stil), { duration: ms, fill: 'both' }); a.pause(); f.a.push(a); }
+  let um = 0, zahl = 0; requestAnimationFrame(function los(t) { if (flugLauf !== f) return; const weit = t - um; um = t; if (++zahl < 3 || weit > 40 && zahl < 7) return void requestAnimationFrame(los); f.a.forEach(a => a.play()); }); f.a[0].finished.then(() => { if (flugLauf === f) f.ende ? f.ende() : flugEnde(); }, () => {});
+  return f;
+}
+const flugKasten = (x, y, s, t = s) => `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)},${t.toFixed(5)})`, flugDiv = (id, ...k) => { const e = document.createElement('div'); e.id = id; e.ariaHidden = 'true'; e.append(...k.filter(Boolean)); document.body.append(e); return e; };
+/** Ein neu geöffnetes Album. tipp: das angetippte Cover samt Ort und Abbild, falls es eins gab. */
+function albAuf(tipp) {
+  if (ruhig.matches || blattDeckt()) return; albDrunter(); const W = innerWidth, H = innerHeight, cov = main.querySelector('.alb .in>.art'), fertig = () => { document.documentElement.classList.remove('fliegt'); if (!albZieht) albWeg(); };
+  if (!tipp || !cov) return void flugLos([[main, q => ({ transform: `translate3d(0,${((1 - Math.min(1, q)) * H).toFixed(1)}px,0)` })]], [], fertig, { w: 17 });
+  const { ort: o, bild } = tipp, schleier = document.createElement('b'), flaeche = document.createElement('i'), b = cov.offsetWidth, hoch = cov.offsetHeight; flaeche.style.background = getComputedStyle(main).getPropertyValue('--bg'); bild.style.cssText = `width:${b}px;height:${hoch}px`;
+  const platte = flugDiv('platte', schleier, flaeche), flug = flugDiv('flug', bild), k = q => Math.min(1, q); $('#drunter').after(platte); document.documentElement.classList.add('fliegt');
+  const f = flugLos([[main, q => ({ transform: flugKasten(zwisch(o.x, 0, k(q)), zwisch(o.y, 0, k(q)), zwisch(o.w / b, 1, k(q))), opacity: grenz((q - .62) / .3) })],
+    [schleier, q => ({ opacity: .4 * k(q) })], [flaeche, q => ({ transform: flugKasten(zwisch(o.x, 0, k(q)), zwisch(o.y, 0, k(q)), zwisch(o.w / W, 1, k(q)), zwisch(o.h / H, 1, k(q))) })],
+    [bild.voll, q => ({ opacity: 1 - grenz((q - .2) / .6) })], [bild, q => ({ transform: flugKasten(zwisch(o.x, 0, k(q)), zwisch(o.y, 0, k(q)), zwisch(o.w / b, 1, k(q)), zwisch(o.h / hoch, 1, k(q))) })], [bild, q => ({ borderRadius: zwisch(o.r * b / o.w, 0, k(q)).toFixed(1) + 'px' })]], [platte, flug], fertig);
+  // Das Abbild bleibt, bis das große Cover wirklich da ist, und blendet dann aus.
+  f.ende = async () => { platte.remove(); fertig(); f.fertig = () => {}; main.getAnimations().forEach(a => f.a.includes(a) && a.cancel()); if (cov.matches('img')) await Promise.race([cov.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]); if (flugLauf !== f) return; const a = bild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }); f.a.push(a); a.finished.then(() => { if (flugLauf === f) flugEnde(); }, () => {}); };
+}
+/** Merkt sich die alte Ansicht, bevor gezeichnet wird. Ihre Cover wandern zum Teil in die neue Ansicht, an ihrer Stelle bleibt ein Abbild. */
+function flugVor(h) {
+  if (shown === h) return null;     // dieselbe Seite noch einmal, weil Daten nachkamen: Ein laufender Übergang geht einfach weiter
+  const um = performance.now(), zur = um - flugZurueck < 900, z = flugVon, t = flugTipp; flugVon = null; if (zur || z) flugZurueck = 0; flugTipp = null; flugEnde();
+  if (!shown || !main.childElementCount || dzWide.matches || dz.edit || window.GESTALTEN || ruhig.matches || document.hidden || blattDeckt()) return null;
+  const nr = history.state?.nr; if (nr != null && nr < albNr && !zur && !z) return null;     // mit der Wischgeste vom Browser: Der bewegt die Seite schon selbst
+  if (h.startsWith('album-')) { const ort = t && t.h === h && um - t.um < 1500 && flugOrt(t.c), bild = ort && flugCover(t.c); return { auf: bild ? { ort, bild, c: t.c } : null }; }
+  const alt = { h: shown, y: scrollY, klasse: main.className, stil: main.style.cssText, grund: getComputedStyle(main).getPropertyValue('--bg'), z, k: document.createDocumentFragment(), sicht: new Set([...main.querySelectorAll('img.art')].slice(0, 200).filter(flugOrt)) };
+  if (shown.startsWith('album-') && (zur || z)) { const c = main.querySelector('.alb .in>.art'); alt.cov = c && flugCover(c); alt.b = c?.offsetWidth; alt.hoch = c?.offsetHeight; alt.zu = true; }
+  return alt;
+}
+/** Nach dem Zeichnen: Die alte Ansicht blendet aus, oder das Album schrumpft in sein Cover. */
+function flugNach(alt) {
+  const W = innerWidth, H = innerHeight, text = document.createElement('div'); text.append(alt.k); text.inert = true; text.className = alt.klasse; text.style.cssText = alt.stil + ';transform:none';
+  if (!alt.zu) { const d = document.createElement('div'); d.className = 'alt'; text.style.position = 'relative'; text.style.top = -alt.y + 'px'; d.append(text); const f = flugDiv('flug', d); return void flugLos([[f, q => ({ opacity: 1 - Math.min(1, q) })]], [f], () => {}, { w: 24, ms: 260 }); }
+  const z = alt.z || { x: 0, y: 0, s: 1, v: 0, g: .4 }, c = alt.cov && [...main.querySelectorAll(`a[href="#${alt.h}"]`)].map(a => a.querySelector('.art') || a.closest('.row')?.querySelector('.art')).find(flugOrt), o = flugOrt(c), flaeche = document.createElement('i'), schleier = document.createElement('b'), k = q => Math.min(1, q); flaeche.style.background = alt.grund; text.className += ' text'; text.style.position = 'absolute'; text.style.background = 'none';
+  const von = z.y - alt.y * z.s;
+  if (!o || alt.y > W * .7) { text.style.background = alt.grund; const f = flugDiv('flug', schleier, text); return void flugLos([[text, q => ({ transform: flugKasten(z.x, zwisch(von, H, k(q)), z.s) })], [schleier, q => ({ opacity: z.g * (1 - k(q)) })]], [f], () => {}, { w: 14, ms: 520, v: -Math.min(6, Math.max(0, z.v) * 1000 / H) }); }
+  const { b, hoch, cov } = alt; cov.style.cssText = `width:${b}px;height:${hoch}px`; c.style.visibility = 'hidden'; const f = flugDiv('flug', schleier, flaeche, cov, text);
+  // Der Ort darf etwas nachfedern, Größe und Deckkraft nicht.
+  const X = q => zwisch(z.x, o.x, k(q)), Y = q => zwisch(von, o.y, q), S = q => zwisch(z.s, o.w / b, k(q));
+  flugLos([[flaeche, q => ({ transform: flugKasten(X(q), zwisch(z.y, o.y, q), zwisch(z.s, o.w / W, k(q)), zwisch(1, o.h / H, k(q))) })], [flaeche, q => ({ opacity: grenz((1 - q) / .15) })], [text, q => ({ transform: flugKasten(X(q), Y(q), S(q)), opacity: grenz(1 - q / .3) })], [schleier, q => ({ opacity: z.g * (1 - k(q)) })],
+    [cov.voll, q => ({ opacity: grenz((q - .2) / .6) })], [cov, q => ({ transform: flugKasten(X(q), Y(q), S(q), zwisch(z.s, o.h / hoch, k(q))) })], [cov, q => ({ borderRadius: zwisch(0, o.r * b / o.w, k(q)).toFixed(1) + 'px' })]], [f], () => { c.style.visibility = ''; }, { w: 14, d: .82, ms: 560, v: -Math.min(7, Math.max(0, z.v) * 1000 / Math.max(200, Math.abs(o.y - von))) });
 }
 let albZieht = false;
+function albKarte(dy) { const s = 1 - .3 * dy / innerHeight; albKarte.z = { x: (1 - s) * innerWidth / 2, y: dy, s, g: .4 * (1 - Math.min(1, dy / innerHeight)) }; const b = $('#drunter>b'); if (b) b.style.opacity = albKarte.z.g; main.style.transformOrigin = '0 0'; main.style.transform = flugKasten(albKarte.z.x, dy, s); }
 ziehZu(main, {
   nicht: '.wk,.grip,input,select', oben: () => screen === 'album' && !dzWide.matches && !dz.edit && scrollY <= 0 && !wisch?.an && !drag?.on,
-  los: () => { albZieht = true; wischZu(); main.getAnimations().forEach(a => a.cancel()); albDrunter(); }, zurueck: () => { albZieht = false; albWeg(); }, zu: () => {
+  los: () => { flugEnde(); albZieht = true; wischZu(); albDrunter(); albKarte(0); }, zurueck: () => { albZieht = false; albWeg(); },
+  // Beim Ziehen wird das Album zu einer kleineren Karte. Losgelassen, schrumpft es von dort in sein Cover.
+  bahn: { zug: dy => albKarte(dy), heim: v => gleiten(main, 'translate3d(0,0,0) scale(1)', 420, [0, v]), weg: v => { flugVon = { ...albKarte.z, v }; return true; } }, zu: () => {
     albZieht = false; const d = drunter.get(albNr);
     // Kam das Album aus dem großen Player, führt „Zurück“ wieder dorthin. Beim Herunterziehen soll aber erscheinen, was zu sehen war.
     if (d?.ueber) { albSprung = d.y; location.replace('#' + d.nach); } else A.back();
@@ -19148,15 +19243,15 @@ function seite(h) {
   if (screen !== 'playing') for (const k in listText) if (k.includes('-') && k !== h) delete listText[k];
   // Wer gerade in ein Suchfeld tippt, tippt weiter, auch wenn die Seite dabei neu gezeichnet wird.
   const feld = shown === h && document.activeElement?.type === 'search' && main.contains(document.activeElement) ? document.activeElement : null, von = feld?.selectionStart, bis = feld?.selectionEnd;
-  const auf = albVor(h), html = V[screen](id);
-  setz(main, html); albFarbe(id); dropLinks(main);
+  const flug = flugVor(h), zurZu = history.state?.nr < albNr && drunter.get(albNr)?.nach === h && drunter.get(albNr).inhalt, auf = albVor(h), html = V[screen](id); if (flug?.k && !auf) flug.k.append(...main.childNodes);
+  setz(main, html, flug?.k && !auf ? [zurZu, flug.k] : null, flug?.sicht); albFarbe(id); dropLinks(main);
   if (feld?.id) { const f = $('#' + feld.id); if (f) { f.focus({ preventScroll: true }); f.setSelectionRange(von, bis); } }
   if (html === missing() || screen === 'vorlage' || (screen === 'playing' && !now())) screen = '';
   dzFrame();
   if (shown === h && typed) { $('#feedurl') && ($('#feedurl').value = typed); $('#addmsg') && ($('#addmsg').textContent = msg); }
   drawNav(view); drawBar(); msDa(); mark(); tick(); dzLayout(main, screen, ic); paintSound();
-  if (shown !== h) { albWeg(); scrollTo(0, albY || 0); if (auf && screen === 'album') albAuf(); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
-  shown = h;
+  if (shown !== h) { albWeg(); scrollTo(0, albY || 0); if (auf && screen === 'album') albAuf(flug?.auf); else if (flug?.k) flugNach(flug); if (window.GESTALTEN) return void (shown = h); if (view === 'search' && dzWide.matches) $('#q').focus(); else if (shown) main.focus({ preventScroll: true }); }
+  shown = h; randlos();
 }
 let toastTimer;
 function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3500); }
@@ -19517,7 +19612,7 @@ const A = {
   play: d => { if (d.list === 'queue') { me.at += Number(d.i) + 1; start(); } else playList(lists[d.list], Number(d.i)); },
   genreauf: d => {
     if (genreAuf.has(d.id)) genreAuf.delete(d.id); else { genreAuf.add(d.id); genreNeu = d.id; }
-    const x = $('.gb')?.scrollLeft || 0; $('#lhits').innerHTML = listDraw('genres', ''); $('.gb').scrollLeft = x; $(`.gb [data-act=genreauf][data-id="${d.id}"]`)?.focus({ preventScroll: true }); },
+    const x = $('.gb')?.scrollLeft || 0; setz($('#lhits'), listDraw('genres', '')); $('.gb').scrollLeft = x; $(`.gb [data-act=genreauf][data-id="${d.id}"]`)?.focus({ preventScroll: true }); },
   genrespielen: d => playList(genreVon(d.id).songs, -1, true),
   all: d => playList(lists[d.list], 0, false), mix: d => playList(lists[d.list], -1, true),
   wi: d => { const t = lists[d.list]?.[d.i]; wischZu(); if (t) { picked = { t, from: d.list, i: Number(d.i) }; A[d.do](); } },
@@ -19596,7 +19691,7 @@ const A = {
     catch (e) { b.disabled = false; toast(e.message); }
   },
   unfollow: d => { setFollow(d.id, false); done(); toast(tr`Du folgst nicht mehr. Deine Alben bleiben.`); },
-  ffilter: d => { feedFilter = d.id; $('#flist').innerHTML = feedList(); dzLayout(main, screen, ic); },
+  ffilter: d => { feedFilter = d.id; setz($('#flist'), feedList()); dzLayout(main, screen, ic); },
   'm-keep': () => { saveSong(picked.t); done(); toast(tr`Song gespeichert.`); },
   'g-one': d => playList(gift.tracks, Number(d.i), false),
   'g-song': (d, b) => { saveSong(gift.tracks[d.i]); route(); sync(); b.disabled = true; b.innerHTML = ic('check'); toast(tr`Song gespeichert.`); },
@@ -19941,10 +20036,14 @@ function greifen(el, o) {
     if (e.cancelable) e.preventDefault(); z.l.push([e.timeStamp, x, y]); while (z.l.length > 2 && e.timeStamp - z.l[0][0] > 100) z.l.shift(); o.zug(dx, dy);
   };
   const ende = (x, y, e) => { const w = z; z = null; if (!w?.an) return; const a = w.l[0], ms = a ? Math.max(8, e.timeStamp - a[0]) : 1; o.ende(x - w.x, y - w.y, a ? (x - a[1]) / ms : 0, a ? (y - a[2]) / ms : 0); };
-  el.addEventListener('touchstart', e => { if (e.touches.length > 1) return aus(); an(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
-  el.addEventListener('touchmove', e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
-  el.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); });
-  el.addEventListener('touchcancel', aus);
+  const tipp = { touchmove: e => { if (e.touches.length === 1) zug(e.touches[0].clientX, e.touches[0].clientY, e); }, touchend: e => { const t = e.changedTouches[0]; if (z?.an && e.cancelable) e.preventDefault(); ende(t.clientX, t.clientY, e); }, touchcancel: aus };
+  let los = null;
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return aus(); const t = e.target; an(e.touches[0].clientX, e.touches[0].clientY, t); los?.abort(); if (!z) return;
+    // Wird el unter dem Finger neu gezeichnet, meldet sich nur noch das alte, schon entfernte Teil. Ohne das hier ginge der Wisch verloren.
+    los = new AbortController(); for (const k in tipp) t.addEventListener(k, e => { if (!el.contains(t)) tipp[k](e); }, { passive: false, signal: los.signal });
+  }, { passive: true });
+  for (const k in tipp) el.addEventListener(k, tipp[k], { passive: false });
   el.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button) return; an(e.clientX, e.clientY, e.target); if (!z) return;
     const weg = new AbortController(), o2 = { signal: weg.signal };
@@ -19975,11 +20074,12 @@ const WEG = 'translate3d(0,100%,0)', KLANG = { leise: 'M4 9h4l5-4v14l-5-4H4z', l
 const strich = d => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">${d}</svg>`;
 /** Nur Safari auf dem iPhone bietet einer Website die Auswahl von Lautsprecher und Kopfhörer an. */
 const ausgabe = () => ios && typeof audio.webkitShowPlaybackTargetPicker === 'function';
+const DOPPEL = zurueck => `<svg class="doppel" viewBox="0 0 38 22" aria-hidden="true"${zurueck ? ' style="transform:scaleX(-1)"' : ''}><path d="M1.500 1.500v19L18.500 11zM19.500 1.500v19L36.500 11z"/></svg>`;
 function blattHtml(t) {
   return `<button class="zieher" data-act="back" aria-label="${tr`Player schließen`}"></button><div class="cov" data-act="viz" role="button" tabindex="0" aria-label="${me.vizAn ? tr`Cover zeigen` : tr`Visualizer`}">${me.vizAn ? `<canvas id="viz" class="art" width="${VIZ}" height="${VIZ}"></canvas><p id="vizhin"></p>` : art(srvBig(t.image), t.title, '', '', t.image, true)}</div>
     <div class="unten"><div class="titel"><div class="t"><h1 class="cut">${esc(t.title)}</h1><a class="cut" style="display:block" href="#artist-${key(t.artist)}">${esc(t.artist)}</a>${featLinks(live(t))}${me.noSound ? '' : '<p class="klang" data-klang></p>'}</div><button class="ic" data-act="like" aria-pressed="${liked(t)}" aria-label="${tr`Lieblingssong`}">${ic('heart')}${hap()}</button><button class="ic" data-act="nowmenu" aria-label="${tr`Mehr`}">${ic('more')}</button></div>
     <div class="seek"><input type="range" data-seek min="0" max="1000" value="0" aria-label="${tr`Position`}"><div><span data-pos>0:00</span><span data-dur></span></div></div>
-    <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${ic('prev')}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${ic('next')}</button></div>
+    <div class="ctl"><button class="ic" data-act="prev" aria-label="${tr`Zurück¦voriger Song`}">${DOPPEL(1)}</button><button class="play big" data-act="toggle" aria-label="${tr`Wiedergabe`}">${ic(audio.paused ? 'play' : 'pause')}</button><button class="ic" data-act="next" aria-label="${tr`Weiter`}">${DOPPEL(0)}</button></div>
     ${ios ? '' : `<div class="laut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.leise}"/></svg><input type="range" data-vol min="0" max="100" value="${me.volume * 100}" style="--p:${me.volume * 100}%" aria-label="${tr`Lautstärke`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KLANG.laut}"/></svg></div>`}
     <div class="icons"><button class="ic" data-act="text" aria-label="${tr`Songtext`}">${strich('<path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M8 9h8M8 12.500h5"/>')}</button>${ausgabe() ? `<button class="ic" data-act="ausgabe" aria-label="${tr`Ausgabegerät wählen`}">${strich('<path d="M7 17a8 8 0 1 1 10 0M9.500 13.500a4 4 0 1 1 5 0"/><path d="M12 15l4 6H8z" style="fill:currentColor"/>')}</button>` : ''}<button class="ic" data-act="liste" aria-label="${tr`Warteschlange`}">${strich('<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>')}</button></div></div>`;
 }
@@ -19987,7 +20087,7 @@ function reiheHtml() {
   const up = me.queue.slice(me.at + 1, me.at + 101).map(live);
   return `<button class="zieher" data-act="listezu" aria-label="${tr`Warteschlange schließen`}"></button><header><h2>${tr`Als Nächstes`}</h2><button class="ic" data-act="shuffle" aria-pressed="${me.shuffle}" aria-label="${tr`Zufällige Reihenfolge`}">${ic('shuffle')}</button>${repBtn('')}</header><div class="rollt">${up.length ? rows('queue', up, { queue: me.at + 1 }) : `<p>${tr`Die Warteschlange ist leer.`}</p>`}</div>`;
 }
-const blattOffen = () => !blatt.hidden, blattStand = o => { const w = document.documentElement.classList; w.toggle('blattda', o !== 0); w.toggle('blattzu', o === 2); for (const e of [main, $('#nav'), bar]) e.inert = o !== 0; };     // 0 weg, 1 bewegt sich, 2 deckt alles ab
+const blattOffen = () => !blatt.hidden, blattDeckt = () => blattOffen() && !huel.classList.contains('durch'), blattStand = o => { const w = document.documentElement.classList; w.toggle('blattda', o !== 0); w.toggle('blattzu', o === 2); for (const e of [main, $('#nav'), bar]) e.inert = o !== 0; };     // 0 weg, 1 bewegt sich, 2 deckt alles ab
 /** Zeichnet den Player und öffnet ihn, wenn er noch zu ist. */
 function blattRoute() {
   const s = history.state || {}, gemerkt = typeof s.unten === 'string', unten = gemerkt ? s.unten : main.childElementCount && shown !== 'playing' && shown !== 'hoerer' ? shown : '';
@@ -19996,7 +20096,7 @@ function blattRoute() {
   setz(blatt, (hoer ? hoerBlatt() : blattHtml(now())).replace('loading="lazy"', '')); blattVor(); dropLinks(blatt); blatt.setAttribute('aria-label', tr`Player`);
   if (!reihe.hidden) reiheDraw(); reiheSetz(!!history.state?.liste);
   const neu = blatt.hidden, auf = neu || blatt.dataset.geht;
-  if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; huel.classList.remove('durch'); if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); } blattStand(1); }
+  if (auf) { delete blatt.dataset.geht; delete blatt.dataset.fort; huel.classList.remove('durch'); if (neu) { blatt.hidden = schleier.hidden = false; blattSetz(blattMini()); farbMeta(); } blattStand(1); }
   drawBar(); mark(); tick(); paintSound();
   if (auf) { blattKlein(); blattFahrt(VOLL()).then(ok => ok && blattStand(2)); blatt.focus({ preventScroll: true }); }
 }
@@ -20012,20 +20112,20 @@ async function blattSchliess() {
     await blattLauf?.p;
   }
   if (!blatt.dataset.geht) return; delete blatt.dataset.geht; delete blatt.dataset.fort; blattHalt(); huel.classList.remove('durch'); blatt.hidden = schleier.hidden = true; blatt.replaceChildren(); blattSetz(null); blattStand(0); vizLos(); farbMeta();
-  if (!ruhig.matches && !dzWide.matches) bar.animate([{ boxShadow: '0 0 0 #0000', backgroundColor: 'var(--bg)' }, {}], 220);
 }
 /* Die Bewegung des Players: Der Mini-Player wächst zum großen Player und schrumpft beim Schließen wieder in sich zusammen.
    Ein Stand sagt, wo die Fläche gerade steht: o oben und u unten (Punkte am Bildschirm), x links, s Breite, c das Cover [x, y, Größe], f wie offen (1 groß, 0 klein), g wie dunkel die Seite dahinter ist, r und rc die Rundung.
    #huelle schneidet unten ab und #blatt oben. So wächst die Fläche, ohne dass der Browser auch nur einmal neu malen muss. */
 const huel = $('#huelle'), schleier = $('#schleier');
 const VOLL = () => ({ o: 0, u: innerHeight, x: 0, s: 1, c: [0, 0, 1], f: 1, g: .5, r: 44, rc: 44 });
-let blattIst = null, blattLauf = null;
+let blattIst = null, blattLauf = null, barOben = null;     // barOben: wo der Mini-Player in Ruhe steht
 /** Der Stand, in dem der große Player genau auf dem Mini-Player liegt. Ohne Mini-Player steht er unter dem Bildschirm. */
 function blattMini() {
   const b = bar.getBoundingClientRect(), a = bar.querySelector('.now .art')?.getBoundingClientRect(), c = blatt.querySelector('.cov');
-  if (bar.hidden || !b.width || !c) return { ...VOLL(), o: innerHeight, u: innerHeight * 2, g: 0 };
+  barOben = null; if (bar.hidden || !b.width || !c) return { ...VOLL(), o: innerHeight, u: innerHeight * 2, g: 0 };
   const s = b.width / innerWidth, k = a?.width ? a.width / s / c.offsetWidth : .12;
-  return { o: b.top, u: b.bottom, x: b.left, s, c: a?.width ? [(a.left - b.left) / s - c.offsetLeft, (a.top - b.top) / s - c.offsetTop, k] : [8, 8, k], f: 0, g: 0, r: 14 / s, rc: 8 / k / s };
+  const v = new DOMMatrix(getComputedStyle(bar).transform).m42; barOben = b.top - v;
+  return { o: b.top - v, u: b.bottom - v, x: b.left, s, c: a?.width ? [(a.left - b.left) / s - c.offsetLeft, (a.top - b.top) / s - c.offsetTop, k] : [8, 8, k], f: 0, g: 0, r: 14 / s, rc: 8 / k / s };
 }
 /** Legt das schon geladene kleine Cover unter das große, damit vom ersten Augenblick an ein Bild da ist. */
 function blattVor() {
@@ -20038,7 +20138,7 @@ function blattVor() {
 function blattKlein() {
   blattOhne(); const g = document.createElement('div'); g.className = 'grund'; blatt.prepend(g); if (bar.hidden) return void (blattIst && blattSetz(blattIst)); const m = document.createElement('div'), b = bar.cloneNode(true), c = getComputedStyle(bar), w = bar.offsetWidth; m.className = 'mini'; m.ariaHidden = 'true'; m.inert = true;
   for (const v of ['--ink', '--bg', '--soft', '--hot', '--on-hot']) m.style.setProperty(v, c.getPropertyValue(v)); m.style.colorScheme = c.colorScheme; m.style.color = c.color;
-  b.classList.remove('fort'); b.style.cssText += `;width:${w}px;height:${bar.offsetHeight}px;transform:scale(${innerWidth / w})`; m.append(b); blatt.prepend(m); if (blattIst) blattSetz(blattIst);
+  b.style.cssText += `;opacity:1;width:${w}px;height:${bar.offsetHeight}px;transform:scale(${innerWidth / w})`; m.append(document.createElement('i'), b); blatt.prepend(m); if (blattIst) blattSetz(blattIst);
 }
 const blattOhne = () => blatt.querySelectorAll('.mini,.grund').forEach(e => e.remove());
 const zwisch = (a, b, q) => a + (b - a) * q, grenz = x => Math.min(1, Math.max(0, x));
@@ -20051,12 +20151,15 @@ function blattTeile(z) {
   const H = innerHeight, y = z.u - H * z.s, alle = (w, st) => [...blatt.querySelectorAll(w)].map(e => [e, st]), px = n => n.toFixed(2) + 'px';
   return [[huel, { transform: `translate3d(${px(z.x)},${px(y)},0) scale(${z.s.toFixed(5)})` }, { borderRadius: px(z.r) }], [blatt, { transform: `translate3d(0,${px((z.o - y) / z.s)},0)` }, { borderRadius: px(z.r) }],
     ...alle('.cov', { transform: `translate3d(${px(z.c[0])},${px(z.c[1])},0) scale(${z.c[2].toFixed(5)})` }).map(x => [...x, { borderRadius: px(z.rc) }]),
-    ...alle(':scope>.unten,:scope>.zieher', { opacity: grenz((z.f - .4) / .45).toFixed(3) }), ...alle('.grund,.vl', { opacity: grenz(z.f / .4).toFixed(3) }), ...alle('.mini', { opacity: grenz((.7 - z.f) / .2).toFixed(3) }), [schleier, { opacity: z.g.toFixed(3) }]];
+    ...alle(':scope>.unten,:scope>.zieher', { opacity: grenz((z.f - .4) / .45).toFixed(3) }), ...alle('.grund,.vl', { opacity: grenz(z.f / .4).toFixed(3) }), ...alle('.mini', { opacity: grenz((.7 - z.f) / .2).toFixed(3) }), [schleier, { opacity: z.g.toFixed(3) }],
+    // Der echte Mini-Player ist Milchglas, sein Abbild nicht. Beide gehen ineinander über und federn gemeinsam, sonst blitzt es am Anfang und am Ende oder die Schrift steht doppelt da.
+    [bar, { opacity: grenz((.1 - z.f) / .05).toFixed(3), transform: `translate3d(0,${px(barOben == null ? 0 : z.o - barOben)},0)` }], ...alle('.mini>i', { opacity: grenz(z.f / .05).toFixed(3) })];
 }
 /** Stellt den Player still hin. Ohne Stand räumt es auf. */
 function blattSetz(z) {
-  blattIst = z; huel.classList.toggle('geht', !!z); bar.classList.toggle('fort', !!z);     // der echte Mini-Player ist so lange weg, sonst sähe man ihn doppelt
-  if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
+  blattIst = z; huel.classList.toggle('geht', !!z);
+  if (z) for (const [e, a, b] of blattTeile(z)) Object.assign(e.style, a, b); else for (const e of [huel, blatt, schleier, bar, ...blatt.querySelectorAll('.cov,.unten,.zieher,.vl')]) e.style.transform = e.style.opacity = e.style.borderRadius = '';
+  if (!z) { blatt.style.transition = 'none'; void blatt.offsetWidth; blatt.style.transition = ''; }     // sonst blendet der Grund erst langsam ein, und die Seite schimmert durch
 }
 /** Hält eine laufende Bewegung an, genau dort, wo sie gerade ist. */
 function blattHalt() {
@@ -20066,7 +20169,7 @@ function blattHalt() {
 const BLATT_AUF = { w: 18, d: 1, w2: 18, ms: 460 }, BLATT_HEIM = { w: 14, d: 1, w2: 14, ms: 580 }, BLATT_ZU = { w: 12.5, d: .76, w2: 11.5, ms: 760 };
 /** Federt vom jetzigen Stand zum Stand „nach“. v: Tempo des Fingers in Punkten je Millisekunde. Liefert false, wenn etwas dazwischenkam. */
 function blattFahrt(nach, v = 0, f = BLATT_AUF) {
-  blattGriff = null; blattHalt(); const von = blattIst || VOLL(), weit = nach.o - von.o, hoch = nach.u - nach.o, fertig = () => { blattLauf = null; blattSetz(nach); if (nach.f) { blattOhne(); blattSetz(null); schleier.style.opacity = '.5'; } };
+  blattGriff = null; blattHalt(); const von = blattIst || VOLL(), weit = nach.o - von.o, hoch = nach.f ? 0 : nach.u - nach.o, fertig = () => { blattLauf = null; blattSetz(nach); if (nach.f) { blattOhne(); blattSetz(null); schleier.style.opacity = '.5'; } };
   if (ruhig.matches || document.hidden) { fertig(); return Promise.resolve(true); }
   const v0 = Math.abs(weit) > 1 ? Math.max(-9, Math.min(9, -v * 1000 / weit)) : 0;
   const bei = t => { const q = 1 - feder(1, v0, t, f.w, f.d), m = blattMix(von, nach, Math.min(1, 1 - feder(1, v0 / 2, t, f.w2))); m.o = zwisch(von.o, nach.o, f.d < 1 ? q : Math.min(1, q)); m.u = Math.max(m.u, m.o + hoch); return m; };
@@ -20452,6 +20555,15 @@ function farbMeta() {
   const da = blattOffen() && !blatt.dataset.geht; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.dataset.ohne ??= m.content; m.content = da ? tonJetzt?.grund || '#2a2627' : tonJetzt ? i ? tonJetzt.dunkel : tonJetzt.hell : m.dataset.ohne; });
 }
 if (ios && installed) document.documentElement.classList.add('oben');
+/** Füllt das Cover die Seite bis ganz oben, bleibt der Streifen hinter der Uhr weg, bis das Cover hinausgerollt ist. */
+let randEye = null;
+function randlos() {
+  const w = document.documentElement.classList; randEye?.disconnect(); w.remove('randlos'); const e = w.contains('oben') && !dzWide.matches && main.querySelector('.alb>.in>.art,.hero.bn .banner'); if (!e) return;
+  w.add('randlos'); randEye = new IntersectionObserver(l => w.toggle('randlos', l.at(-1).isIntersecting), { rootMargin: `0px 0px ${60 - innerHeight}px 0px` }); randEye.observe(e);
+}
+/** Das iPhone merkt sich beim Anlegen des Symbols, ob die App hinter die Uhr reichen darf. Ist oben kein Platz gemeldet, stammt das Symbol von einer alten Fassung. */
+const uhrZu = () => { if (!(ios && navigator.standalone) || innerWidth > innerHeight) return false; const e = document.createElement('div'); e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)'; document.body.append(e); const h = e.offsetHeight; e.remove(); return !h; };
+const uhrHtml = () => uhrZu() ? `<details class="about"><summary>${tr`Bereich um die Uhrzeit nutzen`}</summary><p>${tr`Dein Symbol stammt von einer älteren Fassung, deshalb bleibt der Bereich um die Uhrzeit leer. So legst du es neu an:`}</p><ol style="padding-left:22px"><li>${tr`Tippe hier in den Einstellungen auf „Sicherung speichern“.`}</li>${location.host === 'musiktunnel.de' ? `<li>${tr`Öffne in Safari die Adresse musiktunnel.de/app/iphone und folge den Schritten dort.`}</li>` : `<li>${tr`Öffne die App in Safari und lade die Seite zweimal neu. Dann ist sicher die neueste Fassung da.`}</li><li>${tr`Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.`}</li>`}<li>${tr`Öffne das neue Symbol und lade dort die Sicherung. Zugänge zu Servern und Downloads richtest du neu ein.`}</li><li>${tr`Lösch das alte Symbol erst, wenn im neuen alles da ist.`}</li></ol></details>` : '';
 
 /* ---------- Farben aus dem Cover ----------
    coverFarbe(src) liefert { grund, schrift, hell, dunkel } oder null, wenn der Server das Lesen nicht erlaubt. coverFarbeDa(src) liefert dasselbe sofort, falls es schon bekannt ist.
@@ -20575,7 +20687,7 @@ document.addEventListener('input', e => {
     dropLinks(main); mark(); dzLayout(main, screen, ic);
   }
   if (t.id === 'podq') { podSuche = { id: location.hash.slice(9), q: t.value, n: 50 }; route(); }
-  if (t.id === 'fq') { feedText = t.value; $('#flist').innerHTML = feedList(); dzLayout(main, screen, ic); }
+  if (t.id === 'fq') { feedText = t.value; setz($('#flist'), feedList()); dzLayout(main, screen, ic); }
   if (t.matches('[data-seek]')) { t.dragging = true; t.style.setProperty('--p', t.value / 10 + '%'); }
   if (t.matches('[data-fade]')) { me.fade = +t.value; const w = fadeText(me.fade); $('#fadewert').textContent = w; t.setAttribute('aria-valuetext', w); t.style.setProperty('--p', me.fade / FADE_MAX * 100 + '%'); keep(); }
   if (t.matches('[data-vol]')) { me.volume = t.value / 100; if (!blende) audio.volume = me.volume; t.style.setProperty('--p', t.value + '%'); keep(); }
