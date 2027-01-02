@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Feste Liste der Skripte, die hier laufen dürfen. Wer ein Skript in dieser Datei ändert, muss die Prüfsummen mit sperre.py erneuern, sonst startet die App nicht. Die Gestaltung (design) zählt nicht dazu. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-sq1WN9kfwjtkvegA4VgopHwAjfJkMW09Ni+6pVQdI8I='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SccPE+y3tT+8QS58yj+woyV0V0yIAHOZfP0oYAOL1lA=' 'sha256-a3BgM9VVQLvIVC2/IUQs5NwghFMpuqD+1IJxHqGJiu0=' 'sha256-TPAyGpq/y5JFxt3LUpWdCRgEHELfeBGEdMoTyAgNZWc='; style-src 'unsafe-inline'; font-src data:; img-src 'self' http: https: data: blob:; media-src 'self' http: https: data: blob:; connect-src 'self' http: https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Musik aus Feeds</title>
 <meta name="claude:search" content="Ein Musik-Player, der Alben über RSS-Feeds abonniert wie ein Podcatcher und sie wie ein Streamingdienst nach Alben, Künstler*innen, Songs und Playlists ordnet. Mit Suche, Warteschlange, Zufallswiedergabe und Lieblingssongs. Alben, Playlists und Songs lassen sich zum Hören ohne Netz speichern, zwei Geräte gleichen sich per QR-Code ab. Hellblaue Flächen, orangeroter Play-Knopf, gebaut fürs Handy.">
 <meta name="referrer" content="no-referrer">
@@ -199,6 +199,10 @@ img.art[data-act]{cursor:zoom-in}
 .feat a,.feat button{text-decoration:underline}div.go[data-act]{cursor:pointer}div.go[data-act]>.art[title]{cursor:default}div.go .t a:hover,div.go .t a:focus-visible,.now a:hover,.now a:focus-visible,.zu:hover,a.by:hover{text-decoration:underline}.zu{font-style:normal;cursor:pointer}div.now{cursor:pointer}@media(hover:none){div.go .t a{pointer-events:none}}
 @media(max-width:479.98px){.mal~time{display:none}}
 @media(min-width:1100px){#bar .klang{display:block}}
+/* Einstellungen in Gruppen */
+.egs{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;border-top:1px solid var(--egl);--egl:color-mix(in srgb,currentColor 20%,transparent)}.eg{border-bottom:1px solid var(--egl)}
+.eg>summary{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 0;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}.eg>summary::-webkit-details-marker{display:none}.eg>summary span{flex:1;min-width:0;display:grid;gap:2px}.eg>summary b{font-size:19px;font-weight:650}.eg>summary small{font-size:15px;color:var(--soft)}
+.eg>summary svg{flex:none;width:20px;height:20px;transition:transform .15s}.eg[open]>summary svg{transform:rotate(180deg)}.egi{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:10px 0 34px}.egi h2{font-size:17px}
 /* Zahnrad oben rechts in der Bibliothek */
 .zahn{position:absolute;z-index:1;top:calc(var(--top) + 20px);right:var(--g);background:var(--bg)}.zahn.stat{right:calc(var(--g) + 48px)}.neueste{display:grid;gap:14px;padding-top:28px}.about .list{padding:0}.about .list li{margin:0}
 /* Musikbibliothek in der Suche */
@@ -278,9 +282,9 @@ html.blattzu,html.blattzu body{background:var(--pf,#2a2627);transition:none}
    --feder wippt ein wenig nach, --federblatt kommt fast ohne Nachwippen an. Beide sind vorausberechnet. Das Gefühl stammt aus den Regeln von Emil Kowalski (github.com/emilkowalski/skills, MIT). */
 :root{--feder:linear(0,0.089,0.296,0.544,0.776,0.96,1.083,1.147,1.163,1.146,1.111,1.071,1.034,1.004,0.985,0.976,0.973,0.977,0.982,0.989,0.995,1,1.003,1.004,1);--federblatt:linear(0,0.06,0.195,0.357,0.516,0.657,0.771,0.859,0.923,0.967,0.994,1.01,1.018,1.02,1.019,1.016,1.013,1.01,1.007,1.005,1)}
 @media(prefers-reduced-motion:no-preference){
-  :is(.btn,.ic,.play,a.card,.row>.go,.links a,.smart,.hk,.mpk,.pick button,dialog .menu button,#nav a svg){transition:scale .5s var(--feder)}
-  :is(.btn,.ic,.play,a.card,.row>.go,.links a,.hk,.mpk,.pick button,dialog .menu button,#nav a svg).druck{transition:scale .09s ease-out}
-  :is(.ic,.play).druck{scale:.84}.btn.druck,.pick button.druck,.hk.druck{scale:.94}a.card.druck{scale:.955}:is(.row>.go,.links a,.mpk,dialog .menu button).druck{scale:.975}.row>.go.druck{transition-duration:.06s}#nav a.druck svg{scale:.8}
+  :is(.btn,.ic,.play,a.card,.row>.go,.links a,.smart,.hk,.mpk,.eg>summary,.pick button,dialog .menu button,#nav a svg){transition:scale .5s var(--feder)}
+  :is(.btn,.ic,.play,a.card,.row>.go,.links a,.hk,.mpk,.eg>summary,.pick button,dialog .menu button,#nav a svg).druck{transition:scale .09s ease-out}
+  :is(.ic,.play).druck{scale:.84}.btn.druck,.pick button.druck,.hk.druck{scale:.94}a.card.druck{scale:.955}:is(.row>.go,.links a,.mpk,.eg>summary,dialog .menu button).druck{scale:.975}.row>.go.druck{transition-duration:.06s}#nav a.druck svg{scale:.8}
   .row.wi>.go,.zieht *{scale:none!important}
   input[type=range]::-webkit-slider-thumb{transition:scale .4s var(--feder)}input[type=range].druck::-webkit-slider-thumb{scale:1.4}input[type=range]::-moz-range-thumb{transition:scale .4s var(--feder)}input[type=range].druck::-moz-range-thumb{scale:1.4}
   input[type=range]::-webkit-slider-runnable-track{transition:box-shadow .15s}input[type=range].druck:not(.kz)::-webkit-slider-runnable-track{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 32%,transparent)}
@@ -12760,6 +12764,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    "Dieses Album ist neu und noch verpackt. Reiß es auf, dann gehört es richtig zu deiner Bibliothek.": "This album is new and still wrapped. Unwrap it to make it a real part of your library.",
    "Neue Alben verpacken": "Wrap new albums",
    "Veröffentlichen Künstler*innen, denen du folgst, etwas Neues, liegt es verpackt in deiner Bibliothek. Du hörst es, sobald du es aufgerissen hast. Folgst du mehr als 20 Künstler*innen, kommen nur noch Alben ab 5 Songs verpackt an. Schaltest du das aus, ist alles sofort offen.": "When artists you follow release something new, it arrives wrapped in your library. You can listen once you’ve unwrapped it. If you follow more than 20 artists, only albums with 5 or more songs arrive wrapped. If you turn this off, everything is open right away.",
+   "Die Einstellungen sind aufgeräumt: Alles steckt in wenigen Gruppen, die du zum Öffnen antippst. Version und Updates siehst du sofort. Am Computer findest du dort jetzt auch Sicherung und Sprache.": "Settings are tidied up: everything is in a few groups that you tap to open. Version and updates are visible right away. On a computer, backup and language are now there too.",
+   "Abspielen¦Gruppe": "Playback",
+   "Downloads": "Downloads",
+   "Aussehen und Sprache": "Appearance and language",
+   "Sicherung und Geräte": "Backup and devices",
+   "Navidrome oder Jellyfin verbinden": "Connect Navidrome or Jellyfin",
    "Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.": "Singles and small releases now arrive wrapped too. Once you follow more than 20 artists, it’s only albums with 5 or more songs.",
    "Umdrehen": "Turn over",
    "Dreh das Album mit dem Finger, hinten stehen die Songs. Tippe es an, um es aufzureißen.": "Turn the album with your finger, the songs are on the back. Tap it to start unwrapping.",
@@ -17823,6 +17833,7 @@ const schalter = (act, on, label, e) => `<button${E('n', e, `Schalter „${label
 /* Versionen, die neueste zuerst. Die oberste Nummer gilt für Web-App und alle Programme, auch der Bau liest sie hier.
    Neue Funktion: zweite Zahl erhöhen. Nur Fehler behoben: dritte Zahl (1.1.1). */
 const NEWS = [
+  ['1.67', ['Die Einstellungen sind aufgeräumt: Alles steckt in wenigen Gruppen, die du zum Öffnen antippst. Version und Updates siehst du sofort. Am Computer findest du dort jetzt auch Sicherung und Sprache.']],
   ['1.65', ['Verpackte Alben sehen jetzt auch in den Listen so aus: mit glänzender Folie und rotem Streifen.']],
   ['1.64', ['Auch Singles und kleine Releases kommen jetzt verpackt an. Erst wenn du mehr als 20 Künstler*innen folgst, sind es nur noch Alben ab 5 Songs.']],
   ['1.62', ['Die Seite „Suche“ heißt jetzt „Discover“. Dort findest du auch alle Alben, die noch verpackt sind.', 'Die Musikbibliothek heißt in der App jetzt „Musiktunnel Explore“. Der Rückblick steht auf der Seite ganz unten.']],
@@ -17910,6 +17921,11 @@ const rows = (name, list, o = {}) => {
 const sec = (title, body, more = '', key = '', free = false) => key
   ? `<section class="sec" data-w><header data-w><h2${E('t', key + '-titel', `Überschrift „${title}“`, 1)}>${tr(title)}</h2>${more}</header>${free ? body : `<div class="inh"${E('a', key, title)}>${body}</div>`}</section>`
   : `<section class="sec"><header><h2>${tr(title)}</h2>${more}</header>${body}</section>`;
+/* Gruppen in den Einstellungen. egAuf merkt sich, welche offen sind, denn nach jedem Schalter wird die Seite neu gezeichnet.
+   Wer die Einstellungen verlässt, findet sie danach wieder zugeklappt vor, außer nach den Seiten in EG_BLEIBT. */
+const egAuf = new Set(), EG_BLEIBT = /^(sync|zeiten|playing|hoerer)$/;
+const egruppe = (id, titel, drin, inhalt) => `<details class="eg" data-eg="${id}"${egAuf.has(id) ? ' open' : ''}><summary><span><b>${titel}</b><small>${drin.filter(Boolean).join(', ')}</small></span>${ic('down')}</summary><div class="egi">${inhalt}</div></details>`;
+addEventListener('toggle', e => { const d = e.target; if (d.isConnected && d.matches?.('.eg')) egAuf[d.open ? 'add' : 'delete'](d.dataset.eg); }, true);
 const flaeche = `<div class="bg"${E('b', 'flaeche', 'Farbfläche oben')}></div>`;
 const head = (title, extra = '') => `<header class="head" data-w>${flaeche}<h1${E('t', 'titel', 'Titel', 1)}>${title}</h1>${extra}</header>`;
 const playBtns = (name, extra = '') => `<div class="btns" data-w><button${E('n', 'abspielen', 'Knopf „Abspielen“', 1)} class="btn hot" data-act="all" data-list="${name}">${ic('play')}${tr`Abspielen`}</button><button${E('n', 'zufaellig', 'Knopf „Zufällig“', 1)} class="btn line" data-act="mix" data-list="${name}">${ic('shuffle')}${tr`Zufällig`}</button>${extra}</div>`;
@@ -18653,7 +18669,7 @@ const V = {
   },
   /** Alles, was einer Jahreszeit zugeordnet ist, auch wenn es gerade versteckt ist. */
   zeiten() {
-    if (!zeitAn()) return head(tr`Jahreszeiten`) + `<div class="body"><p>${tr`Die Jahreszeiten sind ausgeschaltet. Einschalten kannst du sie in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.`}</p></div>`;
+    if (!zeitAn()) return head(tr`Jahreszeiten`) + `<div class="body"><p>${tr`Die Jahreszeiten sind ausgeschaltet. Einschalten kannst du sie in den ${'<a href="#settings-bibliothek"><u>'}Einstellungen${'</u></a>'}.`}</p></div>`;
     const z = Object.entries(me.zeit).filter(([, e]) => e.z), part = ([c, name]) => {
       const ids = z.filter(([, e]) => e.z.includes(c)).map(([id]) => id), of = m => ids.map(id => m.get(id)).filter(Boolean).sort(byName), al = of(lib.byId), so = of(lib.tracks);
       return al.length + so.length ? `<section class="sec"><header><h2>${tr(name)}</h2></header>${al.length ? `<div class="shelf">${al.map(card).join('')}</div>` : ''}${so.length ? rows('zeit' + c, so) : ''}</section>` : '';
@@ -18682,7 +18698,7 @@ const V = {
     const k = 'top-' + id, l = topTracks(id).slice(0, 100), n = playsIn(id), oft = sortWie(k) === 'oft', alle = l.map(x => live(x.t));
     listAll = sorted(k, alle, songPlays); listSeite = { name: 'top', o: { rank: oft, nr: listNr(alle), plays: oft ? t => n.get(t.id) : zahlBei(k) } };
     return hero(rbBild(id, E('p', 'cover', 'Cover')), spanName(id), `<p${E('t', 'angaben', 'Anzahl Songs')}>${plural(l.length, '{n} Song', '{n} Songs')}, ${plural(l.reduce((s, x) => s + x.n, 0), '{n} Wiedergabe', '{n} Wiedergaben')}</p>${l.length ? playBtns('top', `<button${E('n', 'speichern', 'Knopf „Als Playlist speichern“', 1)} class="btn line" data-act="topsave" data-id="${id}">${ic('plus')}${tr`Als Playlist speichern`}</button>`) : ''}`)
-      + `<div class="body" data-w>${listKopf(k, listAll)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${l.length ? listDraw(k, '') : `<p>${me.noCount ? tr`Das Zählen ist ausgeschaltet. Einschalten kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.` : tr`Noch leer. Diese Playlist füllt sich von selbst, wenn du Musik hörst.` + ' ' + countRule()}</p>`}</div></div>`;
+      + `<div class="body" data-w>${listKopf(k, listAll)}<div id="lhits"${E('a', 'liste', 'Songliste')}>${l.length ? listDraw(k, '') : `<p>${me.noCount ? tr`Das Zählen ist ausgeschaltet. Einschalten kannst du es in den ${'<a href="#settings-bibliothek"><u>'}Einstellungen${'</u></a>'}.` : tr`Noch leer. Diese Playlist füllt sich von selbst, wenn du Musik hörst.` + ' ' + countRule()}</p>`}</div></div>`;
   },
   /** Alles, was im Zeitraum geskippt wurde. */
   skips(id) {
@@ -18702,24 +18718,27 @@ const V = {
         + (kinds.length ? sec(merk`Genres`, `<ol class="list">${ten(kinds).map((g, i) => rankRow(i, '', '', g.name, '', g.n)).join('')}</ol>`, '', 'genres') : '')
         : `<p${E('t', 'leer', 'Hinweis ohne Wiedergaben')}>${me.noCount ? tr`Das Zählen ist ausgeschaltet.` : tr`Noch nichts gezählt.`}</p>`}
       ${skl.length || top.length && !me.noCount ? sec(merk`Geskippt`, skl.length ? rows('skips', ten(skl).map(x => x.t), { rank: true, skips: true, plays: t => sk.get(t.id) }) : `<p>${tr`Noch nichts geskippt.`}</p>`, skl.length ? `<a${E('t', 'geskippt-mehr', 'Link „Alle anzeigen“', 1)} href="#skips-${span}">${tr`Alle anzeigen`}</a>` : '', 'geskippt') : ''}
-      <p${E('t', 'hinweis', 'Hinweis zum Zählen')} class="soft">${countRule()} ${skipRule()} ${span === 'immer' && lib.tracks.size && [...lib.tracks.values()].some(t => t.plays && isSrv(t)) ? tr`Bei „Alle Zeiten“ zählt mit, was dein Server schon kennt, zum Beispiel aus anderen Apps. Für Monat und Jahr verrät er das nicht.` + ' ' : ''}${tr`Gezählt wird nur auf diesem Gerät, niemand sonst sieht es. Ausschalten oder löschen kannst du es in den ${'<a href="#settings"><u>'}Einstellungen${'</u></a>'}.`}</p>${recht()}</div>`;
+      <p${E('t', 'hinweis', 'Hinweis zum Zählen')} class="soft">${countRule()} ${skipRule()} ${span === 'immer' && lib.tracks.size && [...lib.tracks.values()].some(t => t.plays && isSrv(t)) ? tr`Bei „Alle Zeiten“ zählt mit, was dein Server schon kennt, zum Beispiel aus anderen Apps. Für Monat und Jahr verrät er das nicht.` + ' ' : ''}${tr`Gezählt wird nur auf diesem Gerät, niemand sonst sieht es. Ausschalten oder löschen kannst du es in den ${'<a href="#settings-bibliothek"><u>'}Einstellungen${'</u></a>'}.`}</p>${recht()}</div>`;
   },
-  settings: () => head(tr`Einstellungen`) + `<div class="body" data-w>
-      ${dzWide.matches ? srvSec() : ''}
-      ${sec(merk`Audioqualität`, schalter('setsound', !me.noSound, tr`Audioqualität anzeigen`, 'klang-schalter') + `<p${E('t', 'klang-text', 'Text zur Audioqualität', 1)} class="soft">${tr`Zeigt beim Song das Format, die Abtastrate und die Bittiefe, zum Beispiel „FLAC, 44,1 kHz, 24 Bit“. MP3 hat keine Bittiefe, dort steht die Bitrate. Dafür liest die App den Anfang der Musikdatei.`}</p>`, '', 'klang', true)}
-      ${lrcSec()}
-      ${dzWide.matches ? '' : bibSec()}
-      ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Auch geskippte Songs zählen hier mit. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys({ ...stat.m, ...stat.s }).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}
-      ${sec(merk`Herunterladen`, schalter('setmp3', me.wavMp3, tr`WAV als MP3 speichern`, 'mp3-schalter') + `<p${E('t', 'mp3-text', 'Text zu WAV und MP3', 1)} class="soft">${tr`WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.`}</p><p${E('t', 'mp3-text2', 'Hinweis zu WAV und MP3', 1)} class="soft">${tr`Das gilt für neue Downloads. Was du schon gespeichert hast, entfernst du dafür einmal und lädst es neu herunter. Ohne Download hörst du weiter das Original.`}</p>`, '', 'mp3', true)}
-      ${dzWide.matches ? platteSec() : ''}
-      ${bewegtSec()}
-      ${vibSec()}
-      ${packSec()}
-      ${zeitSec()}
-      ${fadeSec()}
+  /* Jede Gruppe ist ein Aufklapper aus egruppe(). Mit Kennung in der Adresse (#settings-bibliothek) ist sie beim Öffnen schon aufgeklappt. */
+  settings(id) {
+    if (shown.split('-')[0] !== 'settings' && !EG_BLEIBT.test(shown)) egAuf.clear();
+    if (id && shown !== 'settings-' + id) egAuf.add(id);
+    const breit = dzWide.matches, beweg = bewegtSec(), vib = vibSec();
+    return head(tr`Einstellungen`) + `<div class="body" data-w><div${E('a', 'gruppen', 'Gruppen zum Aufklappen')} class="egs">
+      ${breit ? egruppe('server', tr`Eigener Server`, [tr`Navidrome oder Jellyfin verbinden`], srvSec()) : ''}
+      ${egruppe('abspielen', tr`Abspielen¦Gruppe`, [tr`Übergänge`, tr`Puffer`, tr`Songtexte`, tr`Audioqualität`], `${fadeSec()}
       ${sec(merk`Puffer`, `<div${E('a', 'puffer-wahl', 'Auswahl Puffer')}><div class="chips" role="group" aria-label="${tr`Songs im Voraus laden`}">${BUFFERS.map(n => `<button class="btn line" data-act="setbuffer" data-id="${n}" aria-pressed="${bufferCount() === n}">${n ? plural(n, '{n} Song', '{n} Songs') : tr`Aus`}</button>`).join('')}</div></div><p${E('t', 'puffer-text', 'Text zum Puffer', 1)} class="soft">${tr`So viele Songs lädt die App im Voraus, während Musik läuft. Dann geht es auch im Tunnel oder im Funkloch weiter. Mehr Songs brauchen mehr Datenvolumen, wenn du oft weiterspringst.`}${bufferWahl() || amComputer ? '' : ' ' + tr`Solange du hier nichts wählst, lädt die App von sehr großen Dateien nur die nächste. Erkennt sie mobile Daten, lädt sie nur einen Song.`}</p>`, '', 'puffer', true)}
-      ${canExport ? sec(merk`Musik als Dateien`, `<p${E('t', 'export-text', 'Text zum Speichern als Dateien', 1)} class="soft">${tr`Speichert die Songs deiner Bibliothek als normale Musikdateien auf deinen Computer, geordnet nach Namen und Album. Einzelne Alben speicherst du dort über die drei Punkte, Profile und Playlists über das Ordner-Zeichen.`}</p><div class="btns" data-w><button${E('n', 'export-knopf', 'Knopf „Ganze Bibliothek speichern“', 1)} class="btn line" data-act="export" data-kind="all">${ic('folder')}${tr`Ganze Bibliothek speichern`}</button></div>`, '', 'export', true) : ''}
-      ${syncSec()}${dzWide.matches ? '' : sichSec()}${langSec()}${recht(true)}${versSec()}</div>`,
+      ${lrcSec()}
+      ${sec(merk`Audioqualität`, schalter('setsound', !me.noSound, tr`Audioqualität anzeigen`, 'klang-schalter') + `<p${E('t', 'klang-text', 'Text zur Audioqualität', 1)} class="soft">${tr`Zeigt beim Song das Format, die Abtastrate und die Bittiefe, zum Beispiel „FLAC, 44,1 kHz, 24 Bit“. MP3 hat keine Bittiefe, dort steht die Bitrate. Dafür liest die App den Anfang der Musikdatei.`}</p>`, '', 'klang', true)}`)}
+      ${egruppe('bibliothek', tr`Bibliothek`, [tr`Alben aufreißen`, tr`Jahreszeiten`, breit ? '' : 'Explore', tr`Statistik`], `${packSec()}${zeitSec()}${breit ? '' : bibSec()}
+      ${sec(merk`Statistik`, schalter('setcount', !me.noCount, tr`Wiedergaben zählen`, 'zaehlen-schalter') + `<p${E('t', 'zaehlen-text', 'Text zum Zählen', 1)} class="soft">${tr`Für deine Statistik und die Playlists mit deinen meistgespielten Songs. Auch geskippte Songs zählen hier mit. Die Zahlen bleiben auf diesem Gerät. Nur wenn du selbst eine Sicherung speicherst, stehen sie auch in dieser Datei.`}</p>${Object.keys({ ...stat.m, ...stat.s }).length ? `<div class="btns" data-w><button${E('n', 'zaehlen-loeschen', 'Knopf „Statistik löschen“', 1)} class="btn line" data-act="statclear">${tr`Statistik löschen`}</button></div>` : ''}`, '', 'zaehlen', true)}`)}
+      ${egruppe('downloads', tr`Downloads`, [tr`WAV als MP3 speichern`, canExport ? tr`Musik als Dateien` : ''], `${sec(merk`Herunterladen`, schalter('setmp3', me.wavMp3, tr`WAV als MP3 speichern`, 'mp3-schalter') + `<p${E('t', 'mp3-text', 'Text zu WAV und MP3', 1)} class="soft">${tr`WAV-Dateien sind sehr groß. Eingeschaltet wandelt die App sie nach dem Herunterladen auf deinem Gerät in MP3 um (256 kbit/s), dann brauchen sie nur etwa ein Fünftel vom Platz. Am Handy kann das je Song eine Minute oder länger dauern.`}</p><p${E('t', 'mp3-text2', 'Hinweis zu WAV und MP3', 1)} class="soft">${tr`Das gilt für neue Downloads. Was du schon gespeichert hast, entfernst du dafür einmal und lädst es neu herunter. Ohne Download hörst du weiter das Original.`}</p>`, '', 'mp3', true)}
+      ${canExport ? sec(merk`Musik als Dateien`, `<p${E('t', 'export-text', 'Text zum Speichern als Dateien', 1)} class="soft">${tr`Speichert die Songs deiner Bibliothek als normale Musikdateien auf deinen Computer, geordnet nach Namen und Album. Einzelne Alben speicherst du dort über die drei Punkte, Profile und Playlists über das Ordner-Zeichen.`}</p><div class="btns" data-w><button${E('n', 'export-knopf', 'Knopf „Ganze Bibliothek speichern“', 1)} class="btn line" data-act="export" data-kind="all">${ic('folder')}${tr`Ganze Bibliothek speichern`}</button></div>`, '', 'export', true) : ''}`)}
+      ${egruppe('aussehen', tr`Aussehen und Sprache`, [breit ? tr`Schallplatte` : '', beweg ? tr`Bewegungen` : '', vib ? tr`Vibration` : '', tr`Sprache`], `${breit ? platteSec() : ''}${beweg}${vib}${langSec()}`)}
+      ${egruppe('sicherung', tr`Sicherung und Geräte`, [tr`Sicherung speichern`, tr`Geräte abgleichen`], sichSec() + syncSec())}</div>
+      ${versSec()}${recht(true)}</div>`;
+  },
   feeds() {
     const all = Object.values(feeds).sort(byName);
     return head(tr`Feeds`, `<p${E('t', 'text', 'Text', 1)}>${tr`Die App prüft beim Öffnen und danach jede Stunde, ob es Neues gibt.`}</p>`) + `<div class="body" data-w>${addForm()}${dzWide.matches ? '' : srvSec()}${ownSec()}
@@ -19408,7 +19427,7 @@ const A = {
   wikija: () => { if (!me.wiki) A.setwiki(); }, wikinein: () => { me.wikiNein = true; keep(); route(); }, lrcja: () => { me.lrc = true; textForget(); keep(); textNow = null; textDraw(); }, lrcnein: () => { me.lrcNein = true; keep(); if (textNow?.d) textLines(textNow.d); },
   setwiki: () => { me.wiki = !me.wiki; me.wikiNein = !me.wiki; wikiPause = 0; keep(); route(); srvFrage(); },
   viz: () => { me.vizAn = !me.vizAn; if (!me.vizAn) vizFrei(); keep(); route(); }, vizbild: () => { if (vizSzene) vizSzene.weiter = true; vizKraft = Math.max(vizKraft, .35); vizPause = 0; vizLos(); }, vizmobil: () => { vizMobil = true; vizFrei(); vizHinweis(); },
-  text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings'; },
+  text: openText, textzu: () => textBox.close(), textset: () => { textBox.close(); location.hash = 'settings-abspielen'; },
   textjump: d => { const s = textNow?.d?.z?.[d.i]?.[0]; if (typeof s !== 'number') return; textHold = 0; if (audio.readyState) springen(s); me.pos = s; tick(); textTick(); if (audio.paused) toggle(); },
   setbib: () => { me.noBib = !me.noBib; keep(); route(); }, bibcover: () => { me.bibCover = !me.bibCover; keep(); route(); }, bibload: () => { bibError = ''; bibPaint(); bibLoad(); }, bibadd: (d, b) => bibAdd(d.id, b), bibagain: d => { bibBad.delete(d.id); route(); },
   setlrc: () => { me.lrc = !me.lrc; me.lrcNein = !me.lrc; textForget(); keep(); route(); },
@@ -19971,7 +19990,7 @@ blatt.addEventListener('contextmenu', e => { if (e.target.closest('.cov')) e.pre
    Was man drückt, bekommt die Klasse .druck, den Rest macht das CSS. :active reicht dafür nicht: Je nach Browser kommt es am Handy spät oder gar nicht. Bei Listen und Covern wartet die Klasse einen Augenblick, damit beim Rollen nichts zuckt.
    Danach kommt, was auf das Tippen folgt: Herz, Play und Schalter federn, Fenster und Hinweise lassen sich wegziehen, und das Handy gibt einen kurzen Tick.
    Nichts davon läuft, bevor ein Song startet: Erst kommt die Tat, dann die Bewegung. */
-const DRUECKT = '.btn,.ic,.play,a.card,.row>.go,.links a,.hk,.mpk,.pick button,dialog .menu button,#nav a,input[type=range]';
+const DRUECKT = '.btn,.ic,.play,a.card,.row>.go,.links a,.hk,.mpk,.eg>summary,.pick button,dialog .menu button,#nav a,input[type=range]';
 document.addEventListener('pointerdown', e => {
   const b = e.button || !e.isPrimary || dz.edit ? null : e.target.closest?.(DRUECKT); if (!b || b.matches('.wk *')) return;
   const ruhe = b.matches('a.card,.row>.go,.links a'), weg = new AbortController(), o = { signal: weg.signal, capture: true, passive: true }, regler = b.matches('input');
